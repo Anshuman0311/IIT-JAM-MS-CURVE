@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Random variables and distributions</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/dist/Introduction.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>Random variables and distributions</small><div>
+<div class="latex">
+	\(\renewcommand{\P}{\mathbb{P}}\)
+	\(\newcommand{\R}{\mathbb{R}}\)
+	\(\newcommand{\N}{\mathbb{N}}\)
+	\(\newcommand{\bs}{\boldsymbol}\)
+	\(\newcommand{\ms}{\mathscr}\)
+</div>
+<header>
+
+<h2>1. Introduction</h2>
+</header>
+<h3>Basic Theory</h3>
+<p>This introductory section is from a measure-theoretic point of view that is very helpful for the study of <a href="book223.html">joint distributions</a> and the sections that follow. However, the sections on <a>discrete distributions</a>, <a>continuous distributions</a>, and <a href="book222.html">mixed distributions</a> are largely self-contained, so if you are a new student of probability you can skip to those sections first.</p>
+<h4>Preliminaries</h4>
+<div class="unit" id="dfn1">
+<p class="dfn">Recall that a <a>random experiment</a>, is modeled by a <a href="book156.html">probability space</a> \((\Omega, \ms F, \P)\)</p>
+<ol class="sub">
+<li>\(\Omega\) is the set of outcomes</li>
+<li>\(\ms F\) the \(\sigma\)-algebra of events</li>
+<li>\(\P\) the probability measure on the sample space \((\Omega, \ms F)\)</li>
+</ol>
+</div>
+<p>So the sample space \((\Omega, \ms F)\) is a <a>measurable space</a> and the probability space \((\Omega, \ms F, \P)\) is a special type of <a>measure space</a>.</p>
+<div class="unit" id="dfn2">
+<p class="dfn">If \((S, \ms S)\) is another measurable space and \(X\) a random variable with values in \(S\), then the <dfn>probability distribution</dfn> of \(X\) is the probability measure \(P\) defined by 
+	\[P(A) = \P(X \in A), \quad A \in \ms S\]</p>
+<details>
+<summary>Details:</summary>
+<p>So \(S\) is a set and \(\ms S\) is a \(\sigma\)-algebra of subsets of \(S\). The random variable \(X\) is a measurable function from \(\Omega\) to \(S\) so that \(\{X \in A\} \in \ms F\) for every \(A \in \ms S\). Thus the definition makes sense.</p>
+</details>
+</div>
+<p>If we think of recording the value of \(X\) then we have a new random experiment with a new probability space \((S, \ms S, P)\), which has exactly the same mathematical structure as the original \((\Omega, \ms F, \P)\). Conversely, if we let \((S, \ms S) = (\Omega, \ms F)\) and let \(X\) be the identity function on \(\Omega\), so that \(X(\omega) = \omega\) for \(\omega \in \Omega\), then \(X\) is a random variable whose probability distibution is \(\P\). That is, \(\{X \in A\} = A\) and so \(\P(X \in A) = \P(A)\) for \(A \in \ms F\). The point of this is that there is no difference (in this text) between the terms <em>probability measure</em> and <em>probability distribution of a random variable</em>, so we will use whichever one is most appropriate for a given context. If \(X\) is a random variable with values in \(S\) and our interest is in the probability distribution of \(X\) on \((S, \ms S)\), the underlying sample space \((\Omega, \ms F)\) on which \(X\) is defined is often of little importance and not even referenced.</p>
+<p>Initially, our starting point in this chapter is a measurable space \((S, \ms S)\) and our interest is in probability distributions on this space. One of the goals is a study of how probability measures are constructed from other mathematical objects. One of the main ways is by means of a type of function known as a <em>probability density function</em>. This requires that we actually start with the more general setting</p>
+<div class="unit" id="dfn3">
+<p class="dfn">For the remainder of this section, we assume that \((S, \ms S, \mu)\) is a \(\sigma\)-finite, positive measure space.</p>
+<details>
+<summary>Details:</summary>
+<p>So again, \(S\) is a set, \(\ms S\) is a \(\sigma\)-algebra of subsets of \(S\), and \(\mu\) is a positive measure on \((S, \ms S)\). Recall that \(\mu\) is nonnegative, countably additive, and satisfies \(\mu(\emptyset) = 0\), just like a probability measure. But unlike a probability measure, \(\mu(S)\) need not be 1 (and indeed may well be \(\infty\)). The statement that the measure space \((S, \ms S, \mu)\) is \(\sigma\)-finite means that there exists a countable collection \(\{A_i: i \in I\}\) of sets in \(\ms S\) with \(\bigcup_{i \in I} A_i = S\) and \(\mu(A_i) \lt \infty\) for \(i \in I\).</p>
+</details>
+</div>
+<p>Why start with this more general setting? Because most measurable spaces come with natural positive measures on them. The following discussion gives the two most important special cases of <a class="ref" href="#dfn3">linked result</a>.</p>
+<div class="unit" id="dis">
+<p class="dfn">\((S, \ms S, \#)\) is a <dfn>discrete measure space</dfn> if \(S\) is countable, \(\ms S = \ms P(S)\) is the collection of all subsets of \(S\), and \(\#\) is counting measure.</p>
+</div>
+<p>Discrete measure spaces are the simplest kind and lead to discrete probability theory. Every subset of \(S\) is measurable as is every function defined on \(S\), so measure theory is not really necessary.  </p>
+<div class="unit" id="leb">
+<p class="dfn">\((\R^n, \ms R^n, \lambda^n)\) is the \(n\)-dimensional <a>Euclidean measure space</a> for \(n \in \N_+\), where \(\ms R^n\) is the \(\sigma\)-algebra of Borel measurable subsets of \(\R^n\) and \(\lambda^n\) is Lebesgue measure.</p>
+<ol class="sub">
+<li>\(\ms R^n\) is generated by sets of the form \(I_1 \times I_2 \times \cdots \times I_n\) where \(I_j \subseteq \R\) is an interval for each \(j \in \{1, 2, \ldots, n\}\).</li>
+<li>\(\lambda^n\) is the \(n\)-fold product measure associated with \(\lambda = \lambda^1\).</li>
+<li>\(\lambda\) is <dfn>length</dfn> on sets in \(\ms R_1\).</li>
+<li>\(\lambda^2\) is <dfn>area</dfn> on sets in \(\ms R_2\).</li>
+<li>\(\lambda^3\) is <dfn>volume</dfn> on sets in \(\ms R_3\).</li>
+<li>Generally, \(\lambda^n\) can be thought of as \(n\)-dimensional <dfn>volume</dfn> on sets in \(\ms R^n\).</li>
+</ol>
+</div>
+<p>So \(\ms R^n\) is generated by the collection of \(n\)-dimensional <q>boxes</q>. Often we are interested in a subspace \((S, \ms S, \lambda^n)\) of \((\R^n, \ms R^n, \lambda^n)\) with \(\lambda^n(S) \gt 0\).</p>
+<div class="unit" id="int">
+<p class="dfn">Associated with the measure space \((S, \ms S, \mu)\) in <a class="ref" href="#dfn3">linked result</a> is an <a>integral</a>. The integral of a measurable function \(f: S \to \R\) over a set \(A \in \ms S\), if it exits, is denoted
+	\[\int_A f(x) \, d\mu(x)\]</p>
+</div>
+<p>The main thing to keep in mind is the integral satisfies the usual <a>properties</a> that you are familar with from calculus. Here's what the integral looks like for our two special cases:</p>
+<div class="unit">
+<p class="math">If \((S, \ms S, \#)\) is a discrete measure space, then integrals are just sums. That is, if \(f: S \to \R\) then the integral in <a class="ref" href="#int">linked result</a> is 
+	\[\sum_{x \in A} f(x)\]
+	assuming that the sum makes sense, so that either the sum of the positive terms is finite or the sum of the negative terms is finte.</p>
+</div>
+<div class="unit">
+<p class="math">For the \(n\)-dimensional Euclidean space, the integral in <a class="ref" href="#int">linked result</a> is the Lebesgue integral, denoted
+	\[\int_A f(x) \, dx\]
+	The Lebesgue integral is an extension of the ordinary Riemann integral of calculus.</p>
+</div>
+<p>These two special cases alone justify the introduction of the abstract integral. Otherwise, we would have to state and prove many of the theorems in this chapter (at least) twice. The assumption that the measure space \((S, \ms S, \mu)\) is \(\sigma\)-finite is needed so that we can write double integrals as iterated integrals and interchange the order of integration. It is also needed for the existence of probability density functions, which we discuss next.</p>
+<h4>Probabiity Density Functions</h4>
+<p>Here is the definition that we have been building toward.</p>
+<div class="unit" id="pdf">
+<p class="math">A measurable function \(f: S \to [0, \infty)\) that satisfies \(\int_S f(x) \, d\mu(x) = 1\) is a <dfn>probability density function</dfn> relative to \((S, \ms S, \mu)\). Then the following formula defines a probability distribution on \((S, \ms S)\):
+	\[P(A) = \int_A f(x) \, d\mu(x), \quad A \in \ms S\]</p>
+<details>
+<summary>Details:</summary>
+<p>The proof relies on basic properties of the integral.</p>
+<ol class="sub">
+<li>Since \(f\) is nonnegative, \(P(A) = \int_A f(x) \, d\mu(x) \ge 0\) for \(A \in \ms S\)</li>
+<li>\(P(S) = \int_S f(x) \, d\mu(x) = 1\) by assumption.</li>
+<li>If \(\{A_i: i \in I\}\) is a countable, disjoint collection of sets in \(\ms S\) and \(A = \bigcup_{i \in I} A_i\), then by the additivity of the integral over disjoint domains,
+			\[P(A) = \int_A f(x) \, d\mu(x) = \sum_{i \in I} \int_{A_i} f(x) \, d \mu = \sum_{i \in I} P(A_i)\]</li>
+</ol>
+</details>
+</div>
+<p>The following theorem gives a converse. For details and proofs, see the section on <a>absolute continuity and density functions</a>.</p>
+<div class="unit">
+<p class="math">Suppose that \(P\) is a probability measure on \((S, \ms S)\). Then \(P\) is <dfn>absolutely continuous</dfn> with respect to \(\mu\) if \(\mu(A) = 0\) implies \(P(A) = 0\) for \(A \in \ms S\). In this case (and only this case) \(P\) has a probability density function \(f: S \to [0, \infty)\) so that
+	\[P(A) = \int_A f(x) \, d\mu(x), \quad A \in \ms S\]</p>
+</div>
+<p>So the absolute continuity of \(P\) means that a null set of \(\mu\) must also be a null set of \(P\). It's easy to see that absolute continuity is necessary for the existence of a density function, since the integral over a set of measure 0 is 0. The interesting fact is that the condition is sufficient as well. For a discrete measurable space \((S, \ms S)\), the only null set of counting measure \(\#\) is \(\emptyset\), which is trivially also a null set of \(P\). So a probability measure on a discrete space always has a density function, and it's easy to see how the density function is defined.</p>
+<div class="unit">
+<p class="math">Suppose that \(P\) is a probability measure on a discrete measurable space \((S, \ms S)\). Then the density function \(f\) of \(P\) relative to \(\#\) is defined by \(f(x) = P(\{x\})\) for \(x \in S\) so that
+	\[P(A) = \sum_{x \in A} f(x), \quad A \subseteq S\]</p>
+<details>
+<p>The displayed equation is an immediate consequence of the definition of \(f\) and the countable additivity of \(P\).</p>
+</details>
+</div>
+<p>The section on <a>discrete distributions</a> gives lots of examples. For a general measure space \((S, \ms S, \mu)\), a density function of a probability measure \(P\) relative to \(\mu\) (if it exists) is only unique up to a null set of \(\mu\). That is, if \(f\) and \(g\) are density functions of \(P\) relative to \(\mu\) then
+\[\mu\{x \in S: f(x) \ne g(x)\} = 0\]
+This is because only <em>integrals</em> of the density function are important as you can see from definition <a class="ref" href="#pdf">linked result</a> .</p>
+<div class="unit">
+<p class="math">Suppose that \(g: S \to [0, \infty)\) is measurable and let \(c = \int_S g \, d\mu\). If \(c \in (0, \infty)\) then the function \(f\) defined by \(f(x) = g(x) / c\) for \(x \in S\) is a probability density function.</p>
+<details>
+<summary>Details:</summary>
+<p>Note that by the scaling property of the integral, \(\int_S f \, d\mu = 1\).</p>
+</details>
+</div>
+<p>This result is often used to construct probability measures with desired properties. The constant \(c\) is often referred to as the <dfn>normalizing constant</dfn>.</p>
+<div class="unit">
+<p class="math">Suppose that \(P\) is a probability distribution on \((S, \ms S)\) that has density function \(f\). A point \(x \in S\) that maximizes \(f\) is a <dfn>mode</dfn> of the distribution.</p>
+</div>
+<p>When a probability distribution has a unique mode (and especially in the discrete setting), the mode is sometimes used as a <dfn>measure of center</dfn> of the distribution. More important measures of center for a real-valued random variable will be studied later.</p>
+<h4>Conditional Distributions</h4>
+<p>Suppose again that \((S, \ms S, \mu)\) is a positive measure space as in <a class="ref" href="#dfn3">linked result</a> and that \(X\) is a random variable with values in \(S\), defined on an underlying probability space \((\Omega, \ms F, \P)\) as in <a class="ref" href="#dfn2">linked result</a>. The conditional distribution of \(X\) given an event \(E\) is defined just as in <a class="ref" href="#dfn2">linked result</a>, but using conditional probability. No new ideas are involved.</p>
+<div class="unit">
+<p class="dfn">If \(E \in \ms F\) is an event with \(\P(E) \gt 0\), then the <a href="book157.html">conditional distribution</a> of \(X\) given \(E\) is the probability measure on \((S, \ms S)\) defined by 
+	\[\P(X \in A \mid E) = \frac{\P(X \in A, E)}{\P(E)}, \quad A \in \ms S\]</p>
+</div>
+<p>The comma in the numerator acts just like the intersection symbol.</p>
+<div class="unit">
+<p class="math">If the distribution of \(X\) has a density function \(f\) with respect to \(\mu\) then the conditional distribution of \(X\) given \(E\) also has a density, which we denote by \(f(\cdot \mid E)\).</p>
+<details>
+<summary>Details:</summary>
+<p>Trivially if the distribution of \(X\) is absolutely continuous with respect to \(\mu\) then so is the conditional distribution given \(E\).</p>
+</details>
+</div>
+<p>We can't give an explicit formula for \(f(\cdot \mid E)\) in terms of \(f\) without knowing more about the event \(E\). But we can when \(E\) is an event defined in terms of \(X\) itself.</p>
+<div class="unit">
+<p class="math">Suppose again that \(X\) has density function \(f\). If \(B \in \ms S\) with \(\P(X \in B) \gt 0\) then the conditional distribution of \(X\) given \(X \in B\) has density function 
+	\[f(x \mid X \in B) = \frac{f(x)}{\P(X \in B)} = \frac{f(x)}{\int_B f(y) \, d\mu(y)}, \quad x \in B\]
+	</p>
+<details>
+<summary>Details:</summary>
+<p>Suppose that \(A \in \ms S\) with \(A \subseteq B\). Then
+		\[\P(X \in A \mid X \in B) = \frac{\P(X \in A)}{\P(X \in B)} = \frac{1}{\P(X \in B)} \int_A f(x) \, d\mu(x) = \int_A \frac{f(x)}{\P(X \in B)} \, d\mu(x)\]
+		So by definition, \(x \mapsto f(x) / \P(X \in B)\) is a density of the conditional distribution of \(X\) given \(X \in B\).</p>
+</details>
+</div>
+<p>The section on <a href="book224.html">conditional distributions</a> generalizes this idea.</p>
+
+
+</div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

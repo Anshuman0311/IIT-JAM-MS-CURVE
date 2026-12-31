@@ -1,0 +1,449 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Taylor Series</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://tutorial.math.lamar.edu/Classes/CalcII/TaylorSeries.aspx" target="_blank" rel="noopener">tutorial.math.lamar.edu · original online ↗</a><br>Taylor Series</small><div>
+<div class="sh-all-chip">
+<span class="SH-Link SH-All">Show All Solutions</span>
+
+   | 
+
+  <span class="SH-Link SH-All">Hide All Solutions</span>
+</div>
+<h3>Section 10.16 : Taylor Series</h3>
+<p>In the previous section we started looking at writing down a power series representation of a function. The problem with the approach in that section is that everything came down to needing to be able to relate the function in some way to</p>
+
+    
+
+      \[\frac{1}{{1 - x}}\]
+
+    <p>and while there are many functions out there that can be related to this function there are many more that simply can’t be related to this.</p>
+<p>So, without taking anything away from the process we looked at in the previous section, what we need to do is come up with a more general method for writing a power series representation for a function.</p>
+<p>So, for the time being, let’s make two assumptions. First, let’s assume that the function \(f\left( x \right)\) does in fact have a power series representation about \(x = a\),</p>
+
+
+
+      \[f\left( x \right) = \sum\limits_{n = 0}^\infty {{c_n}{{\left( {x - a} \right)}^n}} = {c_0} + {c_1}\left( {x - a} \right) + {c_2}{\left( {x - a} \right)^2} + {c_3}{\left( {x - a} \right)^3} + {c_4}{\left( {x - a} \right)^4} + \cdots \]
+
+    
+
+    <p>Next, we will need to assume that the function, \(f\left( x \right)\), has derivatives of every order and that we can in fact find them all.</p>
+<p>Now that we’ve assumed that a power series representation exists we need to determine what the coefficients, \({c_n}\), are. This is easier than it might at first appear to be. Let’s first just evaluate everything at \(x = a\). This gives,</p>
+
+
+
+       \[f\left( a \right) = {c_0}\]
+
+    
+
+    <p>So, all the terms except the first are zero and we now know what \({c_0}\) is. Unfortunately, there isn’t any other value of \(x\) that we can plug into the function that will allow us to quickly find any of the other coefficients. However, if we take the derivative of the function (and its power series) then plug in \(x = a\) we get,</p>
+
+    
+
+      \[\begin{align*}f'\left( x \right) &amp; = {c_1} + 2{c_2}\left( {x - a} \right) + 3{c_3}{\left( {x - a} \right)^2} + 4{c_4}{\left( {x - a} \right)^3} + \cdots \\ f'\left( a \right) &amp; = {c_1}\end{align*}\]
+
+    <p>and we now know \({c_1}\).</p>
+<p>Let’s continue with this idea and find the second derivative.</p>
+
+    
+
+      \[\begin{align*}f''\left( x \right) &amp; = 2{c_2} + 3\left( 2 \right){c_3}\left( {x - a} \right) + 4\left( 3 \right){c_4}{\left( {x - a} \right)^2} + \cdots \\ f''\left( a \right) &amp; = 2{c_2}\end{align*}\]
+
+    <p>So, it looks like,</p>
+
+    
+
+       \[{c_2} = \frac{{f''\left( a \right)}}{2}\]
+
+    <p>Using the third derivative gives,</p>
+
+    
+
+      \[\begin{align*}f'''\left( x \right) &amp; = 3\left( 2 \right){c_3} + 4\left( 3 \right)\left( 2 \right){c_4}\left( {x - a} \right) + \cdots \\ f'''\left( a \right) &amp; = 3\left( 2 \right){c_3}\hspace{0.75in} \Rightarrow \hspace{0.75in}{c_3} = \frac{{f'''\left( a \right)}}{{3\left( 2 \right)}}\end{align*}\]
+
+    
+
+    <p>Using the fourth derivative gives,</p>
+
+    
+
+      \[\begin{align*}{f^{\left( 4 \right)}}\left( x \right) &amp; = 4\left( 3 \right)\left( 2 \right){c_4} + 5\left( 4 \right)\left( 3 \right)\left( 2 \right){c_5}\left( {x - a} \right) \cdots \\ {f^{\left( 4 \right)}}\left( a \right) &amp; = 4\left( 3 \right)\left( 2 \right){c_4}\hspace{0.75in} \Rightarrow \hspace{0.75in}{c_4} = \frac{{{f^{\left( 4 \right)}}\left( a \right)}}{{4\left( 3 \right)\left( 2 \right)}}\end{align*}\]
+
+    
+
+    <p>Hopefully by this time you’ve seen the pattern here. It looks like, in general, we’ve got the following formula for the coefficients.</p>
+
+    
+
+       \[{c_n} = \frac{{{f^{\left( n \right)}}\left( a \right)}}{{n!}}\]
+
+    
+
+    <p>This even works for \(n = 0\) if you recall that \(0! = 1\) and define \({f^{\left( 0 \right)}}\left( x \right) = f\left( x \right)\).</p>
+<a class="anchor" href="6.274.html"></a>
+<p>So, provided a power series representation for the function \(f\left( x \right)\) about \(x = a\) exists the <strong>Taylor Series for </strong>\(f\left( x \right)\) <strong>about</strong> \(x = a\) is,</p>
+<h4>Taylor Series</h4>
+<div class="fact">
+
+    \[\begin{align*}f\left( x \right) &amp; = \sum\limits_{n = 0}^\infty {\frac{{{f^{\left( n \right)}}\left( a \right)}}{{n!}}{{\left( {x - a} \right)}^n}} \\ &amp; = f\left( a \right) + f'\left( a \right)\left( {x - a} \right) + \frac{{f''\left( a \right)}}{{2!}}{\left( {x - a} \right)^2} + \frac{{f'''\left( a \right)}}{{3!}}{\left( {x - a} \right)^3} + \cdots \end{align*}\]
+
+  </div>
+<p>If we use \(a = 0\), so we are talking about the Taylor Series about \(x = 0\), we call the series a <strong>Maclaurin Series</strong> for \(f\left( x \right)\) or,</p>
+<h4>Maclaurin Series</h4>
+<div class="fact">
+
+    \[\begin{align*}f\left( x \right) &amp; = \sum\limits_{n = 0}^\infty {\frac{{{f^{\left( n \right)}}\left( 0 \right)}}{{n!}}{x^n}} \\ &amp; = f\left( 0 \right) + f'\left( 0 \right)x + \frac{{f''\left( 0 \right)}}{{2!}}{x^2} + \frac{{f'''\left( 0 \right)}}{{3!}}{x^3} + \cdots \end{align*}\]
+
+  </div>
+<p>Before working any examples of Taylor Series we first need to address the assumption that a Taylor Series will in fact exist for a given function. Let’s start out with some notation and definitions that we’ll need.</p>
+<p>To determine a condition that must be true in order for a Taylor series to exist for a function let’s first define the <strong>n<sup>th</sup> degree Taylor polynomial of </strong>\(f\left( x \right)\) as,</p>
+
+    
+
+      \[{T_n}\left( x \right) = \sum\limits_{i = 0}^n {\frac{{{f^{\left( i \right)}}\left( a \right)}}{{i!}}{{\left( {x - a} \right)}^i}} \]
+
+
+
+    <p>Note that this really is a polynomial of degree at most \(n\). If we were to write out the sum without the summation notation this would clearly be an n<sup>th</sup> degree polynomial. We’ll see a nice application of Taylor
+
+      polynomials in the next section.</p>
+<p>Notice as well that for the full Taylor Series,</p>
+
+    
+
+      \[\sum\limits_{n = 0}^\infty {\frac{{{f^{\left( n \right)}}\left( a \right)}}{{n!}}{{\left( {x - a} \right)}^n}} \]
+
+    <p>the \(n\)<sup>th</sup> degree Taylor polynomial is just the partial sum for the series.</p>
+<p>Next, the <strong>remainder</strong> is defined to be,</p>
+
+    
+
+       \[{R_n}\left( x \right) = f\left( x \right) - {T_n}\left( x \right)\]
+
+    
+
+    <p>So, the remainder is really just the <em>error</em> between the function \(f\left( x \right)\) and the \(n\)<sup>th</sup> degree Taylor polynomial for a given \(n\).</p>
+<p>With this definition note that we can then write the function as,</p>
+
+    
+
+       \[f\left( x \right) = {T_n}\left( x \right) + {R_n}\left( x \right)\]
+
+    
+
+    <p>We now have the following Theorem.</p>
+<h4>Theorem</h4>
+<div class="fact">
+<p>Suppose that \(f\left( x \right) = {T_n}\left( x \right) + {R_n}\left( x \right)\). Then if,</p>
+
+          
+
+             \[\mathop {\lim }\limits_{n \to \infty } {R_n}\left( x \right) = 0\]
+
+          <p>for \(\left| {x - a} \right| &lt; R\) then,</p>
+
+          
+
+            \[f\left( x \right) = \sum\limits_{n = 0}^\infty {\frac{{{f^{\left( n \right)}}\left( a \right)}}{{n!}}{{\left( {x - a} \right)}^n}} \]
+
+          <p>on \(\left| {x - a} \right| &lt; R\).</p>
+</div>
+<p>In general, showing that \[\mathop {\lim }\limits_{n \to \infty } {R_n}\left( x \right) = 0\] is a somewhat difficult process and so we will be assuming that this can be done for some \(R\) in all of the examples that we’ll be looking at.</p>
+<p>Now let’s look at some examples.</p>
+<a class="anchor" href="6.274.html"></a>
+<div class="example">
+<span class="example-title">Example 1</span> Find the Taylor Series for \(f\left( x \right) = {{\bf{e}}^x}\) about \(x = 0\).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>This is actually one of the easier Taylor Series that we’ll be asked to compute. To find the Taylor Series for a function we will need to determine a general formula for \({f^{\left( n \right)}}\left( a \right)\). This is one of the few functions where this is easy to do right from the start.</p>
+<p>To get a formula for \({f^{\left( n \right)}}\left( 0 \right)\) all we need to do is recognize that,</p>
+
+          
+
+            \[{f^{\left( n \right)}}\left( x \right) = {{\bf{e}}^x}\hspace{0.5in}n = 0,1,2,3, \ldots \]
+
+          <p>and so,</p>
+
+          
+
+            \[{f^{\left( n \right)}}\left( 0 \right) = {{\bf{e}}^0} = 1\hspace{0.5in}n = 0,1,2,3, \ldots \]
+
+          
+
+          <p>Therefore, the Taylor series for \(f\left( x \right) = {{\bf{e}}^x}\) about \(x = 0\) is,</p>
+
+          
+
+            \[{{\bf{e}}^x} = \sum\limits_{n = 0}^\infty {\frac{1}{{n!}}{x^n}} = \sum\limits_{n = 0}^\infty {\frac{{{x^n}}}{{n!}}} \]
+
+      </div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.274.html"></a>
+<div class="example">
+<span class="example-title">Example 2</span> Find the Taylor Series for \(f\left( x \right) = {{\bf{e}}^{ - x}}\) about \(x = 0\).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>There are two ways to do this problem. Both are fairly simple, however one of them requires significantly less work. We’ll work both solutions since the longer one has some nice ideas that we’ll see in other examples.</p>
+<p><em>Solution 1</em><br/>As with the first example we’ll need to get a formula for \({f^{\left( n \right)}}\left( 0 \right)\). However, unlike the first one we’ve got a little more work to do. Let’s first take some derivatives and evaluate them at \(x = 0\).</p>
+
+          
+
+             \[\begin{align*}{f^{\left( 0 \right)}}\left( x \right) &amp; = {{\bf{e}}^{ - x}} &amp; \hspace{0.5in} &amp;{f^{\left( 0 \right)}}\left( 0 \right) = 1\\ {f^{\left( 1 \right)}}\left( x \right) &amp; = - {{\bf{e}}^{ - x}} &amp; \hspace{0.5in} &amp; {f^{\left( 1 \right)}}\left( 0 \right) = - 1\\ {f^{\left( 2 \right)}}\left( x \right) &amp; = {{\bf{e}}^{ - x}} &amp; \hspace{0.5in} &amp; {f^{\left( 2 \right)}}\left( 0 \right) = 1\\ {f^{\left( 3 \right)}}\left( x \right) &amp; = - {{\bf{e}}^{ - x}} &amp; \hspace{0.5in} &amp; {f^{\left( 3 \right)}}\left( 0 \right) = - 1\\  \vdots \,\,\,\,\,\,\,\,\,\,&amp;  &amp; \hspace{0.5in} &amp; \,\,\,\,\,\,\, \vdots \\ {f^{\left( n \right)}}\left( x \right) &amp; = {\left( { - 1} \right)^n}{{\bf{e}}^{ - x}} &amp; \hspace{0.5in}&amp; {f^{\left( n \right)}}\left( 0 \right) = {\left( { - 1} \right)^n}\hspace{0.25in}n = 0,1,2,3 \end{align*}\]
+
+          
+
+          <p>After a couple of computations we were able to get general formulas for both \({f^{\left( n \right)}}\left( x \right)\) and \({f^{\left( n \right)}}\left( 0 \right)\). We often won’t be able to get a general formula for \({f^{\left( n \right)}}\left( x \right)\) so don’t get too excited about getting that formula. Also, as we will see it won’t always be easy to get a general formula for \({f^{\left( n \right)}}\left( a \right)\).</p>
+<p>So, in this case we’ve got general formulas so all we need to do is plug these into the Taylor Series formula and be done with the problem.</p>
+
+          
+
+            \[{{\bf{e}}^{ - x}} = \sum\limits_{n = 0}^\infty {\frac{{{{\left( { - 1} \right)}^n}{x^n}}}{{n!}}} \]
+
+
+
+          <p><em>Solution 2</em><br/>The previous solution wasn’t too bad and we often have to do things in that manner. However, in this case there is a much shorter solution method. In the previous section we used series that we’ve already found to help us find a new series. Let’s do the same thing with this one. We already know a Taylor Series for \({{\bf{e}}^x}\) about \(x = 0\) and in this case the only difference is we’ve got a “-\(x\)” in the exponent instead of just an \(x\).</p>
+<p>So, all we need to do is replace the \(x\) in the Taylor Series that we found in the first example with “-\(x\)”.</p>
+
+          
+
+            \[{{\bf{e}}^{ - x}} = \sum\limits_{n = 0}^\infty {\frac{{{{\left( { - x} \right)}^n}}}{{n!}}} = \sum\limits_{n = 0}^\infty {\frac{{{{\left( { - 1} \right)}^n}{x^n}}}{{n!}}} \]
+
+          
+
+          <p>This is a much shorter method of arriving at the same answer so don’t forget about using previously computed series where possible (and allowed of course).</p>
+</div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.274.html"></a>
+<div class="example">
+<span class="example-title">Example 3</span> Find the Taylor Series for \(f\left( x \right) = {x^4}{{\bf{e}}^{ - 3{x^2}}}\) about \(x = 0\).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>For this example, we will take advantage of the fact that we already have a Taylor Series for \({{\bf{e}}^x}\) about \(x = 0\). In this example, unlike the previous example, doing this directly would be significantly longer and more difficult.</p>
+
+
+
+            \[\begin{align*}{x^4}{{\bf{e}}^{ - 3{x^2}}} &amp; = {x^4}\sum\limits_{n = 0}^\infty {\frac{{{{\left( { - 3{x^2}} \right)}^n}}}{{n!}}} \\ &amp; = {x^4}\sum\limits_{n = 0}^\infty {\frac{{{{\left( { - 3} \right)}^n}{x^{2n}}}}{{n!}}} \\ &amp; = \sum\limits_{n = 0}^\infty {\frac{{{{\left( { - 3} \right)}^n}{x^{2n + 4}}}}{{n!}}} \end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>To this point we’ve only looked at Taylor Series about \(x = 0\) (also known as Maclaurin Series) so let’s take a look at a Taylor Series that isn’t about \(x = 0\). Also, we’ll pick on the exponential function one more time since it makes some of the work easier. This will be the final Taylor Series for exponentials in this section.</p>
+<a class="anchor" href="6.274.html"></a>
+<div class="example">
+<span class="example-title">Example 4</span> Find the Taylor Series for \(f\left( x \right) = {{\bf{e}}^{ - x}}\) about \(x = - 4\).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Finding a general formula for \({f^{\left( n \right)}}\left( { - 4} \right)\) is fairly simple.</p>
+
+          
+
+             \[{f^{\left( n \right)}}\left( x \right) = {\left( { - 1} \right)^n}{{\bf{e}}^{ - x}}\hspace{0.5in}{f^{\left( n \right)}}\left( { - 4} \right) = {\left( { - 1} \right)^n}{{\bf{e}}^4}\]
+
+          
+
+          <p>The Taylor Series is then,</p>
+
+          
+
+            \[{{\bf{e}}^{ - x}} = \sum\limits_{n = 0}^\infty {\frac{{{{\left( { - 1} \right)}^n}{{\bf{e}}^4}}}{{n!}}} {\left( {x + 4} \right)^n}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>Okay, we now need to work some examples that don’t involve the exponential function since these will tend to require a little more work.</p>
+<a class="anchor" href="6.274.html"></a>
+<div class="example">
+<span class="example-title">Example 5</span> Find the Taylor Series for \(f\left( x \right) = \cos \left( x \right)\) about \(x = 0\).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>First, we’ll need to take some derivatives of the function and evaluate them at \(x = 0\).</p>
+
+          
+
+             \[\begin{align*}{f^{\left( 0 \right)}}\left( x \right) &amp; = \cos x &amp; \hspace{0.5in} &amp; {f^{\left( 0 \right)}}\left( 0 \right) = 1\\ {f^{\left( 1 \right)}}\left( x \right) &amp;  = - \sin x &amp; \hspace{0.5in} &amp; {f^{\left( 1 \right)}}\left( 0 \right) = 0\\ {f^{\left( 2 \right)}}\left( x \right) &amp; = - \cos x &amp; \hspace{0.5in} &amp; {f^{\left( 2 \right)}}\left( 0 \right) = - 1\\ {f^{\left( 3 \right)}}\left( x \right) &amp; = \sin x &amp; \hspace{0.5in} &amp; {f^{\left( 3 \right)}}\left( 0 \right) = 0\\ {f^{\left( 4 \right)}}\left( x \right) &amp; = \cos x &amp; \hspace{0.5in} &amp; {f^{\left( 4 \right)}}\left( 0 \right) = 1\\ {f^{\left( 5 \right)}}\left( x \right) &amp; = - \sin x &amp; \hspace{0.5in} &amp; {f^{\left( 5 \right)}}\left( 0 \right) = 0\\ {f^{\left( 6 \right)}}\left( x \right) &amp; = - \cos x &amp; \hspace{0.5in} &amp; {f^{\left( 6 \right)}}\left( 0 \right) = - 1\\  \vdots \,\,\,\,\,\,\,\,\,\, &amp; &amp; \hspace{0.5in} &amp; \,\,\,\,\,\,\, \vdots \end{align*}\]
+
+          
+
+          <p>In this example, unlike the previous ones, there is not an easy formula for either the general derivative or the evaluation of the derivative. However, there is a clear pattern to the evaluations. So, let’s plug what we’ve got into the Taylor
+
+            series and see what we get,</p>
+
+          
+
+             \[\begin{align*}\cos x &amp; = \sum\limits_{n = 0}^\infty {\frac{{{f^{\left( n \right)}}\left( 0 \right)}}{{n!}}{x^n}} \\ &amp; = f\left( 0 \right) + f'\left( 0 \right)x + \frac{{f''\left( 0 \right)}}{{2!}}{x^2} + \frac{{f'''\left( 0 \right)}}{{3!}}{x^3} + \frac{{{f^{\left( 4 \right)}}\left( 0 \right)}}{{4!}}{x^4} + \frac{{{f^{\left( 5 \right)}}\left( 0 \right)}}{{5!}}{x^5} + \cdots \\ &amp; = \underbrace {\,\,1\,\,}_{n = 0} + \underbrace {\,0\,}_{n = 1} - \underbrace {\frac{1}{{2!}}{x^2}}_{n = 2} + \underbrace {\,0\,}_{n = 3} + \underbrace {\frac{1}{{4!}}{x^4}}_{n = 4} + \underbrace {\,0\,}_{n = 5} - \underbrace {\frac{1}{{6!}}{x^6}}_{n = 6} + \cdots \end{align*}\]
+
+          
+
+          <p>So, we only pick up terms with even powers on the \(x\)’s. This doesn’t really help us to get a general formula for the Taylor Series. However, let’s drop the zeroes and “renumber” the terms as follows to see what we can get.</p>
+
+          
+
+            \[\cos x = \underbrace {\,\,1\,\,}_{n = 0} - \underbrace {\frac{1}{{2!}}{x^2}}_{n = 1} + \underbrace {\frac{1}{{4!}}{x^4}}_{n = 2} - \underbrace {\frac{1}{{6!}}{x^6}}_{n = 3} + \cdots \]
+
+          
+
+          <p>By renumbering the terms as we did we can actually come up with a general formula for the Taylor Series and here it is,</p>
+
+          
+
+            \[\cos x = \sum\limits_{n = 0}^\infty {\frac{{{{\left( { - 1} \right)}^n}{x^{2n}}}}{{\left( {2n} \right)!}}} \]
+
+      </div>
+</details>
+</div>
+</div>
+<p>This idea of renumbering the series terms as we did in the previous example isn’t used all that often, but occasionally is very useful. There is one more series where we need to do it so let’s take a look at that so we can get one more example down of renumbering series terms.</p>
+<a class="anchor" href="6.274.html"></a>
+<div class="example">
+<span class="example-title">Example 6</span> Find the Taylor Series for \(f\left( x \right) = \sin \left( x \right)\) about \(x = 0\).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>As with the last example we’ll start off in the same manner.</p>
+
+          
+
+             \[\begin{align*}{f^{\left( 0 \right)}}\left( x \right) &amp; = \sin x &amp; \hspace{0.5in} &amp; {f^{\left( 0 \right)}}\left( 0 \right) = 0\\ {f^{\left( 1 \right)}}\left( x \right) &amp; = \cos x &amp; \hspace{0.5in} &amp; {f^{\left( 1 \right)}}\left( 0 \right) = 1\\ {f^{\left( 2 \right)}}\left( x \right) &amp; = - \sin x &amp; \hspace{0.5in} &amp; {f^{\left( 2 \right)}}\left( 0 \right) = 0\\ {f^{\left( 3 \right)}}\left( x \right) &amp; = - \cos x &amp; \hspace{0.5in} &amp; {f^{\left( 3 \right)}}\left( 0 \right) = - 1\\ {f^{\left( 4 \right)}}\left( x \right) &amp; = \sin x &amp; \hspace{0.5in} &amp; {f^{\left( 4 \right)}}\left( 0 \right) = 0\\ {f^{\left( 5 \right)}}\left( x \right)  &amp; = \cos x &amp; \hspace{0.5in} &amp; {f^{\left( 5 \right)}}\left( 0 \right) = 1\\ {f^{\left( 6 \right)}}\left( x \right) &amp; = - \sin x &amp; \hspace{0.5in} &amp; {f^{\left( 6 \right)}}\left( 0 \right) = 0\\  \vdots \,\,\,\,\,\,\,\,\,\, &amp; &amp; \hspace{0.5in} &amp; \,\,\,\,\,\,\, \vdots \end{align*}\]
+
+          
+
+          <p>So, we get a similar pattern for this one. Let’s plug the numbers into the Taylor Series.</p>
+
+          
+
+             \[\begin{align*}\sin x &amp; = \sum\limits_{n = 0}^\infty {\frac{{{f^{\left( n \right)}}\left( 0 \right)}}{{n!}}{x^n}} \\ &amp; = \frac{1}{{1!}}x - \frac{1}{{3!}}{x^3} + \frac{1}{{5!}}{x^5} - \frac{1}{{7!}}{x^7} + \cdots \end{align*}\]
+
+          
+
+          <p>In this case we only get terms that have an odd exponent on \(x\) and as with the last problem once we ignore the zero terms there is a clear pattern and formula. So renumbering the terms as we did in the previous example we get the following Taylor Series.</p>
+
+          
+
+            \[\sin x = \sum\limits_{n = 0}^\infty {\frac{{{{\left( { - 1} \right)}^n}{x^{2n + 1}}}}{{\left( {2n + 1} \right)!}}} \]
+
+      </div>
+</details>
+</div>
+</div>
+<p>We really need to work another example or two in which \(f\left( x \right)\) isn’t about \(x = 0\).</p>
+<a class="anchor" href="6.274.html"></a>
+<div class="example">
+<span class="example-title">Example 7</span> Find the Taylor Series for \(f\left( x \right) = \ln \left( x \right)\) about \(x = 2\).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Here are the first few derivatives and the evaluations.</p>
+
+
+
+            \[\begin{align*}{f^{\left( 0 \right)}}\left( x \right) &amp; = \ln \left( x \right) &amp; \hspace{0.5in} &amp; {f^{\left( 0 \right)}}\left( 2 \right) = \ln 2\\ {f^{\left( 1 \right)}}\left( x \right) &amp; = \frac{1}{x} &amp; \hspace{0.5in} &amp; {f^{\left( 1 \right)}}\left( 2 \right) = \frac{1}{2}\\ {f^{\left( 2 \right)}}\left( x \right) &amp; = - \frac{1}{{{x^2}}} &amp; \hspace{0.5in} &amp; {f^{\left( 2 \right)}}\left( 2 \right) = - \frac{1}{{{2^2}}}\\ {f^{\left( 3 \right)}}\left( x \right) &amp; = \frac{2}{{{x^3}}} &amp; \hspace{0.5in} &amp; {f^{\left( 3 \right)}}\left( 2 \right) = \frac{2}{{{2^3}}}\\ {f^{\left( 4 \right)}}\left( x \right) &amp; = - \frac{{2\left( 3 \right)}}{{{x^4}}} &amp; \hspace{0.5in} &amp; {f^{\left( 4 \right)}}\left( 2 \right) = - \frac{{2\left( 3 \right)}}{{{2^4}}}\\ {f^{\left( 5 \right)}}\left( x \right) &amp; = \frac{{2\left( 3 \right)\left( 4 \right)}}{{{x^5}}} &amp; \hspace{0.5in} &amp; {f^{\left( 5 \right)}}\left( 2 \right) = \frac{{2\left( 3 \right)\left( 4 \right)}}{{{2^5}}}\\ \vdots \,\,\,\,\,\,\,\,\,\, &amp; &amp; \hspace{0.5in} &amp; \,\,\,\,\,\,\, \vdots \\ {f^{\left( n \right)}}\left( x \right) &amp; = \frac{{{{\left( { - 1} \right)}^{n + 1}}\left( {n - 1} \right)!}}{{{x^n}}} &amp; \hspace{0.5in} &amp; {f^{\left( n \right)}}\left( 2 \right) = \frac{{{{\left( { - 1} \right)}^{n + 1}}\left( {n - 1} \right)!}}{{{2^n}}}\hspace{0.25in}n = 1,2,3, \ldots \end{align*}\]
+
+          
+
+          <p>Note that while we got a general formula here it doesn’t work for \(n = 0\). This will happen on occasion so don’t worry about it when it does.</p>
+<p>In order to plug this into the Taylor Series formula we’ll need to strip out the \(n = 0\) term first.</p>
+
+          
+
+            \[\begin{align*}\ln \left( x \right) &amp; = \sum\limits_{n = 0}^\infty {\frac{{{f^{\left( n \right)}}\left( 2 \right)}}{{n!}}{{\left( {x - 2} \right)}^n}} \\ &amp; = f\left( 2 \right) + \sum\limits_{n = 1}^\infty {\frac{{{f^{\left( n \right)}}\left( 2 \right)}}{{n!}}{{\left( {x - 2} \right)}^n}} \\ &amp; = \ln \left( 2 \right) + \sum\limits_{n = 1}^\infty {\frac{{{{\left( { - 1} \right)}^{n + 1}}\left( {n - 1} \right)!}}{{n!\,\,\,\,{2^n}}}{{\left( {x - 2} \right)}^n}} \\ &amp; = \ln \left( 2 \right) + \sum\limits_{n = 1}^\infty {\frac{{{{\left( { - 1} \right)}^{n + 1}}}}{{n\,{2^n}}}{{\left( {x - 2} \right)}^n}} \end{align*}\]
+
+          
+
+          <p>Notice that we simplified the factorials in this case. You should always simplify them if there are more than one and it’s possible to simplify them.</p>
+<p>Also, do not get excited about the term sitting in front of the series. Sometimes we need to do that when we can’t get a general formula that will hold for all values of \(n\).</p>
+</div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.274.html"></a>
+<div class="example">
+<span class="example-title">Example 8</span> Find the Taylor Series for \(\displaystyle f\left( x \right) = \frac{1}{{{x^2}}}\) about \(x = - 1\).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Again, here are the derivatives and evaluations.</p>
+
+          
+
+             \[\begin{align*}{f^{\left( 0 \right)}}\left( x \right) &amp; = \frac{1}{{{x^2}}} &amp; \hspace{0.5in} &amp; {f^{\left( 0 \right)}}\left( { - 1} \right) = \frac{1}{{{{\left( { - 1} \right)}^2}}} = 1\\ {f^{\left( 1 \right)}}\left( x \right) &amp; = - \frac{2}{{{x^3}}} &amp; \hspace{0.5in} &amp; {f^{\left( 1 \right)}}\left( { - 1} \right) = - \frac{2}{{{{\left( { - 1} \right)}^3}}} = 2\\ {f^{\left( 2 \right)}}\left( x \right) &amp; = \frac{{2\left( 3 \right)}}{{{x^4}}} &amp; \hspace{0.5in} &amp; {f^{\left( 2 \right)}}\left( { - 1} \right) = \frac{{2\left( 3 \right)}}{{{{\left( { - 1} \right)}^4}}} = 2\left( 3 \right)\\ {f^{\left( 3 \right)}}\left( x \right) &amp; = - \frac{{2\left( 3 \right)\left( 4 \right)}}{{{x^5}}} &amp; \hspace{0.5in} &amp; {f^{\left( 3 \right)}}\left( { - 1} \right) = - \frac{{2\left( 3 \right)\left( 4 \right)}}{{{{\left( { - 1} \right)}^5}}} = 2\left( 3 \right)\left( 4 \right)\\ \vdots \,\,\,\,\,\,\,\,\,\, &amp; &amp; \hspace{0.5in} &amp; \,\,\,\,\,\,\, \vdots \\ {f^{\left( n \right)}}\left( x \right) &amp; = \frac{{{{\left( { - 1} \right)}^n}\left( {n + 1} \right)!}}{{{x^{n + 2}}}} &amp; \hspace{0.5in} &amp; {f^{\left( n \right)}}\left( { - 1} \right) = \frac{{{{\left( { - 1} \right)}^n}\left( {n + 1} \right)!}}{{{{\left( { - 1} \right)}^{n + 2}}}} = \left( {n + 1} \right)!\end{align*}\]
+
+          
+
+          <p>Notice that all the negative signs will cancel out in the evaluation. Also, this formula will work for all \(n\), unlike the previous example.</p>
+<p>Here is the Taylor Series for this function.</p>
+
+          
+
+            \[\begin{align*}\frac{1}{{{x^2}}} &amp; = \sum\limits_{n = 0}^\infty {\frac{{{f^{\left( n \right)}}\left( { - 1} \right)}}{{n!}}{{\left( {x + 1} \right)}^n}} \\ &amp; = \sum\limits_{n = 0}^\infty {\frac{{\left( {n + 1} \right)!}}{{n!}}{{\left( {x + 1} \right)}^n}} \\ &amp; = \sum\limits_{n = 0}^\infty {\left( {n + 1} \right){{\left( {x + 1} \right)}^n}} \end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>Now, let’s work one of the easier examples in this section. The problem for most students is that it may not appear to be that easy (or maybe it will appear to be too easy) at first glance.</p>
+<a class="anchor" href="6.274.html"></a>
+<div class="example">
+<span class="example-title">Example 9</span> Find the Taylor Series for \(f\left( x \right) = {x^3} - 10{x^2} + 6\) about \(x = 3\).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Here are the derivatives for this problem.</p>
+
+          
+
+             \[\begin{align*}{f^{\left( 0 \right)}}\left( x \right) &amp; = {x^3} - 10{x^2} + 6 &amp; \hspace{0.5in} &amp; {f^{\left( 0 \right)}}\left( 3 \right) = - 57\\ {f^{\left( 1 \right)}}\left( x \right) &amp; = 3{x^2} - 20x &amp; \hspace{0.5in} &amp; {f^{\left( 1 \right)}}\left( 3 \right) = - 33\\ {f^{\left( 2 \right)}}\left( x \right) &amp; = 6x - 20 &amp; \hspace{0.5in} &amp; {f^{\left( 2 \right)}}\left( 3 \right) = - 2\\ {f^{\left( 3 \right)}}\left( x \right) &amp; = 6 &amp; \hspace{0.5in} &amp; {f^{\left( 3 \right)}}\left( 3 \right) = 6\\ {f^{\left( n \right)}}\left( x \right) &amp; = 0 &amp; \hspace{0.5in} &amp; {f^{\left( 4 \right)}}\left( 3 \right) = 0\hspace{0.25in}n \ge 4\end{align*}\]
+
+          
+
+          <p>This Taylor series will terminate after \(n = 3\). This will always happen when we are finding the Taylor Series of a polynomial. Here is the Taylor Series for this one.</p>
+
+          
+
+            \[\begin{align*}{x^3} - 10{x^2} + 6 &amp; = \sum\limits_{n = 0}^\infty {\frac{{{f^{\left( n \right)}}\left( 3 \right)}}{{n!}}{{\left( {x - 3} \right)}^n}} \\ &amp; = f\left( 3 \right) + f'\left( 3 \right)\left( {x - 3} \right) + \frac{{f''\left( 3 \right)}}{{2!}}{\left( {x - 3} \right)^2} + \frac{{f'''\left( 3 \right)}}{{3!}}{\left( {x - 3} \right)^3} + 0\\ &amp; = - 57 - 33\left( {x - 3} \right) - {\left( {x - 3} \right)^2} + {\left( {x - 3} \right)^3}\end{align*}\]
+
+          
+
+          <p>When finding the Taylor Series of a polynomial we don’t do any simplification of the right-hand side. We leave it like it is. In fact, if we were to multiply everything out we just get back to the original polynomial!</p>
+<p>While it’s not apparent that writing the Taylor Series for a polynomial is useful there are times where this needs to be done. The problem is that they are beyond the scope of this course and so aren’t covered here. For example, there is one application to series in the field of Differential Equations where this needs to be done on occasion.</p>
+</div>
+</details>
+</div>
+</div>
+<p>So, we’ve seen quite a few examples of Taylor Series to this point and in all of them we were able to find general formulas for the series. This won’t always be the case. To see an example of one that doesn’t have a general formula check out the last example in the next section.</p>
+<p>Before leaving this section there are three important Taylor Series that we’ve derived in this section that we should summarize up in one place. In my class I will assume that you know these formulas from this point on.</p>
+<h4>Three Important Taylor Series</h4>
+<div class="fact">
+
+    \[\begin{align*}{{\bf{e}}^x} &amp; = \sum\limits_{n = 0}^\infty {\frac{{{x^n}}}{{n!}}} \\ \cos x &amp; = \sum\limits_{n = 0}^\infty {\frac{{{{\left( { - 1} \right)}^n}{x^{2n}}}}{{\left( {2n} \right)!}}} \\ \sin x &amp; = \sum\limits_{n = 0}^\infty {\frac{{{{\left( { - 1} \right)}^n}{x^{2n + 1}}}}{{\left( {2n + 1} \right)!}}} \end{align*}\]
+
+  </div>
+</div><hr><small>Personal study copy from tutorial.math.lamar.edu. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

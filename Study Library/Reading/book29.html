@@ -1,0 +1,299 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>The F Distribution</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/special/Fisher.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>The F Distribution</small><div>
+<div class="latex">
+	\(\newcommand{\R}{\mathbb{R}}\)
+	\(\newcommand{\N}{\mathbb{N}}\)
+	\(\newcommand{\E}{\mathbb{E}}\)
+	\(\newcommand{\P}{\mathbb{P}}\)
+	\(\newcommand{\var}{\text{var}}\)
+	\(\newcommand{\sd}{\text{sd}}\)
+	\(\newcommand{\skw}{\text{skew}}\)
+	\(\newcommand{\kur}{\text{kurt}}\)
+</div>
+<header>
+
+<h2>The \( F \) Distribution</h2>
+</header>
+<p>In this section we will study a distribution that has special importance in statistics. In particular, this distribution arises from ratios of sums of squares when <a>sampling</a> from a <a href="book24.html">normal distribution</a>, and so is important in <a>estimation</a> and in the <a>two-sample normal model</a> and in <a>hypothesis testing</a> in the <a>two-sample normal model</a>.</p>
+<h3>Basic Theory</h3>
+<h4>Definition</h4>
+<div class="unit" id="dfn">
+<p class="dfn">Suppose that \(U\) has the <a href="book27.html">chi-square distribution</a> with \(n \in (0, \infty)\) degrees of freedom, \(V\) has the chi-square distribution with \(d \in (0, \infty)\) degrees of freedom, and that \(U\) and \(V\) are <a href="book158.html">independent</a>. The distribution of
+	\[ X = \frac{U / n}{V / d} \]
+	is the <dfn>\(F\) distribution</dfn> with \(n\) degrees of freedom in the numerator and \(d\) degrees of freedom in the denominator.</p>
+</div>
+<p>The \(F\) distribution was first derived by <a class="ancillary">George Snedecor</a>, and is named in honor of <a class="ancillary">Sir Ronald Fisher</a>. In practice, the parameters \( n \) and \( d \) are usually positive integers, but this is not a mathematical requirement.</p>
+<h4>Distribution Functions</h4>
+<p>Recall that the <a href="book26.html#gam">gamma function</a> \(\Gamma\) is the special function defined by
+\[ \Gamma(k) = \int_0^\infty x^{k-1} e^{-x} \, dx, \quad k \in (0, \infty) \]</p>
+<div class="unit" id="pdf">
+<p class="math">Suppose that \(X\) has the \( F \) distribution with \( n \in (0, \infty) \) degrees of freedom in the numerator and \( d \in (0, \infty) \) degrees of freedom in the denominator. Then \( X \) has a <a>continuous distribution</a> on \( (0, \infty) \) with probability density function \( f \) given by
+	\[ f(x) = \frac{\Gamma(n/2 + d/2)}{\Gamma(n / 2) \Gamma(d / 2)} \frac{n}{d} \frac{[(n/d) x]^{n/2 - 1}}{\left[1 + (n / d) x\right]^{n/2 + d/2}}, \quad x \in (0, \infty) \]</p>
+<details>
+<summary>Details:</summary>
+<p>The trick, once again, is conditioning.  The conditional distribution of \( X \) given \( V = v \in (0, \infty) \) is gamma with shape parameter \( n/2 \) and scale parameter \( 2 d / n v \). Hence the conditional PDF is
+		\[ x \mapsto \frac{1}{\Gamma(n/2) \left(2 d / n v\right)^{n/2}} x^{n/2 - 1} e^{-x(nv /2d)} \]
+		By definition, \( V \) has the chi-square distribution with \( d \) degrees of freedom, and so has PDF
+		\[ v \mapsto \frac{1}{\Gamma(d/2) 2^{d/2}} v^{d/2 - 1} e^{-v/2} \]
+		The joint PDF of \( (X, V) \) is the product of these functions:
+		\[g(x, v) = \frac{1}{\Gamma(n/2) \Gamma(d/2) 2^{(n+d)/2}} \left(\frac{n}{d}\right)^{n/2} x^{n/2 - 1} v^{(n+d)/2 - 1}  e^{-v( n x / d + 1)/2}; \quad x, \, v \in (0, \infty)\]
+		The PDF of \( X \) is therefore
+		\[ f(x) = \int_0^\infty g(x, v) \, dv = \frac{1}{\Gamma(n/2) \Gamma(d/2) 2^{(n+d)/2}} \left(\frac{n}{d}\right)^{n/2} x^{n/2 - 1} \int_0^\infty v^{(n+d)/2 - 1}  e^{-v( n x / d + 1)/2} \, dv \]
+		Except for the normalizing constant, the integrand in the last integral is the gamma PDF with shape parameter \( (n + d)/2 \) and scale parameter \( 2 d \big/ (n x + d) \). Hence the integral evaluates to
+		\[ \Gamma\left(\frac{n + d}{2}\right) \left(\frac{2 d}{n x + d}\right)^{(n + d)/2} \]
+		Simplifying gives the result.</p>
+</details>
+</div>
+<p>Recall that the <a href="book35.html#bet">beta function</a> \( B \) can be written in terms of the gamma function  by
+\[ B(a, b) = \frac{\Gamma(a) \Gamma(b)}{\Gamma(a + b)},\ \quad a, \, b \in (0, \infty) \]
+Hence the probability density function of the \( F \) distribution in <a class="ref" href="#pdf">linked result</a> can also be written as
+\[ f(x) = \frac{1}{B(n/2, d/2)} \frac{n}{d} \frac{[(n/d) x]^{n/2 - 1}}{\left[1 + (n / d) x\right]^{n/2 + d/2}}, \quad x \in (0, \infty) \]
+When \( n \ge 2 \), the probability density function is defined at \( x = 0 \), so the support interval is \( [0, \infty) \) in this case.</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">special distribution simulator</a>, select the \(F\) distribution. Vary the parameters with the scrollbars and note the shape of the probability density function. For selected values of the parameters, run the simulation 1000 times and compare the empirical density function to the probability density function.</p>
+</div>
+<p>Both parameters influence the shape of the \( F \) probability density function, but some of the basic <em>qualitative</em> features depend only on the numerator degrees of freedom. For the remainder of this discussion, let \( f \) denote the \( F \) probability density function with \( n \in (0, \infty) \) degrees of freedom in the numerator and \( d \in (0, \infty) \) degrees of freedom in the denominator, as given in <a class="ref" href="#pdf">linked result</a>.</p>
+<div class="unit">
+<p class="math">The probability density function \( f \) satisfies the following properties:</p>
+<ol class="sub">
+<li>If \( 0 \lt n \lt 2 \), \( f \) is decreasing with \( f(x) \to \infty \) as \( x \downarrow 0 \).</li>
+<li>If \( n = 2 \), \( f \) is decreasing with mode at \( x = 0 \).</li>
+<li>If \( n \gt 2 \), \(f\) increases and then decreases, with mode at \(x = \frac{(n - 2) d}{n (d + 2)}\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>These properties follow from standard calculus. The first derivative of \( f \) is
+		\[ f^\prime(x) = \frac{1}{B(n/2, d/2)} \left(\frac{n}{d}\right)^2 \frac{[(n/d)x]^{n/2-2}}{[1 + (n/2)x]^{n/2 + d/2 + 1}} [(n/2 - 1) - (n/d)(d/2 + 1)x], \quad x \in (0, \infty) \]</p>
+</details>
+</div>
+<p>Qualitatively, the second order properties of \( f \) also depend only on \( n \), with transitions at \( n = 2 \) and \( n = 4 \).</p>
+<div class="unit">
+<p class="math">For \( n \gt 2 \), define
+	\begin{align}
+		x_1 &amp; = \frac{d}{n} \frac{(n - 2)(d + 4) - \sqrt{2 (n - 2)(d + 4)(n + d)}}{(d + 2)(d + 4)} \\
+		x_2 &amp; = \frac{d}{n} \frac{(n - 2)(d + 4) + \sqrt{2 (n - 2)(d + 4)(n + d)}}{(d + 1)(d + 4)}
+	\end{align}
+	The probability density function \( f \) satisfies the following properties:</p>
+<ol class="sub">
+<li>If \( 0 \lt n \le 2 \), \( f \) is concave upward.</li>
+<li>If \( 2 \lt n \le 4 \), \( f \) is concave downward and then upward, with inflection point at \( x_2 \).</li>
+<li>If \( n \gt 4 \), \( f \) is concave upward, then downward, then upward again, with inflection points at \( x_1 \) and \( x_2 \).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>These results follow from standard calculus. The second derivative of \( f \) is
+		\[ f^{\prime\prime}(x) = \frac{1}{B(n/2, d/2)} \left(\frac{n}{d}\right)^3 \frac{[(n/d)x]^{n/2-3}}{[1 + (n/d)x]^{n/2 + d/2 + 2}}\left[(n/2 - 1)(n/2 - 2) - 2 (n/2 - 1)(d/2 + 2) (n/d) x + (d/2 + 1)(d/2 + 2)(n/d)^2 x^2\right], \quad x \in (0, \infty) \]</p>
+</details>
+</div>
+<p>The <a href="book225.html">distribution function</a> and the <a href="book225.html#qnt">quantile function</a> do not have simple, closed-form representations. Approximate values of these functions can be obtained from most mathematical and statistical software packages.</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">quantile app</a>, select the \(F\) distribution. Vary the parameters and note the shape of the probability density function and the distribution function. In each of the following cases, find the median, the first and third quartiles, and the interquartile range. </p>
+<ol class="sub">
+<li>\(n = 5\), \(d = 5\)</li>
+<li>\(n = 5\), \(d = 10\)</li>
+<li>\(n = 10\), \(d = 5\)</li>
+<li>\(n = 10\), \(d = 10\)</li>
+</ol>
+</div>
+<p>The general probability density function of the \( F \) distribution is a bit complicated, but it simplifies in a couple of special cases.
+
+<div class="unit">
+<p class="math">Special cases.</p>
+<ol class="sub">
+<li>If \( n = 2 \),
+		\[ f(x) = \frac{1}{(1 + 2 x / d)^{1 + d / 2}}, \quad x \in (0, \infty) \]</li>
+<li>If \( n = d \in (0, \infty)\),
+		\[ f(x) = \frac{\Gamma(n)}{\Gamma^2(n/2)} \frac{x^{n/2-1}}{(1 + x)^n}, \quad x \in (0, \infty)\]</li>
+<li>If \( n = d = 2 \),
+		\[ f(x) = \frac{1}{(1 + x)^2}, \quad x \in (0, \infty) \]</li>
+<li>If \( n = d = 1 \),
+		\[ f(x) = \frac{1}{\pi \sqrt{x}(1 + x)}, \quad x \in (0, \infty) \]</li>
+</ol>
+</div>
+<h4>Moments</h4>
+<p>The random variable representation in definition <a class="ref" href="#pdf">linked result</a>, along with the <a href="book27.html#mom">moments of the chi-square distribution</a> can be used to find the <a href="book86.html">mean</a>, <a>variance</a>, and other moments of the \( F \) distribution. For the remainder of this discussion, suppose that \(X\) has the \(F\) distribution with \(n \in (0, \infty)\) degrees of freedom in the numerator and \(d \in (0, \infty)\) degrees of freedom in the denominator.</p>
+<div class="unit" id="mom">
+<p class="math"><strong>Mean</strong></p>
+<ol class="sub">
+<li>\(\E(X) = \infty\) if \(0 \lt d \le 2\)</li>
+<li>\(\E(X) = \frac{d}{d - 2}\)	if \(d \gt 2\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>By independence, \( \E(X) = \frac{d}{n} \E(U) \E\left(V^{-1}\right) \). Recall that \( \E(U) = n \). Similarly if \( d \le 2 \), \( \E\left(V^{-1}\right) = \infty \) while if \( d \gt 2 \),
+		\[ \E\left(V^{-1}\right) = \frac{\Gamma(d/2 - 1)}{2 \Gamma(d/2)} = \frac{1}{d - 2}  \]</p>
+</details>
+</div>
+<p>Thus, the mean depends only on the degrees of freedom in the denominator.</p>
+<div class="unit">
+<p class="math"><strong>Variance</strong></p>
+<ol class="sub">
+<li>\(\var(X)\)	is undefined if \(0 \lt d \le 2\)</li>
+<li>\(\var(X) = \infty\) if \(2 \lt d \le 4\)</li>
+<li>If \(d \gt 4\) then
+			\[ \var(X) = 2 \left(\frac{d}{d - 2} \right)^2 \frac{n + d - 2}{n (d - 4)} \]
+			</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>By independence, \( \E\left(X^2\right) = \frac{d^2}{n^2} \E\left(U^2\right) \E\left(V^{-2}\right) \).  Recall that 
+			\[ E(\left(U^2\right) = 4 \frac{\Gamma(n/2 + 2)}{\Gamma(n/2)} = (n + 2) n \]
+			Similarly if \( d \le 4 \), \( \E\left(V^{-2}\right) = \infty \) while if \( d \gt 4 \),
+			\[ \E\left(V^{-2}\right) = \frac{\Gamma(d/2 - 2)}{4 \Gamma(d/2)} = \frac{1}{(d - 2)(d - 4)} \]
+			Hence \( \E\left(X^2\right) = \infty \) if \( d \le 4 \) while if \( d \gt 4 \),
+			\[ \E\left(X^2\right) = \frac{(n + 2) d^2}{n (d - 2)(d - 4)} \]
+			The results now follow from <a class="ref" href="#mom">linked result</a> and the computational formula \( \var(X) = \E\left(X^2\right) - \left[\E(X)\right]^2 \).</p>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the simulation of the  <a class="ancillary">special distribution simulator</a>, select the \(F\) distribution. Vary the parameters with the scrollbar and note the size and location of the mean \( \pm \) standard deviation bar. For selected values of the parameters, run the simulation 1000 times and compare the empirical mean and standard deviation to the distribution mean and standard deviation..</p>
+</div>
+<div class="unit">
+<p class="math"><strong>General moments</strong>. For \( k \gt 0 \),</p>
+<ol class="sub">
+<li>\(\E\left(X^k\right) = \infty\) if \(0 \lt d \le 2 k\)</li>
+<li>If \(d \gt 2 k\) then
+		\[ \E\left(X^k\right) = \left( \frac{d}{n} \right)^k \frac{\Gamma(n/2 + k) \, \Gamma(d/2 - k)}{\Gamma(n/2) \Gamma(d/2)} \]	</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>By independence, \( \E\left(X^k\right) = \left(\frac{d}{n}\right)^k \E\left(U^k\right) \E\left(V^{-k}\right) \). Recall that
+		\[ \E\left(U^k\right) = \frac{2^k \Gamma(n/2 + k)}{\Gamma(n/2)} \]
+		On the other hand, \( \E\left(V^{-k}\right) = \infty \) if \( d/2 \le k  \) while if \( d/2 \gt k \),
+		\[ \E\left(V^{-k}\right) = \frac{2^{-k} \Gamma(d/2 - k)}{\Gamma(d/2)} \]</p>
+</details>
+</div>
+<p>If \( k \in \N \), then using the <a href="book26.html#gam1">fundamental identity</a> of the gamma distribution and some algebra,
+\[ \E\left(X^{k}\right) = \left(\frac{d}{n}\right)^k \frac{n (n + 2) \cdots [n + 2(k - 1)]}{(d - 2)(d - 4) \cdots (d - 2k)} \]
+
+From the general moment formula, we can compute the <a href="book89.html#skw">skewness</a> and <a href="book89.html#kur">kurtosis</a> of the \( F \) distribution.</p>
+<div class="unit">
+<p class="math"><strong>Skewness and kurtosis</strong></p>
+<ol class="sub">
+<li>If \( d \gt 6 \),
+		\[ \skw(X) = \frac{(2 n + d - 2) \sqrt{8 (d - 4)}}{(d - 6) \sqrt{n (n + d - 2)}} \]
+		</li>
+<li>If \( d \gt 8 \),
+		\[ \kur(X) = 3 + 12 \frac{n (5 d - 22)(n + d - 2) + (d - 4)(d-2)^2}{n(d - 6)(d - 8)(n + d - 2)} \]</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>These results follow from the formulas for \( \E\left(X^k\right) \) for \( k \in \{1, 2, 3, 4\} \) and the standard computational formulas for skewness and kurtosis.</p>
+</details>
+</div>
+<p>Not surprisingly, the \( F \) distribution is positively skewed. Recall that the <em>excess kurtosis</em> is
+\[ \kur(X) - 3 = 12 \frac{n (5 d - 22)(n + d - 2) + (d - 4)(d-2)^2}{n(d - 6)(d - 8)(n + d - 2)}\]</p>
+<div class="unit">
+<p class="app">In the simulation of the  <a class="ancillary">special distribution simulator</a>, select the \(F\) distribution. Vary the parameters with the scrollbar and note the shape of the probability density function in light of the previous results on skewness and kurtosis. For selected values of the parameters, run the simulation 1000 times and compare the empirical density function to the probability density function.</p>
+</div>
+<h4>Related Distributions</h4>
+<p>The most important relationship is the one in definition <a class="ref" href="#dfn">linked result</a>, between the \( F \) distribution and the chi-square distribution. In addition, the \( F \) distribution is related to several other special distributions.</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) has the \(F\) distribution with \(n \in (0, \infty)\) degrees of freedom in the numerator and \(d \in (0, \infty)\) degrees of freedom in the denominator. Then \(1 / X\) has the \(F\) distribution with \(d\) degrees of freedom in the numerator and \(n\) degrees of freedom in the denominator.</p>
+<details>
+<summary>Details:</summary>
+<p>This follows easily from the random variable interpretation in the definition in <a class="ref" href="#dfn">linked result</a>. We can write
+		\[ X = \frac{U/n}{V/d} \]
+		where \( U \) and \( V \) are independent and have chi-square distributions with \( n \) and \( d \) degrees of freedom, respectively. Hence
+		\[ \frac{1}{X} = \frac{V/d}{U/n} \]</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \(T\) has the <a href="book28.html">\(t\) distribution</a> with \(n \in (0, \infty)\) degrees of freedom. Then \(X = T^2\) has the \(F\) distribution with 1 degree of freedom in the numerator and \(n\) degrees of freedom in the denominator.</p>
+<details>
+<summary>Details:</summary>
+<p>This follows easily from the random variable representations of the <a href="book28.html#dfn">\( t \)</a> and <a href="#dfn">\( F \)</a> distributions. We can write
+		\[ T = \frac{Z}{\sqrt{V/n}} \]
+		where \( Z \) has the standard normal distribution, \( V \) has the chi-square distribution with \( n \) degrees of freedom, and \( Z \) and \( V \) are independent.  Hence 
+		\[ T^2 = \frac{Z^2}{V/n} \]
+		Recall that \( Z^2 \) has the chi-square distribution with 1 degree of freedom.</p>
+</details>
+</div>
+<p>Our next relationship is between the \( F \) distribution and the <a href="book73.html">exponential distribution</a>.</p>
+<div class="unit">
+<p class="math">Suppose that \( X \) and \( Y \) are independent random variables, each with the exponential distribution with rate parameter \( r \in (0, \infty) \). Then \(Z = X / Y\). has the \( F \) distribution with \( 2 \) degrees of freedom in both the numerator and denominator.</p>
+<details>
+<summary>Details:</summary>
+<p>We first find the distribution function \( F \) of \( Z \) by conditioning on \( X \):
+		\[ F(z) = \P(Z \le z) = \P(Y \ge X / z) = \E\left[\P(Y \ge X / z \mid X)\right] \]
+		But \( \P(Y \ge y) = e^{-r y} \) for \( y \ge 0 \) so \( F(z) = \E\left(e^{-r X / z}\right) \). Also, \( X \) has PDF \( g(x) = r e^{-r x} \) for \( x \ge 0 \) so
+		\[ F(z) = \int_0^\infty e^{- r x / z} r e^{-r x} \, dx = \int_0^\infty r e^{-r x (1 + 1/z)} \, dx = \frac{1}{1 + 1/z} = \frac{z}{1 + z}, \quad z \in (0, \infty) \]
+		Differentiating gives the PDF of \( Z \)
+		\[ f(z) = \frac{1}{(1 + z)^2}, \quad z \in (0, \infty) \]
+		which we recognize as the PDF of the \( F \) distribution with 2 degrees of freedom in the numerator and the denominator.</p>
+</details>
+</div>
+<p>A simple transformation can change a variable with the \( F \) distribution into a variable with the <a href="book35.html">beta distribution</a>, and conversely.</p>
+<div class="unit">
+<p class="math">Connections between the \( F \) distribution and the beta distribution.</p>
+<ol class="sub">
+<li>If \( X \) has the \( F \) distribution with \( n \in (0, \infty) \) degrees of freedom in the numerator and \( d \in (0, \infty) \) degrees of freedom in the denominator, then
+		\[ Y = \frac{(n/d) X}{1 + (n/d) X} \]
+		has the beta distribution with left parameter \( n/2 \) and right parameter \( d/2 \).</li>
+<li>If \( Y \) has the beta distribution with left parameter \( a \in (0, \infty) \) and right parameter \( b \in (0, \infty) \) then 
+		\[ X = \frac{b Y}{a(1 - Y)} \]
+		has the \( F \) distribution with \( 2 a \) degrees of freedom in the numerator and \( 2 b \) degrees of freedom in the denominator.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The two statements are equivalent and follow from the standard <a href="book226.html#cov">change of variables</a> formula. The function
+		\[ y = \frac{(n/d) x}{1 + (n/d) x} \]
+		maps \( (0, \infty) \) one-to-one onto (0, 1), with inverse
+		\[ x = \frac{d}{n}\frac{y}{1 - y} \]
+		Let \( f \) denote the PDF of the \( F \) distribution with \( n \) degrees of freedom in the numerator and \( d \) degrees of freedom in the denominator, and let \( g \) denote the PDF of the beta distribution with left parameter \( n/2 \) and right parameter \( d/2 \). Then \( f \) and \( g \) are related by</p>
+<ol class="sub">
+<li>\( g(y) = f(x) \frac{dx}{dy} \)</li>
+<li>\( f(x) = g(y) \frac{dy}{dx} \)</li>
+</ol>
+</details>
+</div>
+<p>The \( F \) distribution is closely related to the <a href="book36.html">beta prime distribution</a> by a simple <a>scale transformation</a>.</p>
+<div class="unit">
+<p class="math">Connections with the beta prime distributions.</p>
+<ol class="sub">
+<li>If \( X \) has the \( F \) distribution with \( n \in (0, \infty) \) degrees of freedom in the numerator and \( d \in (0, \infty) \) degrees of freedom in the denominator, then \( Y = \frac{n}{d} X \) has the beta prime distribution with parameters \( n/2 \) and \( d/2 \).</li>
+<li>If \( Y \) has the beta prime distribution with parameters \( a \in (0, \infty) \) and \( b \in (0, \infty) \) then \( X = \frac{b}{a} X \) has the \( F \) distribution with \( 2 a \) degrees of the freedom in the numerator and \( 2 b \) degrees of freedom in the denominator.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Let \( f \) denote the PDF of \( X \) and \( g \) the PDF of \( Y \).</p>
+<ol class="sub">
+<li>By the change of variables formula,
+			\[ g(y) = \frac{d}{n} f\left(\frac{d}{n} y\right), \quad y \in (0, \infty) \]
+			Substituting into the beta \( F \) PDF shows that \( Y \) has the appropriate beta prime distribution.</li>
+<li>Again using the change of variables formula,
+			\[ f(x) = \frac{a}{b} g\left(\frac{a}{b} x\right), \quad x \in (0, \infty) \]
+			Substituting into the beta prime PDF shows that \( X \) has the appropriate \( F \) PDF.</li>
+</ol>
+</details>
+</div>
+<h3 id="non">The Non-Central \( F \) Distribution</h3>
+<p>The \( F \) distribution can be generalized in a natural way by replacing the ordinary chi-square variable in the numerator in definition <a class="ref" href="#dfn">linked result</a> with a variable having a <a href="book27.html#non">non-central chi-square distribution</a>. This generalization is important in analysis of variance.</p>
+<div class="unit">
+<p class="dfn">Suppose that \(U\) has the <a href="book27.html#non">non-central chi-square distribution</a> with \(n \in (0, \infty) \) degrees of freedom and non-centrality parameter \(\lambda \in [0, \infty)\), \(V\) has the chi-square distribution with \(d \in (0, \infty)\) degrees of freedom, and that \(U\) and \(V\) are <a href="book158.html">independent</a>. The distribution of
+	\[ X = \frac{U / n}{V / d} \]
+	is the <dfn>non-central \(F\) distribution</dfn> with \(n\) degrees of freedom in the numerator, \(d\) degrees of freedom in the denominator, and <dfn>non-centrality parameter</dfn> \( \lambda \).</p>
+</div>
+<p>One of the most interesting and important results for the non-central chi-square distribution is that it is a Poisson mixture of ordinary chi-square distributions. This leads to a similar result for the non-central \( F \) distribution.</p>
+<div class="unit" id="poi">
+<p class="math">Suppose that \( N \) has the <a href="book75.html">Poisson distribution</a> with parameter \( \lambda / 2 \), and that the conditional distribution of \( X \) given \( N \) is the \( F \) distribution with \( N + 2 n \) degrees of freedom in the numerator and \( d \) degrees of freedom in the denominator, where \( \lambda \in [0, \infty) \) and \( n, \, d \in (0, \infty) \). Then \( X \) has the non-central \( F \) distribution with \( n \) degrees of freedom in the numerator, \( d \) degrees of freedom in the denominator, and non-centrality parameter \( \lambda \).</p>
+<details>
+<summary>Details:</summary>
+<p>As in the theorem, let \( N \) have the Poisson distribution with parameter \( \lambda / 2 \), and suppose also that the conditional distribution of \( U \) given \( N \) is chi-square with \( n + 2 N \) degrees of freedom, and that \( V \) has the chi-square distribution with \( d \) degrees of freedom and is independent of \( (N, U) \). Let \( X = (U / n) \big/ (V / d) \). Since \( V \) is independent of \( (N, U) \), the variable \( X \) satisfies the condition in the theorem; that is, the conditional distribution of \( X \) given \( N \) is the \( F \) distribution with \( n + 2 N \) degrees of freedom in the numerator and \( d \) degrees of freedom in the denominator. But then also, (unconditionally) \( U \) has the non-central chi-square distribution with \( n \) degrees of freedom in the numerator and non-centrality parameter \( \lambda \), \( V \) has the chi-square distribution with \( d \) degrees of freedom, and \( U \) and \( V \) are independent. So by definition \( X \) has the \( F \) distribution with \( n \) degrees of freedom in the numerator, \( d \) degrees of freedom in the denominator, and non-centrality parameter \( \lambda \).</p>
+</details>
+</div>
+<p>From <a class="ref" href="#poi">linked result</a>, we can express the probability density function and distribution function of the non-central \( F \) distribution as a series in terms of ordinary \( F \) density and distribution functions. To set up the notation, for \( j, k \in (0, \infty) \) let \( f_{j k} \) be the probability density function and \( F_{j k} \) the distribution function of the \( F \) distribution with \( j \) degrees of freedom in the numerator and \( k \) degrees of freedom in the denominator. For the rest of this discussion, \( \lambda \in [0, \infty) \) and \( n, \, d \in (0, \infty) \) as usual.</p>
+<div class="unit">
+<p class="math">The probability density function \( g \) of the non-central \( F \) distribution with \( n \) degrees of freedom in the numerator, \( d \) degrees of freedom in the denominator, and non-centrality parameter \( \lambda \) is given by
+	\[ g(x) = \sum_{k = 0}^\infty e^{-\lambda / 2} \frac{(\lambda / 2)^k}{k!} f_{n + 2 k, d}(x), \quad x \in (0, \infty) \]</p>
+</div>
+<div class="unit">
+<p class="math">The distribution function \( G \) of the non-central \( F \) distribution with \( n \) degrees of freedom in the numerator, \( d \) degrees of freedom in the denominator, and non-centrality parameter \( \lambda \) is given by
+	\[ G(x) = \sum_{k = 0}^\infty e^{-\lambda / 2} \frac{(\lambda / 2)^k}{k!} F_{n + 2 k, d}(x), \quad x \in (0, \infty) \]</p>
+</div>
+
+
+</p></div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

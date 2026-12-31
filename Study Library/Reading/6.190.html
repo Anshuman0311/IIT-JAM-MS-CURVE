@@ -1,0 +1,339 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Critical Points</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://tutorial.math.lamar.edu/Classes/CalcI/CriticalPoints.aspx" target="_blank" rel="noopener">tutorial.math.lamar.edu · original online ↗</a><br>Critical Points</small><div>
+<div class="sh-all-chip">
+<span class="SH-Link SH-All">Show All Solutions</span>
+
+   | 
+
+  <span class="SH-Link SH-All">Hide All Solutions</span>
+</div>
+<h3>Section 4.2 : Critical Points</h3>
+<p>Critical points will show up throughout a majority of this chapter so we first need to define them and work a few examples before getting into the sections that actually use them.</p>
+<h4>Definition of Critical Points</h4>
+<div class="definition">
+<p>We say that \(x = c\) is a critical point of the function \(f\left( x \right)\) if \(f\left( c \right)\) exists and if either of the following are true.</p>
+
+          
+
+    \[f'\left( c \right) = 0\hspace{0.5in}{\mbox{OR}}\hspace{0.5in}f'\left( c \right)\,\,\,{\mbox{doesn't exist}}\]
+
+  </div>
+<p>Note that we require that \(f\left( c \right)\) exists in order for \(x = c\) to actually be a critical point.  This is an important, and often overlooked, point.  What this is really saying is that all critical points must be in the domain of the function.  If a point is not in the domain of the function then it is not a critical point.</p>
+<p>Note as well that, at this point, we only work with real numbers and so any complex numbers that might arise in finding critical points (and they will arise on occasion) will be ignored.  There are portions of calculus that work a little differently when working with complex numbers and so in a first calculus class such as this we ignore complex numbers and only work with real numbers.  Calculus with complex numbers is beyond the scope of this course and is usually taught in higher level mathematics courses.</p>
+<p>The main point of this section is to work some examples finding critical points.  So, let’s work some examples.</p>
+<a class="anchor" href="6.190.html"></a>
+<div class="example">
+<span class="example-title">Example 1</span> Determine all the critical points for the function.
+
+
+
+              \[f\left( x \right) = 6{x^5} + 33{x^4} - 30{x^3} + 100\]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>We first need the derivative of the function in order to find the critical points and so let’s get that and notice that we’ll factor it as much as possible to make our life easier when we go to find the critical points.</p>
+
+          
+
+            \[\begin{align*}f'\left( x \right) &amp; = 30{x^4} + 132{x^3} - 90{x^2}\\ &amp;  = 6{x^2}\left( {5{x^2} + 22x - 15} \right)\\ &amp;  = 6{x^2}\left( {5x - 3} \right)\left( {x + 5} \right)\end{align*}\]
+
+          
+
+          <p>Now, our derivative is a polynomial and so will exist everywhere.  Therefore, the only critical points will be those values of \(x\) which make the derivative zero.  So, we must solve.</p>
+
+          
+
+              \[6{x^2}\left( {5x - 3} \right)\left( {x + 5} \right) = 0\]
+
+          
+
+          <p>Because this is the factored form of the derivative it’s pretty easy to identify the three critical points.  They are,</p>
+
+          
+
+              \[x =  - 5,\,\,\,\,\,\,x = 0,\,\,\,\,\,\,x = \frac{3}{5}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>Polynomials are usually fairly simple functions to find critical points for provided the degree doesn’t get so large that we have trouble finding the roots of the derivative.</p>
+<p>Most of the more “interesting” functions for finding critical points aren’t polynomials however.  So let’s take a look at some functions that require a little more effort on our part.</p>
+<a class="anchor" href="6.190.html"></a>
+<div class="example">
+<span class="example-title">Example 2</span> Determine all the critical points for the function.
+
+          
+
+              \[g\left( t \right) = \sqrt[3]{{{t^2}}}\left( {2t - 1} \right)\]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>To find the derivative it’s probably easiest to do a little simplification before we actually differentiate.  Let’s multiply the root through the parenthesis and simplify as much as possible.  This will allow us to avoid using the product rule when taking the derivative.</p>
+
+          
+
+            \[g\left( t \right) = {t^{\frac{2}{3}}}\left( {2t - 1} \right) = 2{t^{\frac{5}{3}}} - {t^{\frac{2}{3}}}\]
+
+          
+
+          <p>Now differentiate.</p>
+
+          
+
+            \[g'\left( t \right) = \frac{{10}}{3}{t^{\frac{2}{3}}} - \frac{2}{3}{t^{ - \frac{1}{3}}} = \frac{{10{t^{\frac{2}{3}}}}}{3} - \frac{2}{{3{t^{\frac{1}{3}}}}}\]
+
+          
+
+          <p>We will need to be careful with this problem.  When faced with a negative exponent it is often best to eliminate the minus sign in the exponent as we did above.  This isn’t really required but it can make our life easier on occasion if we do that.</p>
+<p>Notice as well that eliminating the negative exponent in the second term allows us to correctly identify why \(t = 0\) is a critical point for this function.  Once we move the second term to the denominator we can clearly see that the derivative doesn’t exist at \(t = 0\) and so this will be a critical point.  If you don’t get rid of the negative exponent in the second term many people will incorrectly state that \(t = 0\) is a critical point because the derivative is zero at \(t = 0\).  While this may seem like a silly point, after all in each case \(t = 0\) is identified as a critical point, it 
+
+            is sometimes important to know why a point is a critical point.  In fact, in a couple of sections we’ll see a fact that only works for critical points in which the derivative is zero.</p>
+<p>So, we’ve found one critical point (where the derivative doesn’t exist), but we now need to determine where the derivative is zero (provided it is of course…).  To help with this it’s usually best to combine the two terms into a single rational expression.  So, getting a common denominator and combining gives us,</p>
+
+          
+
+              \[g'\left( t \right) = \frac{{10t - 2}}{{3{t^{\frac{1}{3}}}}}\]
+
+          
+
+          <p>Notice that we still have \(t = 0\) as a critical point.  Doing this kind of combining should never lose critical points, it’s only being done to help us find them.  As we can see it’s now become much easier to quickly determine where the derivative will be zero.  Recall that a rational expression will only be zero if its numerator is zero (and provided the denominator isn’t also zero at that point of course).</p>
+<p>So, in this case we can see that the numerator will be zero if \(t = \frac{1}{5}\) and so there are two critical points for this function.</p>
+
+          
+
+            \[t = 0\hspace{0.5in}\,{\mbox{and}}\hspace{0.5in}t = \frac{1}{5}\]
+
+      </div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.190.html"></a>
+<div class="example">
+<span class="example-title">Example 3</span> Determine all the critical points for the function.
+
+          
+
+              \[R\left( w \right) = \frac{{{w^2} + 1}}{{{w^2} - w - 6}}\]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>We’ll leave it to you to verify that using the quotient rule, along with some simplification, we get that the derivative is,</p>
+
+          
+
+            \[R'\left( w \right) = \frac{{ - {w^2} - 14w + 1}}{{{{\left( {{w^2} - w - 6} \right)}^2}}} =  - \frac{{{w^2} + 14w - 1}}{{{{\left( {{w^2} - w - 6} \right)}^2}}}\]
+
+
+
+          <p>Notice that we factored a “-1” out of the numerator to help a little with finding the critical points.  This negative out in front will not affect the derivative whether or not the derivative is zero or not exist but will make our work a little easier.</p>
+<p>Now, we have two issues to deal with.  First the derivative will not exist if there is division by zero in the denominator.  So we need to solve,</p>
+
+          
+
+              \[{w^2} - w - 6 = \left( {w - 3} \right)\left( {w + 2} \right) = 0\]
+
+          
+
+          <p>We didn’t bother squaring this since if this is zero, then zero squared is still zero and if it isn’t zero then squaring it won’t make it zero.</p>
+<p>So, we can see from this that the derivative will not exist at \(w = 3\) and \(w =  - 2\).  However, these are NOT critical points since the function will also not exist at these points.  Recall that in order for a point to be a critical point the function must actually exist at that point.</p>
+<p>At this point we need to be careful.  The numerator doesn’t factor, but that doesn’t mean that there aren’t any critical points where the derivative is zero.  We can use the quadratic formula on the numerator to determine if the fraction as a whole is ever zero.</p>
+
+          
+
+            \[w = \frac{{ - 14 \pm \sqrt {{{\left( {14} \right)}^2} - 4\left( 1 \right)\left( { - 1} \right)} }}{{2\left( 1 \right)}} = \frac{{ - 14 \pm \sqrt {200} }}{2} = \frac{{ - 14 \pm 10\sqrt 2 }}{2} =  - 7 \pm 5\sqrt 2 \]
+
+          
+
+          <p>So, we get two critical points.  Also, these are not “nice” integers or fractions.  This will happen on occasion.  Don’t get too locked into answers always being “nice”.  Often they aren’t.</p>
+<p>Note as well that we only use real numbers for critical points.  So, if upon solving the quadratic in the numerator, we had gotten complex number these would not have been considered critical points.</p>
+<p>Summarizing, we have two critical points.  They are,</p>
+
+          
+
+              \[w =  - 7 + 5\sqrt 2 ,\,\,\,\,w =  - 7 - 5\sqrt 2 \]
+
+          
+
+          <p>Again, remember that while the derivative doesn’t exist at \(w = 3\) and \(w =  - 2\) neither does the function and so these two points are not critical points for this function.</p>
+</div>
+</details>
+</div>
+</div>
+<p>In the previous example we had to use the quadratic formula to determine some potential critical points.  We know that sometimes we will get complex numbers out of the quadratic formula.  Just remember that, as mentioned at the start of this section, when that happens we will ignore the complex numbers that arise.</p>
+<p>So far all the examples have not had any trig functions, exponential functions, <em>etc</em>. in them.  We shouldn’t expect that to always be the case.  So, let’s take a look at some examples that don’t just involve powers of \(x\).</p>
+<a class="anchor" href="6.190.html"></a>
+<div class="example">
+<span class="example-title">Example 4</span> Determine all the critical points for the function.
+
+
+
+              \[y = 6x - 4\cos \left( {3x} \right)\]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>First get the derivative and don’t forget to use the chain rule on the second term.</p>
+
+          
+
+              \[y' = 6 + 12\sin \left( {3x} \right)\]
+
+          
+
+          <p>Now, this will exist everywhere and so there won’t be any critical points for which the derivative doesn’t exist.  The only critical points will come from points that make the derivative zero.  We will need to solve,</p>
+
+          
+
+            \[\begin{align*}6 + 12\sin \left( {3x} \right) &amp; = 0\\ \sin \left( {3x} \right) &amp; =  - \frac{1}{2}\end{align*}\]
+
+          
+
+          <p>Solving this equation gives the following.</p>
+
+          
+
+            \[\begin{align*}3x &amp; = 3.6652 + 2\pi n,\hspace{0.25in}n = 0, \pm 1, \pm 2, \ldots \\ 3x &amp; = 5.7596 + 2\pi n,\hspace{0.25in}n = 0, \pm 1, \pm 2, \ldots \end{align*}\]
+
+          
+
+          <p>Don’t forget the \(2 \pi n\) on these!  There will be problems down the road in which we will miss solutions without this!  Also make sure that it gets put on at this stage!  Now divide by 3 to get all the critical points for this function.</p>
+
+          
+
+            \[\begin{align*}x &amp;= 1.2217 + \frac{{2\pi n}}{3},\hspace{0.5in}n = 0, \pm 1, \pm 2, \ldots \\ x &amp;= 1.9199 + \frac{{2\pi n}}{3},\hspace{0.5in}n = 0, \pm 1, \pm 2, \ldots \end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>Notice that in the previous example we got an infinite number of critical points.  That will happen on occasion so don’t worry about it when it happens.</p>
+<a class="anchor" href="6.190.html"></a>
+<div class="example">
+<span class="example-title">Example 5</span> Determine all the critical points for the function.
+
+          
+
+              \[h\left( t \right) = 10t{{\bf{e}}^{3 - {t^2}}}\]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Here’s the derivative for this function.</p>
+
+          
+
+            \[h'\left( t \right) = 10{{\bf{e}}^{3 - {t^2}}} + 10t{{\bf{e}}^{3 - {t^2}}}\left( { - 2t} \right) = 10{{\bf{e}}^{3 - {t^2}}} - 20{t^2}{{\bf{e}}^{3 - {t^2}}}\]
+
+          
+
+          <p>Now, this looks unpleasant, however with a little factoring we can clean things up a little as follows,</p>
+
+          
+
+              \[h'\left( t \right) = 10{{\bf{e}}^{3 - {t^2}}}\left( {1 - 2{t^2}} \right)\]
+
+          
+
+          <p>This function will exist everywhere, so no critical points will come from the derivative not existing.  Determining where this is zero is easier than it looks.  We know that exponentials are never zero and so the only way the derivative will be zero is if,</p>
+
+          
+
+              \[\begin{align*}1 - 2{t^2} &amp; = 0\\ 1 &amp; = 2{t^2}\\ \frac{1}{2} &amp; = {t^2}\end{align*}\]
+
+          
+
+          <p>We will have two critical points for this function.</p>
+
+          
+
+              \[t =  \pm \frac{1}{{\sqrt 2 }}\]
+
+      </div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.190.html"></a>
+<div class="example">
+<span class="example-title">Example 6</span> Determine all the critical points for the function.
+
+          
+
+              \[f\left( x \right) = {x^2}\ln \left( {3x} \right) + 6\]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Before getting the derivative let’s notice that since we can’t take the log of a negative number or zero we will only be able to look at \(x &gt; 0\).</p>
+<p>The derivative is then,</p>
+
+          
+
+            \[\begin{align*}f'\left( x \right) &amp; = 2x\ln \left( {3x} \right) + {x^2}\left( {\frac{3}{{3x}}} \right)\\ &amp;  = 2x\ln \left( {3x} \right) + x\\ &amp;  = x\left( {2\ln \left( {3x} \right) + 1} \right)\end{align*}\]
+
+          
+
+          <p>Now, this derivative will not exist if \(x\) is a negative number or if \(x = 0\), but then again neither will the function and so these are not critical points.  Remember that the function will only exist if \(x &gt; 0\) and nicely enough the derivative will also only exist if \(x &gt; 0\) and so the only thing we need to worry about is where the derivative is zero.</p>
+<p>First note that, despite appearances, the derivative will not be zero for \(x = 0\).  As noted above the derivative doesn’t exist at \(x = 0\) because of the natural logarithm and so the derivative can’t be zero there!</p>
+<p>So, the derivative will only be zero if,</p>
+
+          
+
+            \[\begin{align*}2\ln \left( {3x} \right) + 1 &amp; = 0\\ \ln \left( {3x} \right) &amp; =  - \frac{1}{2}\end{align*}\]
+
+          
+
+          <p>Recall that we can solve this by exponentiating both sides.</p>
+
+          
+
+            \[\begin{align*}{{\bf{e}}^{\ln \left( {3x} \right)}} &amp; = {{\bf{e}}^{ - \frac{1}{2}}}\\ 3x &amp; = {{\bf{e}}^{ - \frac{1}{2}}}\\ x &amp; = \frac{1}{3}{{\bf{e}}^{ - \frac{1}{2}}} = \frac{1}{{3\sqrt {\bf{e}} }}\end{align*}\]
+
+          
+
+          <p>There is a single critical point for this function.</p>
+</div>
+</details>
+</div>
+</div>
+<p>Let’s work one more problem to make a point.</p>
+<a class="anchor" href="6.190.html"></a>
+<div class="example">
+<span class="example-title">Example 7</span> Determine all the critical points for the function.
+
+          
+
+              \[f\left( x \right) = x{{\bf{e}}^{{x^2}}}\]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Note that this function is not much different from the function used in Example 5.  In this case the derivative is,</p>
+
+          
+
+              \[f'\left( x \right) = {{\bf{e}}^{{x^2}}} + x{{\bf{e}}^{{x^2}}}\left( {2x} \right) = {{\bf{e}}^{{x^2}}}\left( {1 + 2{x^2}} \right)\]
+
+          
+
+          <p>This function will never be zero for any real value of \(x\).  The exponential is never zero of course and the polynomial will only be zero if \(x\) is complex and recall that we only want real values of \(x\) for critical points.</p>
+<p>Therefore, this function will not have any critical points.</p>
+</div>
+</details>
+</div>
+</div>
+<p>It is important to note that not all functions will have critical points!  In this course most of the functions that we will be looking at do have critical points.  That is only because those problems make for more interesting examples.  Do not let this fact lead you to always expect that a function will have critical points.  Sometimes they don’t as this final example has shown.</p>
+</div><hr><small>Personal study copy from tutorial.math.lamar.edu. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

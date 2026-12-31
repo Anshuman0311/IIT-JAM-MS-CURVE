@@ -1,0 +1,315 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>5.1.1 Joint Probability Mass Function (PMF)</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter5/5_1_1_joint_pmf.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>5.1.1 Joint Probability Mass Function (PMF)</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+ <div class="left"><br/><h2>5.1.1 Joint Probability Mass Function (PMF)</h2></div>
+<div class="clear"></div>
+<!-- Section content -->
+
+Remember that for a discrete random variable $X$, we define the PMF as $P_X(x)=P(X=x)$. Now, if we have two random variables $X$ and $Y$, and we would like to study them jointly, we define the <b>joint probability mass function</b> as follows:
+
+
+
+<div class="cbox">
+
+The <b>joint probability mass function</b> of two discrete random variables $X$ and $Y$ is defined as
+
+\begin{align}%\label{}
+
+\nonumber P_{XY}(x,y)=P(X=x, Y=y).
+
+\end{align}
+
+</div>
+
+Note that as usual, the comma means "and," so we can write
+
+\begin{align}%\label{}
+
+\nonumber P_{XY}(x,y)&amp;=P(X=x, Y=y) \\
+
+\nonumber &amp;= P\big((X=x)\textrm{ and }(Y=y)\big).
+
+\end{align}
+
+We can define the joint range for $X$ and $Y$ as
+
+\begin{align}%\label{}
+
+\nonumber R_{XY}=\{(x,y) | P_{XY}(x,y)&gt;0\}.
+
+\end{align}
+
+In particular, if $R_X=\{x_1,x_2,... \}$ and $R_Y=\{y_1,y_2,...\}$, then we can always write
+
+\begin{align}%\label{}
+
+\nonumber R_{XY} &amp; \subset R_X \times R_Y \\
+
+\nonumber &amp;= \{(x_i,y_j) | x_i \in R_X, y_j \in R_Y \}.
+
+\end{align}
+
+In fact, sometimes we define $R_{XY}=R_X \times R_Y$ to simplify the analysis. In this case, for some pairs $(x_i,y_j)$ in  $R_X \times R_Y$, $P_{XY}(x_i,y_j)$ might be zero. For two discrete random variables $X$ and $Y$, we have
+
+
+
+<div class="cbox">
+
+\begin{align}%\label{}
+
+\nonumber \sum_{(x_i,y_j) \in R_{XY}} P_{XY}(x_i,y_j)=1
+
+\end{align}
+
+</div>
+
+
+
+We can use the joint PMF to find $P\big( (X,Y) \in A \big)$ for any set $A \subset \mathbb{R}^2$. Specifically, we have
+
+<div class="cbox">
+
+\begin{align}%\label{}
+
+\nonumber P\big( (X,Y) \in A \big)=\sum_{(x_i,y_j) \in (A \cap R_{XY})} P_{XY}(x_i,y_j)
+
+\end{align}
+
+</div>
+
+
+
+Note that the event $X=x$ can be written as $\{(x_i,y_j): x_i=x, y_j \in R_Y \}$. Also, the event $Y=y$ can be written as $\{(x_i,y_j): x_i\in R_X, y_j=y\}$. Thus, we can write
+
+\begin{align}%\label{}
+
+\nonumber P_{XY}(x,y)&amp;=P(X=x, Y=y) \\
+
+\nonumber &amp;=P\big((X=x)\cap(Y=y)\big).
+
+\end{align}
+
+
+
+<h2>Marginal PMFs</h2>
+
+ The joint PMF contains all the information regarding the distributions of $X$ and $Y$. This means that, for example, we can obtain PMF of $X$ from its joint PMF with $Y$. Indeed, we can write
+
+\begin{align}%\label{}
+
+\nonumber P_X(x) &amp;= P(X=x)\\
+
+\nonumber &amp;=\sum_{y_j \in R_Y} P(X=x, Y=y_j) &amp;\textrm{law of total probablity}\\
+
+\nonumber &amp;=\sum_{y_j \in R_Y} P_{XY}(x,y_j).
+
+\end{align}
+
+Here, we call $P_X(x)$ the <b>marginal PMF</b> of $X$. Similarly, we can find the marginal PMF of $Y$ as
+
+\begin{align}%\label{}
+
+\nonumber P_Y(Y)=\sum_{x_i \in R_X} P_{XY}(x_i,y).
+
+\end{align}
+
+
+
+<div class="cbox">
+<p>Marginal PMFs of $X$ and $Y$:</p>
+
+\begin{align}\label{Eq:marginals}
+
+\nonumber P_X(x)&amp;=\sum_{y_j \in R_Y} P_{XY}(x,y_j), \hspace{20pt} \textrm{ for any } x \in R_X \\  
+
+ P_Y(y)&amp;=\sum_{x_i \in R_X} P_{XY}(x_i,y), \hspace{20pt} \textrm{ for any } y \in R_Y \hspace{40pt} (5.1) 
+
+\end{align}
+
+</div><br/>
+
+Let's practice these concepts by looking at an example.
+
+<hr/><br/>
+<span class="example">Example </span><br/>
+
+Consider two random variables $X$ and $Y$ with joint PMF given in Table 5.1.
+
+
+
+	
+<h4>Table 5.1 Joint PMF of $X$ and $Y$ in Example 5.1</h4>
+<table id="table51">
+<tr>
+<td> </td><td>$Y = 0$</td><td>$Y = 1$</td><td>$Y = 2$</td>
+</tr>
+<tr>
+<td>$X = 0$</td><td>$\frac{1}{6}$</td><td>$\frac{1}{4}$</td><td>$\frac{1}{8}$</td>
+</tr>
+<tr>
+<td>$X = 1$</td><td>$\frac{1}{8}$</td><td>$\frac{1}{6}$</td><td>$\frac{1}{6}$</td>
+</tr>
+</table> <br/>
+
+Figure 5.1 shows $P_{XY}(x,y)$.<br/><br/>
+<img id="chapter_image" src="fig/82ff3d7ff7aafb94.png"/>
+<p>Figure 5.1: Joint PMF of $X$ and $Y$ (Example 5.1).</p>
+<ol type="a">
+<li>Find $P(X=0,Y\leq1)$.</li>
+<li>Find the marginal PMFs of $X$ and $Y$.</li>
+<li>Find $P(Y=1|X=0)$.</li>
+<li>Are $X$ and $Y$ independent?</li>
+</ol>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+<ol type="a">
+<li>
+
+		To find $P(X=0, Y \leq 1)$, we can write
+
+		\begin{align}%\label{}
+
+		\nonumber P(X=0, Y \leq 1) =P_{XY}(0,0)+ P_{XY}(0,1)=\frac{1}{6}+\frac{1}{4}=\frac{5}{12}.
+
+		\end{align}
+
+						</li>
+<li>
+
+		Note that from the table,
+
+		\begin{align}%\label{}
+
+		\nonumber R_X=\{0,1\}  \hspace{20pt}\textrm{ and }\hspace{20pt}  R_Y=\{0,1,2\}.
+
+		\end{align}
+
+		Now we can use Equation 5.1 to find the marginal PMFs. For example, to find $P_X(0)$, we can write
+
+
+
+		\begin{align}%\label{}
+
+		\nonumber P_X(0)&amp;=P_{XY}(0,0)+P_{XY}(0,1)+P_{XY}(0,2)\\
+
+		\nonumber &amp;=\frac{1}{6}+\frac{1}{4}+\frac{1}{8}\\
+
+		\nonumber &amp;=\frac{13}{24}.
+
+		\end{align}
+
+		We obtain
+
+		\begin{equation}
+
+	 \nonumber P_X(x) = \left\{
+
+		\begin{array}{l l}
+
+			 \frac{13}{24} &amp;  \quad x=0  \\
+
+				&amp;  \quad   \\
+
+			 \frac{11}{24} &amp;  \quad x=1  \\
+
+				&amp;  \quad   \\
+
+			0 &amp;  \quad \text{otherwise}
+
+		\end{array} \right.
+
+	\end{equation}
+
+
+
+  \begin{equation}
+
+ \nonumber P_Y(y) = \left\{
+
+  \begin{array}{l l}
+
+     \frac{7}{24} &amp;  \quad y=0  \\
+
+      &amp;  \quad   \\
+
+     \frac{5}{12} &amp;  \quad y=1  \\
+
+      &amp;  \quad   \\
+
+     \frac{7}{24} &amp;  \quad y=2  \\
+
+    &amp;  \quad   \\
+
+    0 &amp;  \quad \text{otherwise}
+
+  \end{array} \right.
+
+\end{equation}
+
+				</li>
+<li>
+
+ Find $P(Y=1 | X=0)$:
+
+  Using the formula for conditional probability, we have
+
+   \begin{align}%\label{}
+
+       \nonumber P(Y=1 | X=0)&amp;=\frac{P(X=0, Y=1)}{P(X=0)}\\
+
+       \nonumber &amp;=\frac{P_{XY}(0,1)}{P_X(0)}\\
+
+       \nonumber &amp;=\frac{\frac{1}{4}}{\frac{13}{24}}=\frac{6}{13}.
+
+     \end{align}
+
+				</li>
+<li>
+
+  Are $X$ and $Y$ independent? $X$ and $Y$ are not independent, because as we just found out
+
+
+
+  \begin{align}%\label{}
+
+       \nonumber P(Y=1|X=0)=\frac{6}{13} \neq P(Y=1)=\frac{5}{12}.
+
+  \end{align}
+
+
+
+  <b>Caution</b>: If we want to show that $X$ and $Y$ are independent, we need to check that $P(X=x_i,Y=y_j)=P(X=x_i)P(Y=y_j)$, for all $x_i \in R_X$ and all $y_j \in R_Y$. Thus, even if in the above calculation we had found $P(Y=1 | X=0)= P(Y=1)$, we would not yet have been able to conclude that $X$ and $Y$ are independent. For that, we would need to check the independence condition for all  $x_i \in R_X$ and all $y_j \in R_Y$.
+
+
+
+						</li>
+</ol>
+</li>
+</ul></details></div>
+<!-- end section content -->
+<div class="thinblock">
+<div class="left"><a>← </a><a id="previous">previous</a></div>
+<div class="right"><a href="10.62.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

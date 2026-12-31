@@ -1,0 +1,208 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>8.4.4 P-Values</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter8/8_4_4_p_vals.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>8.4.4 P-Values</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>8.4.4 P-Values</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+<p>In the above discussions, we only reported an "accept" or a "reject" decision as the conclusion of a hypothesis test. However, we can provide more information using what we call <i>$P$-values</i>. In other words, we could indicate how close the decision was. More specifically, suppose we end up rejecting $H_0$ at at significance level $\alpha=0.05$. Then we could ask: "How about if we require significance level $\alpha=0.01$?" Can we still reject $H_0$? More specifically, we can ask the following question:</p>
+<p>
+<center>What is the lowest significance level $\alpha$ that results in rejecting the null hypothesis?</center>
+</p>
+
+The answer to the above question is called the <i>$P$-value</i>.
+
+
+
+
+
+<div class="cbox">
+<b>P-value</b> is the lowest significance level $\alpha$ that results in rejecting the null hypothesis.
+
+</div>
+
+
+
+Intuitively, if the $P$-value is small, it means that the observed data is very unlikely to have occurred under $H_0$, so we are more confident in rejecting the null hypothesis. How do we find $P$-values? Let's look at an example.
+
+
+
+<hr/><br/>
+<a></a>
+<span class="example">Example </span><br/>
+
+You have a coin and you would like to check whether it is fair or biased. More specifically, let $\theta$ be the probability of heads, $\theta=P(H)$. Suppose that you need to choose between the following hypotheses:
+
+<br/><br/>
+<p>
+
+  $\quad$  $H_0$ (the null hypothesis): The coin is fair, i.e., $\theta=\theta_0=\frac{1}{2}$.<br/><br/>
+
+  $\quad$  $H_1$ (the alternative hypothesis): The coin is not fair, i.e., $\theta &gt; \frac{1}{2}$.
+
+</p>
+
+We toss the coin $100$ times and observe $60$ heads.
+
+<ol>
+<li> Can we reject $H_0$ at significance level $\alpha=0.05$?</li>
+<li> Can we reject $H_0$ at significance level $\alpha=0.01$?</li>
+<li> What is the $P$-value?</li>
+</ol>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li> 
+
+Let $X$ be the random variable showing the number of observed heads. In our experiment, we observed $X=60$. Since $n=100$ is relatively large, assuming $H_0$ is true, the random variable
+
+\begin{align}
+
+  W=\frac{X-n\theta_0}{\sqrt{n\theta_0(1-\theta_0)}}=\frac{X-50}{5}
+
+\end{align}
+
+is (approximately) a standard normal random variable, $N(0,1)$. If $H_0$ is true, we expect $X$ to be close to $50$, while if $H_1$ is true, we expect $X$ to be larger. Thus, we can suggest the following test: We choose a threshold $c$. If $W \leq c$, we accept $H_0$; otherwise, we accept $H_1$. To calculate $P(\textrm{type I error})$, we can write
+
+
+
+\begin{align}%\label{}
+
+ P(\textrm{type I error})&amp;=P(\textrm{Reject }H_0 \; | \; H_0)\\
+
+ &amp;=P(W&gt;c \; | \; H_0).
+
+\end{align}
+
+Since $W \sim N(0,1)$ under $H_0$, we need to choose
+
+\begin{align}%\label{}
+
+ c=z_{\alpha},
+
+\end{align}
+
+to ensure significance level $\alpha$. In this example, we obtain
+
+\begin{align}
+
+  W=\frac{X-50}{5}=\frac{60-50}{5}=2.
+
+\end{align}
+
+
+
+<ol>
+<li> If we require significance level $\alpha=0.05$, then
+
+  \begin{align}%\label{}
+
+   c=z_{0.05}=1.645
+
+  \end{align}
+
+  The above value can be obtained in MATLAB using the following command: $\mathtt{norminv(1-0.05)}$. Since we have $W=2&gt;1.645$, we reject $H_0$, and accept $H_1$.</li>
+<li> If we require significance level $\alpha=0.01$, then
+
+  \begin{align}%\label{}
+
+   c=z_{0.01}=2.33
+
+  \end{align}
+
+  The above value can be obtained in MATLAB using the following command: $\mathtt{norminv(1-0.01)}$. Since we have $W=2 \leq 2.33$, we fail to reject $H_0$, so we accept $H_0$. </li>
+<li> $P$-value is the lowest significance level $\alpha$ that results in rejecting $H_0$. Here, since $W=2$, we will reject $H_0$ if and only if $c&lt;2$. Note that $z_{\alpha}=c$, thus
+
+     \begin{align}%\label{}
+
+      \alpha=1- \Phi(c).
+
+     \end{align}
+
+     If $c=2$, we obtain
+
+     \begin{align}%\label{}
+
+      \alpha=1- \Phi(2)=0.023
+
+     \end{align}
+
+     Therefore, we reject $H_0$ for $\alpha&gt;0.023$.  Thus, the $P$-value is equal to $0.023$. </li>
+</ol>
+</li></ul></details></div><hr/><br/>
+
+
+
+The above example suggests the following way to compute $P$-values:
+
+
+
+
+
+<div class="cbox">
+<center><u>Computing P-Values</u></center><br/>
+
+
+
+Consider a hypothesis test for choosing between $H_0$ and $H_1$. Let $W$ be the test statistic, and $w_1$ be the observed value of $W$.
+
+<ol>
+<li>  Assume $H_0$ is true.</li>
+<li>  The $P$-value is $P(\textrm{type I error})$ when the test threshold $c$ is chosen to be $c=w_1$.</li>
+</ol>
+</div>
+
+
+
+To see how we can use the above method, again consider <a href="10.122.html#example8_29">Example 8.29</a>. Here,
+
+\begin{align}
+
+   W=\frac{X-50}{5},
+
+\end{align}
+
+which is approximately $N(0,1)$ under $H_0$. The observed value of $W$ is
+
+\begin{align}
+
+   w_1=\frac{60-50}{5}=2.
+
+\end{align}
+
+Thus,
+
+\begin{align}%\label{}
+
+ P-\textrm{value}&amp;=P(\textrm{type I error when }c=2)\\
+
+ &amp;=P(W&gt;2)\\
+
+ &amp;=1-\Phi(2)=0.023
+
+\end{align}
+
+
+
+			<div class="thinblock">
+<div class="left"><a>← </a><a href="10.121.html" id="previous">previous</a></div>
+<div class="right"><a href="10.123.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

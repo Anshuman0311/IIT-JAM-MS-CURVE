@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Strategy for Series</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://tutorial.math.lamar.edu/Classes/CalcII/SeriesStrategy.aspx" target="_blank" rel="noopener">tutorial.math.lamar.edu · original online ↗</a><br>Strategy for Series</small><div>
+<h3>Section 10.12 : Strategy for Series</h3>
+<p>Now that we’ve got all of our tests out of the way it’s time to think about organizing all of them into a general set of guidelines to help us determine the convergence of a series.</p>
+<p>Note that these are a general set of guidelines and because some series can have more than one test applied to them we will get a different result depending on the path that we take through this set of guidelines.  In fact, because more than one test may apply, you should always go completely through the guidelines and identify all possible tests that can be used on a given series.  Once this has been done you can identify the test that you feel will be the easiest for you to use.</p>
+<p>With that said here is the set of guidelines for determining the convergence of a series.</p>
+<h4>Strategy for Determining Series Convergence</h4>
+<div class="fact">
+<ol class="general-list">
+<li>With a quick glance does it look like the series terms don’t converge to zero in the limit, <em>i.e.</em> does \(\mathop {\lim }\limits_{n \to \infty } {a_n} \ne 0\)?  If so, use the Divergence Test.  Note that you should only do the Divergence Test if a quick glance suggests that the series terms may not converge to zero in the limit.<br/><br/></li>
+<li>Is the series a \(p\)-series (\(\sum {\frac{1}{{{n^p}}}} \)) or a geometric series (\(\sum\limits_{n = 0}^\infty  {a{r^n}} \) or \(\sum\limits_{n = 1}^\infty  {a{r^{n - 1}}} \))?  If so use the fact that \(p\)-series will only converge if \(p &gt; 1\) and a geometric series will only converge if \(\left| r \right| &lt; 1\).  Remember as well that often some algebraic manipulation is required to get a geometric series into the correct form.</li>
+<li>Is the series similar to a \(p\)-series or a geometric series?  If so, try the Comparison Test.<br/><br/></li>
+<li>Is the series a rational expression involving only polynomials or polynomials under radicals (<em>i.e.</em> a fraction involving only polynomials or polynomials under radicals)?  If so, try the Comparison Test and/or the Limit Comparison Test.  Remember however, that in order to use the Comparison Test and the Limit Comparison Test the series terms all need to be positive.<br/><br/></li>
+<li>Does the series contain factorials or constants raised to powers involving \(n\)?  If so, then the Ratio Test may work.  Note that if the series term contains a factorial then the only test that we’ve got that will work is the Ratio Test.<br/><br/></li>
+<li>Can the series terms be written in the form \({a_n} = {\left( { - 1} \right)^n}{b_n}\) or \({a_n} = {\left( { - 1} \right)^{n + 1}}{b_n}\)?  If so, then the Alternating Series Test may work.<br/><br/></li>
+<li>Can the series terms be written in the form \({a_n} = {\left( {{b_n}} \right)^n}\)?  If so, then the Root Test may work.<br/><br/></li>
+<li>If \({a_{n}} = f\left( n \right)\) for some positive, decreasing function and \(\int_{{\,a}}^{{\,\infty }}{{f\left( x \right)\,dx}}\) is easy to evaluate then the Integral Test may work.</li>
+</ol>
+</div>
+<p>Again, remember that these are only a set of guidelines and not a set of hard and fast rules to use when trying to determine the best test to use on a series.  If more than one test can be used try to use the test that will be the easiest for you to use and remember that what is easy for someone else may not be easy for you!</p>
+<p>Also, just so we can put all the tests into one place here is a quick listing of all the tests that we’ve got.</p>
+<h4>Divergence Test</h4>
+<p>If \(\mathop {\lim }\limits_{n \to \infty } {a_n} \ne 0\) then \(\displaystyle \sum {{a_n}} \)will diverge</p>
+<br/>
+<h4>Integral Test</h4>
+<p>Suppose that \(f\left( x \right)\)is a positive, decreasing function on the interval \(\left[ {k,\infty } \right)\) and that \(f\left( n \right) = {a_n}\) then,</p>
+<ol class="general-list">
+<li>If \(\displaystyle \int_{{\,k}}^{{\,\infty }}{{f\left( x \right)\,dx}}\) is convergent then so is \(\displaystyle \sum\limits_{\,n = k}^\infty  {{a_n}} \).</li>
+<li>If \(\displaystyle \int_{{\,k}}^{{\,\infty }}{{f\left( x \right)\,dx}}\) is divergent then so is \(\displaystyle \sum\limits_{\,n = k}^\infty  {{a_n}} \).</li>
+</ol>
+<br/>
+<h4>Comparison Test</h4>
+<p>Suppose that we have two series \(\displaystyle \sum {{a_n}} \) and \(\displaystyle \sum {{b_n}} \) with \({a_n},{b_n} \ge 0\) for all \(n\) and \({a_n} \le {b_n}\) for all \(n\).  Then,</p>
+<ol class="general-list">
+<li>If \(\displaystyle \sum {{b_n}} \) is convergent then so is \(\displaystyle \sum {{a_n}} \).</li>
+<li>If \(\displaystyle \sum {{a_n}} \) is divergent then so is \(\displaystyle \sum {{b_n}} \).</li>
+</ol>
+<br/>
+<h4>Limit Comparison Test</h4>
+<p>Suppose that we have two series \(\displaystyle \sum {{a_n}} \) and \(\displaystyle \sum {{b_n}} \) with \({a_n},{b_n} \ge 0\) for all \(n\).  Define,</p>
+
+    
+
+        \[c = \mathop {\lim }\limits_{n \to \infty } \frac{{{a_n}}}{{{b_n}}}\]
+
+    <p>If \(c\) is positive (<em>i.e.</em> \(c &gt; 0\)) and is finite (<em>i.e.</em> \(c &lt; \infty \)) then either both series converge or both series diverge.</p>
+<br/>
+<h4>Alternating Series Test</h4>
+<p>Suppose that we have a series \(\displaystyle \sum {{a_n}} \) and either \({a_n} = {\left( { - 1} \right)^n}{b_n}\) or \({a_n} = {\left( { - 1} \right)^{n + 1}}{b_n}\) where \({b_n} \ge 0\) for all \(n\).  Then if,</p>
+<ol class="general-list">
+<li>\(\mathop {\lim }\limits_{n \to \infty } {b_n} = 0\) and,</li>
+<li>\(\left\{ {{b_n}} \right\}\) is eventually a decreasing sequence</li>
+</ol>
+<p>the series \(\displaystyle \sum {{a_n}} \)is convergent</p>
+<br/>
+<h4>Ratio Test</h4>
+<p>Suppose we have the series \(\displaystyle \sum {{a_n}} \).  Define,</p>
+
+    
+
+      \[L = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{{a_{n + 1}}}}{{{a_n}}}} \right|\]
+<p>Then,</p>
+<ol class="general-list">
+<li>if \(L &lt; 1\) the series is absolutely convergent (and hence convergent).</li>
+<li>if \(L &gt; 1\) the series is divergent.</li>
+<li>if \(L = 1\) the series may be divergent, conditionally convergent, or absolutely convergent.</li>
+</ol>
+<br/>
+<h4>Root Test</h4>
+<p>Suppose that we have the series \(\displaystyle \sum {{a_n}} \).  Define,</p>
+
+    
+
+      \[L = \mathop {\lim }\limits_{n \to \infty } \sqrt[n]{{\left| {{a_n}} \right|}} = \mathop {\lim }\limits_{n \to \infty } {\left| {{a_n}} \right|^{\frac{1}{n}}}\]
+<p>Then,</p>
+<ol class="general-list">
+<li>if \(L &lt; 1\) the series is absolutely convergent (and hence convergent).</li>
+<li>if \(L &gt; 1\) the series is divergent.</li>
+<li>if \(L = 1\) the series may be divergent, conditionally convergent, or absolutely convergent.</li>
+</ol>
+</div><hr><small>Personal study copy from tutorial.math.lamar.edu. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

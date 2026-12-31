@@ -1,0 +1,1033 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Positive definite matrix</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.statlect.com/matrix-algebra/positive-definite-matrix" target="_blank" rel="noopener">www.statlect.com · original online ↗</a><br>Positive definite matrix</small><div>
+
+<div></div><h1 class="section" id="hid1">Positive definite matrix</h1>
+<p class="author">by <span><a class="author" id="article-author">Marco Taboga</a></span>, PhD</p>
+<p>
+
+   A square  <a>matrix</a> is
+
+   positive definite if pre-multiplying and post-multiplying it by the same
+
+   vector always gives a positive number as a result, independently of how we
+
+   choose the vector.
+
+</p>
+<p>
+
+   Positive definite symmetric matrices have the property that all their
+
+   eigenvalues are positive.
+
+</p>
+<p><img alt="Table of Contents" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB0AAAAYCAIAAACJPGHrAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABJSURBVEhLY/z//z8DDQATlKY2GGrmgsL3yJEjUB4Dg42NDZBEFiEeQPRCwGj4QsBQS7+j6QECRtMDBIymBwgYTQ8QMLTMZWAAAEw6JxXCQPIuAAAAAElFTkSuQmCC"/></p>
+<div class="clps" id="table-of-contents"><div class="tableOfContents">
+<p><span class="tocTitle">Table of contents</span></p>
+<ol><li><p><a href="#hid2">Real quadratic forms</a></p></li><li><p><a href="#hid3">Restricting attention to symmetric matrices</a></p></li><li><p><a href="#hid4">Definiteness</a></p></li><li><p><a href="#hid5">Focus on positivity</a></p></li><li><p><a href="#hid6">A positive definite matrix is full-rank</a></p></li><li><p><a href="#hid7">Eigenvalues of a positive definite matrix</a></p></li><li><p><a href="#hid8">Eigenvalues of a positive semi-definite matrix</a></p></li><li><p><a href="#hid9">The complex case</a></p></li><li><p><a href="#hid10">Solved exercises</a></p><ol><li><p><a href="#hid11">Exercise 1</a></p></li><li><p><a href="#hid12">Exercise 2</a></p></li><li><p><a href="#hid13">Exercise 3</a></p></li></ol></li></ol>
+</div></div>
+<h2 class="subsection" id="hid2">Real quadratic forms</h2>
+<p>
+
+   We begin by defining quadratic forms. For the time being, we confine our
+
+   attention to real matrices and real vectors. At the end of this lecture, we
+
+   discuss the more general complex case.
+
+</p>
+<div class="definition">
+<p><span class="titoletto">Definition</span>
+
+      Let
+
+      <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      be a
+
+      <span class="inm"><img alt="$K	imes K$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      real matrix. A quadratic form in
+
+      <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      is a
+
+      transformation<span class="displayed"><img alt="[eq1]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+<span class="inm"><img alt="$ $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+      <span class="inm"><img alt="x" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      is a
+
+      <span class="inm"><img alt="Kx1" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      vector and
+
+      <span class="inm"><img alt="$x^{	op }$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      is its transpose.
+
+   </p>
+</div>
+<p>
+
+   The transformation
+
+   <span class="inm"><img alt="$x^{	op }Ax$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is a scalar because
+
+   <span class="inm"><img alt="$x^{	op }A$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is a
+
+   <span class="inm"><img alt="$1	imes K$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   row vector and its product with the
+
+   <span class="inm"><img alt="Kx1" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   column vector
+
+   <span class="inm"><img alt="x" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   gives a scalar as a result.
+
+</p>
+<div class="example">
+<p><span class="titoletto">Example</span>
+
+      Define<span class="displayed"><img alt="[eq2]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>Given
+
+      a
+
+      <span class="inm"><img alt="$2	imes 1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      vector
+
+      <span class="inm"><img alt="x" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+      the quadratic form defined by the matrix
+
+      <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      is<span class="displayed"><img alt="[eq3]" class="sp2" src="fig/f8100834ae096cbe.png"/></span>
+</p>
+</div>
+<h2 class="subsection" id="hid3">Restricting attention to symmetric matrices</h2>
+<p>
+
+   When we study quadratic forms, we can confine our attention to symmetric
+
+   matrices without loss of generality.
+
+</p>
+<p>
+
+   Remember that a matrix
+
+   <span class="inm"><img alt="$B$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is symmetric if and only
+
+   if<span class="displayed"><img alt="[eq4]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+<p>
+
+   Any quadratic form can be written
+
+   as<span class="displayed"><img alt="[eq5]" class="sp2" src="fig/baba40a3d48c2bca.png"/></span>where
+
+   in step
+
+   <span class="inm"><img alt="$rame{A}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   we have used the fact that
+
+   <span class="inm"><img alt="$x^{	op }Ax$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is a scalar and the transpose of a scalar is equal to the scalar itself.
+
+</p>
+<p>
+
+   The
+
+   matrix<span class="displayed"><img alt="[eq6]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>is
+
+   symmetric
+
+   because<span class="displayed"><img alt="[eq7]" class="sp2" src="fig/0ad81fa1de0280ad.png"/></span>
+</p>
+<p>
+
+   Thus, we have proved that we can always write a quadratic form
+
+   as<span class="displayed"><img alt="[eq8]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+   <span class="inm"><img alt="$B$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is symmetric.
+
+</p>
+<h2 class="subsection" id="hid4">Definiteness</h2>
+<p>
+
+   Square matrices can be classified based on the sign of the quadratic forms
+
+   that they define.
+
+</p>
+<p>
+
+   In what follows iff stands for "if and only if".
+
+</p>
+<div class="definition">
+<p><span class="titoletto">Definition</span>
+
+      Let
+
+      <span class="inm"><img alt="$S$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      be the space of all
+
+      <span class="inm"><img alt="Kx1" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      vectors having real entries. A
+
+      <span class="inm"><img alt="$K	imes K$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      real symmetric matrix
+
+      <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      is said to be:
+
+   </p>
+<ol>
+<li>
+<p>
+
+            positive definite iff
+
+            <span class="inm"><img alt="$x^{	op }Ax&gt;0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+            for any non-zero
+
+            <span class="inm"><img alt="$xin S$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>;
+
+         </p>
+</li>
+<li>
+<p>
+
+            positive semi-definite iff
+
+            <span class="inm"><img alt="$x^{	op }Axgeq 0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+            for any
+
+            <span class="inm"><img alt="$xin S$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>;
+
+         </p>
+</li>
+<li>
+<p>
+
+            negative definite iff
+
+            <span class="inm"><img alt="$x^{	op }Ax&lt;0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+            for any non-zero
+
+            <span class="inm"><img alt="$xin S$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>;
+
+         </p>
+</li>
+<li>
+<p>
+
+            negative semi-definite iff
+
+            <span class="inm"><img alt="$x^{	op }Axleq 0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+            for any
+
+            <span class="inm"><img alt="$xin S$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>;
+
+         </p>
+</li>
+<li>
+<p>
+
+            indefinite iff there exist
+
+            <span class="inm"><img alt="$x,yin S$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+            such that
+
+            <span class="inm"><img alt="$x^{	op }Ax&gt;0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+            and
+
+            <span class="inm"><img alt="$y^{	op }Ay&lt;0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+         </p>
+</li>
+</ol>
+</div>
+<p>
+
+   Let us make an example.
+
+</p>
+<div class="example">
+<p><span class="titoletto">Example</span>
+
+      Define<span class="displayed"><img alt="[eq9]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>Given
+
+      a
+
+      <span class="inm"><img alt="$2	imes 1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      vector
+
+      <span class="inm"><img alt="x" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+      the quadratic form defined by the matrix
+
+      <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      is<span class="displayed"><img alt="[eq10]" class="sp2" src="fig/b8615f41ecc83cb7.png"/></span>Since
+
+      the
+
+      sum<span class="displayed"><img alt="[eq11]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>whenever
+
+      <span class="inm"><img alt="$x_{1}
+eq 0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      or
+
+      <span class="inm"><img alt="$x_{2}
+eq 0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      (hence
+
+      <span class="inm"><img alt="$x
+eq 0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>),
+
+      the matrix
+
+      <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      is positive definite.
+
+   </p>
+</div>
+<h2 class="subsection" id="hid5">Focus on positivity</h2>
+<p>
+
+   From now on, we will mostly focus on positive definite and semi-definite
+
+   matrices. The results obtained for these matrices can be promptly adapted to
+
+   negative definite and semi-definite matrices. As a matter of fact, if
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is negative (semi-)definite, then
+
+   <span class="inm"><img alt="$-A$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is positive (semi-)definite. Thus, results can often be adapted by simply
+
+   switching a sign.
+
+</p>
+<h2 class="subsection" id="hid6">A positive definite matrix is full-rank</h2>
+<p>
+
+   An important fact follows.
+
+</p>
+<div class="proposition">
+<p><span class="titoletto">Proposition</span>
+
+      Let
+
+      <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      be a
+
+      <span class="inm"><img alt="$K	imes K$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      matrix. If
+
+      <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      is positive definite, then it is
+
+       <a>full-rank</a>.
+
+   </p>
+</div>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn1"><div class="proofline">
+<p>The proof is by contradiction. Suppose that
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is not full-rank. Then its columns are not
+
+    <a>linearly independent</a>. As a
+
+   consequence, there is a
+
+   <span class="inm"><img alt="Kx1" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   vector
+
+   <span class="inm"><img alt="$x
+eq 0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   such
+
+   that<span class="displayed"><img alt="[eq12]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>We
+
+   can pre-multiply both sides of the equation by
+
+   <span class="inm"><img alt="$x^{	op }$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   obtain<span class="displayed"><img alt="[eq13]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>Since
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is positive definite, this is possible only if
+
+   <span class="inm"><img alt="$x=0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   a contradiction. Thus
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   must be full-rank.
+
+</p>
+</div></div>
+<h2 class="subsection" id="hid7">Eigenvalues of a positive definite matrix</h2>
+<p>
+
+   The following proposition provides a criterion for definiteness.
+
+</p>
+<div class="proposition">
+<p><span class="titoletto">Proposition</span>
+
+      A real symmetric
+
+      <span class="inm"><img alt="$K	imes K$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      matrix
+
+      <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      is positive definite if and only if all its
+
+       <a>eigenvalues</a> are
+
+      strictly positive real numbers.
+
+   </p>
+</div>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn2"><div class="proofline">
+<p>Let us prove the "only if" part, starting
+
+   from the hypothesis that
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is positive definite. Let
+
+   <span class="inm"><img alt="$lambda $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   be an eigenvalue of
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="x" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   one of its associated eigenvectors. The symmetry of
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   implies that
+
+   <span class="inm"><img alt="$lambda $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is real (see the lecture on the
+
+    <a>properties
+
+   of eigenvalues and eigenvectors</a>). Moreover,
+
+   <span class="inm"><img alt="x" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   can be chosen to be real since a real solution
+
+   <span class="inm"><img alt="$x
+eq 0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   to the
+
+   equation<span class="displayed"><img alt="[eq14]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>is
+
+   guaranteed to exist (because
+
+   <span class="inm"><img alt="$A-lambda I$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is rank-deficient by the definition of eigenvalue). Then, we
+
+   have<span class="displayed"><img alt="[eq15]" class="sp2" src="fig/777f25969b846750.png"/></span>where
+
+   <span class="inm"><img alt="[eq16]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is the  <a>norm</a> of
+
+   <span class="inm"><img alt="x" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Since
+
+   <span class="inm"><img alt="x" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is an eigenvector,
+
+   <span class="inm"><img alt="$x
+eq 0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Moreover, by the definiteness property of the norm,
+
+   <span class="inm"><img alt="[eq17]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Thus, we
+
+   have<span class="displayed"><img alt="[eq18]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>because
+
+   <span class="inm"><img alt="$x^{	op }Ax&gt;0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   by the hypothesis that
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is positive definite (we have demonstrated above that the quadratic form
+
+   <span class="inm"><img alt="$x^{	op }Ax$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   involves a real vector
+
+   <span class="inm"><img alt="x" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   which is required in our definition of positive definiteness). We have proved
+
+   that any eigenvalue of
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is strictly positive, as desired. Let us now prove the "if" part, starting
+
+   from the hypothesis that all the eigenvalues of
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   are strictly positive real numbers. Since
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is real and symmetric, it can be diagonalized as
+
+   follows:<span class="displayed"><img alt="[eq19]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+   <span class="inm"><img alt="$P$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is  <a>orthogonal</a> and
+
+   <span class="inm"><img alt="$D$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is a diagonal matrix having the eigenvalues of
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   on the main diagonal (as proved in the lecture on
+
+    <a>normal matrices</a>). The eigenvalues
+
+   are strictly positive, so we can
+
+   write<span class="displayed"><img alt="[eq20]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+   <span class="inm"><img alt="$D^{1/2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is a diagonal matrix such that its
+
+   <span class="inm"><img alt="$left( k,k
+ight) $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>-th
+
+   entry
+
+   satisfies<span class="displayed"><img alt="[eq21]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>for
+
+   <span class="inm"><img alt="$k=1,ldots ,K$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Therefore,
+
+   <span class="displayed"><img alt="[eq22]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>and,
+
+   for any vector
+
+   <span class="inm"><img alt="$x
+eq 0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   we
+
+   have<span class="displayed"><img alt="[eq23]" class="sp2" src="fig/b3d69d791ca5caf7.png"/></span>The
+
+   matrix
+
+   <span class="inm"><img alt="$P$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   being orthogonal, is  <a>invertible</a>
+
+   (hence full-rank). The matrix
+
+   <span class="inm"><img alt="$D^{1/2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is diagonal (hence triangular) and its diagonal entries are strictly positive,
+
+   which implies that
+
+   <span class="inm"><img alt="$D^{1/2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is invertible (hence full-rank) by the
+
+    <a>properties of triangular
+
+   matrices</a>.  <a>The product
+
+   of two full-rank matrices is full-rank</a>. Therefore,
+
+   <span class="inm"><img alt="$PD^{1/2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is full-rank.
+
+   Thus,<span class="displayed"><img alt="[eq24]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>because
+
+   <span class="inm"><img alt="$x
+eq 0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   By the positive definiteness of the norm, this implies that
+
+   <span class="displayed"><img alt="[eq25]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>and,
+
+   as a
+
+   consequence,<span class="displayed"><img alt="[eq26]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>Thus,
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is positive definite.
+
+</p>
+</div></div>
+<h2 class="subsection" id="hid8">Eigenvalues of a positive semi-definite matrix</h2>
+<p>
+
+   A very similar proposition holds for positive semi-definite matrices.
+
+</p>
+<p>
+
+   In what follows positive real number means a real number that is greater than
+
+   or equal to zero.
+
+</p>
+<div class="proposition">
+<p><span class="titoletto">Proposition</span>
+
+      A real symmetric
+
+      <span class="inm"><img alt="$K	imes K$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      matrix
+
+      <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      is positive semi-definite if and only if all its
+
+       <a>eigenvalues</a> are
+
+      positive real numbers.
+
+   </p>
+</div>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn3"><div class="proofline">
+<p>We do not repeat all the details of the
+
+   proof and we just highlight where the previous proof (for the positive
+
+   definite case) needs to be changed. The first change is in the "only if" part,
+
+   where we now
+
+   have<span class="displayed"><img alt="[eq27]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>because
+
+   <span class="inm"><img alt="$x^{	op }Axgeq 0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   by the hypothesis that
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is positive semi-definite. The second change is in the "if part", where we
+
+   have
+
+   <span class="displayed"><img alt="[eq28]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>because
+
+   the entries of
+
+   <span class="inm"><img alt="$D$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   are no longer guaranteed to be strictly positive and, as a consequence,
+
+   <span class="inm"><img alt="$D^{1/2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is not guaranteed to be full-rank. It follows that
+
+   <span class="displayed"><img alt="[eq29]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+</div></div>
+<h2 class="subsection" id="hid9">The complex case</h2>
+<p>
+
+   When the matrix
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and the vectors
+
+   <span class="inm"><img alt="x" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   are allowed to be complex, the quadratic form
+
+   becomes<span class="displayed"><img alt="[eq30]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+   <span class="inm"><img alt="$x^{st }$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   denotes the  <a>conjugate
+
+   transpose</a> of
+
+   <span class="inm"><img alt="x" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+<p>
+
+   Let
+
+   <span class="inm"><img alt="$S$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   be the space of all
+
+   <span class="inm"><img alt="Kx1" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   vectors having complex entries. A
+
+   <span class="inm"><img alt="$K	imes K$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   complex matrix
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is said to be:
+
+</p>
+<ul>
+<li>
+<p>
+
+         positive definite iff
+
+         <span class="inm"><img alt="$x^{st }Ax$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         is real (i.e., it has zero complex part) and
+
+         <span class="inm"><img alt="$x^{st }Ax&gt;0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         for any non-zero
+
+         <span class="inm"><img alt="$xin S$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>;
+
+      </p>
+</li>
+<li>
+<p>
+
+         positive semi-definite iff
+
+         <span class="inm"><img alt="$x^{st }Ax$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         is real (i.e., it has zero complex part) and
+
+         <span class="inm"><img alt="$x^{st }Axgeq 0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         for any
+
+         <span class="inm"><img alt="$xin S$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+      </p>
+</li>
+</ul>
+<p>
+
+   The negative definite and semi-definite cases are defined analogously.
+
+</p>
+<p>
+
+   Note that conjugate transposition leaves a real scalar unaffected. As a
+
+   consequence, if a complex matrix is positive definite (or semi-definite),
+
+   then<span class="displayed"><img alt="[eq31]" class="sp2" src="fig/4c099cd3f88a3166.png"/></span>for
+
+   any
+
+   <span class="inm"><img alt="x" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   which implies that
+
+   <span class="inm"><img alt="$A=A^{st }$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   In other words, if a complex matrix is positive definite, then it is
+
+   Hermitian.
+
+</p>
+<p>
+
+   Also in the complex case, a positive definite matrix
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is full-rank (the proof above remains virtually unchanged).
+
+</p>
+<p>
+
+   Moreover, since
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is Hermitian, it is normal and its eigenvalues are real. We still have that
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is positive semi-definite (definite) if and only if its eigenvalues are
+
+   positive (resp. strictly positive) real numbers. The proofs are almost
+
+   identical to those we have seen for the real case. When adapting those proofs,
+
+   we just need to remember that in the complex
+
+   case<span class="displayed"><img alt="[eq32]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+<h2 class="subsection" id="hid10"><a href="pos.html" id="exercise"></a><a href="pos.html" id="Problems"></a>Solved exercises</h2>
+<p>
+
+   Below you can find some exercises with explained solutions.
+
+</p>
+<h3 class="subsubsection" id="hid11">Exercise 1</h3>
+<p>
+
+   Let
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   be a complex matrix and
+
+   <span class="inm"><img alt="x" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   one of its eigenvectors. Can you write the quadratic form
+
+   <span class="inm"><img alt="$x^{st }Ax$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   in terms of
+
+   <span class="inm"><img alt="[eq16]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>?
+
+</p>
+<div class="bproof"><span class="bproof">Solution</span></div>
+<div class="clps" id="idns1">
+<p>Let
+
+   <span class="inm"><img alt="$lambda $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   be the eigenvalue associated to
+
+   <span class="inm"><img alt="x" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Then,<span class="displayed"><img alt="[eq34]" class="sp2" src="fig/69c29205c72b50ed.png"/></span>
+</p>
+</div>
+<h3 class="subsubsection" id="hid12">Exercise 2</h3>
+<p>
+
+   Can you tell whether the matrix
+
+   <span class="displayed"><img alt="[eq35]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>is
+
+   positive definite?
+
+</p>
+<div class="bproof"><span class="bproof">Solution</span></div>
+<div class="clps" id="idns2">
+<p>Let
+
+   <span class="inm"><img alt="x" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   be a
+
+   <span class="inm"><img alt="$2	imes 1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   vector. Denote its entries by
+
+   <span class="inm"><img alt="$x_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$x_{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Then,<span class="displayed"><img alt="[eq36]" class="sp2" src="fig/83842dbc45959a2e.png"/></span>Then,
+
+   <span class="inm"><img alt="$x^{	op }Axgeq 0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   if
+
+   <span class="inm"><img alt="$x
+eq 0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is positive semi-definite. However, it is not positive definite because there
+
+   exist non-zero vectors, for example the
+
+   vector<span class="displayed"><img alt="[eq37]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>such
+
+   that
+
+   <span class="inm"><img alt="$x^{	op }Ax=0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+</div>
+<h3 class="subsubsection" id="hid13">Exercise 3</h3>
+<p>
+
+   Suppose that
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is a complex negative definite matrix. What can you say about the sign of its
+
+   eigenvalues?
+
+</p>
+<div class="bproof"><span class="bproof">Solution</span></div>
+<div class="clps" id="idns3">
+<p>If
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is negative definite,
+
+   then<span class="displayed"><img alt="[eq38]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>for
+
+   any
+
+   <span class="inm"><img alt="$x
+eq 0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   As a
+
+   consequence,<span class="displayed"><img alt="[eq39]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>In
+
+   other words, the matrix
+
+   <span class="inm"><img alt="$-A$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is positive definite. It follows that the eigenvalues of
+
+   <span class="inm"><img alt="$-A$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   are strictly positive. If
+
+   <span class="inm"><img alt="$lambda $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is an eigenvalue of
+
+   <span class="inm"><img alt="$-A$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   associated to an eigenvector
+
+   <span class="inm"><img alt="x" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   then<span class="displayed"><img alt="[eq40]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>The
+
+   latter equation is equivalent
+
+   to<span class="displayed"><img alt="[eq41]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>So,
+
+   if
+
+   <span class="inm"><img alt="$lambda $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is an eigenvalue of
+
+   <span class="inm"><img alt="$-A$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   then
+
+   <span class="inm"><img alt="$-lambda $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is an eigenvalue of
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Thus, the eigenvalues of
+
+   <span class="inm"><img alt="A" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   are strictly negative.
+
+</p>
+</div>
+<h2 class="subsection" id="hid99">How to cite</h2>
+<p>Please cite as:</p>
+<p>Taboga, Marco (2021). "Positive definite matrix", Lectures on matrix algebra. https://www.statlect.com/matrix-algebra/positive-definite-matrix.</p>
+<div class="comics1"><div class="comics2"><a id="comics"></a></div></div>
+</div><hr><small>Personal study copy from www.statlect.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

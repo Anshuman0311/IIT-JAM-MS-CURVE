@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>6.1.2 Sums of Random Variables</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter6/6_1_2_sums_random_variables.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>6.1.2 Sums of Random Variables</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>6.1.2 Sums of Random Variables</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+<p>
+In many applications, we need to work with a sum of several random variables. In particular, we might need to study a random variable $Y$ given by
+\begin{align}%\label{}
+\nonumber Y=X_1+X_2+ \cdots +X_n.
+\end{align}
+The linearity of expectation tells us that
+\begin{align}%\label{}
+\nonumber EY=EX_1+EX_2+ \cdots +EX_n.
+\end{align}
+We can also find the variance of $Y$ based on our discussion in Section 5.3. In particular, we saw that the variance of a sum of two random variables is
+\begin{align}%\label{}
+\nonumber  \textrm{Var}(X_1+X_2)=\textrm{Var}(X_1)+\textrm{Var}(X_2)+2 \textrm{Cov}(X_1,X_2).
+\end{align}
+For $Y=X_1+X_2+ \cdots +X_n$, we can obtain a more general version of the above equation. We can write
+\begin{align}
+\nonumber \textrm{Var} (Y)&amp;=\textrm{Cov}\left(\sum_{i=1}^{n}X_i,\sum_{j=1}^{n}X_j\right)\\
+\nonumber &amp;=\sum_{i=1}^{n}\sum_{j=1}^{n} \textrm{Cov}(X_i,X_j)  &amp;\textrm{(using part 7 of Lemma 5.3)}\\
+\nonumber &amp;=\sum_{i=1}^{n} \textrm{Var}(X_i)+2 \sum_{i&lt;j} \textrm{Cov}(X_i,X_j).
+\end{align}
+</p>
+<div class="cbox">
+\begin{align}%\label{}
+\nonumber \textrm{Var}\left(\sum_{i=1}^{n} X_i\right)=\sum_{i=1}^{n} \textrm{Var}(X_i)+2 \sum_{i&lt;j} \textrm{Cov}(X_i,X_j)
+\end{align}
+</div><br/>
+
+If the $X_i$'s are independent, then $\textrm{Cov}(X_i,X_j)=0$ for $i \neq j$. In this case, we can write
+<div class="cbox">
+\begin{align}%\label{}
+\nonumber \textrm{If $X_1$, $X_2$,...,$X_n$ are independent, }\textrm{Var} \left(\sum_{i=1}^{n} X_i\right)=\sum_{i=1}^{n} \textrm{Var}(X_i).
+\end{align}
+</div>
+<!-- Begin Example -->
+<hr/><span class="example">Example </span><br/>
+$N$ people sit around a round table, where $N&gt;5$. Each person tosses a coin. Anyone whose outcome is different from his/her two neighbors will receive a present. Let $X$ be the number of people who receive presents. Find $EX$ and $\textrm{Var}(X)$.
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+Number the $N$ people from $1$ to $N$. Let $X_i$ be the indicator random variable for the $i$th person, that is, $X_i=1$ if the $i$th person receives a present and zero otherwise. Then
+\begin{align}%\label{}
+X=X_1+X_2+...+X_N.
+\end{align}
+First note that $P(X_i=1)=\frac{1}{4}$. This is the probability that the person to the right has a different outcome times the probability that the person to the left has a different outcome. In other words, if we define $H_i$ and $T_i$ be the events that the $i$th person's outcome is heads and tails respectively, then we can write
+\begin{align}%\label{}
+EX_i &amp;=P(X_i=1)\\
+&amp;=P(H_{i-1},T_i,H_{i+1})+P(T_{i-1},H_i,T_{i+1})\\
+&amp;=\frac{1}{8}+\frac{1}{8}=\frac{1}{4}.
+\end{align}
+Thus, we find
+\begin{align}%\label{}
+EX=EX_1+EX_2+...+EX_N=\frac{N}{4}.
+\end{align}
+Next, we can write
+\begin{align}%\label{}
+\nonumber \textrm{Var} (X)=\sum_{i=1}^{N} \textrm{Var}(X_i)+\sum_{i=1}^{N} \sum_{j \neq i} \textrm{Cov}(X_i,X_j).
+\end{align}
+Since $X_i \sim Bernoulli(\frac{1}{4})$, we have
+\begin{align}%\label{}
+\nonumber \textrm{Var} (X_i)=\frac{1}{4} . \frac{3}{4}=\frac{3}{16}.
+\end{align}
+It remains to find $\textrm{Cov}(X_i,X_j)$. First note that $X_i$ and $X_j$ are independent if there are at least two people between the $i$th person and the $j$th person. In other words, if $2&lt;|i-j|&lt; N-2$, then $X_i$ and $X_j$ are independent, so
+\begin{align}%\label{}
+\textrm{Cov}(X_i,X_j)=0,  \textrm{ for $2&lt;|i-j|&lt; N-2$.}
+\end{align}
+Also, note that there is a lot of symmetry in the problem:
+\begin{align}%\label{}
+\nonumber &amp;\textrm{Cov} (X_1,X_2)=\textrm{Cov} (X_2,X_3)=\textrm{Cov} (X_3,X_4)=...=\textrm{Cov} (X_{N-1},X_{N})=\textrm{Cov} (X_N,X_1),\\
+\nonumber &amp;\textrm{Cov} (X_1,X_3)=\textrm{Cov} (X_2,X_4)=\textrm{Cov} (X_3,X_5)=...=\textrm{Cov} (X_{N-1},X_{1})=\textrm{Cov} (X_N,X_2).
+\end{align}
+Thus, we can write
+\begin{align}%\label{}
+\nonumber \textrm{Var} (X)&amp;=N \textrm{Var}(X_1)+ 2N \textrm{Cov}(X_1,X_2)+2N\textrm{Cov}(X_1,X_3)\\
+&amp;=\frac{3N}{16}+2N \textrm{Cov}(X_1,X_2)+2N\textrm{Cov}(X_1,X_3).
+\end{align}
+So we need to find $\textrm{Cov}(X_1,X_2)$ and $\textrm{Cov}(X_1,X_3)$. We have
+\begin{align}%\label{}
+E[X_1X_2]&amp;=P(X_1=1,X_2=1)\\
+&amp;=P(H_N,T_1,H_2,T_3)+P(T_N,H_1,T_2,H_3) \\
+&amp;=\frac{1}{16}+\frac{1}{16}=\frac{1}{8}.
+\end{align}
+Thus,
+\begin{align}%\label{}
+ \textrm{Cov}(X_1,X_2)&amp;=E[X_1X_2]-E[X_1]E[X_2]\\
+ &amp;=\frac{1}{8}-\frac{1}{16}=\frac{1}{16},
+\end{align}
+\begin{align}%\label{}
+E[X_1X_3]&amp;=P(X_1=1,X_3=1)\\
+&amp;=P(H_N,T_1,H_2,T_3,H_4)+P(T_N,H_1,T_2,H_3,T_4) \\
+&amp;=\frac{1}{32}+\frac{1}{32}=\frac{1}{16}.
+\end{align}
+Thus,
+\begin{align}%\label{}
+ \textrm{Cov}(X_1,X_3)&amp;=E[X_1X_3]-E[X_1]E[X_3]\\
+ &amp;=\frac{1}{16}-\frac{1}{16}=0.
+\end{align}
+Therefore,
+\begin{align}%\label{}
+\nonumber \textrm{Var} (X)&amp;=\frac{3N}{16}+2N \textrm{cov}(X_1,X_2)+2N\textrm{cov}(X_1,X_3)\\
+&amp;=\frac{3N}{16}+\frac{2N}{16}\\
+&amp;=\frac{5N}{16}.
+\end{align}
+</li></ul></details></div><hr/><br/>
+
+ We now know how to find the mean and variance of a sum of $n$ random variables, but we might need to go beyond that. Specifically, what if we need to know the PDF of $Y=X_1+X_2+$...$+X_n$? In fact we have addressed that problem for the case where $Y=X_1+X_2$ and $X_1$ and $X_2$ are independent (Example 5.30 in Section 5.2.4). For this case, we found out the PDF is given by convolving the PDF of $X_1$ and $X_2$, that is
+\begin{align}
+  \nonumber f_Y(y)=f_{X_1}(y) \ast f_{X_2}(y)=\int_{-\infty}^{\infty} f_{X_1}(x)f_{X_2}(y-x)dx.
+\end{align}
+For $Y=X_1+X_2+$...$+X_n$, we can use the above formula repeatedly to obtain the PDF of $Y$:
+\begin{align}
+  \nonumber f_Y(y)=f_{X_1}(y) \ast f_{X_2}(y) \ast ... \ast f_{X_n}(y).
+\end{align}
+Nevertheless, this quickly becomes computationally difficult. Thus, we often resort to other methods if we can. 
+One method that is often useful is using moment generating functions, as we discuss in the next section.
+
+
+<!-- /End Example -->
+<!-- /Section Content -->
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.78.html" id="previous">previous</a></div>
+<div class="right"><a href="10.80.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

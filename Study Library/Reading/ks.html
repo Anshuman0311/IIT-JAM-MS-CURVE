@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Kolmogorov–Smirnov</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc212.htm" target="_blank" rel="noopener">www.itl.nist.gov · original online ↗</a><br>Kolmogorov–Smirnov</small><div>
+
+<map>
+<area alt="Next Page"/>
+<area alt="Previous Page"/>
+<area alt="Home"/>
+<area alt="Tools &amp; Aids"/>
+<area alt="Search Handbook"/>
+<area/>
+</map>
+<br/>
+<table>
+<tr>
+<td colspan="2">
+<font>
+<font>7.</font>
+<font><a>Product and Process Comparisons</a></font>
+<br/>
+<font>7.2.</font>
+<font><a>Comparisons based on data from one process</a></font>
+<br/>
+<font>7.2.1.</font>
+<font><a>Do the observations come from a particular distribution?</a></font>
+<br/>
+</font>
+<br/>
+<table>
+<tr>
+<td>
+<h2><font>7.2.1.2.</font></h2>
+</td>
+<td>
+<h2>Kolmogorov- Smirnov test</h2>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td>
+<i>The K-S test is a good alternative to the chi-square test.</i>
+</td>
+<td><!-- Add main text below -->
+The Kolmogorov-Smirnov (K-S) test was originally proposed in the
+1930's in papers by <a>Kolmogorov
+(1933)</a> and <a>Smirnov (1936)</a>.
+Unlike the <a>Chi-Square test</a>, which can be
+used for testing against both continuous and discrete distributions,
+the K-S test is only appropriate for testing data against a
+continuous distribution, such as the normal or Weibull distribution.
+It is one of a number of tests that are based on the
+<a>empirical cumulative
+distribution function (ECDF).</a>
+</td>
+</tr>
+<tr>
+<td>
+<i>K-S procedure</i>
+</td>
+<td>
+Details on the construction and interpretation of the K-S test
+statistic, \(D\),
+<!-- <I>D</I>,  -->
+and examples for several distributions are
+outlined in <a>Chapter 1</a>.
+</td>
+</tr>
+<tr>
+<td>
+<i>The probability associated with the test statistic is difficult 
+to compute.</i>
+</td>
+<td>
+Critical values associated with the test statistic, \(D\),
+<!-- <i>D</i>, -->
+are difficult to compute for finite sample sizes, often requiring
+Monte Carlo simulation.  However, some general purpose statistical
+software programs support
+the Kolmogorov-Smirnov test at least for some of the more
+common distributions.  Tabled values can be found in 
+<a> Birnbaum (1952)</a>.  A correction factor can be
+applied if the parameters of the distribution are estimated with
+the same data that are being tested. See
+<a>D'Agostino and Stephens (1986)</a> for details.
+
+</td>
+</tr>
+</table>
+
+<map>
+<area/>
+<area/>
+<area alt="Home"/>
+<area alt="Tools &amp; Aids"/>
+<area alt="Search Handbook"/>
+<area alt="Previous Page"/>
+<area alt="Next Page"/>
+<area/>
+</map>
+</div><hr><small>Personal study copy from www.itl.nist.gov. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

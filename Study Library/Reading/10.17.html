@@ -1,0 +1,179 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>1.4.2 Law of Total Probability</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter1/1_4_2_total_probability.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>1.4.2 Law of Total Probability</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+ <div class="left"><br/><h2>1.4.2 Law of Total Probability</h2></div>
+<div class="clear"></div>
+<p>Let us start this section by asking a very simple question: In a certain country there are three provinces, 
+
+			call them $B_1$, $B_2$, and $B_3$ (i.e., the country is partitioned into three disjoint sets $B_1$, $B_2$, 
+
+			and $B_3$). We are interested in the total forest area in the country. Suppose that we know that the forest 
+
+			area in $B_1$, $B_2$, and $B_3$ are $100km^2$, $50km^2$, and $150km^2$, respectively. What is the total 
+
+			forest area in the country? If your answer is
+
+			$$100km^2+50km^2+150km^2=300km^2,$$
+
+			you are right. That is, you can simply add forest areas in each province (partition) to obtain the forest 
+
+			area in the whole country. This is the idea behind the law of total probability, in which the 
+
+			<i>area of forest</i> is replaced by <i>probability of an event $A$</i>. In particular, if you want 
+
+			to find $P(A)$, you can look at a partition of $S$, and add the amount of probability of $A$ that 
+
+			falls in each partition. We have already seen the special case where the partition is $B$ and $B^c$: 
+
+			we saw that for any two events $A$ and $B$,
+
+			$$P(A)=P(A \cap B)+P(A \cap B^c)$$
+
+			and using the definition of conditional probability, $P(A \cap B)=P(A|B)P(B)$, we can write
+
+			$$P(A)=P(A|B)P(B)+P(A|B^c)P(B^c).$$
+
+			We can state a more general version of this formula which applies to a general partition of 
+
+			the sample space $S$.</p>
+<div>
+<p>Law of Total Probability:<br/>
+
+			If $B_1, B_2, B_3,\cdots$ is a partition of the sample space $S$, then for any event $A$ we have
+
+			$$P(A)=\sum_{i} P(A \cap B_i)=\sum_{i} P(A | B_i) P(B_i).$$</p>
+</div><br/>
+<p>Using a Venn diagram, we can pictorially see the idea behind the law of total probability. 
+
+			In Figure 1.24, we have
+
+			$$A_1=A \cap B_1,$$
+
+			$$A_2=A \cap B_2,$$
+
+			$$A_3=A \cap B_3.$$
+
+			As it can be seen from the figure, $A_1$, $A_2$, and $A_3$ form a partition of the set $A$, 
+
+			and thus by the third axiom of probability
+
+			$$P(A)=P(A_1)+P(A_2)+P(A_3).$$</p>
+<figure>
+<img alt="Total probability" id="chapter_image" src="fig/a91a7da135593f5a.png" title="Total probability"/>
+<figcaption>Fig.1.24 - Law of total probability.</figcaption>
+</figure>
+<br/>
+<p>Here is a proof of the law of total probability using probability axioms:</p>
+<i>Proof</i><br/>
+<p>Since  $B_1, B_2, B_3,\cdots$ is a partition of the sample space $S$, we can write<br/><br/>
+<table>
+<tr>
+<td>$S$</td>
+<td>$=\bigcup_{i} B_i$</td>
+</tr>
+<tr>
+<td>$A$</td>
+<td>$= A \cap S$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=A \cap (\bigcup_{i} B_i)$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\bigcup_{i} (A \cap B_i) \hspace{20pt} \hspace{20pt}$ by the distributive law (Theorem 1.2).</td>
+</tr>
+</table><br/>
+
+			Now note that the sets $A \cap B_i$ are disjoint (since the $B_i$'s are disjoint). 
+
+			Thus, by the third probability axiom,
+
+			$$P(A)=P\bigg(\bigcup_i (A \cap B_i)\bigg)=\sum_{i} P(A \cap B_i)=\sum_{i} P(A | B_i) P(B_i).$$</p>
+<hr/><br/>
+<p>Here is a typical scenario in which we use the law of total probability. We are interested in 
+
+			finding the probability of an event $A$, but we don't know how to find $P(A)$ directly. Instead, 
+
+			we know the conditional probability of $A$ given some events $B_i$, where the $B_i$'s form a 
+
+			partition of the sample space. Thus, we will be able to find $P(A)$ using the law of total probability, 
+
+			$P(A)=\sum_{i} P(A | B_i) P(B_i)$.</p>
+<hr/><br/>
+<a></a>
+<span class="example">Example </span><br/>
+<p>I have three bags that each contain $100$ marbles:
+
+			<ul>
+<li>Bag 1 has $75$ red and $25$ blue marbles;</li>
+<li>Bag 2 has $60$ red and $40$ blue marbles;</li>
+<li>Bag 3 has $45$ red and $55$ blue marbles.</li>
+</ul>
+
+			I choose one of the bags at random and then pick a marble from the chosen 
+
+			bag, also at random. What is the probability that the chosen marble is red?</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+
+						 Let $R$ be the event that the chosen marble is red. Let $B_i$ be the event that I 
+
+						 choose Bag $i$. We already know that
+
+						 $$P(R|B_1) =0.75,$$
+
+						 $$P(R|B_2) =0.60,$$
+
+						 $$P(R|B_3) =0.45$$
+
+						 We choose our partition as $B_1, B_2, B_3$. Note that this is a valid partition 
+
+						 because, firstly, the $B_i$'s are disjoint (only one of them can happen), and secondly, because 
+
+						 their union is the entire sample space as one of the bags will be chosen for sure, i.e., 
+
+						 $P(B_1 \cup B_2 \cup B_3)=1$. Using the law of total probability, we can write<br/><br/>
+<table>
+<tr>
+<td>$P(R)$</td>
+<td>$ = P(R|B_1)P(B_1)+ P(R|B_2)P(B_2)+ P(R|B_3)P(B_3)$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=(0.75)\frac{1}{3}+(0.60)\frac{1}{3}+(0.45)\frac{1}{3}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=0.60$</td>
+</tr>
+</table><br/>
+</li>
+</ul></details></div>
+<hr/>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.16.html" id="previous">previous</a></div>
+<div class="right"><a href="10.18.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

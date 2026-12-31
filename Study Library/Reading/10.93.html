@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>7.1.1 Law of Large Numbers</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter7/7_1_1_law_of_large_numbers.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>7.1.1 Law of Large Numbers</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>7.1.1 Law of Large Numbers</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+<p>
+The <b>law of large numbers</b> has a very central role in probability and statistics. It states that if you repeat an experiment independently a large number of times and average the result, what you obtain should be close to the expected value. There are two main versions of the law of large numbers. They are called the <b>weak</b> and <b>strong</b> laws of the large numbers. The difference between them is mostly theoretical. In this section, we state and prove the weak law of large numbers (WLLN). The strong law of large numbers is discussed in Section <a>7.2</a>. Before discussing the WLLN, let us define the <i>sample mean</i>.
+<div>
+<span class="definition">Definition </span>.
+For i.i.d. random variables $X_1, X_2 , ... , X_{\large n}$, the <b>sample mean</b>, denoted by $\overline{X}$, is defined as
+\begin{align}%\label{}
+ \overline{X}=\frac{X_1+X_2+...+X_{\large n}}{n}.
+\end{align}
+Another common notation for the sample mean is $M_{\large n}$. If the $X_i$'s have CDF $F_X(x)$, we might show the sample mean by $M_{\large n}(X)$ to indicate the distribution of the $X_{\large i}$'s.
+</div><br/>
+
+Note that since the $X_{\large i}$'s are random variables, the sample mean, $\overline{X}=M_{\large n}(X)$, is also a random variable. In particular, we have
+\begin{align}%\label{}
+  E[\overline{X}]&amp;=\frac{EX_1+EX_2+...+EX_{\large n}}{n}  &amp;\textrm{(by linearity of expectation)}\\
+  &amp;=\frac{nEX}{n} &amp;\textrm{(since $EX_{\large i}=EX$)}\\
+  &amp;=EX.
+\end{align}
+Also, the variance of $\overline{X}$ is given by
+\begin{align}%\label{}
+  \mathrm{Var}(\overline{X})&amp;=\frac{\mathrm{Var}(X_1+X_2+...+X_{\large n})}{n^2}  &amp;\textrm{(since $\mathrm{Var}(aX)=a^2\mathrm{Var}(X)$)}\\
+ &amp;=\frac{\mathrm{Var}(X_1)+\mathrm{Var}(X_2)+...+\mathrm{Var}(X_{\large n})}{n^2}  &amp;\textrm{(since the $X_{\large i}$'s are independent)}\\
+  &amp;=\frac{n\mathrm{Var}(X)}{n^2} &amp;\textrm{(since $\mathrm{Var}(X_{\large i})=\mathrm{Var}(X)$)}\\
+  &amp;=\frac{\mathrm{Var}(X)}{n}.
+\end{align}
+
+<p>Now let us state and prove the <b>weak law of large numbers (WLLN). </b></p>
+<div>
+<p>The weak law of large numbers (WLLN)</p>
+
+Let $X_1$, $X_2$ , ... , $X_{\large n}$ be i.i.d. random variables with a finite expected value $EX_{\large i}=\mu &lt; \infty$. Then, for any $\epsilon&gt;0$,
+\begin{align}%\label{}
+  \lim_{n \rightarrow \infty} P(|\overline{X}-\mu| \geq \epsilon)=0.
+\end{align}
+</div>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+
+The proof of the weak law of large number is easier if we assume $\mathrm{Var}(X)=\sigma^2$ is finite. In this case we can use Chebyshev's inequality to write 
+\begin{align}%\label{}
+  P(|\overline{X}-\mu| \geq \epsilon) &amp;\leq \frac{\mathrm{Var}(\overline{X})}{\epsilon^2}\\
+ =\frac{\mathrm{Var}(X)}{n \epsilon^2},
+\end{align}
+<p>which goes to zero as $ n \rightarrow \infty$.</p>
+</li></ul></details></div>
+</p>
+<!-- /Section Content -->
+<hr/>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.92.html" id="previous">previous</a></div>
+<div class="right"><a href="10.94.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

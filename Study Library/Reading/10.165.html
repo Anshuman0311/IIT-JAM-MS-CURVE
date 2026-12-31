@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>11.2.2 State Transition Matrix and Diagram</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter11/11_2_2_state_transition_matrix_and_diagram.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>11.2.2 State Transition Matrix and Diagram</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>11.2.2 State Transition Matrix and Diagram</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+We often list the transition probabilities in a matrix. The matrix is called the <b>state transition matrix</b> or <b>transition probability matrix</b> and is usually shown by $P$. Assuming the states are $1$, $2$, $\cdots$, $r$, then the state transition matrix is given by
+\begin{equation}
+\nonumber P = \begin{bmatrix}
+       p_{11} &amp; p_{12} &amp; ... &amp; p_{1r}  \\%[5pt]
+       p_{21} &amp; p_{22} &amp; ... &amp; p_{2r} \\%[5pt]
+       .      &amp;   .    &amp;  .  &amp;  .\\[-10pt]
+       .      &amp;   .    &amp;  .  &amp;  .   \\[-10pt]
+       .      &amp;   .    &amp;  .  &amp;  .   \\[5pt]
+       p_{r1} &amp; p_{r2} &amp; ... &amp; p_{rr}
+\end{bmatrix}.
+\end{equation}
+
+Note that $p_{ij} \geq 0$, and for all $i$, we have
+\begin{align*}
+  \sum_{k=1}^{r} p_{ik}&amp;=\sum_{k=1}^{r} P(X_{m+1}=k |X_{m}=i)\\
+  &amp;=1.
+\end{align*}
+This is because, given that we are in state $i$, the next state must be one of the possible states. Thus, when we sum over all the possible values of $k$, we should get one. That is, the rows of any state transition matrix must sum to one.
+
+
+<h3>State Transition Diagram:</h3>
+A Markov chain is usually shown by a <b>state transition diagram</b>. Consider a Markov chain with three possible states $1$, $2$, and $3$ and the following transition probabilities
+\begin{equation}
+\nonumber P = \begin{bmatrix}
+       \frac{1}{4} &amp; \frac{1}{2} &amp; \frac{1}{4}  \\[5pt]
+      \frac{1}{3} &amp; 0 &amp; \frac{2}{3}  \\[5pt]
+       \frac{1}{2} &amp; 0 &amp; \frac{1}{2}
+\end{bmatrix}.
+\end{equation}
+
+Figure 11.7 shows the state transition diagram for the above Markov chain. In this diagram, there are three possible states $1$, $2$, and $3$, and the arrows from each state to other states show the transition probabilities $p_{ij}$. When there is no arrow from state $i$ to state $j$, it means that $p_{ij}=0$.
+
+
+<center>
+<figure>
+<img alt="MC-diagram" src="fig/30ad806b9fb017aa.png" title="MC-diagram"/>
+<figcaption>Figure 11.7 - A state transition diagram.</figcaption>
+</figure>
+</center>
+<hr/><br/>
+<span class="example">Example </span><br/>
+
+Consider the Markov chain shown in Figure 11.7.
+<ol type="a">
+<li> Find $P(X_4=3|X_3=2)$.</li>
+<li> Find $P(X_3=1|X_2=1)$.</li>
+<li> If we know $P(X_0=1)=\frac{1}{3}$, find $P(X_0=1,X_1=2)$.</li>
+<li> If we know $P(X_0=1)=\frac{1}{3}$, find $P(X_0=1,X_1=2,X_2=3)$.</li>
+</ol>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+<ol type="a">
+<li> By definition
+   $$P(X_4=3|X_3=2)=p_{23}=\frac{2}{3}.$$</li>
+<li> By definition
+   $$P(X_3=1|X_2=1)=p_{11}=\frac{1}{4}.$$</li>
+<li> We can write
+  \begin{align*}
+    P(X_0=1,X_1=2) &amp;=P(X_0=1) P(X_1=2|X_0=1)\\
+    &amp;= \frac{1}{3} \cdot\ p_{12} \\
+    &amp;=\frac{1}{3} \cdot \frac{1}{2}= \frac{1}{6}.
+  \end{align*}
+  </li>
+<li> We can write
+  \begin{align*}
+    &amp;P(X_0=1,X_1=2,X_2=3) \\
+    &amp;\quad=P(X_0=1) P(X_1=2|X_0=1) P(X_2=3|X_1=2, X_0=1)\\
+    &amp;\quad=P(X_0=1) P(X_1=2|X_0=1)P(X_2=3|X_1=2) \quad (\textrm{by Markov property}) \\
+    &amp;\quad=\frac{1}{3} \cdot\ p_{12} \cdot p_{23}  \\
+    &amp;\quad=\frac{1}{3} \cdot \frac{1}{2} \cdot \frac{2}{3}\\
+    &amp;\quad= \frac{1}{9}.
+  \end{align*}
+  </li>
+</ol>
+</li></ul></details></div><hr/><br/>
+<div class="thinblock">
+<div class="left"><a>← </a><a id="previous">previous</a></div>
+<div class="right"><a href="10.166.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

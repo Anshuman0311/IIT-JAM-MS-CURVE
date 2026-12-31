@@ -1,0 +1,428 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Skewness and Kurtosis</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/expect/Skew.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>Skewness and Kurtosis</small><div>
+<div class="latex">
+	\(\newcommand{\var}{\text{var}}\)
+	\(\newcommand{\sd}{\text{sd}}\)
+	\(\newcommand{\skw}{\text{skew}}\)
+	\(\newcommand{\kur}{\text{kurt}}\)
+	\(\renewcommand{\P}{\mathbb{P}}\)
+	\(\newcommand{\E}{\mathbb{E}}\)
+	\(\newcommand{\R}{\mathbb{R}}\)
+	\(\newcommand{\N}{\mathbb{N}}\)
+</div>
+<header>
+
+<h2>4. Skewness and Kurtosis</h2>
+</header>
+<p>As usual, our starting point is a <a>random experiment</a>, modeled by a <a href="book156.html">probability space</a> \((\Omega, \mathscr F, P)\). So to review, \(\Omega\) is the set of outcomes, \(\mathscr F\) the collection of events, and \( \P \) the probability measure on the sample space \((\Omega, \mathscr F)\). Suppose that \(X\) is a real-valued <a href="book155.html"></a> random variable for the experiment. Recall that the <a href="book86.html">mean</a> of \( X \) is a measure of the center of the distribution of \( X \). Furthermore, the <a>variance</a> of \(X\) is the second moment of \(X\) about the mean, and measures the spread of the distribution of \(X\) about the mean. The third and fourth moments of \(X\) about the mean also measure interesting (but more subtle) features of the distribution. The third moment measures <em>skewness</em>, the lack of symmetry, while the fourth moment measures <em>kurtosis</em>, roughly a measure of the fatness in the tails. The actual numerical measures of these characteristics are standardized to eliminate the physical units, by dividing by an appropriate power of the standard deviation. As usual, we assume that all expected values given below exist, and we will let \(\mu = \E(X)\) and \(\sigma^2 = \var(X)\). We assume that \(\sigma \gt 0\), so that the random variable is really random.</p>
+<h3>Basic Theory</h3>
+<h4 id="skw">Skewness</h4>
+<div class="unit">
+<p class="dfn">The <dfn>skewness</dfn> of \(X\) is the third moment of the <a>standard score</a> of \( X \):
+	\[ \skw(X) = \E\left[\left(\frac{X - \mu}{\sigma}\right)^3\right] \]
+	The distribution of \(X\) is said to be <dfn>positively skewed</dfn>, <dfn>negatively skewed</dfn> or <dfn>unskewed</dfn> depending on whether \(\skw(X)\) is positive, negative, or 0. </p>
+</div>
+<p>In the unimodal case, if the distribution is positively skewed then the probability density function has a long tail to the right, and if the distribution is negatively skewed then the probability density function has a long tail to the left. A symmetric distribution is unskewed.</p>
+<div class="unit">
+<p class="math">Suppose that the distribution of \(X\) is symmetric  about \(a\). Then</p>
+<ol class="sub">
+<li>\(\E(X) = a\)</li>
+<li>\(\skw(X) = 0\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>By assumption, the distribution of \( a - X \) is the same as the distribution of \( X - a \). We proved part (a) in the section on <a href="book86.html">properties of expected Value</a>. Thus, \( \skw(X) = \E\left[(X - a)^3\right] \big/ \sigma^3 \). But by symmetry and linearity, \( \E\left[(X - a)^3\right] = \E\left[(a - X)^3\right] = - \E\left[(X - a)^3\right] \), so it follows that \( \E\left[(X - a)^3\right] = 0 \).</p>
+</details>
+</div>
+<p>The converse is not true—a non-symmetric distribution can have skewness 0. Examples are given in <a class="ref" href="#cex1">linked result</a> and <a class="ref" href="#cex2">linked result</a>.</p>
+<div class="unit" id="skw1">
+<p class="math">\(\skw(X)\) can be expressed in terms of the first three moments of \(X\).
+	\[ \skw(X) = \frac{\E\left(X^3\right) - 3 \mu \E\left(X^2\right) + 2 \mu^3}{\sigma^3} = \frac{\E\left(X^3\right) - 3 \mu \sigma^2 - \mu^3}{\sigma^3} \]</p>
+<details>
+<summary>Details:</summary>
+<p>Note tht \( (X - \mu)^3 = X^3 - 3 X^2 \mu + 3 X \mu^2 - \mu^3 \).  From the linearity of expected value we have
+		\[ \E\left[(X - \mu)^3\right] = \E\left(X^3\right) - 3 \mu \E\left(X^2\right) + 3 \mu^2 \E(X) - \mu^3 = E\left(X^3\right) - 3 \mu \E\left(X^2\right) + 2 \mu^3 \]
+		The second expression follows from substituting \( \E\left(X^2\right) = \sigma^2 + \mu^2 \).</p>
+</details>
+</div>
+<p>Since skewness is defined in terms of an odd power of the standard score, it's invariant under a linear transformation with positve slope (a <a>location-scale transformation</a> of the distribution). On the other hand, if the slope is negative, skewness changes sign.</p>
+<div class="unit" id="skw2">
+<p class="math">Suppose that \(a \in \R\) and \(b \in \R \setminus \{0\}\). Then</p>
+<ol class="sub">
+<li>\( \skw(a + b X) = \skw(X) \) if \( b \gt 0 \)</li>
+<li>\( \skw(a + b X) = - \skw(X) \) if \( b \lt 0 \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Let \( Z = (X - \mu) / \sigma \), the standard score of \( X \). Recall from the section on <a>variance</a> that the standard score of \( a + b X \) is \( Z \) if \( b \gt 0 \) and is \( -Z \) if \( b \lt 0 \).</p>
+</details>
+</div>
+<p>Recall that location-scale transformations often arise when physical units are changed, such as inches to centimeters, or degrees Fahrenheit to degrees Celsius.</p>
+<h4 id="kur">Kurtosis</h4>
+<div class="unit">
+<p class="dfn">The <dfn>kurtosis</dfn> of \(X\) is the fourth moment of the standard score:
+	\[ \kur(X) = \E\left[\left(\frac{X - \mu}{\sigma}\right)^4\right] \]</p>
+</div>
+<p><em>Kurtosis</em> comes from the Greek word for <em>bulging</em>. Kurtosis is always positive, since we have assumed that \( \sigma \gt 0 \) (the random variable really is random), and therefore \( \P(X \ne \mu) \gt 0 \). In the unimodal case, the probability density function of a distribution with large kurtosis has fatter tails, compared with the probability density function of a distribution with smaller kurtosis.</p>
+<div class="unit" id="kur1">
+<p class="math">\(\kur(X)\) can be expressed in terms of the first four moments of \(X\).
+	\[ \kur(X) = \frac{\E\left(X^4\right) - 4 \mu \E\left(X^3\right) + 6 \mu^2 \E\left(X^2\right) - 3 \mu^4}{\sigma^4} = \frac{\E\left(X^4\right) - 4 \mu \E\left(X^3\right) + 6 \mu^2 \sigma^2 + 3 \mu^4}{\sigma^4} \]</p>
+<details>
+<summary>Details:</summary>
+<p>Note that \( (X - \mu)^4 = X^4 - 4 X^3 \mu + 6 X^2 \mu^2 - 4 X \mu^3 + \mu^4 \). From linearity of expected value, we have
+		\[ \E\left[(X - \mu)^4\right] = \E\left(X^4\right) - 4 \mu \E\left(X^3\right) + 6 \mu^2 \E\left(X^2\right) - 4 \mu^3 \E(X) + \mu^4 = \E(X^4) - 4 \mu \E(X^3) + 6 \mu^2 \E(X^2) - 3 \mu^4 \]
+		The second expression follows from the substitution \( \E\left(X^2\right) = \sigma^2 + \mu^2 \).</p>
+</details>
+</div>
+<p>Since kurtosis is defined in terms of an even power of the standard score, it's invariant under linear transformations.</p>
+<div class="unit" id="kur2">
+<p class="math">Suppose that \(a \in \R\) and \(b \in \R \setminus\{0\}\). Then \(\kur(a + b X) = \kur(X)\).</p>
+<details>
+<summary>Details:</summary>
+<p>As before, let \( Z = (X - \mu) / \sigma \) denote the standard score of \( X \). Then the standard score of \( a + b X \) is \( Z \) if \( b \gt 0 \) and is \( -Z \) if \( b \lt 0 \). </p>
+</details>
+</div>
+<p>We will show in <a class="ref" href="#nor">linked result</a> that the kurtosis of the standard normal distribution is 3. Using the standard normal distribution as a benchmark, the <dfn>excess kurtosis</dfn> of a random variable \(X\) is defined to be \(\kur(X) - 3\). Some authors use the term <em>kurtosis</em> to mean what we have defined as <em>excess kurtosis</em>.</p>
+<h3>Computational Exercises</h3>
+<p>As always, be sure to try the exercises yourself before expanding the details.</p>
+<h4>Indicator Variables</h4>
+<p>Recall that an <dfn>indicator random variable</dfn> is one that just takes the values 0 and 1.  Indicator variables are the building blocks of many counting random variables. The corresponding distribution is known as the <dfn>Bernoulli distribution</dfn>, named for <a class="ancillary">Jacob Bernoulli</a>.</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) is an indicator variable with \(\P(X = 1) = p\) where \( p \in (0, 1) \). Then</p>
+<ol class="sub">
+<li>\( \E(X) = p \)</li>
+<li>\( \var(X) = p (1 - p) \)</li>
+<li>\(\skw(X) = \frac{1 - 2 p}{\sqrt{p (1 - p)}}\)</li>
+<li>\(\kur(X) = \frac{1 - 3 p + 3 p^2}{p (1 - p)}\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Parts (a) and (b) have been derived before.  All four parts follow easily from the fact that \( X^n = X \) and hence \( \E\left(X^n\right) = p \) for \( n \in \N_+ \).</p>
+</details>
+</div>
+<div class="unit" id="ind2">
+<p class="app">Open the <a class="ancillary">binomial coin experiment</a> and set \( n = 1 \) to get an indicator variable. Vary \( p \) and note the change in the shape of the probability density function.</p>
+</div>
+<h4>Dice</h4>
+<p>Recall that a <dfn>fair</dfn> die is one in which the faces are equally likely. In addition to fair dice, there are various types of crooked dice. Here are three:</p>
+<ul>
+<li>An <dfn>ace-six flat die</dfn> is a six-sided die in which faces 1 and 6 have probability \(\frac{1}{4}\) each while faces 2, 3, 4, and 5 have probability \(\frac{1}{8}\) each.</li>
+<li>A <dfn>two-five flat die</dfn> is a six-sided die in which faces 2 and 5 have probability \(\frac{1}{4}\) each while faces 1, 3, 4, and 6 have probability \(\frac{1}{8}\) each.</li>
+<li>A <dfn>three-four flat die</dfn> is a six-sided die in which faces 3 and 4 have probability \(\frac{1}{4}\) each while faces 1, 2, 5, and 6 have probability \(\frac{1}{8}\) each.</li>
+</ul>
+<p>A flat die, as the name suggests, is a die that is not a cube, but rather is shorter in one of the three directions. The particular probabilities that we use (\( \frac{1}{4} \) and \( \frac{1}{8} \)) are fictitious, but the essential property of a flat die is that the opposite faces on the shorter axis have slightly larger probabilities that the other four faces.  Flat dice are sometimes used by gamblers to cheat.</p>
+<div class="unit">
+<p class="math">A standard, fair die is thrown and the score \(X\) is recorded.  Compute each of the following:</p>
+<ol class="sub">
+<li>\(\E(X)\)</li>
+<li>\(\var(X)\)</li>
+<li>\(\skw(X)\)</li>
+<li>\(\kur(X)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\( \frac{7}{2} \)</li>
+<li>\( \frac{35}{12} \)</li>
+<li>\(0\)</li>
+<li>\(\frac{303}{175}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">An ace-six flat die is thrown and the score \(X\) is recorded. Compute each of the following:</p>
+<ol class="sub">
+<li>\( \E(X) \)</li>
+<li>\( \var(X) \)</li>
+<li>\(\skw(X)\)</li>
+<li>\(\kur(X)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\( \frac{7}{2} \)</li>
+<li>\( \frac{15}{4} \)</li>
+<li>\(0\)</li>
+<li>\(\frac{37}{25}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">A two-five flat die is thrown and the score \(X\) is recorded. Compute each of the following:</p>
+<ol class="sub">
+<li>\( \E(X) \)</li>
+<li>\( \var(X) \)</li>
+<li>\(\skw(X)\)</li>
+<li>\(\kur(X)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\( \frac{7}{2} \)</li>
+<li>\( \frac{11}{4} \)</li>
+<li>\(0\)</li>
+<li>\(\frac{197}{121}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">A three-four flat die is thrown and the score \(X\) is recorded. Compute each of the following:</p>
+<ol class="sub">
+<li>\( \E(X) \)</li>
+<li>\( \var(X) \)</li>
+<li>\(\skw(X)\)</li>
+<li>\(\kur(X)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\( \frac{7}{2} \)</li>
+<li>\( \frac{9}{4} \)</li>
+<li>\(0\)</li>
+<li>\(\frac{59}{27}\)</li>
+</ol>
+</details>
+</div>
+<p>All four die distributions above have the same mean \( \frac{7}{2} \) and are symmetric (and hence have skewness 0), but differ in variance and kurtosis.</p>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">dice experiment</a> and set \( n = 1 \) to get a single die. Select each of the following, and note the shape of the probability density function in comparison with the computational results above. In each case, run the experiment 1000 times and compare the empirical density function to the probability density function.</p>
+<ol class="sub">
+<li>fair</li>
+<li>ace-six flat</li>
+<li>two-five flat</li>
+<li>three-four flat</li>
+</ol>
+</div>
+<h4>Uniform Distributions</h4>
+<p>Recall that the <a> continuous uniform distribution</a> on a bounded interval corresponds to selecting a point <dfn>at random</dfn> from the interval. Continuous uniform distributions arise in <a>geometric probability</a> and a variety of other applied problems.</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) has uniform distribution on the interval \([a, b]\), where \( a, \, b \in \R \) and \( a \lt b \). Then</p>
+<ol class="sub">
+<li>\( \E(X) = \frac{1}{2}(a + b) \)</li>
+<li>\( \var(X) = \frac{1}{12}(b - a)^2 \)</li>
+<li>\(\skw(X) = 0\)</li>
+<li>\(\kur(X) = \frac{9}{5}\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Parts (a) and (b) we have seen before. For parts (c) and (d), recall that \( X = a + (b - a)U \) where \( U \) has the uniform distribution on \( [0, 1] \) (the <dfn>standard uniform distribution</dfn>). Hence it follows from the formulas for skewness in <a class="ref" href="#skw2">linked result</a> and kurtosis in <a class="ref" href="#kur2">linked result</a> under linear transformations that \( \skw(X) = \skw(U) \) and \( \kur(X) = \kur(U) \). Since \( \E(U^n) = 1/(n + 1) \) for \( n \in \N_+ \), it's easy to compute the skewness and kurtosis of \( U \) from the computational formulas skewness in <a class="ref" href="#skw1">linked result</a> and kurtosis in <a class="ref" href="#kur1">linked result</a>. Of course, the fact that \( \skw(X) = 0 \) also follows trivially from the symmetry of the distribution of \( X \) about the mean.</p>
+</details>
+</div>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">special distribution simulator</a>, and select the continuous uniform distribution. Vary the parameters and note the shape of the probability density function in comparison with the moment results in the last exercise. For selected values of the parameter, run the simulation 1000 times and compare the empirical density function to the probability density function.</p>
+</div>
+<h4>The Exponential Distribution</h4>
+<p>Recall that the <a href="book73.html">exponential distribution</a> is a continuous distribution on \( [0, \infty) \)with probability density function \( f \) given by
+\[ f(t) = r e^{-r t}, \quad t \in [0, \infty) \]
+where \(r \in (0, \infty)\) is the with <dfn>rate parameter</dfn>. This distribution is widely used to model failure times and other <q>arrival times</q>, particulalry in the context of the <a>Poisson model</a>.</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) has the exponential distribution with rate parameter \(r \gt 0\). Then</p>
+<ol class="sub">
+<li>\( \E(X) = \frac{1}{r} \)</li>
+<li>\( \var(X) = \frac{1}{r^2} \)</li>
+<li>\(\skw(X) = 2\)</li>
+<li>\(\kur(X) = 9\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>These results follow from the computational formulas for skewness in <a class="ref" href="#skw1">linked result</a> and kurtosis in <a class="ref" href="#kur1">linked result</a> and the general moment formula \( \E\left(X^n\right) = n! / r^n \) for \( n \in \N \).</p>
+</details>
+</div>
+<p>Note that the skewness and kurtosis do not depend on the rate parameter \( r \). That's because \( 1 / r \) is a scale parameter for the exponential distribution</p>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">gamma experiment</a> and set \( n = 1 \) to get the exponential distribution. Vary the rate parameter and note the shape of the probability density function in comparison to the moment results in the last exercise. For selected values of the parameter, run the experiment 1000 times and compare the empirical density function to the true probability density function.</p>
+</div>
+<h4>Pareto Distribution</h4>
+<p>Recall that the <a>Pareto distribution</a> is a continuous distribution on \( [1, \infty) \) with probability density function \( f \) given by
+\[ f(x) = \frac{a}{x^{a + 1}}, \quad x \in [1, \infty) \]
+where \(a \in (0, \infty)\) is a parameter. The Pareto distribution, named for <a class="ancillary">Vilfredo Pareto</a>, is a heavy-tailed distribution that is widely used to model financial variables such as income.</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) has the Pareto distribution with shape parameter \(a \gt 0\). Then</p>
+<ol class="sub">
+<li>\( \E(X) = \frac{a}{a - 1} \) if \( a \gt 1 \)</li>
+<li>\(\var(X) = \frac{a}{(a - 1)^2 (a - 2)}\) if \( a \gt 2 \)</li>
+<li>\(\skw(X) = \frac{2 (1 + a)}{a - 3} \sqrt{1 - \frac{2}{a}}\) if \( a \gt 3 \)</li>
+<li>\(\kur(X) = \frac{3 (a - 2)(3 a^2 + a + 2)}{a (a - 3)(a - 4)}\) if \( a \gt 4 \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>These results follow from the standard computational formulas for skewness in <a class="ref" href="#skw1">linked result</a> and kurtosis in <a class="ref" href="#kur1">linked result</a> and the general moment formula \( \E\left(X^n\right) = \frac{a}{a - n} \) if \( n \in \N \) and \( n \lt a \).</p>
+</details>
+</div>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">special distribution simulator</a> and select the Pareto distribution. Vary the shape parameter and note the shape of the probability density function in comparison to the moment results in the last exercise. For selected values of the parameter, run the experiment 1000 times and compare the empirical density function to the true probability density function.</p>
+</div>
+<h4 id="nor">The Normal Distribution</h4>
+<p>Recall that the standard <a href="book24.html">normal distribution</a> is a continuous distribution on \( \R \) with probability density function \( \phi \) given by
+\[ \phi(z) = \frac{1}{\sqrt{2 \pi}} e^{-\frac{1}{2} z^2}, \quad z \in \R \]
+Normal distributions are widely used to model physical measurements subject to small, random errors.</p>
+<div class="unit" id="nor1">
+<p class="math">Suppose that \(Z\) has the standard normal distribution. Then</p>
+<ol class="sub">
+<li>\( \E(Z) = 0 \)</li>
+<li>\( \var(Z) = 1 \)</li>
+<li>\(\skw(Z) = 0\)</li>
+<li>\(\kur(Z) = 3\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Parts (a) and (b) were derived in the previous sections on <a href="book86.html#nor">expected value</a> and <a>variance</a>. Part (c) follows from symmetry. For part (d), recall that \( \E(Z^4) = 3 \E(Z^2) = 3 \).</p>
+</details>
+</div>
+<p>More generally, for \(\mu \in \R\) and \(\sigma \in (0, \infty)\), recall that the normal distribution with mean \(\mu\) and standard deviation \(\sigma\) is a continuous distribution on \(\R\) with probability density function \( f \) given by
+\[ f(x) = \frac{1}{\sqrt{2 \pi} \sigma} \exp\left[-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2\right], \quad x \in \R \]
+However, we also know that \( \mu \) and \( \sigma \) are location and scale parameters, respectively. That is, if \( Z \) has the standard normal distribution then \( X = \mu + \sigma Z \) has the normal distribution with mean \( \mu \) and standard deviation \( \sigma \). </p>
+<div class="unit">
+<p class="math">If \(X\) has the normal distribution with mean \(\mu \in \R\) and standard deviation \(\sigma \in (0, \infty)\), then</p>
+<ol class="sub">
+<li>\(\skw(X) = 0\)</li>
+<li>\(\kur(X) = 3\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The results follow immediately from <a class="ref" href="#nor1">linked result</a> and the formulas for skewness in <a class="ref" href="#skw2">linked result</a> and kurtosis in <a class="ref" href="#kur2">linked result</a> under linear transformations.</p>
+</details>
+</div>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">special distribution simulator</a> and select the normal distribution. Vary the parameters and note the shape of the probability density function in comparison to the moment results in the last exercise. For selected values of the parameters, run the experiment 1000 times and compare the empirical density function to the true probability density function.</p>
+</div>
+<h4 id="beta">The Beta Distribution</h4>
+<p>The distributions in this subsection belong to the family of <a href="book35.html">beta distributions</a>, which are continuous distributions on \( [0, 1] \) widely used to model random proportions and probabilities.</p>
+<div class="unit" id="beta1">
+<p class="math">Suppose that \( X \) has probability density function \( f \) given by \( f(x) = 6 x (1 - x) \) for \( x \in [0, 1] \). Find each of the following:</p>
+<ol class="sub">
+<li>\( \E(X) \)</li>
+<li>\( \var(X) \)</li>
+<li>\( \skw(X) \)</li>
+<li>\( \kur(X) \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{1}{2}\)</li>
+<li>\(\frac{1}{20}\)</li>
+<li>\(0\)</li>
+<li>\(\frac{15}{7}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="beta2">
+<p class="math">Suppose that \( X \) has probability density function \( f \) given by \( f(x) = 12 x^2 (1 - x) \) for \( x \in [0, 1] \). Find each of the following:</p>
+<ol class="sub">
+<li>\( \E(X) \)</li>
+<li>\( \var(X) \)</li>
+<li>\( \skw(X) \)</li>
+<li>\( \kur(X) \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{3}{5}\)</li>
+<li>\(\frac{1}{25}\)</li>
+<li>\(-\frac{2}{7}\)</li>
+<li>\(\frac{33}{14}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="beta3">
+<p class="math">Suppose that \( X \) has probability density function \( f \) given by \( f(x) = 12 x (1 - x)^2 \) for \( x \in [0, 1] \). Find each of the following:</p>
+<ol class="sub">
+<li>\( \E(X) \)</li>
+<li>\( \var(X) \)</li>
+<li>\( \skw(X) \)</li>
+<li>\( \kur(X) \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{2}{5}\)</li>
+<li>\(\frac{1}{25}\)</li>
+<li>\(\frac{2}{7}\)</li>
+<li>\(\frac{33}{14}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">special distribution simulator</a> and select the beta distribution. Select the parameter values below to get the distributions in <a class="ref" href="#beta1">linked result</a>, exericse <a class="ref" href="#beta2">linked result</a>, and <a class="ref" href="#beta3">linked result</a>, In each case, note the shape of the probability density function in relation to the calculated moment results. Run the simulation 1000 times and compare the empirical density function to the probability density function.</p>
+<ol class="sub">
+<li>\( a = 2 \), \( b = 2 \)</li>
+<li>\( a = 3 \), \( b = 2 \)</li>
+<li>\( a = 2 \), \( b = 3 \)</li>
+</ol>
+</div>
+<div class="unit">
+<p class="math">Suppose that \(X\) has probability density function \( f \) given by \(f(x) = \frac{1}{\pi \sqrt{x (1 - x)}}\) for \(x \in (0, 1) \). Find</p>
+<ol class="sub">
+<li>\( \E(X) \)</li>
+<li>\( \var(X) \)</li>
+<li>\( \skw(X) \)</li>
+<li>\( \kur(X) \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{1}{2}\)</li>
+<li>\(\frac{1}{8}\)</li>
+<li>0</li>
+<li>96</li>
+</ol>
+</details>
+</div>
+<p>The particular beta distribution in the last exercise is also known as the (standard) <a>arcsine distribution</a>. It governs the last time that the <a>Brownian motion</a> process hits 0 during the time interval \( [0, 1] \).</p>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">Brownian motion experiment</a> and select the last zero.  Note the shape of the probability density function in relation to the moment results in the last exercise. Run the simulation 1000 times and compare the empirical density function to the probability density function.</p>
+</div>
+<h4>Counterexamples</h4>
+<p>The following exercise gives a simple example of a discrete distribution that is not symmetric but has skewness 0.</p>
+<div class="unit" id="cex1">
+<p class="math">Suppose that \( X \) is a discrete random variable with probability density function \( f \) given by \( f(-3) = \frac{1}{10} \), \( f(-1) = \frac{1}{2} \), \( f(2) = \frac{2}{5} \). Find each of the following and then show that the distribution of \( X \) is not symmetric.</p>
+<ol class="sub">
+<li>\( \E(X) \)</li>
+<li>\( \var(X) \)</li>
+<li>\( \skw(X) \)</li>
+<li>\( \kur(X) \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>0</li>
+<li>3</li>
+<li>0</li>
+<li>\( \frac{5}{3} \)</li>
+</ol>
+<p>The PDF \( f \) is clearly not symmetric about 0, and the mean is the only possible point of symmetry.</p>
+</details>
+</div>
+<p>The following exercise gives a more complicated continuous distribution that is not symmetric but has skewness 0. It is one of a collection of distributions constructed by <a class="external">Erik Meijer</a>.</p>
+<div class="unit" id="cex2">
+<p class="math">Suppose that \( U \), \( V \), and \( I \) are independent random variables, and that \( U \) is normally distributed with mean \( \mu = -2 \) and variance \( \sigma^2 = 1 \), \( V \) is normally distributed with mean \( \nu = 1 \) and variance \( \tau^2 = 2 \), and \( I \) is an indicator variable with \( \P(I = 1) = p = \frac{1}{3} \). Let \( X = I U + (1 - I) V \). Find each of the following and then show that the distribution of \( X \) is not symmetric.</p>
+<ol class="sub">
+<li>\( \E(X) \)</li>
+<li>\( \var(X) \)</li>
+<li>\( \skw(X) \)</li>
+<li>\( \kur(X) \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The distribution of \( X \) is a <dfn>mixture</dfn> of normal distributions. The PDF is \( f = p g + (1 - p) h \) where \( g \) is the normal PDF of \( U \) and \( h \) is the normal PDF of \( V \). However, it's best to work with the random variables. For \( n \in \N_+ \), note that \( I^n = I \) and \( (1 - I)^n = 1 - I \) and note also that the random variable \( I (1 - I) \) just takes the value 0.  It follows that
+		\[ X^n = I U^n + (1 - I) V^n, \quad n \in \N_+ \]
+		So now, using standard results for the normal distribution,</p>
+<ol class="sub">
+<li>\( \E(X) = p \mu + (1 - p) \nu = 0 \).</li>
+<li>\( \var(X) = \E(X^2) = p (\sigma^2 + \mu^2) + (1 - p) (\tau^2 + \nu^2) = \frac{11}{3}\)</li>
+<li>\( \E(X^3) = p (3 \mu \sigma^2 + \mu^3) + (1 - p)(3 \nu \tau^2 + \nu^3) = 0 \) so \( \skw(X) = 0 \)</li>
+<li>\( \E(X^4) = p(3 \sigma^4 + 6 \sigma^2 \mu^2 + \mu^4) + (1 - p) (3 \tau^4 + 6 \tau^2 \nu^2 + \nu^4) = 31 \) so \( \kur(X) = \frac{279}{121} \approx 2.306 \)</li>
+</ol>
+<p>The graph of the PDF \( f \) of \( X \) is given below. Note that \( f \) is not symmetric about 0. (Again, the mean is the only possible point of symmetry.)</p>
+<figure>
+<figcaption>The PDF of \( X \)</figcaption>
+<img alt="PDF" src="fig/9f55ae6d46402536.png"/>
+</figure>
+</details>
+</div>
+
+
+</div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>8.2.1 Evaluating Estimators</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter8/8_2_1_evaluating_estimators.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>8.2.1 Evaluating Estimators</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>8.2.1 Evaluating Estimators</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+<p>We define three main desirable properties for point estimators. The first one is related to the estimator's <i>bias</i>. The bias of an estimator $\hat{\Theta}$ tells us on average how far $\hat{\Theta}$ is from the real value of $\theta$.</p>
+<div class="cbox">
+Let $\hat{\Theta}=h(X_1,X_2,\cdots,X_n)$ be a point estimator for $\theta$. The <b>bias</b> of  point estimator $\hat{\Theta}$ is defined by
+\begin{align}%\label{}
+  B(\hat{\Theta})=E[\hat{\Theta}]-\theta.
+\end{align}
+
+</div>
+<p>In general, we would like to have a bias that is close to $0$, indicating that on average, $\hat{\Theta}$ is close to $\theta$. It is worth noting that $B(\hat{\Theta})$ might depend on the actual value of $\theta$. In other words, you might have an estimator for which $B(\hat{\Theta})$ is small for some values of $\theta$ and large for some other values of $\theta$. A desirable scenario is when $B(\hat{\Theta})=0$, i.e, $E[\hat{\Theta}]=\theta$, for all values of $\theta$. In this case, we say that $\hat{\Theta}$ is an <i>unbiased</i> estimator of $\theta$.</p>
+<div class="cbox">
+Let $\hat{\Theta}=h(X_1,X_2,\cdots,X_n)$ be a point estimator for a parameter $\theta$. We say that $\hat{\Theta}$ is an <b>unbiased</b> of  estimator of $\theta$ if
+\begin{align}%\label{}
+  B(\hat{\Theta})=0, \qquad \textrm{ for all possible values of }\theta.
+\end{align}
+</div>
+<hr/>
+<span class="example">Example </span><br/>
+<p>Let $X_1$, $X_2$, $X_3$, $...$, $X_n$  be a random sample. Show that the sample mean
+\begin{align}%\label{}
+  \hat{\Theta}=\overline{X}=\frac{X_1+X_2+...+X_n}{n}
+\end{align}
+is an unbiased estimator of $\theta=EX_i$.
+</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+We have
+\begin{align}%\label{}
+  B(\hat{\Theta})&amp;=E[\hat{\Theta}]-\theta\\
+ &amp;=E\left[\overline{X}\right]-\theta\\
+ &amp;=EX_i-\theta\\
+ &amp;=0.
+\end{align}
+</li></ul></details></div><hr/><br/>
+
+Note that if an estimator is unbiased, it is not necessarily a good estimator. In the above example, if we choose $\hat{\Theta}_1=X_1$, then $\hat{\Theta}_1$ is also an unbiased estimator of $\theta$:
+\begin{align}%\label{}
+  B(\hat{\Theta}_1)&amp;=E[\hat{\Theta}_1]-\theta\\
+ &amp;=EX_1-\theta\\
+ &amp;=0.
+\end{align}
+Nevertheless, we suspect that $\hat{\Theta}_1$ is probably not as good as the sample mean $\overline{X}$. Therefore, we need other measures to ensure that an estimator is a "good" estimator. A very common measure is the <i>mean squared error</i> defined by $E\big[(\hat{\Theta}-\theta)^2\big]$.
+
+<div class="cbox">
+The <b>mean squared error</b> (MSE) of a point estimator $\hat{\Theta}$, shown by $MSE(\hat{\Theta})$, is defined as
+\begin{align}%\label{}
+  MSE(\hat{\Theta})=E\big[(\hat{\Theta}-\theta)^2\big].
+\end{align}
+
+</div>
+
+Note that $\hat{\Theta}-\theta$ is the error that we make when we estimate $\theta$ by $\hat{\Theta}$. Thus, the MSE is a measure of the distance between $\hat{\Theta}$ and $\theta$, and a smaller MSE is generally indicative of a better estimator.
+
+<hr/>
+<span class="example">Example </span><br/>
+<p>Let $X_1$, $X_2$, $X_3$, $...$, $X_n$  be a random sample from a distribution with mean $EX_i=\theta$, and variance $\mathrm{Var}(X_i)=\sigma^2$. Consider the following two estimators for $\theta$:</p>
+<ol>
+<li> $\hat{\Theta}_1=X_1$.</li>
+<li> $\hat{\Theta}_2=\overline{X}=\frac{X_1+X_2+...+X_n}{n}$.</li>
+</ol>
+<p>Find $MSE(\hat{\Theta}_1)$ and $MSE(\hat{\Theta}_2)$ and show that for $n&gt;1$, we have
+\begin{align}%\label{}
+  MSE(\hat{\Theta}_1)&gt;MSE(\hat{\Theta}_2).
+\end{align}</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+ We have
+\begin{align}%\label{}
+  MSE(\hat{\Theta}_1)&amp;=E\big[(\hat{\Theta}_1-\theta)^2\big]\\
+ &amp;=E[(X_1-EX_1)^2]\\
+ &amp;=\mathrm{Var}(X_1)\\
+ &amp;=\sigma^2.
+\end{align}
+To find $MSE(\hat{\Theta}_2)$, we can write
+\begin{align}%\label{}
+  MSE(\hat{\Theta}_2)&amp;=E\big[(\hat{\Theta}_2-\theta)^2\big]\\
+ &amp;=E[(\overline{X}-\theta)^2]\\
+ &amp;=\mathrm{Var}(\overline{X}-\theta)+\big(E[\overline{X}-\theta]\big)^2.
+\end{align}
+The last equality results from $EY^2=\mathrm{Var}(Y)+(EY)^2$, where $Y=\overline{X}-\theta$. Now, note that
+\begin{align}%\label{}
+ \mathrm{Var}(\overline{X}-\theta)=\mathrm{Var}(\overline{X})
+\end{align}
+since $\theta$ is a constant. Also, $E[\overline{X}-\theta]=0$. Thus, we conclude
+\begin{align}%\label{}
+  MSE(\hat{\Theta}_2)&amp;=\mathrm{Var}(\overline{X})\\
+ &amp;=\frac{\sigma^2}{n}.
+\end{align}
+Thus, we conclude for $n&gt;1$,
+\begin{align}%\label{}
+  MSE(\hat{\Theta}_1)&gt;MSE(\hat{\Theta}_2).
+\end{align}
+</li></ul></details></div><hr/><br/>
+<p>From the above example, we conclude that although both $\hat{\Theta}_1$ and $\hat{\Theta}_2$ are unbiased estimators of the mean, $\hat{\Theta}_2=\overline{X}$ is probably a better estimator since it has a smaller MSE. In general, if $\hat{\Theta}$ is a point estimator for $\theta$, we can write</p>
+\begin{align}%\label{}
+  MSE(\hat{\Theta})&amp;=E\big[(\hat{\Theta}-\theta)^2\big]\\
+ &amp;=\mathrm{Var}(\hat{\Theta}-\theta)+\big(E[\hat{\Theta}-\theta]\big)^2\\
+ &amp;=\mathrm{Var}(\hat{\Theta})+B(\hat{\Theta})^2.
+\end{align}
+
+
+<div class="cbox">
+If $\hat{\Theta}$ is a point estimator for $\theta$,
+\begin{align}%\label{}
+  MSE(\hat{\Theta})=\mathrm{Var}(\hat{\Theta})+B(\hat{\Theta})^2,
+\end{align}
+where $B(\hat{\Theta})=E[\hat{\Theta}]-\theta$ is the bias of $\hat{\Theta}$.
+
+</div>
+<p>The last property that we discuss for point estimators is <i>consistency</i>. Loosely speaking, we say that an estimator is consistent if as the sample size $n$ gets larger, $\hat{\Theta}$ converges to the real value of $\theta$. More precisely, we have the following definition:</p>
+<div class="cbox">
+Let $\hat{\Theta}_1$, $\hat{\Theta}_2$, $\cdots$, $\hat{\Theta}_n$, $\cdots$, be a sequence of point estimators of $\theta$. We say that $\hat{\Theta}_n$ is a <b>consistent</b> estimator of $\theta$, if
+\begin{align}%\label{eq:union-bound}
+   \lim_{n \rightarrow \infty} P\big(|\hat{\Theta}_n-\theta| \geq \epsilon \big)=0, \textrm{ for all }\epsilon&gt;0.
+\end{align}
+</div>
+<hr/>
+<span class="example">Example </span><br/>
+<p>Let $X_1$, $X_2$, $X_3$, $...$, $X_n$  be a random sample with mean $EX_i=\theta$, and variance $\mathrm{Var}(X_i)=\sigma^2$. Show that $\hat{\Theta}_n=\overline{X}$ is a consistent estimator of $\theta$.</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+ We need to show that
+\begin{align}%\label{eq:union-bound}
+   \lim_{n \rightarrow \infty} P\big(|\overline{X}-\theta| \geq \epsilon \big)=0, \qquad \textrm{ for all }\epsilon&gt;0.
+\end{align}
+But this is true because of the weak law of large numbers. In particular, we can use Chebyshev's inequality to write
+\begin{align}%\label{}
+  P(|\overline{X}-\theta| \geq \epsilon) &amp;\leq \frac{\mathrm{Var}(\overline{X})}{\epsilon^2}\\
+ =\frac{\sigma^2}{n \epsilon^2},
+\end{align}
+which goes to $0$ as $n \rightarrow \infty$.
+</li></ul></details></div><hr/><br/>
+
+We could also show the consistency of $\hat{\Theta}_n=\overline{X}$ by looking at the MSE. As we found previously, the MSE of $\hat{\Theta}_n=\overline{X}$ is given by
+\begin{align}%\label{}
+  MSE(\hat{\Theta}_n)=\frac{\sigma^2}{n}.
+\end{align}
+Thus, $MSE(\hat{\Theta}_n)$ goes to $0$ as $n \rightarrow \infty$. From this, we can conclude that $\hat{\Theta}_n=\overline{X}$ is a consistent estimator for $\theta$. In fact, we can state the following theorem:
+
+
+<a></a>
+<hr/><br/>
+<span class="theorem">Theorem </span>
+<p>Let $\hat{\Theta}_1$, $\hat{\Theta}_2$, $\cdots$ be a sequence of point estimators of $\theta$. If
+\begin{align}%\label{eq:union-bound}
+   \lim_{n \rightarrow \infty} MSE(\hat{\Theta}_n)=0,
+\end{align}
+then $\hat{\Theta}_n$ is a consistent estimator of $\theta$.</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+ We can write
+\begin{align}%\label{}
+  P(|\hat{\Theta}_n-\theta| \geq \epsilon) &amp;= P(|\hat{\Theta}_n-\theta|^2 \geq \epsilon^2)\\
+ &amp; \leq \frac{E[\hat{\Theta}_n-\theta]^2}{\epsilon^2} \qquad (\text{by Markov's inequality})\\
+ &amp;=\frac{MSE(\hat{\Theta}_n)}{\epsilon^2},
+\end{align}
+which goes to $0$ as $n \rightarrow \infty$ by the assumption.
+</li></ul></details></div><hr/><br/>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.108.html" id="previous">previous</a></div>
+<div class="right"><a href="10.110.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

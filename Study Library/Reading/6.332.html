@@ -1,0 +1,437 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Change of Variables In previous sections we’ve converted Cartesian coordin</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://tutorial.math.lamar.edu/Classes/CalcIII/ChangeOfVariables.aspx" target="_blank" rel="noopener">tutorial.math.lamar.edu · original online ↗</a><br>Change of Variables In previous sections we’ve converted Cartesian coordin</small><div>
+<div class="sh-all-chip">
+<span class="SH-Link SH-All">Show All Solutions</span>
+
+   | 
+
+  <span class="SH-Link SH-All">Hide All Solutions</span>
+</div>
+<h3>Section 15.8 : Change of Variables</h3>
+<p>Back in Calculus I we had the substitution rule that told us that,</p>
+
+    
+
+      \[\int_{{\,a}}^{{\,b}}{{f\left( {g\left( x \right)} \right)\,g'\left( x \right)\,dx}} = \int_{{\,c}}^{{\,d}}{{f\left( u \right)\,du}}\hspace{0.25in}{\mbox{where  }}u = g\left( x \right)\]
+
+    
+
+    <p>In essence this is taking an integral in terms of \(x\)’s and changing it into terms of \(u\)’s.  We want to do something similar for double and triple integrals.  In fact we’ve already done this to a certain extent when we converted double integrals to polar coordinates and when we converted triple integrals to cylindrical or spherical coordinates.  The main difference is that we didn’t actually go through the details of where the formulas came from.  If you recall, in each of those cases we commented that we would justify the formulas for \(dA\) and \(dV\) eventually.  Now is the time to do that justification.</p>
+<p>While often the reason for changing variables is to get us an integral that we can do with the new variables, another reason for changing variables is to convert the region into a nicer region to work with.  When we were converting the polar, cylindrical or spherical coordinates we didn’t worry about this change since it was easy enough to determine the new limits based on the given region.  That is not always the case however.  So, before we move into changing variables with multiple integrals we first need to see how the region may change with a change of variables.</p>
+<p>First, we need a little terminology/notation out of the way.  We call the equations that define the change of variables a <strong>transformation</strong>.  Also, we will typically start out with a region, \(R\), in \(xy\)-coordinates and transform it into a region in \(uv\)-coordinates.</p>
+<a class="anchor" href="6.332.html"></a>
+<div class="example">
+<span class="example-title">Example 1</span> Determine the new region that we get by applying the given transformation to the region \(R\).
+
+    <ol class="example_parts_list">
+<li>\(R\) is the ellipse \({x^2} + \frac{{{y^2}}}{{36}} = 1\) and the transformation is \(x = \frac{u}{2}\), \(y = 3v\).</li>
+<li>\(R\) is the region bounded by \(y =  - x + 4\), \(y = x + 1\), and \(\displaystyle y = \frac{x}{3} - \frac{4}{3}\) and the transformation is \(\displaystyle x = \frac{1}{2}\left( {u + v} \right)\), \(\displaystyle y = \frac{1}{2}\left( {u - v} \right)\).</li>
+</ol>
+<span class="SH-Link SH-All">Show All Solutions</span> <span class="SH-Link SH-All">Hide All Solutions</span>
+<div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">a</span> \(R\) is the ellipse \({x^2} + \frac{{{y^2}}}{{36}} = 1\) and the transformation is \(x = \frac{u}{2}\), \(y = 3v\). <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>There really isn’t too much to do with this one other than to plug the transformation into the equation for the ellipse and see what we get.</p>
+
+          
+
+            \[\begin{align*}{\left( {\frac{u}{2}} \right)^2} + \frac{{{{\left( {3v} \right)}^2}}}{{36}} &amp; = 1\\ \frac{{{u^2}}}{4} + \frac{{9{v^2}}}{{36}} &amp; = 1\\ {u^2} + {v^2} &amp; = 4\end{align*}\]
+
+          
+
+          <p>So, we started out with an ellipse and after the transformation we had a disk of radius 2.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">b</span> \(R\) is the region bounded by \(y =  - x + 4\), \(y = x + 1\), and \(\displaystyle y = \frac{x}{3} - \frac{4}{3}\) and the transformation is \(\displaystyle x = \frac{1}{2}\left( {u + v} \right)\), \(\displaystyle y = \frac{1}{2}\left( {u - v} \right)\). <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>As with the first part we’ll need to plug the transformation into the equation, however, in this case we will need to do it three times, once for each equation.  Before we do that let’s sketch the graph of the region and see what we’ve got.</p>
+<div class="center-div"><img alt="This is the 2D graph on an xy axis sytem of a triangle with vertices (4,0), $\left(\frac{3}{2}, \frac{5}{2} \right)$ and $\left(-\frac{7}{2}, -\frac{5}{2} \right)$.  The top right edge of the triangle is given by $y=-x+4$.  The top left edge is given by $y=x+1$.  The bottom edge is given by $y=\frac{1}{3}x-\frac{4}{3}$.  The triangle has been shaded in." src="fig/cd9a76c97e6f50cf.webp"/></div>
+<p>So, we have a triangle.  Now, let’s go through the transformation.  We will apply the transformation to each edge of the triangle and see where we get.</p>
+<p>Let’s do \(y =  - x + 4\) first.  Plugging in the transformation gives,</p>
+
+          
+
+            \[\begin{align*}\frac{1}{2}\left( {u - v} \right) &amp; =  - \frac{1}{2}\left( {u + v} \right) + 4\\ u - v &amp; =  - u - v + 8\\ 2u &amp; = 8\\ u &amp; = 4\end{align*}\]
+
+          <p>The first boundary transforms very nicely into a much simpler equation.</p>
+<p>Now let’s take a look at \(y = x + 1\),</p>
+
+          
+
+            \[\begin{align*}\frac{1}{2}\left( {u - v} \right) &amp; = \frac{1}{2}\left( {u + v} \right) + 1\\ u - v &amp; = u + v + 2\\ - 2v &amp; = 2\\ v &amp; =  - 1\end{align*}\]
+
+          <p>Again, a much nicer equation that what we started with.</p>
+<p>Finally, let’s transform \(y = \frac{x}{3} - \frac{4}{3}\).</p>
+
+          
+
+            \[\begin{align*}\frac{1}{2}\left( {u - v} \right) &amp; = \frac{1}{3}\left( {\frac{1}{2}\left( {u + v} \right)} \right) - \frac{4}{3}\\ 3u - 3v &amp; = u + v - 8\\  4v &amp; = 2u + 8\\  v &amp; = \frac{u}{2} + 2\end{align*}\]
+
+          <p>So, again, we got a somewhat simpler equation, although not quite as nice as the first two.</p>
+<p>Let’s take a look at the new region that we get under the transformation.</p>
+<div class="center-div"><img alt="This is the 2D graph on a uv axis system of a triangle with vertices (4,4), (4,-1) and (-6,-1).  The top edge of the triangle is given by $v=\frac{1}{2}u+2$.  The right edge is given by $u=4$.  The bottom edge is given by $v=-1$.  The triangle has been shaded in." src="fig/b2f69735825d23fa.webp"/></div>
+<p>We still get a triangle, but a much nicer one.</p>
+</div>
+</details>
+</div>
+</div>
+<p>Note that we can’t always expect to transform a specific type of region (a triangle for example) into the same kind of region.  It is completely possible to have a triangle transform into a region in which each of the edges are curved and in no way resembles a triangle.</p>
+<p>Notice that in each of the above examples we took a two dimensional region that would have been somewhat difficult to integrate over and converted it into a region that would be much nicer in integrate over.  As we noted at the start of this set of examples, that is often one of the points behind the transformation.  In addition to converting the integrand into something simpler it will often also transform the region into one that is much easier to deal with.</p>
+<p>Before proceeding with the next topic let’s address another point.  On occasion, we will also need to know the range of \(u\) and/or \(v\) for each of the new equations we get from the transformation.  We didn’t need that for the two examples above and it is not something that we will often need.  However, it can help on occasion in determining the new region.</p>
+<p>So, let’s work a quick example to see how we do that.</p>
+<a class="anchor" href="6.332.html"></a>
+<div class="example">
+<span class="example-title">Example 2</span> For the region bounded by \(y =  - x + 4\), \(y = x + 1\), and \(y = \frac{x}{3} - \frac{4}{3}\) and the transformation \(x = \frac{1}{2}\left( {u + v} \right)\), \(y = \frac{1}{2}\left( {u - v} \right)\) determine the ranges of \(u\) and \(v\) for each of the new equations from the transformation.
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Okay, we already know what the new region looks like and what the new equations are from the previous example.  So, here is a quick review of the transformation of each of the original equations.</p>
+
+
+
+            \[\begin{align*} &amp; y =  - x + 4&amp; \Rightarrow &amp; \hspace{0.25in}u = 4\\ &amp; y = x + 1&amp; \Rightarrow &amp; \hspace{0.25in}v =  - 1\\ &amp; y = \frac{x}{3} - \frac{4}{3}&amp; \Rightarrow &amp; \hspace{0.25in}v = \frac{u}{2} + 2\end{align*}\]
+
+          
+
+          <p>Here is the new region we get under the transformation.</p>
+<div class="center-div"><img alt="This is the 2D graph on a uv axis system of a triangle with vertices (4,4), (4,-1) and (-6,-1).  The top edge of the triangle is given by $v=\frac{1}{2}u+2$.  The right edge is given by $u=4$.  The bottom edge is given by $v=-1$.  The triangle has been shaded in." src="fig/b2f69735825d23fa.webp"/></div>
+<p>Note, that, in this case, we could determine the range of \(u\) and \(v\) for each equation from the sketch above.  However, in cases where we might actually need the ranges that is usually not an option as we often need the ranges for \(u\) and/or \(v\) to get an accurate sketch of the new region.</p>
+<p>So, let’s now actually start working the problem.</p>
+<p>Let’s start with the equation \(u = 4\).  First, we don’t need a “range” of \(u\)’s here as equation makes it pretty clear we have a single value of \(u\), namely \(u = 4\).  So, let’s determine the range of \(v\)’s we should get.</p>
+<p>Let’s start with the \(x\) transformation and plug in the known value of \(u\) for this equation.  That gives,</p>
+
+          
+
+          \[x = \frac{1}{2}\left( {u + v} \right) = \frac{1}{2}\left( {4 + v} \right)\]
+
+          
+
+          <p>Now, we know that the range of \(x\)’s for the original equation, \(y =  - x + 4\), are \(\frac{3}{2} \le x \le 4\).  We also know from above what \(x\) is in terms of \(v\), so plug that into this range and do a little manipulation as follows,</p>
+
+          
+
+          \[\begin{array}{c}\displaystyle \frac{3}{2} \le x \le 4\\\displaystyle  \frac{3}{2} \le \frac{1}{2}\left( {4 + v} \right) \le 4\\ 3 \le 4 + v \le 8\\ - 1 \le v \le 4\end{array}\]
+
+          
+
+          <p>So, the range of \(v\)’s for \(u = 4\) must be \( - 1 \le v \le 4\), which nicely matches with what we would expect from the graph of the new region.</p>
+<p>Note that we could just as easily used the \(y\) transformation and \(y\) range for the original equation and gotten the same result.</p>
+<p>Okay, let’s now move onto \(v =  - 1\) and we won’t put in quite as much explanation for this part.</p>
+<p>First, we don’t need a range of \(v\) for this because we clearly have just a single value of \(v\).  So, to get the range of \(u\) let’s again start with the \(x\) transformation, plug \(v =  - 1\) in that and then use the range of \(x\)’s from the original equation, \(y = x + 1\).</p>
+<p>Here is that work.</p>
+
+          
+
+          \[\begin{array}{c}\displaystyle  - \frac{7}{2} \le x \le \frac{3}{2}\\ \displaystyle  - \frac{7}{2} \le \frac{1}{2}\left( {u - 1} \right) \le \frac{3}{2}\\   - 7 \le u - 1 \le 3\\  - 6 \le u \le 4\end{array}\]
+
+          
+
+          <p>So, the range of \(u\) for \(v =  - 1\) is \( - 6 \le u \le 4\) which, again, matches up with what we see on the graph.  Also note that once again, we could have used the \(y\) ranges to do this work.</p>
+<p>Finally, let’s find the range of \(u\) and \(v\) for \(v = \frac{u}{2} + 2\).  This time let’s use the \(y\) transformation so we can say we used that in one these.  So, we’ll start with the range of \(y\)’s for the original equation, \(y = \frac{x}{3} - \frac{4}{3}\), plug in the \(y\) transformation and then plug in for \(v\).  Doing this gives,</p>
+
+          
+
+          \[\begin{array}{c} \displaystyle - \frac{5}{2} \le y \le 0\\ \displaystyle  - \frac{5}{2} \le \frac{1}{2}\left( {u - \left( {\frac{u}{2} + 2} \right)} \right) \le 0\\ \displaystyle  - 5 \le \frac{u}{2} - 2 \le 0\\ \displaystyle  - 3 \le \frac{u}{2} \le 2\\  - 6 \le u \le 4\end{array}\]
+
+          
+
+          <p>So, again we get the range of \(u\)’s we expect to get from the graph.  Once we have those the appropriate range of \(v\) can be found from the equation itself as follows,</p>
+
+
+
+            \[\begin{array}{c} \displaystyle  - 6 \le u \le 4\\  - 3 \le \frac{u}{2} \le 2\\ \displaystyle  - 1 \le \frac{u}{2} + 2 \le 4\\  - 1 \le v \le 4\end{array}\]
+
+          
+
+          <p>Basically, start with the range of \(u\)’s and “build up” the equation for the side and we get the range of \(v\)’s for this side.</p>
+</div>
+</details>
+</div>
+</div>
+<p>So, we now know how to get ranges of \(u\) and/or \(v\) for new equations under a transformation.  However, this is not something that is done terribly often but it is a useful skill to have in case it does arise somewhere.</p>
+<p>Now that we’ve seen a couple of examples of transforming regions we need to now talk about how we actually do change of variables in the integral.  We will start with double integrals.  In order to change variables in a double integral we will need the <strong>Jacobian</strong> of the transformation.  Here is the definition of the Jacobian.</p>
+<h4>Definition of the Jacobian</h4>
+<div class="definition">
+<p>The <strong>Jacobian</strong> of the transformation \(x = g\left( {u,v} \right)\), \(y = h\left( {u,v} \right)\) is</p>
+
+          
+
+              \[\frac{{\partial \left( {x,y} \right)}}{{\partial \left( {u,v} \right)}} = \left| {\begin{array}{*{20}{c}}{ \displaystyle \frac{{\partial x}}{{\partial u}}}&amp;{ \displaystyle \frac{{\partial x}}{{\partial v}}}\\{ \displaystyle \frac{{\partial y}}{{\partial u}}}&amp; \displaystyle {\frac{{ \partial y}}{{\partial v}}}\end{array}} \right|\]
+
+  </div>
+<p>The Jacobian is defined as a determinant of a 2x2 matrix, if you are unfamiliar with this that is okay.  Here is how to compute the determinant.</p>
+
+    
+
+        \[\left| {\begin{array}{*{20}{c}}a&amp;b\\c&amp;d\end{array}} \right| = ad - bc\]
+
+    
+
+    <p>Therefore, another formula for the determinant is,</p>
+
+    
+
+        \[\frac{{\partial \left( {x,y} \right)}}{{\partial \left( {u,v} \right)}} = \left| {\begin{array}{*{20}{c}}{ \displaystyle \frac{{\partial x}}{{\partial u}}}&amp;\displaystyle {\frac{{\partial x}}{{\partial v}}}\\{ \displaystyle \frac{{\partial y}}{{\partial u}}}&amp;{ \displaystyle \frac{{\partial y}}{{\partial v}}}\end{array}} \right| = \frac{{\partial x}}{{\partial u}}\frac{{\partial y}}{{\partial v}} - \displaystyle  \frac{{\partial x}}{{\partial v}}\frac{{\partial y}}{{\partial u}}\]
+
+    
+
+    <p>Now that we have the Jacobian out of the way we can give the formula for change of variables for a double integral.</p>
+<h4>Change of Variables for a Double Integral</h4>
+<div class="fact">
+<p>Suppose that we want to integrate \(f\left( {x,y} \right)\) over the region \(R\).  Under the transformation \(x = g\left( {u,v} \right)\), \(y = h\left( {u,v} \right)\) the region becomes \(S\) and the integral becomes,</p>
+
+          
+
+            \[\iint\limits_{R}{{f\left( {x,y} \right)\,dA}} = \iint\limits_{S}{{f\left( {g\left( {u,v} \right),h\left( {u,v} \right)} \right)\left| {\frac{{\partial \left( {x,y} \right)}}{{\partial \left( {u,v} \right)}}} \right|\,d\overline{A}}}\]
+
+  </div>
+<p>Note that we use \(d\overline{A}\) in the \(u\)/\(v\) integral above to denote that it will be in terms of \(du\) and \(dv\) once we convert to two single integrals rather than the \(dx\) and \(dy\) we are used to using for \(dA\).  This is notational only and we generally just use \(dA\) for both and just make sure to remember that the “new” \(dA\) is in terms of \(du\) and \(dv\).</p>
+<p>Also note that we are taking the absolute value of the Jacobian.</p>
+<p>If we look just at the differentials in the above formula we can also say that</p>
+
+    
+
+      \[dA = \left| {\frac{{\partial \left( {x,y} \right)}}{{\partial \left( {u,v} \right)}}} \right|\,d\overline{A}\]
+
+    <a class="anchor" href="6.332.html"></a>
+<div class="example">
+<span class="example-title">Example 3</span> Show that when changing to polar coordinates we have \(dA = r\,dr\,d\theta \)
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>So, what we are doing here is justifying the formula that we used back when we were integrating with respect to <a href="6.328.html">polar coordinates</a>.  All that we need to do is use the formula above for \(dA\).</p>
+<p>The transformation here is the standard conversion formulas,</p>
+
+          
+
+              \[x = r\cos \theta \hspace{0.25in}\hspace{0.25in}y = r\sin \theta \]
+
+          
+
+          <p>The Jacobian for this transformation is,</p>
+
+          
+
+            \[\begin{align*}\frac{{\partial \left( {x,y} \right)}}{{\partial \left( {r,\theta } \right)}} &amp; = \left| {\begin{array}{*{20}{c}}{\displaystyle \frac{{\partial x}}{{\partial r}}}&amp;{\displaystyle \frac{{\partial x}}{{\partial \theta }}}\\\displaystyle {\frac{{\partial y}}{{\partial r}}}&amp;\displaystyle {\frac{{\partial y}}{{\partial \theta }}}\end{array}} \right|\\ &amp;  = \left| {\begin{array}{*{20}{c}}{\cos \theta }&amp;{ - r\sin \theta }\\{\sin \theta }&amp;{r\cos \theta }\end{array}} \right|\\ &amp;  = r{\cos ^2}\theta  - \left( { - r{{\sin }^2}\theta } \right)\\ &amp;  = r\left( {{{\cos }^2}\theta  + {{\sin }^2}\theta } \right)\\ &amp;  = r\end{align*}\]
+
+          
+
+          <p>We then get,</p>
+
+          
+
+            \[dA = \left| {\frac{{\partial \left( {x,y} \right)}}{{\partial \left( {r,\theta } \right)}}} \right|\,dr\,d\theta  = \left| r \right|dr\,d\theta  = r\,dr\,d\theta \]
+
+      </div>
+</details>
+</div>
+</div>
+<p>So, the formula we used in the section on polar integrals was correct.</p>
+<p>Now, let’s do a couple of integrals.</p>
+<a class="anchor" href="6.332.html"></a>
+<div class="example">
+<span class="example-title">Example 4</span> Evaluate \(\displaystyle \iint\limits_{R}{{x + y\,dA}}\) where \(R\) is the trapezoidal region with vertices given by \(\left( {0,0} \right)\), \(\left( {5,0} \right)\), \(\displaystyle \left( {\frac{5}{2},\frac{5}{2}} \right)\) and \(\displaystyle \left( {\frac{5}{2}, - \frac{5}{2}} \right)\) using the transformation \(x = 2u + 3v\) and \(y = 2u - 3v\).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>First, let’s sketch the region \(R\) and determine equations for each of the sides.</p>
+<div class="center-div"><img alt="This is the 2D graph on a xy axis system of a diamond with vertices (0,0), $\left( \frac{5}{2}, \frac{5}{2} \right)$, (5,0) and $\left( \frac{5}{2}, -\frac{5}{2} \right)$.  The top left edge of the triangle is given by y=x.  The top right edge is given by y=-x+5.   The bottom left edge of the triangle is given by y=-x.  The bottom right edge is given by y=x-5. The diamond has been shaded in." src="fig/bd880bc0fa0dd223.webp"/></div>
+<p>Each of the equations was found by using the fact that we know two points on each line (<em>i.e.</em> the two vertices that form the edge).</p>
+<p>While we could do this integral in terms of \(x\) and \(y\) it would involve two integrals and so would be some work.</p>
+<p>Let’s use the transformation and see what we get.  We’ll do this by plugging the transformation into each of the equations above.</p>
+<p>Let’s start the process off with \(y = x\).</p>
+
+          
+
+              \[\begin{align*}2u - 3v &amp; = 2u + 3v\\ 6v &amp; = 0\\ v &amp; = 0\end{align*}\]
+
+          
+
+          <p>Transforming \(y =  - x\) is similar.</p>
+
+          
+
+              \[\begin{align*}2u - 3v &amp; =  - \left( {2u + 3v} \right)\\ 4u &amp; = 0\\ u &amp; = 0\end{align*}\]
+
+          
+
+          <p>Next, we’ll transform \(y =  - x + 5\).</p>
+
+          
+
+            \[\begin{align*}2u - 3v &amp; =  - \left( {2u + 3v} \right) + 5\\ 4u &amp; = 5\\ u &amp; = \frac{5}{4}\end{align*}\]
+
+          
+
+          <p>Finally, let’s transform \(y = x - 5\).</p>
+
+          
+
+              \[\begin{align*}2u - 3v &amp; = 2u + 3v - 5\\  - 6v &amp; =  - 5\\ v &amp; = \frac{5}{6}\end{align*}\]
+
+          <p>The region \(S\) is then a rectangle whose sides are given by \(u = 0\), \(v = 0\), \(u = \frac{5}{4}\) and \(v = \frac{5}{6}\) and so the ranges of \(u\) and \(v\) are,</p>
+
+          
+
+              \[0 \le u \le \frac{5}{4}\hspace{0.25in}\hspace{0.25in}0 \le v \le \frac{5}{6}\]
+
+          
+
+          <p>Next, we need the Jacobian.</p>
+
+          
+
+              \[\frac{{\partial \left( {x,y} \right)}}{{\partial \left( {u,v} \right)}} = \left| {\begin{array}{*{20}{c}}2&amp;3\\2&amp;{ - 3}\end{array}} \right| =  - 6 - 6 =  - 12\]
+
+          
+
+          <p>The integral is then,</p>
+
+          
+
+              \[\begin{align*}\iint\limits_{R}{{x + y\,dA}} &amp; = \int_{{\,0}}^{{\,\frac{5}{6}}}{{\int_{{\,0}}^{{\,\frac{5}{4}}}{{\left( {\left( {2u + 3v} \right) + \left( {2u - 3v} \right)} \right)\left| { - 12} \right|}}\,d\overline{A}}}\\ &amp;  = \int_{{\,0}}^{{\,\frac{5}{6}}}{{\int_{{\,0}}^{{\,\frac{5}{4}}}{{48u}}\,d\overline{A}}}\\ &amp;  = \int_{{\,0}}^{{\,\frac{5}{6}}}{{\left. {24{u^2}} \right|_0^{\frac{5}{4}}\,dv}}\\ &amp;  = \int_{{\,0}}^{{\,\frac{5}{6}}}{{\frac{{75}}{2}\,dv}}\\ &amp;  = \left. {\frac{{75}}{2}v} \right|_0^{\frac{5}{6}}\\ &amp;  = 
+
+            \frac{{125}}{4}\end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.332.html"></a>
+<div class="example">
+<span class="example-title">Example 5</span> Evaluate \(\displaystyle \iint\limits_{R}{{{x^2} - xy + {y^2}\,dA}}\) where \(R\) is the ellipse given by \({x^2} - xy + {y^2} \le 2\) and using the transformation \(x = \sqrt 2 \,u - \sqrt {\frac{2}{3}} \,v\), \(y = \sqrt 2 \,u + \sqrt {\frac{2}{3}} \,v\).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Before we proceed with this problem.  Let’s do a quick graph of the boundary of the region \(R\).  We claimed that it is an ellipse, but is clearly not in “standard” form.  Here is the boundary of \(R\).</p>
+<div class="center-div"><img alt="The graph of the boundary of the region \(R\), \({x^2} - xy + {y^2} = 2\).  It is an ellipse centered at the origin but tilted so that its long axis runs from the lower left to the upper right at roughly 45 degrees.  It runs from about \(\left( { - 1.6, - 0.8} \right)\) at the lower left to about \(\left( {1.6,0.8} \right)\) at the upper right and is not symmetric about either axis." src="fig/518329e738e22f27.webp"/></div>
+<p>So, it is an ellipse, just one that is at an angle rather than symmetric about the \(x\) and \(y\)-axis as we are used to dealing with.</p>
+<p>Also, note that we used “\( \le 2\)” when “defining” \(R\) to make it clear that we are using both the actual ellipse itself as well as the interior of the ellipse for \(R\).</p>
+<p>Okay, let’s proceed with the problem.</p>
+<p>The first thing to do is to plug the transformation into the equation for the ellipse to see what the region transforms into.</p>
+
+          
+
+            \[\begin{align*}2 &amp; = {x^2} - xy + {y^2}\\ &amp;  = {\left( {\sqrt 2 \,u - \sqrt {\frac{2}{3}} \,v} \right)^2} - \left( {\sqrt 2 \,u - \sqrt {\frac{2}{3}} \,v} \right)\left( {\sqrt 2 \,u + \sqrt {\frac{2}{3}} \,v} \right) + {\left( {\sqrt 2 \,u + \sqrt {\frac{2}{3}} \,v} \right)^2}\\ &amp;  = 2{u^2} - \frac{4}{{\sqrt 3 }}uv + \frac{2}{3}{v^2} - \left( {2{u^2} - \frac{2}{3}{v^2}} \right) + 2{u^2} + \frac{4}{{\sqrt 3 }}uv + \frac{2}{3}{v^2}\\ &amp;  = 2{u^2} + 2{v^2}\end{align*}\]
+
+          
+
+          <p>Or, upon dividing by 2 we see that the equation describing \(R\) transforms into</p>
+
+          
+
+              \[{u^2} + {v^2} = 1\]
+
+          <p>or the unit circle.  Again, this will be much easier to integrate over than the original region.</p>
+<p>Note as well that we’ve shown that the function that we’re integrating is</p>
+
+          
+
+              \[{x^2} - xy + {y^2} = 2\left( {{u^2} + {v^2}} \right)\]
+
+          <p>in terms of \(u\) and \(v\) so we won’t have to redo that work when the time to do the integral comes around.</p>
+<p>Finally, we need to find the Jacobian.</p>
+
+          
+
+            \[\frac{{\partial \left( {x,y} \right)}}{{\partial \left( {u,v} \right)}} = \left| {\begin{array}{*{20}{c}}{\sqrt 2 }&amp;{ - \sqrt {\frac{2}{3}} }\\{\sqrt 2 }&amp;{\sqrt {\frac{2}{3}} }\end{array}} \right| = \frac{2}{{\sqrt 3 }} + \frac{2}{{\sqrt 3 }} = \frac{4}{{\sqrt 3 }}\]
+
+          
+
+          <p>The integral is then,</p>
+
+          
+
+            \[\iint\limits_{R}{{{x^2} - xy + {y^2}\,dA}} = \iint\limits_{S}{{2\left( {{u^2} + {v^2}} \right)\left| {\frac{4}{{\sqrt 3 }}} \right|\,du\,dv}}\]
+
+          
+
+          <p>Before proceeding a word of caution is in order.  Do not make the mistake of substituting \({x^2} - xy + {y^2} = 2\) or \({u^2} + {v^2} = 1\) in for the integrand.  These equations are only valid on the boundary of the region and we are looking at all the points interior to the boundary as well and for those points neither of these equations will be true!</p>
+<p>At this point we’ll note that this integral will be much easier in terms of polar coordinates and so to finish the integral out will convert to polar coordinates.</p>
+
+          
+
+            \[\begin{align*}\iint\limits_{R}{{{x^2} - xy + {y^2}\,dA}} &amp; = \iint\limits_{S}{{2\left( {{u^2} + {v^2}} \right)\left| {\frac{4}{{\sqrt 3 }}} \right|\,du\,dv}}\\ &amp;  = \frac{8}{{\sqrt 3 }}\int_{{\,0}}^{{\,2\pi }}{{\int_{{\,0}}^{{\,1}}{{\left( {{r^2}} \right)r\,dr}}\,d\theta }}\\ &amp;  = \frac{8}{{\sqrt 3 }}\int_{0}^{{2\pi }}{{\left. {\frac{1}{4}{r^4}} \right|_0^1\,d\theta }}\\ &amp;  = \frac{8}{{\sqrt 3 }}\int_{0}^{{2\pi }}{{\frac{1}{4}\,d\theta }}\\ &amp;  = \frac{{4\pi }}{{\sqrt 3 }}\end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>Let’s now briefly look at triple integrals.  In this case we will again start with a region \(R\) and use the transformation \(x = g\left( {u,v,w} \right)\), \(y = h\left( {u,v,w} \right)\), and \(z = k\left( {u,v,w} \right)\) to transform the region into the new region \(S\).  To do the integral we will need a Jacobian, just as we did with double integrals.  Here is the definition of the Jacobian for this kind of transformation.</p>
+
+    
+
+        \[\frac{{\partial \left( {x,y,z} \right)}}{{\partial \left( {u,v,w} \right)}} = \left| {\begin{array}{*{20}{c}}{ \displaystyle \frac{{\partial x}}{{\partial u}}}&amp; \displaystyle {\frac{{\partial x}}{{\partial v}}}&amp; \displaystyle {\frac{{\partial x}}{{\partial w}}}\\ \displaystyle {\frac{{\partial y}}{{\partial u}}}&amp; \displaystyle {\frac{{\partial y}}{{\partial v}}}&amp; \displaystyle {\frac{{\partial y}}{{\partial w}}}\\ \displaystyle{\frac{{\partial z}}{{\partial u}}}&amp; \displaystyle {\frac{{\partial z}}{{\partial v}}}&amp; \displaystyle {\frac{{\partial z}}{{\partial w}}}\end{array}} \right|\]
+
+    
+
+    <p>In this case the Jacobian is defined in terms of the determinant of a 3x3 matrix.  We saw how to evaluate these when we looked at <a>cross products</a> back in Calculus II.  If you need a refresher on how to compute them you should go back and review that section.</p>
+<p>The integral under this transformation is,</p>
+
+    
+
+      \[\iiint\limits_{R}{{f\left( {x,y,z} \right)\,dV}} = \iiint\limits_{S}{{f\left( {g\left( {u,v,w} \right),h\left( {u,v,w} \right),k\left( {u,v,w} \right)} \right)\left| {\frac{{\partial \left( {x,y,z} \right)}}{{\partial \left( {u,v,w} \right)}}} \right|\,d\overline{V}}}\]
+
+    
+
+    <p>As with double integrals we used \(d\overline{V}\) in the \(u\)/\(v\)/\(w\) integral above to remind ourselves that we will need to use \(du\), \(dv\) and \(dw\) when converting to single integrals.  Again, this is just notation and is usually written as just \(dV\).</p>
+<p>We can look at just the differentials and note that we must have</p>
+
+    
+
+      \[dV = \left| {\frac{{\partial \left( {x,y,z} \right)}}{{\partial \left( {u,v,w} \right)}}} \right|\,d\overline{V}\]
+
+    
+
+    <p>We’re not going to do any integrals here, but let’s verify the formula for \(dV\) for spherical coordinates.</p>
+<a class="anchor" href="6.332.html"></a>
+<div class="example">
+<span class="example-title">Example 6</span> Verify that \(dV = {\rho ^2}\sin \varphi \,d\rho \,d\theta \,d\varphi \) when using spherical coordinates.
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Here the transformation is just the standard conversion formulas.</p>
+
+          
+
+            \[x = \rho \sin \varphi \cos \theta \hspace{0.25in}y = \rho \sin \varphi \sin \theta \hspace{0.25in}z = \rho \cos \varphi \]
+
+          
+
+          <p>The Jacobian is,</p>
+
+          
+
+            \[\begin{align*}\frac{{\partial \left( {x,y,z} \right)}}{{\partial \left( {\rho ,\theta ,\varphi } \right)}} &amp; = \left| {\begin{array}{*{20}{c}}{\sin \varphi \cos \theta }&amp;{ - \rho \sin \varphi \sin \theta }&amp;{\rho \cos \varphi \cos \theta }\\{\sin \varphi \sin \theta }&amp;{\rho \sin \varphi \cos \theta }&amp;{\rho \cos \varphi \sin \theta }\\{\cos \varphi }&amp;0&amp;{ - \rho \sin \varphi }\end{array}} \right|\\ &amp;  =  - \rho ^2\sin ^3\varphi \cos^2\theta  - \rho^2 \sin \varphi \cos ^2\varphi \sin^2\theta  + 0\\ &amp; \hspace{0.75in} - \rho^2 \sin^3 \varphi \sin^2 \theta  - 0 - \rho^2 \sin \varphi  \cos^2\varphi {\cos ^2}\theta \\ &amp;  =  - {\rho ^2}\sin^3\varphi \left( {{{\cos }^2}\theta  + {{\sin }^2}\theta } \right) - \rho^2 \sin \varphi \cos^2 \varphi \left( {{{\sin }^2}\theta  + {{\cos }^2}\theta } \right)\\ &amp;  =  - {\rho ^2}{\sin ^3}\varphi  - \rho ^2 \sin \varphi \cos^2 \varphi \\ &amp;  =  - {\rho ^2}\sin \varphi \left( {{{\sin }^2}\varphi  + {{\cos }^2}\varphi } \right)\\ &amp;  =  - {\rho ^2}\sin \varphi \end{align*}\]
+
+          <p>Finally, \(dV\) becomes,</p>
+
+          
+
+            \[dV = \left| { - {\rho ^2}\sin \varphi } \right|\,d\rho \,d\theta \,d\varphi  = {\rho ^2}\sin \varphi \,d\rho \,d\theta \,d\varphi \]
+
+          
+
+          <p>Recall that we restricted \(\varphi \) to the range \(0 \le \varphi  \le \pi \) for spherical coordinates and so we know that \(\sin \varphi  \ge 0\) and so we don’t need the absolute value bars on the sine.</p>
+</div>
+</details>
+</div>
+</div>
+<p>We will leave it to you to check the formula for \(dV\) for cylindrical coordinates if you’d like to.  It is a much easier formula to check.</p>
+</div><hr><small>Personal study copy from tutorial.math.lamar.edu. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

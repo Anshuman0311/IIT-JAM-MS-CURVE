@@ -1,0 +1,339 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Integral Test</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://tutorial.math.lamar.edu/Classes/CalcII/IntegralTest.aspx" target="_blank" rel="noopener">tutorial.math.lamar.edu · original online ↗</a><br>Integral Test</small><div>
+<div class="sh-all-chip">
+<span class="SH-Link SH-All">Show All Solutions</span>
+
+   | 
+
+  <span class="SH-Link SH-All">Hide All Solutions</span>
+</div>
+<h3>Section 10.6 : Integral Test</h3>
+<p>The last topic that we discussed in the previous section was the harmonic series.  In that discussion we stated that the harmonic series was a divergent series.  It is now time to prove that statement.  This proof will also get us started on the way to our next test for convergence that we’ll be looking at.</p>
+<p>So, we will be trying to prove that the harmonic series,</p>
+
+    
+
+      \[\sum\limits_{n = 1}^\infty  {\frac{1}{n}} \]
+
+    <p>diverges.</p>
+<p>We’ll start this off by looking at an apparently unrelated problem.  Let’s start off by asking what the area under \(f\left( x \right) = \frac{1}{x}\) on the interval \(\left[ {1,\infty } \right)\).  From the section on <a href="6.237.html#Int_Improp_Ex2">Improper Integrals</a> we know that this is,</p>
+
+    
+
+        \[\int_{{\,1}}^{{\,\infty }}{{\frac{1}{x}\,dx}} = \infty \]
+
+    <p>and so we called this integral divergent (yes, that’s the same term we’re using here with series….).</p>
+<p>So, just how does that help us to prove that the harmonic series diverges?  Well, recall that we can always estimate the area by breaking up the interval into segments and then sketching in rectangles and using the sum of the area all of the rectangles as an estimate of the actual area.  Let’s do that for this problem as well and see what we get.</p>
+<p>We will break up the interval into subintervals of width 1 and we’ll take the function value at the left endpoint as the height of the rectangle.  The image below shows the first few rectangles for this area.</p>
+<div class="center-div"><img alt="This is the graph of 1/x in the 1st quadrant.  Starting at x=1 there are a 6 rectangles with width 1 starting on the x-axis and rising up until the left point of the rectangle touches the graph.  Each rectangle over estimates the area between the graph and the x-axis." src="fig/56e723349abbc300.webp"/></div>
+<p>So, the area under the curve is approximately,</p>
+
+    
+
+      \[\begin{align*}A &amp; \approx \left( {\frac{1}{1}} \right)\left( 1 \right) + \left( {\frac{1}{2}} \right)\left( 1 \right) + \left( {\frac{1}{3}} \right)\left( 1 \right) + \left( {\frac{1}{4}} \right)\left( 1 \right) + \left( {\frac{1}{5}} \right)\left( 1 \right) +  \cdots \\ &amp;  = \frac{1}{1} + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \frac{1}{5} +  \cdots \\ &amp;  = \sum\limits_{n = 1}^\infty  {\frac{1}{n}} \end{align*}\]
+
+    
+
+    <p>Now note a couple of things about this approximation.  First, each of the rectangles overestimates the actual area and secondly the formula for the area is exactly the harmonic series!</p>
+<p>Putting these two facts together gives the following,</p>
+
+    
+
+      \[A \approx \sum\limits_{n = 1}^\infty  {\frac{1}{n}}  &gt; \int_{{\,1}}^{{\,\infty }}{{\frac{1}{x}\,dx}} = \infty \]
+
+    
+
+    <p>Notice that this tells us that we must have,</p>
+
+    
+
+      \[\sum\limits_{n = 1}^\infty  {\frac{1}{n}}  &gt; \infty \hspace{0.5in} \Rightarrow \hspace{0.5in}\sum\limits_{n = 1}^\infty  {\frac{1}{n}}  = \infty \]
+
+    
+
+    <p>Since we can’t really be larger than infinity the harmonic series must also be infinite in value.  In other words, the harmonic series is in fact divergent.</p>
+<p>So, we’ve managed to relate a series to an improper integral that we could compute and it turns out that the improper integral and the series have exactly the same convergence.</p>
+<p>Let’s see if this will also be true for a series that converges.  When discussing the <a>Divergence Test</a> we made the claim that</p>
+
+    
+
+        \[\sum\limits_{n = 1}^\infty  {\frac{1}{{{n^2}}}} \]
+
+    <p>converges.  Let’s see if we can do something similar to the above process to prove this.</p>
+<p>We will try to relate this to the area under \(f\left( x \right) = \frac{1}{{{x^2}}}\) is on the interval \(\left[ {1,\infty } \right)\).  Again, from the <a href="6.237.html#Int_Improp_Ex1">Improper Integral</a> section we know that,</p>
+
+    
+
+        \[\int_{{\,1}}^{{\,\infty }}{{\frac{1}{{{x^2}}}\,dx}} = 1\]
+
+    <p>and so this integral converges.</p>
+<p>We will once again try to estimate the area under this curve.  We will do this in an almost identical manner as the previous part with the exception that instead of using the left end points for the height of our rectangles we will use the right end points.  Here is a sketch of this case,</p>
+<div class="center-div"><img alt="This is the graph of 1/$x^{2}$ in the 1st quadrant.  Starting at x=1 there are a 6 rectangles with width 1 starting on the x-axis and rising up until the right point of the rectangle touches the graph.  Each rectangle underestimates the area between the graph and the x-axis." src="fig/b6de2152cf8d3966.webp"/></div>
+<p>In this case the area estimation is,</p>
+
+    
+
+      \[\begin{align*}A &amp; \approx \left( {\frac{1}{{{2^2}}}} \right)\left( 1 \right) + \left( {\frac{1}{{{3^2}}}} \right)\left( 1 \right) + \left( {\frac{1}{{{4^2}}}} \right)\left( 1 \right) + \left( {\frac{1}{{{5^2}}}} \right)\left( 1 \right) +  \cdots \\ &amp;  = \frac{1}{{{2^2}}} + \frac{1}{{{3^2}}} + \frac{1}{{{4^2}}} + \frac{1}{{{5^2}}} +  \cdots \end{align*}\]
+
+    
+
+    <p>This time, unlike the first case, the area will be an underestimation of the actual area and the estimation is not quite the series that we are working with.  Notice however that the only difference is that we’re missing the first term.  This means we can do the following,</p>
+
+    
+
+      \[\sum\limits_{n = 1}^\infty  {\frac{1}{{{n^2}}}}  = \frac{1}{{{1^2}}} + \underbrace {\frac{1}{{{2^2}}} + \frac{1}{{{3^2}}} + \frac{1}{{{4^2}}} + \frac{1}{{{5^2}}} +  \cdots }_{{\mbox{Area Estimation}}} &lt; 1 + \int_{{\,1}}^{{\,\infty }}{{\frac{1}{{{x^2}}}\,dx}} = 1 + 1 = 2\]
+
+    
+
+    <p>Or, putting all this together we see that,</p>
+
+    
+
+        \[\sum\limits_{n = 1}^\infty  {\frac{1}{{{n^2}}}}  &lt; 2\]
+
+    
+
+    <p>With the harmonic series this was all that we needed to say that the series was divergent.  With this series however, this isn’t quite enough.  For instance, \( - \infty  &lt; 2\), and if the series did have a value of \( - \infty \) then it would be divergent (when we want convergent).  So, let’s do a little more work.</p>
+<p>First, let’s notice that all the series terms are positive (that’s important) and that the partial sums are,</p>
+
+    
+
+        \[{s_n} = \sum\limits_{i = 1}^n {\frac{1}{{{i^2}}}} \]
+
+    
+
+    <p>Because the terms are all positive we know that the partial sums must be an increasing sequence. In other words,</p>
+
+    
+
+      \[{s_n} = \sum\limits_{i = 1}^n {\frac{1}{{{i^2}}}}  &lt; \sum\limits_{i = 1}^{n + 1} {\frac{1}{{{i^2}}}}  = {s_{n + 1}}\]
+
+    <p>In <em>s<sub>n+1</sub></em> we are adding a single positive term onto <em>s<sub>n</sub></em> and so must get larger.  Therefore, the partial sums form an increasing (and hence monotonic) sequence.</p>
+<p>Also note that, since the terms are all positive, we can say,</p>
+
+    
+
+      \[{s_n} = \sum\limits_{i = 1}^n {\frac{1}{{{i^2}}}}  &lt; \sum\limits_{n = 1}^\infty  {\frac{1}{{{n^2}}}}  &lt; 2\hspace{0.5in} \Rightarrow \hspace{0.25in}\,\,\,\,\,{s_n} &lt; 2\]
+
+    <p>and so the sequence of partial sums is a bounded sequence.</p>
+<p>In the <a>second section</a> on Sequences we gave a theorem that stated that a bounded and monotonic sequence was guaranteed to be convergent.  This means that the sequence of partial sums is a convergent sequence.  So, who cares right?  Well recall that this means that the series must then also be convergent!</p>
+<p>So, once again we were able to relate a series to an improper integral (that we could compute) and the series and the integral had the same convergence.</p>
+<p>We went through a fair amount of work in both of these examples to determine the convergence of the two series.  Luckily for us we don’t need to do all this work every time.  The ideas in these two examples can be summarized in the following test.</p>
+<a class="anchor" href="6.264.html"></a>
+<h4>Integral Test</h4>
+<div class="fact">
+<p>Suppose that \(f\left( x \right)\) is a continuous, positive and decreasing function on the interval \(\left[ {k,\infty } \right)\) and that \(f\left( n \right) = {a_n}\) then,</p>
+<ol class="general-list">
+<li>If \(\displaystyle \int_{{\,k}}^{{\,\infty }}{{f\left( x \right)\,dx}}\) is convergent so is \(\displaystyle \sum\limits_{\,n = k}^\infty  {{a_n}} \).<br/><br/></li>
+<li>If \(\displaystyle \int_{{\,k}}^{{\,\infty }}{{f\left( x \right)\,dx}}\) is divergent so is \(\displaystyle \sum\limits_{\,n = k}^\infty  {{a_n}} \).</li>
+</ol>
+</div>
+<p>A formal <a href="#Series_IntTest_Proof">proof</a> of this test can be found at the end of this section.</p>
+<p>There are a couple of things to note about the integral test.  First, the lower limit on the improper integral must be the same value that starts the series.</p>
+<p>Second, the function does not actually need to be decreasing and positive everywhere in the interval.  All that’s really required is that eventually the function is decreasing and positive.  In other words, it is okay if the function (and hence series terms) increases or is negative for a while, but eventually the function (series terms) must decrease and be positive for all terms.  To see why this is true let’s suppose that the series terms increase and or are negative in the range \(k \le n \le N\) and then decrease and are positive for \(n \ge N + 1\).  In this case the series can be written as,</p>
+
+    
+
+      \[\sum\limits_{\,n = k}^\infty  {{a_n}}  = \sum\limits_{\,n = k}^N {{a_n}}  + \sum\limits_{\,n = N + 1}^\infty  {{a_n}} \]
+
+    
+
+    <p>Now, the first series is nothing more than a finite sum (no matter how large \(N\) is) of finite terms and so will be finite.  So, the original series will be convergent/divergent only if the second infinite series on the right is convergent/divergent and the test can be done on the second series as it satisfies the conditions of the test.</p>
+<p>A similar argument can be made using the improper integral as well.</p>
+<p>The requirement in the test that the function/series be decreasing and positive everywhere in the range is required for the proof.  In practice however, we only need to make sure that the function/series is eventually a decreasing and positive function/series.  Also note that when computing the integral in the test we don’t actually need to strip out the increasing/negative portion since the presence of a small range on which the function is increasing/negative will not change the integral from convergent to divergent or from divergent to convergent.</p>
+<p>There is one more very important point that must be made about this test.  This test does NOT give the value of a series.  It will only give the convergence/divergence of the series.  That’s it.  No value.  We can use the above series as a perfect example of this.  All that the test gave us was that,</p>
+
+    
+
+        \[\sum\limits_{n = 1}^\infty  {\frac{1}{{{n^2}}}}  &lt; 2\]
+
+    
+
+    <p>So, we got an upper bound on the value of the series, but not an actual value for the series.  In fact, from this point on we will not be asking for the value of a series we will only be asking whether a series converges or diverges.  In a later <a>section</a> we look at estimating values of series, but even in that section still won’t actually be getting values of series.</p>
+<p>Just for the sake of completeness the value of this series is known.</p>
+
+    
+
+      \[\sum\limits_{n = 1}^\infty  {\frac{1}{{{n^2}}}}  = \frac{{{\pi ^2}}}{6} = 1.644934... &lt; 2\]
+
+    
+
+    <p>Let’s work a couple of examples.</p>
+<a class="anchor" href="6.264.html"></a>
+<div class="example">
+<span class="example-title">Example 1</span> Determine if the following series is convergent or divergent.
+
+          
+
+              \[\sum\limits_{n = 2}^\infty  {\frac{1}{{n\ln n}}} \]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>In this case the function we’ll use is,</p>
+
+          
+
+              \[f\left( x \right) = \frac{1}{{x\ln x}}\]
+
+          <p>This function is clearly positive and if we make \(x\) larger the denominator will get larger and so the function is also decreasing.  Therefore, all we need to do is determine the convergence of the following integral.</p>
+
+          
+
+            \[\begin{align*}\int_{{\,2}}^{{\,\infty }}{{\frac{1}{{x\ln x}}\,dx}} &amp; = \mathop {\lim }\limits_{t \to \infty } \int_{{\,2}}^{{\,t}}{{\frac{1}{{x\ln x}}\,dx}}\hspace{0.5in}u = \ln x\\ &amp;  = \mathop {\lim }\limits_{t \to \infty } \left. {\left( {\ln \left( {\ln x} \right)} \right)} \right|_2^t\\ &amp;  = \mathop {\lim }\limits_{t \to \infty } \left( {\ln \left( {\ln t} \right) - \ln \left( {\ln 2} \right)} \right)\\ &amp;  = \infty \end{align*}\]
+
+          
+
+          <p>The integral is divergent and so the series is also divergent by the Integral Test.</p>
+</div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.264.html"></a>
+<div class="example">
+<span class="example-title">Example 2</span> Determine if the following series is convergent or divergent.
+
+          
+
+              \[\sum\limits_{n = 0}^\infty  {n{{\bf{e}}^{ - {n^2}}}} \]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>The function that we’ll use in this example is,</p>
+
+          
+
+              \[f\left( x \right) = x{{\bf{e}}^{ - {x^2}}}\]
+
+          
+
+          <p>This function is always positive on the interval that we’re looking at.  Now we need to check that the function is decreasing.  It is not clear that this function will always be decreasing on the interval given.  We can use our Calculus I knowledge to help us however.  The derivative of this function is,</p>
+
+          
+
+            \[f'\left( x \right) = {{\bf{e}}^{ - {x^2}}}\left( {1 - 2{x^2}} \right)\]
+
+
+
+          <p>This function has two critical points (which will tell us where the derivative changes sign) at \(x =  \pm \frac{1}{{\sqrt 2 }}\).  Since we are starting at \(n = 0\) we can ignore the negative critical point.  Picking a couple of test points we can see that the function is increasing on the interval \(\left[ {0,\frac{1}{{\sqrt 2 }}} \right]\) and it is decreasing on \(\left[ {\frac{1}{{\sqrt 2 }},\infty } \right)\).  Therefore, eventually the function will be decreasing and that’s all that’s required for us to use the Integral Test.</p>
+
+
+
+            \[\begin{align*}\int_{{\,0}}^{{\,\infty }}{{x{{\bf{e}}^{ - {x^2}}}\,dx}} &amp; = \mathop {\lim }\limits_{t \to \infty } \int_{{\,0}}^{{\,t}}{{x{{\bf{e}}^{ - {x^2}}}\,dx}}\hspace{0.5in}u =  - {x^2}\\ &amp;  = \mathop {\lim }\limits_{t \to \infty } \left. {\left( { - \frac{1}{2}{{\bf{e}}^{ - {x^2}}}} \right)} \right|_0^t\\ &amp;  = \mathop {\lim }\limits_{t \to \infty } \left( {\frac{1}{2} - \frac{1}{2}{{\bf{e}}^{ - {t^2}}}} \right) = \frac{1}{2}\end{align*}\]
+
+          
+
+          <p>The integral is convergent and so the series must also be convergent by the Integral Test.</p>
+</div>
+</details>
+</div>
+</div>
+<p>We can use the Integral Test to get the following fact/test for some series.</p>
+<a class="anchor" href="6.264.html"></a>
+<h4>Fact (The \(p\) –series Test)</h4>
+<div class="fact">
+<p>If \(k &gt; 0\) then \(\displaystyle \sum\limits_{n = k}^\infty  {\frac{1}{{{n^p}}}} \) converges if \(p &gt; 1\) and diverges if \(p \le 1\).</p>
+</div>
+<p>Sometimes the series in this fact are called \(p\)-series and so this fact is sometimes called the \(p\)-series test.  This fact follows directly from the Integral Test and a similar <a href="6.237.html#Int_xp">fact</a> we saw in the Improper Integral section.  This fact says that the integral,</p>
+
+    
+
+        \[\int_{{\,k}}^{{\,\infty }}{{\frac{1}{{{x^p}}}\,dx}}\]
+
+    <p>converges if \(p &gt; 1\) and diverges if \(p \le 1\).</p>
+<p>Using the \(p\)-series test makes it very easy to determine the convergence of some series.</p>
+<a class="anchor" href="6.264.html"></a>
+<div class="example">
+<span class="example-title">Example 3</span> Determine if the following series are convergent or divergent.
+
+    <ol class="example_parts_list">
+<li>\(\displaystyle \sum\limits_{n = 4}^\infty  {\frac{1}{{{n^7}}}} \)</li>
+<li>\(\displaystyle \sum\limits_{n = 1}^\infty  {\frac{1}{{\sqrt n }}} \)</li>
+</ol>
+<span class="SH-Link SH-All">Show All Solutions</span> <span class="SH-Link SH-All">Hide All Solutions</span>
+<div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">a</span> \(\displaystyle \sum\limits_{n = 4}^\infty  {\frac{1}{{{n^7}}}} \) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>In this case \(p = 7 &gt; 1\) and so by this fact the series is convergent.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">b</span> \(\displaystyle \sum\limits_{n = 1}^\infty  {\frac{1}{{\sqrt n }}} \) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>For this series \(p = \frac{1}{2} \le 1\) and so the series is divergent by the fact.</p>
+</div>
+</details>
+</div>
+</div>
+<p>The last thing that we’ll do in this section is give a quick proof of the Integral Test.  We’ve essentially done the proof already at the beginning of the section when we were introducing the Integral Test, but let’s go through it formally for a general function.</p>
+<a class="anchor" href="6.264.html"></a>
+<h4>Proof of Integral Test</h4>
+<div class="proof">
+<p>First, for the sake of the proof we’ll be working with the series \(\sum\limits_{\,n = 1}^\infty  {{a_n}} \).  The original test statement was for a series that started at a general \(n = k\) and while the proof can be done for that it will be easier if we assume that the series starts at \(n = 1\).</p>
+<p>Another way of dealing with the \(n = k\) is we could do an <a>index shift</a> and start the series at \(n = 1\) and then do the Integral Test.  Either way proving the test for \(n = 1\) will be sufficient.</p>
+<p>Also note that while we allowed for the first few terms of the series to increase and/or be negative in working problems this proof does require that all the terms be decreasing and positive.</p>
+<p>Let’s start off and estimate the area under the curve on the interval \(\left[ {1,n} \right]\) and we’ll underestimate the area by taking rectangles of width one and whose height is the right endpoint.  This gives the following figure.</p>
+<div class="center-div"><img alt="This is the graph of a decreasing function in the 1st quadrant.  Starting at x=1 there are a 6 rectangles with width 1 starting on the x-axis and rising up until the right point of the rectangle touches the graph.  Each rectangle underestimates the area between the graph and the x-axis." src="fig/3bee9c42261e3eee.webp"/></div>
+<p>Now, note that,</p>
+<p>\[f\left( 2 \right) = {a_2}\hspace{0.5in}f\left( 3 \right) = {a_3}\hspace{0.5in} \cdots \hspace{0.5in}f\left( n \right) = {a_n}\]
+
+          
+
+          <p>The approximate area is then,</p>
+<p>\[A \approx \left( 1 \right)f\left( 2 \right) + \left( 1 \right)f\left( 3 \right) +  \cdots  + \left( 1 \right)f\left( n \right) = {a_2} + {a_3} +  \cdots {a_n}\]
+
+
+
+          <p>and we know that this underestimates the actual area so,</p>
+<p>\[\sum\limits_{i = 2}^n {{a_i}}  = {a_2} + {a_3} +  \cdots {a_n} &lt; \int_{{\,1}}^{{\,n}}{{f\left( x \right)\,dx}}\]
+
+          
+
+          <p>Now, let’s suppose that \(\int_{{\,1}}^{{\,\infty }}{{f\left( x \right)\,dx}}\) is convergent and so \(\int_{{\,1}}^{{\,\infty }}{{f\left( x \right)\,dx}}\) must have a finite value.  Also, because \(f\left( x \right)\) is positive we know that,</p>
+<p>\[\int_{{\,1}}^{{\,n}}{{f\left( x \right)\,dx}} &lt; \int_{{\,1}}^{{\,\infty }}{{f\left( x \right)\,dx}}\]
+
+          
+
+          <p>This in turn means that,</p>
+<p>\[\sum\limits_{i = 2}^n {{a_i}}  &lt; \int_{{\,1}}^{{\,n}}{{f\left( x \right)\,dx}} &lt; \int_{{\,1}}^{{\,\infty }}{{f\left( x \right)\,dx}}\]
+
+          
+
+          <p>Our series starts at \(n = 1\) so this isn’t quite what we need.  However, that’s easy enough to deal with.</p>
+<p>\[\sum\limits_{i = 1}^n {{a_i}}  = {a_1} + \sum\limits_{i = 2}^n {{a_i}}  &lt; {a_1} + \int_{{\,1}}^{{\,\infty }}{{f\left( x \right)\,dx}} = M\]
+
+          
+
+          <p>So, just what has this told us?  Well we now know that the sequence of partial sums, \({s_n} = \sum\limits_{i = 1}^n {{a_i}} \) are bounded above by \(M\).</p>
+<p>Next, because the terms are positive we also know that,</p>
+<p>\[{s_n} \le {s_n} + {a_{n + 1}} = \sum\limits_{i = 1}^n {{a_i}}  + {a_{n + 1}} = \sum\limits_{i = 1}^{n + 1} {{a_i}}  = {s_{n + 1}}\hspace{0.25in} \Rightarrow \hspace{0.25in}{s_n} \le {s_{n + 1}}\]
+
+
+
+          <p>and so the sequence \(\left\{ {{s_n}} \right\}_{n = 1}^\infty \) is also an increasing sequence.  So, we now <a>know</a> that the sequence of partial sums \(\left\{ {{s_n}} \right\}_{n = 1}^\infty \) converges and hence our series \(\sum\limits_{n = 1}^\infty  {{a_n}} \) is convergent.</p>
+<p>So, the first part of the test is proven.  The second part is somewhat easier.  This time let’s overestimate the area under the curve by using the left endpoints of interval for the height of the rectangles as shown below.</p>
+<div class="center-div"><img alt="This is the graph of a decreasing function in the 1st quadrant.  Starting at x=1 there are a 6 rectangles with width 1 starting on the x-axis and rising up until the left point of the rectangle touches the graph.  Each rectangle overestimates the area between the graph and the x-axis." src="fig/cb1097a950550e19.webp"/></div>
+<p>In this case the area is approximately,</p>
+<p>\[A \approx \left( 1 \right)f\left( 1 \right) + \left( 1 \right)f\left( 2 \right) +  \cdots  + \left( 1 \right)f\left( {n - 1} \right) = {a_1} + {a_2} +  \cdots {a_{n - 1}}\]
+
+          
+
+          <p>Since we know this overestimates the area we also then know that,</p>
+<p>\[{s_{n - 1}} = \sum\limits_{i = 1}^{n - 1} {{a_i}}  = {a_1} + {a_2} +  \cdots {a_{n - 1}} &gt; \int_{{\,1}}^{{\,n - 1}}{{f\left( x \right)\,dx}}\]
+
+          
+
+          <p>Now, suppose that \(\int_{{\,1}}^{{\,\infty }}{{f\left( x \right)\,dx}}\) is divergent.  In this case this means that \(\int_{{\,1}}^{{\,n}}{{f\left( x \right)\,dx}} \to \infty \) as \(n \to \infty \) because \(f\left( x \right) \ge 0\).  However, because \(n - 1 \to \infty \) as \(n \to \infty \) we also know that  \(\int_{{\,1}}^{{\,n - 1}}{{f\left( x \right)\,dx}} \to \infty \).</p>
+<p>Therefore, since \({s_{n - 1}} &gt; \int_{{\,1}}^{{\,n - 1}}{{f\left( x \right)\,dx}}\) we know that as \(n \to \infty \) we must have \({s_{n - 1}} \to \infty \).  This in turn tells us that \({s_n} \to \infty \) as \(n \to \infty \).</p>
+<p>So, we now know that the sequence of partial sums, \(\left\{ {{s_n}} \right\}_{n = 1}^\infty \), is a divergent sequence and so \(\sum\limits_{n = 1}^\infty  {{a_n}} \) is a divergent series.</p>
+</p></p></p></p></p></p></p></p></p></div>
+<p>It is important to note before leaving this section that in order to use the Integral Test the series terms MUST eventually be decreasing and positive.  If they are not then the test doesn’t work.  Also remember that the test only determines the convergence of a series and does NOT give the value of the series.</p>
+</div><hr><small>Personal study copy from tutorial.math.lamar.edu. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

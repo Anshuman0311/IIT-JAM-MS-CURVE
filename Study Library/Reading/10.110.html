@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>8.2.2 Point Estimators for Mean and Variance</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter8/8_2_2_point_estimators_for_mean_and_var.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>8.2.2 Point Estimators for Mean and Variance</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>8.2.2 Point Estimators for Mean and Variance</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+
+The above discussion suggests the sample mean, $\overline{X}$, is often a reasonable point estimator for the mean. Now, suppose that we would like to estimate the variance of a distribution $\sigma^2$. Assuming $0&lt;\sigma^2&lt;\infty$,  by definition
+\begin{align}%\label{}
+  \sigma^2=E[(X-\mu)^2].
+\end{align}
+Thus, the variance itself is the mean of the random variable $Y=(X-\mu)^2$. This suggests the following estimator for the variance
+\begin{align}%\label{}
+  \hat{\sigma}^2=\frac{1}{n} \sum_{k=1}^n (X_k-\mu)^2.
+\end{align}
+By linearity of expectation, $\hat{\sigma}^2$ is an unbiased estimator of $\sigma^2$. Also, by the weak law of large numbers, $\hat{\sigma}^2$ is also a consistent estimator of $\sigma^2$. However, in practice we often do not know the value of $\mu$. Thus, we may replace $\mu$ by our estimate of the $\mu$, the sample mean, to obtain the following estimator for $\sigma^2$:
+\begin{align}%\label{}
+  {\overline{S}}^2=\frac{1}{n} \sum_{k=1}^n (X_k-\overline{X})^2.
+\end{align}
+Using a little algebra, you can show that
+\begin{align}%\label{}
+  {\overline{S}}^2=\frac{1}{n} \left(\sum_{k=1}^n X^2_k-n\overline{X}^2\right).
+\end{align}
+
+<hr/>
+<span class="example">Example </span><br/>
+<p>Let $X_1$, $X_2$, $X_3$, $...$, $X_n$  be a random sample with mean $EX_i=\mu$, and variance $\mathrm{Var}(X_i)=\sigma^2$. Suppose that we use</p> \begin{align}%\label{}
+  {\overline{S}}^2=\frac{1}{n} \sum_{k=1}^n (X_k-\overline{X})^2=\frac{1}{n} \left(\sum_{k=1}^n X^2_k-n\overline{X}^2\right)
+\end{align}
+to estimate $\sigma^2$. Find the bias of this estimator
+\begin{align}%\label{}
+  B({\overline{S}}^2)=E[{\overline{S}}^2]-\sigma^2.
+\end{align}
+
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+First note that
+\begin{align}%\label{}
+  E{\overline{X}}^2 &amp;=\big(E\overline{X})^2+\mathrm{Var}(\overline{X})\\
+  &amp;=\mu^2+\frac{\sigma^2}{n}.
+\end{align}
+Thus,
+\begin{align}%\label{}
+  E[{\overline{S}}^2]&amp;=\frac{1}{n} \left(\sum_{k=1}^n EX^2_k-nE\overline{X}^2\right)\\
+ &amp;=\frac{1}{n} \left(n(\mu^2+\sigma^2)-n\left(\mu^2+\frac{\sigma^2}{n}\right)\right)\\
+ &amp;=\frac{n-1}{n}\sigma^2.
+\end{align}
+Therefore,
+\begin{align}%\label{}
+  B({\overline{S}}^2)&amp;=E[{\overline{S}}^2]-\sigma^2\\
+ &amp;=-\frac{\sigma^2}{n}.
+\end{align}
+</li></ul></details></div> <hr/><br/>
+
+We conclude that $\overline{S}^2$ is a biased estimator of the variance. Nevertheless, note that if $n$ is relatively large, the bias is very small. Since $E[{\overline{S}}^2]=\frac{n-1}{n}\sigma^2$, we can obtain an unbiased estimator of $\sigma^2$ by multiplying $\overline{S}^2$ by $\frac{n}{n-1}$. Thus, we define
+\begin{align}%\label{}
+  {S}^2=\frac{1}{n-1} \sum_{k=1}^n (X_k-\overline{X})^2=\frac{1}{n-1} \left(\sum_{k=1}^n X^2_k-n\overline{X}^2\right).
+\end{align}
+By the above discussion, $S^2$ is an unbiased estimator of the variance. We call it the <b>sample variance</b>. We should note that if $n$ is large, the difference between $S^2$ and  $\overline{S}^2$ is very small. We also define the <b>sample standard deviation</b> as
+\begin{align}%\label{}
+  S&amp;= \sqrt{S^2}.
+\end{align}
+Although the sample standard deviation is usually used as an estimator for the standard deviation, it is a biased estimator. To see this, note that $S$ is random, so $\mathrm{Var}(S)&gt;0$. Thus,
+\begin{align}%\label{}
+  0&lt;\mathrm{Var}(S)&amp;= ES^2-(ES)^2\\
+ &amp;=\sigma^2-(ES)^2.
+\end{align}
+Therefore, $ES&lt;\sigma$, which means that $S$ is a biased estimator of $\sigma$.
+
+<div class="cbox">
+Let $X_1$, $X_2$, $X_3$, $...$, $X_n$  be a random sample with mean $EX_i=\mu&lt;\infty$, and variance $0&lt;\mathrm{Var}(X_i)=\sigma^2&lt;\infty$. The <b>sample variance</b> of this random sample is defined as
+\begin{align}%\label{}
+  {S}^2=\frac{1}{n-1} \sum_{k=1}^n (X_k-\overline{X})^2=\frac{1}{n-1} \left(\sum_{k=1}^n X^2_k-n\overline{X}^2\right).
+\end{align}
+The sample variance is an unbiased estimator of $\sigma^2$. The <b>sample standard deviation</b> is defined as
+\begin{align}%\label{}
+  S&amp;= \sqrt{S^2},
+\end{align}
+and is commonly used as an estimator for $\sigma$. Nevertheless, $S$ is a biased estimator of $\sigma$.
+</div>
+<hr/>
+
+You can use the <code>mean</code> command in MATLAB to compute the sample mean for a given sample. More specifically, for a given vector $x=$$[$$x_1$, $x_2$, $\cdots$, $x_n$ $]$, <code>mean(x)</code> returns the sample average
+\begin{align}%\label{}
+  \frac{x_1+x_2+\cdots+x_n}{n}.
+\end{align}
+Also, the functions <code>var</code> and <code>std</code> can be used to compute the sample variance and the sample standard deviation respectively.
+
+<hr/>
+<span class="example">Example </span><br/>
+<p>Let $T$ be the time that is needed for a specific task in a factory to be completed. In order to estimate the mean and variance of $T$, we observe a random sample $T_1$,$T_2$,$\cdots$,$T_6$. Thus, $T_i$'s are i.i.d. and have the same distribution as $T$. We obtain the following values (in minutes):</p>
+\begin{equation}%\label{}
+   18, 21, 17, 16, 24, 20.
+\end{equation}
+Find the values of the sample mean, the sample variance, and the sample standard deviation for the observed sample.
+
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+The sample mean is
+\begin{align}%\label{}
+  \overline{T}&amp;=\frac{T_1+T_2+T_3+T_4+T_5+T_6}{6}\\
+ &amp;=\frac{18+21+17+16+24+20}{6}\\
+ &amp;=19.33
+\end{align}
+The sample variance is given by
+\begin{align}%\label{}
+  {S}^2=\frac{1}{6-1} \sum_{k=1}^6 (T_k-19.333)^2&amp;=8.67
+\end{align}
+Finally, the sample standard deviation is given by
+\begin{align}%\label{}
+  S&amp;= \sqrt{S^2}=2.94
+\end{align}
+</li></ul></details></div><hr/><br/>
+
+You can use the following MATLAB code to compute the above values:
+
+<div class="cbox">
+<code>t = [18, 21, 17, 16, 24, 20];</code><br/>
+<code>m = mean(t);</code><br/>
+<code>v = var(t);</code><br/>
+<code>s = std(t);</code><br/>
+</div>
+<hr/>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.109.html" id="previous">previous</a></div>
+<div class="right"><a href="10.111.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

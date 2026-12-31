@@ -1,0 +1,195 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Root Test</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://tutorial.math.lamar.edu/Classes/CalcII/RootTest.aspx" target="_blank" rel="noopener">tutorial.math.lamar.edu · original online ↗</a><br>Root Test</small><div>
+<div class="sh-all-chip">
+<span class="SH-Link SH-All">Show All Solutions</span>
+
+   | 
+
+  <span class="SH-Link SH-All">Hide All Solutions</span>
+</div>
+<h3>Section 10.11 : Root Test</h3>
+<p>This is the last test for series convergence that we’re going to be looking at.  As with the Ratio Test this test will also tell whether a series is absolutely convergent or not rather than simple convergence.</p>
+<a class="anchor" href="6.269.html"></a>
+<h4>Root Test</h4>
+<div class="fact">
+<p>Suppose that we have the series \(\sum {{a_n}} \).  Define,</p>
+
+          
+
+            \[L = \mathop {\lim }\limits_{n \to \infty } \sqrt[n]{{\left| {{a_n}} \right|}} = \mathop {\lim }\limits_{n \to \infty } {\left| {{a_n}} \right|^{\frac{1}{n}}}\]
+
+          <p>Then,</p>
+<ol class="general-list">
+<li>if \(L &lt; 1\) the series is absolutely convergent (and hence convergent). <br/><br/></li>
+<li>if \(L &gt; 1\) the series is divergent. <br/><br/></li>
+<li>if \(L = 1\) the series may be divergent, conditionally convergent, or absolutely convergent.</li>
+</ol>
+</div>
+<p>A <a href="#Series_Root_Proof">proof</a> of this test is at the end of the section.</p>
+<p>As with the ratio test, if we get \(L = 1\) the root test will tell us nothing and we’ll need to use another test to determine the convergence of the series.  Also note that, generally for the series we’ll be dealing with in this class, if \(L = 1\) in the Ratio Test then the Root Test will also give \(L = 1\).</p>
+<p>We will also need the following fact in some of these problems.</p>
+<h4>Fact</h4>
+<div class="fact">
+
+    \[\mathop {\lim }\limits_{n \to \infty } {n^{\frac{1}{n}}} = 1\]
+
+  </div>
+<p>Let’s take a look at a couple of examples.</p>
+<a class="anchor" href="6.269.html"></a>
+<div class="example">
+<span class="example-title">Example 1</span> Determine if the following series is convergent or divergent.
+
+          
+
+              \[\sum\limits_{n = 1}^\infty  {\frac{{{n^n}}}{{{3^{1 + 2n}}}}} \]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>There really isn’t much to these problems other than computing the limit and then using the root test.  Here is the limit for this problem.</p>
+
+          
+
+              \[L = \mathop {\lim }\limits_{n \to \infty } {\left| {\frac{{{n^n}}}{{{3^{1 + 2n}}}}} \right|^{\frac{1}{n}}} = \mathop {\lim }\limits_{n \to \infty } \frac{n}{{{3^{\frac{1}{n} + 2}}}} = \frac{\infty }{{{3^2}}} = \infty  &gt; 1\]
+
+          
+
+          <p>So, by the Root Test this series is divergent.</p>
+</div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.269.html"></a>
+<div class="example">
+<span class="example-title">Example 2</span> Determine if the following series is convergent or divergent.
+
+          
+
+            \[\sum\limits_{n = 0}^\infty  {{{\left( {\frac{{5n - 3{n^3}}}{{7{n^3} + 2}}} \right)}^n}} \]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Again, there isn’t too much to this series.</p>
+
+          
+
+            \[L = \mathop {\lim }\limits_{n \to \infty } {\left| {{{\left( {\frac{{5n - 3{n^3}}}{{7{n^3} + 2}}} \right)}^n}} \right|^{\frac{1}{n}}} = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{5n - 3{n^3}}}{{7{n^3} + 2}}} \right| = \left| {\frac{{ - 3}}{7}} \right| = \frac{3}{7} &lt; 1\]
+
+          
+
+          <p>Therefore, by the Root Test this series converges absolutely and hence converges.</p>
+<p>Note that we had to keep the absolute value bars on the fraction until we’d taken the limit to get the sign correct.</p>
+</div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.269.html"></a>
+<div class="example">
+<span class="example-title">Example 3</span> Determine if the following series is convergent or divergent.
+
+          
+
+              \[\sum\limits_{n = 3}^\infty  {\frac{{{{\left( { - 12} \right)}^n}}}{n}} \]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Here’s the limit for this series.</p>
+
+          
+
+            \[L = \mathop {\lim }\limits_{n \to \infty } {\left| {\frac{{{{\left( { - 12} \right)}^n}}}{n}} \right|^{\frac{1}{n}}} = \mathop {\lim }\limits_{n \to \infty } \frac{{12}}{{{n^{\frac{1}{n}}}}} = \frac{{12}}{1} = 12 &gt; 1\]
+
+          
+
+          <p>After using the fact from above we can see that the Root Test tells us that this series is divergent.</p>
+</div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.269.html"></a>
+<h4>Proof of Root Test </h4>
+<div class="proof">
+<p>First note that we can assume without loss of generality that the series will start at \(n = 1\) as we’ve done for all our series test proofs.  Also note that this proof is very similar to the proof of the Ratio Test.</p>
+<p>Let’s start off the proof here by assuming that \(L &lt; 1\) and we’ll need to show that \(\sum {{a_n}} \) is absolutely convergent.  To do this let’s first note that because \(L &lt; 1\) there is some number \(r\) such that \(L &lt; r &lt; 1\).</p>
+<p>Now, recall that,</p>
+
+          
+
+            \[L = \mathop {\lim }\limits_{n \to \infty } \sqrt[n]{{\left| {{a_n}} \right|}} = \mathop {\lim }\limits_{n \to \infty } {\left| {{a_n}} \right|^{\frac{1}{n}}}\]
+
+          <p>and because we also have chosen \(r\) such that \(L &lt; r\) there is some \(N\) such that if \(n \ge N\) we will have,</p>
+
+          \[{\left| {{a_n}} \right|^{\frac{1}{n}}} &lt; r\hspace{0.5in} \Rightarrow \hspace{0.5in}\left| {{a_n}} \right| &lt; {r^n}\]
+
+          
+
+          <p>Now the series</p>
+
+
+
+          \[\sum\limits_{n = 0}^\infty  {{r^n}} \]
+
+
+
+          <p>is a geometric series and because \(0 &lt; r &lt; 1\) we in fact know that it is a convergent series.  Also, because \(\left| {{a_n}} \right| &lt; {r^n}\) \(n \ge N\) by the Comparison test the series</p>
+
+
+
+          \[\sum\limits_{n = N}^\infty  {\left| {{a_n}} \right|} \]
+
+
+
+          <p>is convergent.  However since,</p>
+
+          
+
+            \[\sum\limits_{n = 1}^\infty  {\left| {{a_n}} \right|}  = \sum\limits_{n = 1}^{N - 1} {\left| {{a_n}} \right|}  + \sum\limits_{n = N}^\infty  {\left| {{a_n}} \right|} \]
+
+
+
+          <p>we know that \(\sum\limits_{n = 1}^\infty  {\left| {{a_n}} \right|} \) is also convergent since the first term on the right is a finite sum of finite terms and hence finite.  Therefore \(\sum\limits_{n = 1}^\infty  {{a_n}} \) is absolutely convergent.</p>
+<p>Next, we need to assume that \(L &gt; 1\) and we’ll need to show that \(\sum {{a_n}} \) is divergent.  Recalling that,</p>
+
+
+
+          \[L = \mathop {\lim }\limits_{n \to \infty } \sqrt[n]{{\left| {{a_n}} \right|}} = \mathop {\lim }\limits_{n \to \infty } {\left| {{a_n}} \right|^{\frac{1}{n}}}\]
+
+
+
+          <p>and because \(L &gt; 1\) we know that there must be some \(N\) such that if \(n \ge N\) we will have,</p>
+
+
+
+          \[{\left| {{a_n}} \right|^{\frac{1}{n}}} &gt; 1\hspace{0.5in} \Rightarrow \hspace{0.5in}\left| {{a_n}} \right| &gt; {1^n} = 1\]
+
+          
+
+          <p>However, if \(\left| {{a_n}} \right| &gt; 1\) for all \(n \ge N\) then we know that,</p>
+
+          \[\mathop {\lim }\limits_{n \to \infty } \left| {{a_n}} \right| \ne 0\]
+
+          
+
+          <p>This in turn means that,</p>
+
+          \[\mathop {\lim }\limits_{n \to \infty } {a_n} \ne 0\]
+
+          
+
+          <p>Therefore, by the Divergence Test \(\sum {{a_n}} \) is divergent.</p>
+<p>Finally, we need to assume that \(L = 1\) and show that we could get a series that has any of the three possibilities.  To do this we just need a series for each case.  We’ll leave the details of checking to you but all three of the following series have \(L = 1\) and each one exhibits one of the possibilities.</p>
+
+
+
+          \[\begin{align*} &amp; \sum\limits_{n = 1}^\infty  {\frac{1}{{{n^2}}}} &amp; \hspace{0.5in} &amp; {\mbox{absolutely convergent}}\\ &amp; \sum\limits_{n = 1}^\infty  {\frac{{{{\left( { - 1} \right)}^n}}}{n}} &amp; \hspace{0.5in} &amp; {\mbox{conditionally convergent}}\\ &amp; \sum\limits_{n = 1}^\infty  {\frac{1}{n}} &amp;  \hspace{0.5in} &amp; {\mbox{divergent}}\end{align*}\]
+
+  </div>
+</div><hr><small>Personal study copy from tutorial.math.lamar.edu. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

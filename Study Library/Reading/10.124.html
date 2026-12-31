@@ -1,0 +1,218 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>8.4.6 Solved Problems</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter8/8_4_6_solved_probs.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>8.4.6 Solved Problems</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>8.4.6 Solved Problems</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+<span class="problem">Problem </span>
+<p>Let $X \sim Geometric(\theta)$. We observe $X$ and we need to decide between</p>
+<br/><br/>
+<p>
+  $\quad$ $H_0$: $\theta=\theta_0=0.5$,<br/><br/>
+  $\quad$ $H_1$: $\theta=\theta_1=0.1$
+</p>
+<ol type="a">
+<li> Design a level $0.05$ test ($\alpha=0.05)$ to decide between $H_0$ and $H_1$. </li>
+<li> Find the probability of type-II error $\beta$. </li>
+</ol>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+<ol type="a">
+<li> We choose a threshold $c \in \mathbb{N}$ and compare the observed value of $X=x$ to $c$. We accept $H_0$ if $x \leq c$ and reject it if $x &gt;c$. The probability of type I error is given by
+        \begin{align}%\label{}
+          P(\textrm{type I error})&amp;=P(\textrm{Reject }H_0 \; | \; H_0)\\
+          &amp;=P(\textrm{Reject }H_0 \; | \; \theta=0.5)\\
+          &amp;=P(X&gt;c \; | \; \theta=0.5)\\
+          &amp;=\sum_{k=c+1}^{\infty} P(X=k)  \quad  \big(\textrm{where } X \sim Geometric(\theta_0=0.5)\big)\\
+          &amp;=\sum_{k=c+1}^{\infty} (1-\theta_0)^{k-1} \theta_0\\
+          &amp;=(1-\theta_0)^c \theta_0 \sum_{l=0}^{\infty}  (1-\theta_0)^{l}\\
+          &amp;=(1-\theta_0)^c.
+        \end{align}
+        To have $\alpha=0.05$, we need to choose $c$ such that  $(1-\theta_0)^c \leq \alpha=0.05$, so we obtain
+        \begin{align}%\label{}
+          c&amp;\geq \frac{\ln \alpha}{\ln (1-\theta_0)}\\
+          &amp;=\frac{\ln (0.05)}{\ln (.5)}\\
+          &amp;=4.32
+        \end{align}
+        Since we would like $c \in \mathbb{N}$, we can let $c=5$. To summarize, we have the following decision rule: Accept $H_0$ if the observed value of $X$ is in the set $A=\{1,2,3,4,5\}$, and reject $H_0$ otherwise.</li>
+<li> Since the alternative hypothesis $H_1$ is a simple hypothesis ($\theta=\theta_1$), there is only one value for $\beta$,
+    \begin{align}
+         \beta&amp;=P(\textrm{type II error}) = P(\textrm{accept }H_0 \; | \; H_1) \\
+         &amp;= P(X \leq c \; | \; H_1)\\
+         &amp;= 1-(1-\theta_1)^c\\
+         &amp;= 1-(0.9)^5\\
+         &amp;=0.41
+      \end{align}
+	</li>
+</ol>
+</li></ul></details></div><hr/><br/>
+<span class="problem">Problem </span>
+<p>Let $X_1$,$X_2$,$X_3$, $X_4$ be a random sample from a $N(\mu,1)$ distribution, where $\mu$ is unknown. Suppose that we have observed the following values</p>
+  \begin{equation}
+    \; 2.82  \quad    2.71   \quad   3.22 \quad    2.67
+  \end{equation}
+  We would like to decide between
+<br/><br/>
+<p>
+  $\quad$  $H_0$: $\mu=\mu_0=2$,<br/><br/>
+  $\quad$  $H_1$: $\mu \neq 2$.
+<p>
+<ol type="a">
+<li> Assuming $\alpha=0.1$, Do you accept $H_0$ or $H_1$?</li>
+<li> If we require significance level $\alpha$, find $\beta$ as a function of $\mu$ and $\alpha$.</li>
+</ol>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+<ol type="a">
+<li> We have a sample from a normal distribution with known variance, so using the first row in <a href="10.121.html#table8_2">Table 8.2</a>, we define the test statistic as
+        \begin{align}%\label{}
+           W&amp;=\frac{\overline{X}-\mu_0}{\sigma / \sqrt{n}}.
+         \end{align}
+         We have $\overline{X}=2.85$, $\mu_0=2$, $\sigma=1$, and $n=4$. So, we obtain
+         \begin{align}%\label{}
+           W&amp;=\frac{2.85-2}{1 / 2}\\
+           &amp;=1.7
+         \end{align}
+         Here, $\alpha=0.1$, so $z_{\frac{\alpha}{2}}=z_{0.05}=1.645$. Since
+         \begin{align}%\label{}
+           |W|&gt;z_{\frac{\alpha}{2}},
+         \end{align}
+         we reject $H_0$ and accept $H_1$.
+	</li>
+<li>  Here, the test statistic $W$ is
+    \begin{align}%\label{}
+       W \sim &amp;=2(\overline{X}-2).
+    \end{align}
+    If $X \sim N\left(\mu, 1\right)$, then
+    \begin{align}%\label{}
+        \overline{X} \sim N\left(\mu, \frac{1}{4}\right),
+    \end{align}
+    and
+    \begin{align}%\label{}
+       W \sim N(2(\mu-2),1).
+    \end{align}
+    Thus, we have
+    \begin{align}
+         \beta&amp;=P(\textrm{type II error}) = P(\textrm{accept }H_0 \; | \; \mu) \\
+         &amp;= P(|W| \lt z_{\frac{\alpha}{2}} \; | \; \mu)\\
+         &amp;= P(|W| \lt z_{\frac{\alpha}{2}}) \quad  \big(\textrm{when  }W \sim N(2(\mu-2),1)\big)\\
+         &amp;= \Phi \left(z_{\frac{\alpha}{2}}-2\mu+4\right)-\Phi \left(-z_{\frac{\alpha}{2}}-2\mu+4\right).
+      \end{align}
+	</li>
+</ol>
+</li></ul></details></div><hr/><br/>
+<span class="problem">Problem </span>
+<p>Let $X_1$,$X_2$,...,$X_{100}$ be a random sample from an unknown distribution. After observing this sample, the sample mean and the sample variance are calculated to be</p>
+      \begin{equation}
+         \overline{X}=21.32, \quad  S^2=27.6
+      \end{equation}
+  Design a level $0.05$ test to choose between
+<br/><br/>
+<p>
+  $\quad$  $H_0$: $\mu=20$,<br/><br/>
+  $\quad$  $H_1$: $\mu &gt; 20$.
+</p>
+  Do you accept or reject $H_0$?
+
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+Here, we have a non-normal sample, where $n=100$ is large. As we have discussed previously, to test for the above hypotheses, we can use the results of <a href="10.121.html#table8_3">Table 8.3</a>. More specifically, using the second row of <a href="10.121.html#table8_3">Table 8.3</a>, we define the test statistic as
+  \begin{align}%\label{}
+     W&amp;=\frac{\overline{X}-\mu_0}{S / \sqrt{n}}\\
+     &amp;=\frac{21.32-20}{\sqrt{27.6} / \sqrt{100}}\\
+     &amp;=2.51
+  \end{align}
+  Here, $\alpha=0.05$, so $z_{\alpha}=z_{0.05}=1.645$. Since
+         \begin{align}%\label{}
+           W&gt;z_{\alpha},
+         \end{align}
+  we reject $H_0$ and accept $H_1$.
+</li></ul></details></div><hr/><br/>
+<span class="problem">Problem </span>
+Let $X_1$,$X_2$,$X_3$, $X_4$ be a random sample from a $N(\mu,\sigma^2)$ distribution, where $\mu$ and $\sigma$ are unknown. Suppose that we have observed the following values
+  \begin{equation}
+    \; 3.58  \quad   10.03 \quad     4.77 \quad    14.66
+  \end{equation}
+  We would like to decide between
+<br/><br/>
+<p>
+  $\quad$  $H_0$: $\mu \geq 10$,<br/><br/>
+  $\quad$  $H_1$: $\mu \lt 10$.
+</p>
+  Assuming $\alpha=0.05$, Do you accept $H_0$ or $H_1$?
+
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+Here, we have a sample from a normal distribution with unknown mean and unknown variance. Thus, using the third row in <a href="10.121.html#table8_4">Table 8.4</a>, we define the test statistic as
+  \begin{align}%\label{}
+   W&amp;=\frac{\overline{X}-\mu_0}{S / \sqrt{n}}.
+  \end{align}
+  Using the data we obtain
+  \begin{align}%\label{}
+   \overline{X}&amp;=8.26, \quad  S=5.10
+  \end{align}
+  Therefore, we obtain
+  \begin{align}%\label{}
+   W&amp;=\frac{8.26-10}{5.10 / 2}\\
+   &amp;=-0.68
+  \end{align}
+  Here, $\alpha=0.05$, so $n=4$, $t_{\alpha,n-1}=t_{0.05,3}=2.35$. Since
+         \begin{align}%\label{}
+           W &gt; -t_{\alpha,n-1},
+         \end{align}
+         we fail to reject $H_0$, so we accept $H_0$.
+</li></ul></details></div><hr/><br/>
+<span class="problem">Problem </span>
+Let $X_1$,$X_2$,...,$X_{81}$ be a random sample from an unknown distribution. After observing this sample, the sample mean and the sample variance are calculated to be
+      \begin{equation}
+         \overline{X}=8.25, \quad  S^2=14.6
+      \end{equation}
+  Design a test to decide between
+<br/><br/>
+<p>
+  $\quad$  $H_0$: $\mu=9$,<br/><br/>
+  $\quad$  $H_1$: $\mu \lt 9$,
+</p>
+  and calculate the $P$-value for the observed data.
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+Here, we have a non-normal sample, where $n=81$ is large. As we have discussed previously, to test for the above hypotheses, we can use the results of <a href="10.121.html#table8_4">Table 8.4</a>. More specifically, using the second row of <a href="10.121.html#table8_4">Table 8.4</a>, we define the test statistic as
+  \begin{align}%\label{}
+     W&amp;=\frac{\overline{X}-\mu_0}{S / \sqrt{n}}\\
+     &amp;=\frac{8.25-9}{\sqrt{14.6} / \sqrt{81}}\\
+     &amp;=-1.767
+  \end{align}
+  The $P$-value is $P(\textrm{type I error})$ when the test threshold $c$ is chosen to be $c=-1.767$. Since the threshold for this test (as indicated by <a href="10.121.html#table8_4">Table 8.4</a>) is $-z_{\alpha}$, we obtain
+  \begin{align}%\label{}
+     -z_{\alpha}=-1.767
+  \end{align}
+  Noting that by definition $z_{\alpha}=\Phi^{-1}(1-\alpha)$, we obtain $P(\textrm{type I error})$ as
+  \begin{align}%\label{}
+     \alpha=1-\Phi(1.767) \approx 0.0386
+  \end{align}
+  Therefore,
+  \begin{align}%\label{}
+     P-\textrm{value} \approx 0.0386
+  \end{align}
+</li></ul></details></div><hr/><br/>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.123.html" id="previous">previous</a></div>
+<div class="right"><a href="10.125.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</p></p></div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

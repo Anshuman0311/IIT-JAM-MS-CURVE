@@ -1,0 +1,272 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>11.2.7 Solved Problems</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter11/11_2_7_solved_probs.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>11.2.7 Solved Problems</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>11.2.7 Solved Problems</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+<a></a>
+<span class="problem">Problem </span>
+<p>Consider the Markov chain with three states, $S=\{1, 2, 3 \}$, that has the following transition matrix
+  \begin{equation}
+  \nonumber P = \begin{bmatrix}
+       \frac{1}{2} &amp;  \frac{1}{4} &amp; \frac{1}{4}  \\[5pt]
+       \frac{1}{3} &amp; 0 &amp; \frac{2}{3} \\[5pt]
+      \frac{1}{2} &amp; \frac{1}{2}  &amp; 0
+  \end{bmatrix}.
+  \end{equation}
+  <ol type="a">
+<li> Draw the state transition diagram for this chain.</li>
+<li> If we know $P(X_1=1)=P(X_1=2)=\frac{1}{4}$, find $P(X_1=3,X_2=2,X_3=1)$.</li>
+</ol>
+</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+<ol type="a">
+<li> The state transition diagram is shown in Figure 11.6
+	<center>
+<figure>
+<img alt="MC-diagram-solved" src="fig/6a1fa18d2996ad4a.png" title="MC-diagram-solved"/>
+<figcaption>Figure 11.6 - A state transition diagram.</figcaption>
+</figure>
+</center>
+</li>
+<li> First, we obtain
+  \begin{align*}
+    P(X_1=3)&amp;=1-P(X_1=1)-P(X_1=2) \\
+    &amp;=1-\frac{1}{4}-\frac{1}{4}\\
+    &amp;=\frac{1}{2}.
+  \end{align*}
+  We can now write
+  \begin{align*}
+    P(X_1=3,X_2=2,X_3=1)&amp;=P(X_1=3) \cdot p_{32} \cdot p_{21} \\
+    &amp;=\frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{3}\\
+    &amp;=\frac{1}{12}.
+  \end{align*} </li>
+</ol>
+</li></ul></details></div><hr/><br/>
+<a></a>
+<span class="problem">Problem </span>
+<p>Consider the Markov chain in Figure 11.17. There are two recurrent classes, $R_1=\{1,2\}$, and $R_2=\{5,6,7\}$. Assuming $X_0=3$, find the probability that the chain gets absorbed in $R_1$.
+</p>
+<center>
+<figure>
+<img alt="MC-diagram-rec-abs" src="fig/059215202687f225.png" title="MC-diagram-rec-abs"/>
+<figcaption>Figure 11.17 - A state transition diagram.</figcaption>
+</figure>
+</center>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+Here, we can replace each recurrent class with one absorbing state. The resulting state diagram is shown in Figure 11.18
+
+
+	<center>
+<figure>
+<img alt="MC-diagram-rec-abs-eq" src="fig/34b00694d1b7054c.png" title="MC-diagram-rec-abs-eq"/>
+<figcaption>Figure 11.18 - The state transition diagram in which we have replaced each recurrent class with one absorbing state.</figcaption>
+</figure>
+</center>
+
+  Now we can apply our standard methodology to find probability of absorption in state $R_1$. In particular, define
+  \begin{align*}
+  a_i&amp;=P(\textrm{absorption in }R_1 | X_0=i), \quad \textrm{ for all }i \in S.
+  \end{align*}
+  By the above definition, we have $a_{R_1}=1$, and $a_{R_2}=0$. To find the unknown values of $a_i$'s, we can use the following equations
+  \begin{align*}
+  a_i &amp;=\sum_{k} a_k p_{ik}, \quad \textrm{ for }i\in S.
+  \end{align*}
+  We obtain
+  \begin{align*}
+  a_3 &amp;=\frac{1}{2} a_{R_1}+ \frac{1}{2} a_4\\
+  &amp;=\frac{1}{2}+ \frac{1}{2} a_4,
+  \end{align*}
+  \begin{align*}
+  a_4 &amp;=\frac{1}{4} a_{R_1}+ \frac{1}{4} a_3+\frac{1}{2} a_{R_2}\\
+  &amp;=\frac{1}{4}+ \frac{1}{4} a_3.
+  \end{align*}
+  Solving the above equations, we obtain
+  \begin{align*}
+  a_3 =\frac{5}{7}, \quad a_4=\frac{3}{7}.
+  \end{align*}
+  Therefore, if $X_0=3$, the chain will end up in class $R_1$ with probability $a_3 =\frac{5}{7}$.
+</li></ul></details></div><hr/><br/>
+<a></a>
+<span class="problem">Problem </span>
+<p>Consider the Markov chain of <a href="10.170.html#problem11_2">Example 2</a>. Again assume $X_0=3$. We would like to find the expected time (number of steps) until the chain gets absorbed in $R_1$ or $R_2$. More specifically, let $T$ be the absorption time, i.e., the first time the chain visits a state in $R_1$ or $R_2$. We would like to find $E[T|X_0=3]$.
+</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>Here we follow our standard procedure for finding mean hitting times. Consider Figure 11.18. Let $T$ be the first time the chain visits $R_1$ or $R_2$.  For all $i \in S$, define
+  \begin{align*}
+  t_i&amp;=E[T |X_0=i].
+  \end{align*}
+  By the above definition, we have $t_{R_1}=t_{R_2}=0$. To find $t_3$ and $t_4$, we can use the following equations
+  \begin{align*}
+  t_i &amp;=1+\sum_{k} t_k p_{ik}, \quad \textrm{ for }i=3, 4.
+  \end{align*}
+  Specifically, we obtain
+  \begin{align*}
+  t_3 &amp;=1+\frac{1}{2} t_{R_1}+ \frac{1}{2} t_4\\
+  &amp;=1+ \frac{1}{2} t_4,
+  \end{align*}
+  \begin{align*}
+  t_4 &amp;=1+\frac{1}{4} t_{R_1}+ \frac{1}{4} t_3+\frac{1}{2} t_{R_2}\\
+  &amp;=1+ \frac{1}{4} t_3.
+  \end{align*}
+  Solving the above equations, we obtain
+  \begin{align*}
+  t_3 =\frac{12}{7}, \quad t_4=\frac{10}{7}.
+  \end{align*}
+  Therefore, if $X_0=3$, it will take on average  $\frac{12}{7}$ steps until the chain gets absorbed in $R_1$ or $R_2$.
+</li></ul></details></div><hr/><br/>
+<a></a>
+<span class="problem">Problem </span>
+<p>Consider the Markov chain shown in Figure 11.19. Assume $X_0=1$, and let $R$ be the first time that the chain returns to state $1$, i.e.,
+      \begin{align*}
+      R = \min \{n \geq 1: X_n=1 \}.
+      \end{align*}
+      Find $E[R|X_0=1]$.
+</p>
+<center>
+<figure>
+<img alt="MC-diagram-solved-tek" src="fig/02b528d2c0f92e41.png" title="MC-diagram-solved-tek"/>
+<figcaption>Figure 11.19 - A state transition diagram.</figcaption>
+</figure>
+</center>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+In this question, we are asked to find the mean return time to state $1$. Let $r_1$ be the mean return time to state $1$, i.e., $r_1=E[R|X_0=1]$. Then
+  \begin{align*}
+  r_1 &amp;=1+\sum_{k} t_k p_{1k},
+  \end{align*}
+  where $t_k$ is the expected time until the chain hits state $1$ given $X_0=k$. Specifically,
+  \begin{align*}
+  t_1&amp;=0,\\
+  t_k&amp;=1+\sum_{j} t_j p_{kj}, \quad \textrm{ for } k\neq 1.
+  \end{align*}
+  So, let's first find $t_k$'s. We obtain
+  \begin{align*}
+  t_2 &amp;=1+\frac{1}{3} t_1+ \frac{2}{3} t_3\\
+  &amp;=1+ \frac{2}{3} t_3,
+  \end{align*}
+  \begin{align*}
+  t_3 &amp;=1+\frac{1}{2} t_{3}+ \frac{1}{2} t_1\\
+  &amp;=1+\frac{1}{2} t_{3}.
+  \end{align*}
+  Solving the above equations, we obtain
+  \begin{align*}
+  t_3 =2, \quad t_2=\frac{7}{3}.
+  \end{align*}
+  Now, we can write
+  \begin{align*}
+  r_1 &amp;=1+\frac{1}{4} t_{1}+ \frac{1}{2} t_2+\frac{1}{4} t_{3}\\
+  &amp;=1+\frac{1}{4} \cdot 0+ \frac{1}{2} \cdot \frac{7}{3}+\frac{1}{4} \cdot 2\\
+  &amp;=\frac{8}{3}.
+  \end{align*}
+</li></ul></details></div><hr/><br/>
+<a></a>
+<span class="problem">Problem </span>
+<p> Consider the Markov chain shown in Figure 11.20.
+</p>
+<center>
+<figure>
+<img alt="MC-diagram-solved-stationary" src="fig/894fa00d640851b5.png" title="MC-diagram-solved-stationary"/>
+<figcaption>Figure 11.20 - A state transition diagram.</figcaption>
+</figure>
+</center>
+<ol type="a">
+<li>Is this chain irreducible?</li>
+<li>Is this chain aperiodic?</li>
+<li>Find the stationary distribution for this chain.</li>
+<li>Is the stationary distribution a limiting distribution for the chain?</li>
+</ol>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+<ol type="a">
+<li>The chain is irreducible since we can go from any state to any other states in a finite number of steps.</li>
+<li> The chain is aperiodic since there is a self-transition, i.e., $p_{11}&gt;0$.</li>
+<li> To find the stationary distribution, we need to solve
+	  \begin{align*}
+		&amp; \pi_1 =\frac{1}{2} \pi_1+\frac{1}{3} \pi_2+\frac{1}{2} \pi_3, \\
+		&amp; \pi_2 =\frac{1}{4} \pi_1+\frac{1}{2} \pi_3,\\
+		&amp; \pi_3 =\frac{1}{4} \pi_1+\frac{2}{3} \pi_2, \\
+		&amp; \pi_1+\pi_2+\pi_3=1.
+	  \end{align*}
+	  We find
+	  \begin{align*}
+		 \pi_1 \approx 0.457, \;  \pi_2 \approx 0.257, \;  \pi_3 \approx 0.286
+	  \end{align*}</li>
+<li> The above stationary distribution is a limiting distribution for the chain because the chain is irreducible and aperiodic.</li>
+</ol>
+</li></ul></details></div><hr/><br/>
+<a></a>
+<span class="problem">Problem </span>
+<p>Consider the Markov chain shown in Figure 11.21. Assume that $\frac{1}{2} \lt p \lt 1$. Does this chain have a limiting distribution? For all $i,j \in \{0,1,2, \cdots \}$, find
+      \begin{align*}
+      \lim_{n \rightarrow \infty} P(X_n=j |X_0=i).
+      \end{align*}
+</p>
+<center>
+<figure>
+<img alt="MC-diagram-inf-2" src="fig/c5603464dbd08e1a.png" title="MC-diagram-inf-2"/>
+<figcaption>Figure 11.21 - A state transition diagram.</figcaption>
+</figure>
+</center>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+This chain is irreducible since all states communicate with each other. It is also aperiodic since it includes a self-transition, $P_{00}&gt;0$. Let's write the equations for a stationary distribution. For state $0$, we can write
+\begin{align*}
+  \pi_0 &amp;=(1-p)\pi_0+(1-p) \pi_1,
+\end{align*}
+which results in
+\begin{align*}
+  \pi_1 &amp;=\frac{p}{1-p}\pi_0.
+\end{align*}
+For state $1$, we can write
+\begin{align*}
+  \pi_1 &amp;= p \pi_0+(1-p) \pi_2\\
+  &amp;=(1-p) \pi_1+(1-p) \pi_2,
+\end{align*}
+which results in
+\begin{align*}
+  \pi_2 &amp;=\frac{p}{1-p}\pi_1.
+\end{align*}
+Similarly, for any $j \in \{1,2,\cdots \}$, we obtain
+\begin{align*}
+  \pi_{j} &amp;=\alpha \pi_{j-1},
+\end{align*}
+where $\alpha=\frac{p}{1-p}$. Note that since $\frac{1}{2} \lt p \lt 1$, we conclude that $\alpha&gt;1$. We obtain
+\begin{align*}
+  \pi_{j} &amp;=\alpha^j \pi_{0},  \quad \textrm{ for $j= 1,2,\cdots $ }.
+\end{align*}
+Finally, we must have
+\begin{align*}
+  1 &amp;=\sum_{j=0}^{\infty} \pi_j\\
+  &amp;= \sum_{j=0}^{\infty} \alpha^j  \pi_0, &amp;(\textrm{where }  \alpha&gt; 1)\\
+  &amp;=\infty \pi_0 .
+\end{align*}
+Therefore, the above equation cannot be satisfied if $\pi_0&gt;0$. If $\pi_0=0$, then all $\pi_j$'s must be zero, so they cannot sum to $1$. We conclude that there is no stationary distribution. This means that either all states are transient, or all states are null recurrent. In either case, we have
+  \begin{align*}
+  \lim_{n \rightarrow \infty} P(X_n=j |X_0=i)=0, \textrm{ for all }i,j.
+  \end{align*}
+  We will see how to figure out if the states are transient or null recurrent in the End of Chapter Problems (see <a>Problem 15</a> in <a>Section 11.5</a>).
+
+</li></ul></details></div><hr/><br/>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.169.html" id="previous">previous</a></div>
+<div class="right"><a id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

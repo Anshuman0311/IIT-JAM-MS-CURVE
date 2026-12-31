@@ -1,0 +1,378 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>4.2.6 Solved Problems</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter4/4_2_6_solved4_2.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>4.2.6 Solved Problems</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>4.2.6 Solved Problems: <br/>Special Continuous Distributions</h2></div>
+<div class="clear"></div>
+<span class="problem">Problem </span><br/>
+<p>Suppose the number of customers arriving at a store obeys a Poisson distribution with an average of $\lambda$ 
+			customers per unit time. That is, if $Y$ is the number of customers arriving in an interval of length $t$, 
+			then $Y \sim Poisson (\lambda t)$. Suppose that the store opens at time $t=0$. Let $X$ be the arrival 
+			time of the first customer. Show that $X \sim Exponential(\lambda)$.</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+<p>We first find $P(X &gt; t)$:
+						 <table>
+<tr>
+<td>$P(X &gt; t)$</td>
+<td>$=P(\textrm{No arrival in }[0,t])$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=e^{-\lambda t}\frac{(\lambda t)^0}{0!}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=e^{-\lambda t}$.</td>
+</tr>
+</table><br/>
+						  Thus, the CDF of $X$ for $x&gt;0$ is given by
+						  $$F_X(x)=1-P(X&gt;x)=1-e^{-\lambda x},$$
+						  which is the CDF of $Exponential(\lambda)$. Note that by the same argument, the time between 
+						  the first and second customer also has $Exponential(\lambda)$ distribution. In general, 
+						  the time between the $k$'th and $k+1$'th customer is $Exponential(\lambda)$.</p>
+</li>
+</ul></details></div>
+<hr/><br/>
+<span class="problem">Problem </span> (Exponential as the limit of Geometric)<br/>
+<p>Let $Y \sim Geometric(p)$, where $p=\lambda \Delta$. Define $X=Y \Delta$, where $\lambda, \Delta&gt;0$. 
+			Prove that for any $x \in (0,\infty)$, we have
+			$$\lim_{\Delta \rightarrow 0} F_X(x)=1-e^{-\lambda x}.$$</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+<p>If $Y \sim Geometric(p)$ and $q=1-p$, then
+						 <table>
+<tr>
+<td>$P(Y \leq n)$</td>
+<td>$=\sum_{k=1}^{n} pq^{k-1}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=p. \frac{1-q^{\large{n}}}{1-q}=1-(1-p)^n$.</td>
+</tr>
+</table><br/>
+						  Then for any $y \in (0,\infty)$, we can write
+						  $$P(Y \leq y) =1-(1-p)^{\lfloor y\rfloor},$$
+						  where $\lfloor y\rfloor$ is the largest integer less than or equal to $y$. 
+						  Now, since $X=Y \Delta$, we have
+						  <table>
+<tr>
+<td>$F_X(x)$</td>
+<td>$=P(X \leq x)$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=P\left(Y \leq \frac{x}{\Delta}\right)$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=1-(1-p)^{\lfloor \frac{\Large{x}}{\Delta} \rfloor}=1-(1-\lambda \Delta)^{\lfloor \frac{\Large{x}}{\Delta} \rfloor}$.</td>
+</tr>
+</table><br/>
+						  Now, we have
+						  <table>
+<tr>
+<td>$\lim_{\Delta \rightarrow 0} F_X(x)$</td>
+<td>$=\lim_{\Delta \rightarrow 0} 1-(1-\lambda \Delta)^{\lfloor \frac{\Large{x}}{\Delta} \rfloor}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=1-\lim_{\Delta \rightarrow 0} (1-\lambda \Delta)^{\lfloor \frac{\Large{x}}{\Delta} \rfloor}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=1-e^{-\lambda x}$.</td>
+</tr>
+</table><br/>
+						  The last equality holds because 
+						  $\frac{x}{\Delta}-1 \leq \lfloor \frac{x}{\Delta} \rfloor \leq \frac{x}{\Delta}$, and we know
+						  $$\lim_{\Delta \rightarrow 0^{+}} (1-\lambda \Delta)^{\frac{1}{\Delta}}=e^{-\lambda}.$$</p>
+</li>
+</ul></details></div>
+<hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Let $U \sim Uniform(0,1)$ and $X=-\ln (1-U)$. Show that $X \sim Exponential(1)$.</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+<p>First note that since $R_U=(0,1)$,  $R_X=(0,\infty)$. We will find the CDF of $X$. 
+						 For $x \in(0,\infty)$, we have
+						 <table>
+<tr>
+<td>$F_X(x)$</td>
+<td>$=P(X \leq x)$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=P(-\ln (1-U) \leq x)$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=P\left(\frac{1}{1-U} \leq e^x\right)$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=P(U \leq 1-e^{-x})=1-e^{-x}$,</td>
+</tr>
+</table><br/>
+						  which is the CDF of an $Exponential(1)$ random variable.</p>
+</li>
+</ul></details></div>
+<hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Let $X \sim N(2,4)$ and $Y=3-2X$.
+			<ol type="a">
+<li>Find $P(X &gt; 1)$.</li>
+<li>Find $P(-2 &lt; Y &lt; 1)$.</li>
+<li>Find $P(X &gt; 2 |Y &lt; 1)$.</li>
+</ol></p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+<p><ol type="a">
+<li>Find $P(X &gt; 1)$: We have $\mu_X=2$ and $\sigma_X=2$. Thus,
+							 <table>
+<tr>
+<td>$P(X &gt; 1)$</td>
+<td>$=1-\Phi\left(\frac{1-2}{2}\right)$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=1-\Phi(-0.5)=\Phi(0.5)=0.6915$</td>
+</tr>
+</table><br/>
+</li>
+<li>Find $P(-2 &lt; Y &lt; 1)$: Since $Y=3-2X$, using Theorem 4.3, we have $Y \sim N(-1,16)$. 
+							 Therefore,
+							 <table>
+<tr>
+<td>$P(-2 &lt; Y &lt; 1)$</td>
+<td>$=\Phi\left(\frac{1-(-1)}{4}\right)-\Phi\left(\frac{(-2)-(-1)}{4}\right)$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\Phi(0.5)-\Phi(-0.25)=0.29$</td>
+</tr>
+</table><br/>
+</li>
+<li>Find $P(X &gt; 2 |Y &lt; 1)$:
+							 <table>
+<tr>
+<td>$P(X &gt; 2 |Y &lt; 1)$</td>
+<td>$=P(X &gt; 2 |3-2X &lt; 1)$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=P(X &gt; 2 |X &gt; 1)$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\frac{P(X &gt; 2,X &gt; 1)}{P(X &gt; 1)}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\frac{P(X &gt; 2)}{P(X &gt; 1)}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\frac{1-\Phi(\frac{2-2}{2})}{1-\Phi(\frac{1-2}{2})}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\frac{1-\Phi(0)}{1-\Phi(-0.5)}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$\approx 0.72$</td>
+</tr>
+</table><br/>
+</li>
+</ol></p>
+</li>
+</ul></details></div>
+<hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Let $X \sim N(0,\sigma^2)$. Find $E|X|$</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+<p>We can write $X=\sigma Z$, where $Z \sim N(0,1)$. Thus, $E|X|=\sigma E|Z|$. We have
+						 <table>
+<tr>
+<td>$E|Z|$</td>
+<td>$=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} |t| e^{-\frac{t^2}{2}}dt$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\frac{2}{\sqrt{2\pi}}\int_{0}^{\infty} |t| e^{-\frac{t^2}{2}}dt \hspace{20pt}(\textrm{integral of an even function})$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\sqrt{\frac{2}{\pi}}\int_{0}^{\infty} t e^{-\frac{t^2}{2}}dt$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\sqrt{\frac{2}{\pi}}\bigg[-e^{-\frac{t^2}{2}} \bigg]_{0}^{\infty}=\sqrt{\frac{2}{\pi}}$</td>
+</tr>
+</table><br/>
+						  Thus, we conclude $E|X|=\sigma E|Z|=\sigma\sqrt{\frac{2}{\pi}}$.</p>
+</li>
+</ul></details></div>
+<hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Show that the constant in the normal distribution must be $\frac{1}{\sqrt{2 \pi}}$. That is, show that
+			$$I=\int_{-\infty}^{\infty} e^{-\frac{x^2}{2}}dx=\sqrt{2 \pi}.$$
+			<i>Hint:</i> Write $I^2$ as a double integral in polar coordinates.</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+<p>Let $I=\int_{-\infty}^{\infty} e^{-\frac{x^2}{2}}dx$. We show that $I^2=2\pi$. To see this, note
+						 <table>
+<tr>
+<td>$I^2$</td>
+<td>$= \int_{-\infty}^{\infty} e^{-\frac{x^2}{2}}dx \int_{-\infty}^{\infty} e^{-\frac{y^2}{2}}dy$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\int_{-\infty}^{\infty} \int_{-\infty}^{\infty} e^{-\frac{x^2+y^2}{2}}dxdy$.</td>
+</tr>
+</table><br/>
+						  To evaluate this double integral we can switch to polar coordinates. This can be done by change 
+						  of variables $x=r \cos \theta, y=r \sin \theta$, and $dx dy=rdrd\theta$. In particular, we have
+						  <table>
+<tr>
+<td>$I^2$</td>
+<td>$=\int_{-\infty}^{\infty} \int_{-\infty}^{\infty} e^{-\frac{x^2+y^2}{2}}dxdy$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\int_{0}^{\infty} \int_{0}^{2\pi} e^{-\frac{r^2}{2}}r d\theta dr$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=2 \pi \int_{0}^{\infty} r e^{-\frac{r^2}{2}} dr$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=2 \pi \bigg[-e^{-\frac{r^2}{2}}\bigg]_{0}^{\infty}=2 \pi$.</td>
+</tr>
+</table><br/></p>
+</li>
+</ul></details></div>
+<hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Let $Z \sim N(0,1)$. Prove for all $x \geq 0$,
+			$$\frac{1}{\sqrt{2\pi}} \frac{x}{x^2+1} e^{-\frac{x^2}{2}} \leq P(Z \geq x) \leq \frac{1}{\sqrt{2\pi}} \frac{1}{x} e^{-\frac{x^2}{2}}.$$</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+<p>To show the upper bound, we can write
+						 <table>
+<tr>
+<td>$P(Z \geq x)$</td>
+<td>$= \frac{1}{\sqrt{2 \pi}}  \int_{x}^{\infty}e^{-\frac{u^2}{2}} du$</td>
+</tr>
+<tr>
+<td></td>
+<td>$\leq \frac{1}{\sqrt{2 \pi}}  \int_{x}^{\infty} \frac{u}{x} e^{-\frac{u^2}{2}} du \hspace{10pt} (\textrm{since $u \geq x &gt; 0$})$</td>
+</tr>
+<tr>
+<td></td>
+<td>$= \frac{1}{\sqrt{2 \pi}}\frac{1}{x}  \left[-e^{-\frac{u^2}{2}}\right]^{\infty}_{x}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\frac{1}{\sqrt{2\pi}} \frac{1}{x} e^{-\frac{x^2}{2}}$.</td>
+</tr>
+</table><br/>
+						  To show the lower bound, let $Q(x)=P(Z \geq x)$, and
+						  $$h(x)=Q(x)-\frac{1}{\sqrt{2\pi}} \frac{x}{x^2+1} e^{-\frac{x^2}{2}}, \hspace{10pt} \textrm{ for all }x \geq 0.$$
+						  It suffices to show that
+						  $$h(x)\geq 0, \hspace{10pt} \textrm{ for all }x \geq 0.$$
+						  To see this, note that the function $h$ has the following properties
+						  <ol type="1">
+<li>$h(0)=\frac{1}{2}$;</li>
+<li>$\lim \limits_{x \rightarrow \infty} h(x)=0$;</li>
+<li>$h'(x)=-\frac{2}{\sqrt{2\pi}}\left( \frac{e^{-\frac{x^2}{2}}}{(x^2+1)^2}\right) &lt; 0$,  for all $x \geq 0$.</li>
+</ol>
+						  Therefore, $h(x)$ is a strictly decreasing function that starts at $h(0)=\frac{1}{2}$ and 
+						  decreases as $x$ increases. It approaches $0$ as $x$ goes to infinity. We conclude that 
+						  $h(x) \geq 0$, for all $x \geq 0$.</p>
+</li>
+</ul></details></div>
+<hr/>
+<!-- Problem Begin -->
+<span class="problem">Problem </span><br/>
+<p>
+			Let $X \sim Gamma(\alpha,\lambda)$, where $\alpha, \lambda \gt 0$. Find $EX$, and $Var(X)$.
+			</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+<p>
+							To find $EX$ we can write
+							$$
+							\begin{align*}
+							EX 	&amp;= \int_0^\infty x f_X(x) dx \\
+								 	&amp;= \int_0^\infty x \cdot \frac{\lambda^{\alpha}}{\Gamma{\alpha}} x^{\alpha - 1} e^{-\lambda x} {\rm d}x 		\\
+								 	&amp;= \frac{\lambda^{\alpha}}{\Gamma(\alpha)} \int_0^{\infty} x \cdot x^{\alpha - 1} e^{-\lambda x} {\rm d}x 	\\
+								 	&amp;= \frac{\lambda^{\alpha}}{\Gamma(\alpha)} \int_0^{\infty} x^{\alpha} e^{-\lambda x} {\rm d}x								\\
+									&amp;= \frac{\lambda^{\alpha}}{\Gamma(\alpha)} \frac{\Gamma(\alpha + 1)}{\lambda^{\alpha + 1}}
+									&amp;\textrm{(using Property 2 of the gamma function)}	\\
+									&amp;= \frac{\alpha\Gamma(\alpha)}{\lambda\Gamma(\alpha)} 									
+									&amp;\textrm{(using Property 3 of the gamma function)}	\\
+									&amp;= \frac{\alpha}{\lambda}.	
+							\end{align*}
+							$$
+							</p>
+<p>
+							Similarly, we can find $EX^2$:
+							$$
+							\begin{align*}
+							EX^2	&amp;=	\int_0^{\infty} x^2 {\rm d}x																																								\\
+										&amp;=	\int_0^{\infty} x^2 \cdot \frac{\lambda^{\alpha}}{\Gamma(\alpha)} x^{\alpha - 1} e^{-\lambda x} {\rm d}x		\\
+										&amp;=	\frac{\lambda^{\alpha}}{\Gamma(\alpha)} \int_0^{\infty} x^2 \cdot x^{\alpha - 1} e^{-\lambda x} {\rm d}x		\\
+										&amp;=	\frac{\lambda^{\alpha}}{\Gamma(\alpha)} \int_0^{\infty} x^{\alpha + 1} e^{-\lambda x} {\rm d}x							\\
+										&amp;=	\frac{\lambda^{\alpha}}{\Gamma(\alpha)} \frac{\Gamma(\alpha + 2)}{\lambda^{\alpha + 2}}
+										&amp;\textrm{(using Property 2 of the gamma function)}		\\
+										&amp;=	\frac{(\alpha + 1)\Gamma(\alpha + 1)}{\lambda^2 \Gamma(\alpha)}
+										&amp;\textrm{(using Property 3 of the gamma function)}		\\
+										&amp;=	\frac{(\alpha + 1) \alpha \Gamma(\alpha)}{\lambda^2 \Gamma(\alpha)}
+										&amp;\textrm{(using Property 3 of the gamma function)}		\\
+										&amp;= 	\frac{\alpha (\alpha + 1)}{\lambda^2}.
+							\end{align*}
+							$$
+							</p>
+<p>
+							So, we conclude
+							$$
+								\begin{align*}
+									Var(X) 	&amp;= 	EX^2 - (EX)^2			\\
+													&amp;=	\frac{\alpha (\alpha + 1)}{\lambda^2} - \frac{\alpha^2}{\lambda^2}	\\
+													&amp;=	\frac{\alpha}{\lambda^2}.
+								\end{align*}
+							$$
+							</p>
+</li>
+</ul></details></div>
+<!-- Problem End -->
+<hr/>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.54.html" id="previous">previous</a></div>
+<div class="right"><a href="10.56.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

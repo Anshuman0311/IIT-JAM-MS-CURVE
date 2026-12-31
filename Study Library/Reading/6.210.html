@@ -1,0 +1,502 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Computing Definite Integrals</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://tutorial.math.lamar.edu/Classes/CalcI/ComputingDefiniteIntegrals.aspx" target="_blank" rel="noopener">tutorial.math.lamar.edu · original online ↗</a><br>Computing Definite Integrals</small><div>
+<div class="sh-all-chip">
+<span class="SH-Link SH-All">Show All Solutions</span>
+
+   | 
+
+  <span class="SH-Link SH-All">Hide All Solutions</span>
+</div>
+<h3>Section 5.7 : Computing Definite Integrals</h3>
+<p>In this section we are going to concentrate on how we actually evaluate definite integrals in practice.  To do this we will need the Fundamental Theorem of Calculus, Part II.</p>
+<a class="anchor" href="6.210.html"></a>
+<h4>Fundamental Theorem of Calculus, Part II</h4>
+<div class="fact">
+<p>Suppose \(f\left( x \right)\) is a continuous function on \(\left[ {a,b} \right]\) and also suppose that \(F\left( x \right)\) is any anti-derivative for \(f\left( x \right)\).  Then,</p>
+
+          
+
+            \[\int_{{\,a}}^{{\,b}}{{f\left( x \right)dx}} = \left. {F\left( x \right)} \right|_a^b = F\left( b \right) - F\left( a \right)\]
+
+  </div>
+<p>To see the proof of this see the <a>Proof of Various Integral Properties</a> section of the Extras chapter.</p>
+<p>Recall that when we talk about an anti-derivative for a function we are really talking about the indefinite integral for the function.  So, to evaluate a definite integral the first thing that we’re going to do is evaluate the indefinite integral for the function.  This should explain the similarity in the notations for the indefinite and definite integrals.</p>
+<p>Also notice that we require the function to be continuous in the interval of integration.  This was also a requirement in the definition of the definite integral.  We didn’t make a big deal about this in the last section.  In this section however, we will need to keep this condition in mind as we do our evaluations.</p>
+<p>Next let’s address the fact that we can use any anti-derivative of \(f\left( x \right)\) in the evaluation.  Let’s take a final look at the following integral.</p>
+
+    
+
+        \[\int_{{\,0}}^{{\,2}}{{{x^2} + 1\,dx}}\]
+
+    
+
+    <p>Both of the following are anti-derivatives of the integrand.</p>
+
+    
+
+      \[F\left( x \right) = \frac{1}{3}{x^3} + x\hspace{0.5in}{\mbox{and}}\hspace{0.5in}F\left( x \right) = \frac{1}{3}{x^3} + x - \frac{{18}}{{31}}\]
+
+    
+
+    <p>Using the Fundamental Theorem of Calculus to evaluate this integral with the first anti-derivatives gives,</p>
+
+    
+
+      \[\begin{align*}\int_{{\,0}}^{{\,2}}{{{x^2} + 1\,dx}} &amp; = \left. {\left( {\frac{1}{3}{x^3} + x} \right)} \right|_{\,0}^{\,2}\\ &amp;  = \frac{1}{3}{\left( 2 \right)^3} + 2 - \left( {\frac{1}{3}{{\left( 0 \right)}^3} + 0} \right)\\ &amp;  = \frac{{14}}{3}\end{align*}\]
+
+    
+
+    <p>Much easier than <a>using the definition</a> wasn’t it?  Let’s now use the second anti-derivative to evaluate this definite integral.</p>
+
+    
+
+      \[\begin{align*}\int_{{\,0}}^{{\,2}}{{{x^2} + 1\,dx}} &amp; = \left. {\left( {\frac{1}{3}{x^3} + x - \frac{{18}}{{31}}} \right)} \right|_{\,0}^{\,2}\\ &amp;  = \frac{1}{3}{\left( 2 \right)^3} + 2 - \frac{{18}}{{31}} - \left( {\frac{1}{3}{{\left( 0 \right)}^3} + 0 - \frac{{18}}{{31}}} \right)\\ &amp;  = \frac{{14}}{3} - \frac{{18}}{{31}} + \frac{{18}}{{31}}\\ &amp;  = \frac{{14}}{3}\end{align*}\]
+
+    
+
+    <p>The constant that we tacked onto the second anti-derivative canceled in the evaluation step.  So, when choosing the anti-derivative to use in the evaluation process make your life easier and don’t bother with the constant as it will only end up canceling in the long run.</p>
+<p>Also, note that we’re going to have to be very careful with minus signs and parenthesis with these problems.  It’s very easy to get in a hurry and mess them up.</p>
+<p>Let’s start our examples with the following set designed to make a couple of quick points that are very important.</p>
+<a class="anchor" href="6.210.html"></a>
+<div class="example">
+<span class="example-title">Example 1</span> Evaluate each of the following.
+
+    <ol class="example_parts_list">
+<li>\( \displaystyle \int{{{y^2} + {y^{ - 2}}\,dy}}\)</li>
+<li>\( \displaystyle \int_{{\,1}}^{{\,2}}{{{y^2} + {y^{ - 2}}\,dy}}\)</li>
+<li>\( \displaystyle \int_{{\, - 1}}^{{\,2}}{{{y^2} + {y^{ - 2}}\,dy}}\)</li>
+</ol>
+<span class="SH-Link SH-All">Show All Solutions</span> <span class="SH-Link SH-All">Hide All Solutions</span>
+<div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem soln-list-subitem-padding-20">a</span> \( \displaystyle \int{{{y^2} + {y^{ - 2}}\,dy}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>This is the only indefinite integral in this section and by now we should be getting pretty good with these so we won’t spend a lot of time on this part.  This is here only to make sure that we understand the difference between an indefinite and a definite integral.  The integral is,</p>
+
+          
+
+              \[\int{{{y^2} + {y^{ - 2}}\,dy}} = \frac{1}{3}{y^3} - {y^{ - 1}} + c\]
+
+      </div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem soln-list-subitem-padding-20">b</span> \( \displaystyle \int_{{\,1}}^{{\,2}}{{{y^2} + {y^{ - 2}}\,dy}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Recall from our first example above that all we really need here is any anti-derivative of the integrand.  We just computed the most general anti-derivative in the first part so we can use that if we want to.  However, recall that as we noted above any constants we tack on will just cancel in the long run and so we’ll use the answer from (a) without the “+\(c\)”.</p>
+<p>Here’s the integral,</p>
+
+          
+
+            \[\begin{align*}\int_{{\,1}}^{{\,2}}{{{y^2} + {y^{ - 2}}\,dy}} &amp; = \left. {\left( {\frac{1}{3}{y^3} - \frac{1}{y}} \right)} \right|_1^2\\ &amp;  = \frac{1}{3}{\left( 2 \right)^3} - \frac{1}{2} - \left( {\frac{1}{3}{{\left( 1 \right)}^3} - \frac{1}{1}} \right)\\ &amp;  = \frac{8}{3} - \frac{1}{2} - \frac{1}{3} + 1\\ &amp;  = \frac{{17}}{6}\end{align*}\]
+
+          
+
+          <p>Remember that the evaluation is always done in the order of evaluation at the upper limit minus evaluation at the lower limit.  Also, be very careful with minus signs and parenthesis.  It’s very easy to forget them or mishandle them and get the wrong answer.</p>
+<p>Notice as well that, in order to help with the evaluation, we rewrote the indefinite integral a little.  In particular we got rid of the negative exponent on the second term.  It’s generally easier to evaluate the term with positive exponents.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">c</span> \( \displaystyle \int_{{\, - 1}}^{{\,2}}{{{y^2} + {y^{ - 2}}\,dy}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>This integral is here to make a point.  Recall that in order for us to do an integral the integrand must be continuous in the range of the limits.  In this case the second term will have division by zero at \(y = 0\) and since \(y = 0\) is in the interval of integration, <em>i.e.</em> it is between the lower and upper limit, this integrand is not continuous in the interval of integration and so we can’t do this integral.</p>
+<p>Note that this problem will not prevent us from doing the integral in (b) since \(y = 0\) is not in the interval of integration.</p>
+</div>
+</details>
+</div>
+</div>
+<p>So, what have we learned from this example?</p>
+<p>First, in order to do a definite integral the first thing that we need to do is the indefinite integral.  So, we aren’t going to get out of doing indefinite integrals, they will be in every integral that we’ll be doing in the rest of this course so make sure that you’re getting good at computing them.</p>
+<p>Second, we need to be on the lookout for functions that aren’t continuous at any point between the limits of integration.  Also, it’s important to note that this will only be a problem if the point(s) of discontinuity occur between the limits of integration or at the limits themselves.  If the point of discontinuity occurs outside of the limits of integration the integral can still be evaluated.</p>
+<p>In the following sets of examples we won’t make too much of an issue with continuity problems, or lack of continuity problems, unless it affects the evaluation of the integral.  Do not let this convince you that you don’t need to worry about this idea.  It arises often enough that it can cause real problems if you aren’t on the lookout for it.</p>
+<p>Finally, note the difference between indefinite and definite integrals.  Indefinite integrals are functions while definite integrals are numbers.</p>
+<p>Let’s work some more examples.</p>
+<a class="anchor" href="6.210.html"></a>
+<div class="example">
+<span class="example-title">Example 2</span> Evaluate each of the following.
+
+    <ol class="example_parts_list">
+<li>\( \displaystyle \int_{{ - 3}}^{1}{{6{x^2} - 5x + 2\,dx}}\)</li>
+<li>\( \displaystyle \int_{{\,4}}^{{\,0}}{{\sqrt t \left( {t - 2} \right)\,dt}}\)</li>
+<li>\( \displaystyle \int_{{\,1}}^{{\,2}}{{\frac{{2{w^5} - w + 3}}{{{w^2}}}\,dw}}\)</li>
+<li>\( \displaystyle \int_{{\,25}}^{{\, - 10}}{{dR}}\)</li>
+</ol>
+<span class="SH-Link SH-All">Show All Solutions</span> <span class="SH-Link SH-All">Hide All Solutions</span>
+<div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem soln-list-subitem-padding-20">a</span> \( \displaystyle \int_{{ - 3}}^{1}{{6{x^2} - 5x + 2\,dx}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>There isn’t a lot to this one other than simply doing the work.</p>
+
+          
+
+            \[\begin{align*}\int_{{ - 3}}^{1}{{6{x^2} - 5x + 2\,dx}} &amp; = \left. {\left( {2{x^3} - \frac{5}{2}{x^2} + 2x} \right)} \right|_{ - 3}^1\\ &amp;  = \left( {2 - \frac{5}{2} + 2} \right) - \left( { - 54 - \frac{{45}}{2} - 6} \right)\\ &amp;  = 84\end{align*}\]
+
+      </div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem soln-list-subitem-padding-20">b</span> \( \displaystyle \int_{{\,4}}^{{\,0}}{{\sqrt t \left( {t - 2} \right)\,dt}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Recall that we can’t integrate products as a product of integrals and so we first need to multiply the integrand out before integrating, just as we did in the indefinite integral case.</p>
+
+          
+
+              \[\begin{align*}\int_{{\,4}}^{{\,0}}{{\sqrt t \left( {t - 2} \right)\,dt}} &amp; = \int_{{\,4}}^{{\,0}}{{{t^{\frac{3}{2}}} - 2{t^{\frac{1}{2}}}\,dt}}\\ &amp;  = \left. {\left( {\frac{2}{5}{t^{\frac{5}{2}}} - \frac{4}{3}{t^{\frac{3}{2}}}} \right)} \right|_4^0\\ &amp;  = 0 - \left( {\frac{2}{5}{{\left( 4 \right)}^{\frac{5}{2}}} - \frac{4}{3}{{\left( 4 \right)}^{\frac{3}{2}}}} \right)\\ &amp;  =  - \frac{{32}}{{15}}\end{align*}\]
+
+          <p>In the evaluation process recall that,</p>
+
+          
+
+            \[{\left( 4 \right)^{\frac{5}{2}}} = {\left( {{{\left( 4 \right)}^{\frac{1}{2}}}} \right)^5} = {\left( 2 \right)^5} = 32\]
+
+          
+
+            \[{\left( 4 \right)^{\frac{3}{2}}} = {\left( {{{\left( 4 \right)}^{\frac{1}{2}}}} \right)^3} = {\left( 2 \right)^3} = 8\]
+
+          
+
+          <p>Also, don’t get excited about the fact that the lower limit of integration is larger than the upper limit of integration.  That will happen on occasion and there is absolutely nothing wrong with this.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem soln-list-subitem-padding-20">c</span> \( \displaystyle \int_{{\,1}}^{{\,2}}{{\frac{{2{w^5} - w + 3}}{{{w^2}}}\,dw}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>First, notice that we will have a division by zero issue at \(w = 0\), but since this isn’t in the interval of integration we won’t have to worry about it.</p>
+<p>Next again recall that we can’t integrate quotients as a quotient of integrals and so the first step that we’ll need to do is break up the quotient so we can integrate the function.</p>
+
+          
+
+              \[\begin{align*}\int_{{\,1}}^{{\,2}}{{\frac{{2{w^5} - w + 3}}{{{w^2}}}\,dw}} &amp; = \int_{{\,1}}^{{\,2}}{{\,2{w^3} - \frac{1}{w} + 3{w^{ - 2}}dw}}\\ &amp;  = \left. {\left( {\frac{1}{2}{w^4} - \ln \left| w \right| - \frac{3}{w}} \right)} \right|_1^2\\ &amp;  = \left( {8 - \ln 2 - \frac{3}{2}} \right) - \left( {\frac{1}{2} - \ln 1 - 3} \right)\\ &amp;  = 9 - \ln 2\end{align*}\]
+
+          
+
+          <p>Don’t get excited about answers that don’t come down to a simple integer or fraction.  Often times they won’t.  Also, don’t forget that \(\ln \left( 1 \right) = 0\).</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">d</span> \( \displaystyle \int_{{\,25}}^{{\, - 10}}{{dR}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>This one is actually pretty easy.  Recall that we’re just integrating 1.</p>
+
+          
+
+            \[\begin{align*}\int_{{\,25}}^{{\, - 10}}{{dR}} &amp; = \left. R \right|_{25}^{ - 10}\\ &amp;  =  - 10 - 25\\ &amp;  =  - 35\end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>The last set of examples dealt exclusively with integrating powers of \(x\).  Let’s work a couple of examples that involve other functions.</p>
+<a class="anchor" href="6.210.html"></a>
+<div class="example">
+<span class="example-title">Example 3</span> Evaluate each of the following.  
+
+    <ol class="example_parts_list">
+<li>\( \displaystyle \int_{{\,0}}^{{\,1}}{{4x - 6\sqrt[3]{{{x^2}}}\,dx}}\)</li>
+<li>\( \displaystyle \int_{{\,0}}^{{\,\frac{\pi }{3}}}{{2\sin \theta  - 5\cos \theta \,d\theta }}\)</li>
+<li>\( \displaystyle \int_{{\,{\pi }/{6}\;}}^{{\,{\pi }/{4}\;}}{{5 - 2\sec z\tan z\,dz}}\)</li>
+<li>\( \displaystyle \int_{{\, - 20}}^{{\, - 1}}{{\frac{3}{{{{\bf{e}}^{ - z}}}} - \frac{1}{{3z}}\,dz}}\)</li>
+<li>\( \displaystyle \int_{{\, - 2}}^{{\,3}}{{5{t^6} - 10t + \frac{1}{t}\;dt}}\)</li>
+</ol>
+<span class="SH-Link SH-All">Show All Solutions</span> <span class="SH-Link SH-All">Hide All Solutions</span>
+<div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem soln-list-subitem-padding-20">a</span> \( \displaystyle \int_{{\,0}}^{{\,1}}{{4x - 6\sqrt[3]{{{x^2}}}\,dx}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>This one is here mostly here to contrast with the next example.</p>
+
+          
+
+            \[\begin{align*}\int_{{\,0}}^{{\,1}}{{4x - 6\sqrt[3]{{{x^2}}}\,dx}} &amp; = \int_{{\,0}}^{{\,1}}{{4x - 6{x^{\frac{2}{3}}}\,dx}}\\ &amp;  = \left. {\left( {2{x^2} - \frac{{18}}{5}{x^{\frac{5}{3}}}} \right)} \right|_0^1\\ &amp;  = 2 - \frac{{18}}{5} - \left( 0 \right)\\ &amp;  =  - \frac{8}{5}\end{align*}\]
+
+      </div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem soln-list-subitem-padding-20">b</span> \( \displaystyle \int_{{\,0}}^{{\,\frac{\pi }{3}}}{{2\sin \theta  - 5\cos \theta \,d\theta }}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Be careful with signs with this one.  Recall from the indefinite integral sections that it’s easy to mess up the signs when integrating sine and cosine.</p>
+
+          
+
+            \[\begin{align*}\int_{{\,0}}^{{\,\frac{\pi }{3}}}{{2\sin \theta  - 5\cos \theta \,d\theta }} &amp; = \left. {\left( { - 2\cos \theta  - 5\sin \theta } \right)} \right|_0^{{\pi }/{3}\;}\\ &amp;  =  - 2\cos \left( {\frac{\pi }{3}} \right) - 5\sin \left( {\frac{\pi }{3}} \right) - \left( { - 2\cos 0 - 5\sin 0} \right)\\ &amp;  =  - 1 - \frac{{5\sqrt 3 }}{2} + 2\\ &amp;  = 1 - \frac{{5\sqrt 3 }}{2}\end{align*}\]
+
+          
+
+          <p>Compare this answer to the previous answer, especially the evaluation at zero.  It’s very easy to get into the habit of just writing down zero when evaluating a function at zero.  This is especially a problem when many of the functions that we integrate involve only \(x\)’s raised to positive integers; these evaluate to zero of course.  After evaluating many of these kinds of definite integrals it’s easy to get into the habit of just writing down zero when you evaluate at zero.  However, there are many functions out there that aren’t zero when evaluated at zero so be careful.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem soln-list-subitem-padding-20">c</span> \( \displaystyle \int_{{\,{\pi }/{6}\;}}^{{\,{\pi }/{4}\;}}{{5 - 2\sec z\tan z\,dz}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Not much to do other than do the integral.</p>
+
+          
+
+            \[\begin{align*}\int_{{\,{\pi }/{6}\;}}^{{\,{\pi }/{4}\;}}{{5 - 2\sec z\tan z\,dz}} &amp; = \left. {\left( {5z - 2\sec z} \right)} \right|_{\,{\pi }/{6}\;}^{\,{\pi }/{4}\;}\\ &amp;  = 5\left( {\frac{\pi }{4}} \right) - 2\sec \left( {\frac{\pi }{4}} \right) - \left( {5\left( {\frac{\pi }{6}} \right) - 2\sec \left( {\frac{\pi }{6}} \right)} \right)\\ &amp;  = \frac{{5\pi }}{{12}} - 2\sqrt 2  + \frac{4}{{\sqrt 3 }}\end{align*}\]
+
+          
+
+          <p>For the evaluation, recall that</p>
+
+          
+
+              \[\sec z = \frac{1}{{\cos z}}\]
+
+          <p>and so if we can evaluate cosine at these angles we can evaluate secant at these angles.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem soln-list-subitem-padding-20">d</span> \( \displaystyle \int_{{\, - 20}}^{{\, - 1}}{{\frac{3}{{{{\bf{e}}^{ - z}}}} - \frac{1}{{3z}}\,dz}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>In order to do this one will need to rewrite both of the terms in the integral a little as follows,</p>
+
+          
+
+            \[\int_{{\, - 20}}^{{\, - 1}}{{\frac{3}{{{{\bf{e}}^{ - z}}}} - \frac{1}{{3z}}\,dz}} = \int_{{\, - 20}}^{{\, - 1}}{{3{{\bf{e}}^z} - \frac{1}{3}\frac{1}{z}\,dz}}\]
+
+          <p>For the first term recall we used the following fact about exponents.</p>
+
+          
+
+            \[{x^{ - a}} = \frac{1}{{{x^a}}}\hspace{0.5in}\frac{1}{{{x^{ - a}}}} = {x^a}\]
+
+          
+
+          <p>In the second term, taking the 3 out of the denominator will just make integrating that term easier.</p>
+<p>Now the integral.</p>
+
+          
+
+            \[\begin{align*}\int_{{\, - 20}}^{{\, - 1}}{{\frac{3}{{{{\bf{e}}^{ - z}}}} - \frac{1}{{3z}}\,dz}} &amp; = \left. {\left( {3{{\bf{e}}^z} - \frac{1}{3}\ln \left| z \right|} \right)} \right|_{ - 20}^{ - 1}\\ &amp;  = 3{{\bf{e}}^{ - 1}} - \frac{1}{3}\ln \left| { - 1} \right| - \left( {3{{\bf{e}}^{ - 20}} - \frac{1}{3}\ln \left| { - 20} \right|} \right)\\ &amp;  = 3{{\bf{e}}^{ - 1}} - 3{{\bf{e}}^{ - 20}} + \frac{1}{3}\ln \left| {20} \right|\end{align*}\]
+
+          <p>Just leave the answer like this.  It’s messy, but it’s also exact.</p>
+<p>Note that the absolute value bars on the logarithm are required here.  Without them we couldn’t have done the evaluation.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">e</span> \( \displaystyle \int_{{\, - 2}}^{{\,3}}{{5{t^6} - 10t + \frac{1}{t}\;dt}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>This integral can’t be done.  There is division by zero in the third term at \(t = 0\) and \(t = 0\)  lies in the interval of integration.  The fact that the first two terms can be integrated doesn’t matter.  If even one term in the integral can’t be integrated then the whole integral can’t be done.</p>
+</div>
+</details>
+</div>
+</div>
+<p>So, we’ve computed a fair number of definite integrals at this point.  Remember that the vast majority of the work in computing them is first finding the indefinite integral.  Once we’ve found that the rest is just some number crunching.</p>
+<p>There are a couple of particularly tricky definite integrals that we need to take a look at next.  Actually they are only tricky until you see how to do them, so don’t get too excited about them.  The first one involves integrating a piecewise function.</p>
+<a class="anchor" href="6.210.html"></a>
+<div class="example">
+<span class="example-title">Example 4</span> Given,
+
+          
+
+            \[f\left( x \right) = \left\{ {\begin{array}{*{20}{l}}6&amp;{{\mbox{if }}x &gt; 1}\\{3{x^2}}&amp;{{\mbox{if }}x \le 1}\end{array}} \right.\]
+
+          <p id="sh-stmt-1">Evaluate each of the following integrals.</p>
+<ol class="example_parts_list">
+<li>\(\displaystyle \int_{{\,10}}^{{\,22}}{{f\left( x \right)\,dx}}\)</li>
+<li>\(\displaystyle \int_{{\, - 2}}^{{\,3}}{{f\left( x \right)\,dx}}\)</li>
+</ol>
+<span class="SH-Link SH-All">Show All Solutions</span> <span class="SH-Link SH-All">Hide All Solutions</span>
+<div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Discussion</span></summary>
+<div class="soln-content">
+<p>Let’s first start with a graph of this function.</p>
+<div class="center-div"><img alt="This is the graph of function from the problem statement.  In the domain x&lt; 1 it is the graph of $3x^{2}$ and in the domain x&gt;1 it is a horizontal line at y=6." src="fig/a7dbce6d1405a75a.webp"/></div>
+<p>The graph reveals a problem.  This function is not continuous at \(x = 1\)and we’re going to have to watch out for that.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem soln-list-subitem-padding-20">a</span> \(\displaystyle \int_{{\,10}}^{{\,22}}{{f\left( x \right)\,dx}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>For this integral notice that \(x = 1\) is not in the interval of integration and so that is something that we’ll not need to worry about in this part.</p>
+<p>Also note the limits for the integral lie entirely in the range for the first function.  What this means for us is that when we do the integral all we need to do is plug in the first function into the integral.</p>
+<p>Here is the integral.</p>
+
+          
+
+            \[\begin{align*}\int_{{\,10}}^{{\,22}}{{f\left( x \right)\,dx}} &amp; = \int_{{\,10}}^{{\,22}}{{6\,dx}}\\ &amp;  = \left. {6x} \right|_{10}^{22}\\ &amp;  = 132 - 60\\ &amp;  = 72\end{align*}\]
+
+      </div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">b</span> \(\displaystyle \int_{{\, - 2}}^{{\,3}}{{f\left( x \right)\,dx}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>In this part \(x = 1\) is between the limits of integration.  This means that the integrand is no longer continuous in the interval of integration and that is a show stopper as far we’re concerned.  As noted above we simply can’t integrate functions that aren’t continuous in the interval of integration.</p>
+<p>Also, even if the function was continuous at \(x = 1\) we would still have the problem that the function is actually two different equations depending where we are in the interval of integration.</p>
+<p>Let’s first address the problem of the function not being continuous at \(x = 1\).  As we’ll see, in this case, if we can find a way around this problem the second problem will also get taken care of at the same time.</p>
+<p>In the previous examples where we had functions that weren’t continuous we had division by zero and no matter how hard we try we can’t get rid of that problem.  Division by zero is a real problem and we can’t really avoid it.  In this case the discontinuity does not stem from problems with the function not existing at \(x = 1\).  Instead the function is not continuous because it takes on different values on either sides of \(x = 1\).  We can “remove” this problem by recalling <a>Property 5</a> from the previous section.  This property tells us that we can 
+
+            write the integral as follows,</p>
+
+          
+
+            \[\int_{{\, - 2}}^{{\,3}}{{f\left( x \right)\,dx}} = \int_{{\, - 2}}^{{\,1}}{{f\left( x \right)\,dx}} + \int_{{\,1}}^{{\,3}}{{f\left( x \right)\,dx}}\]
+
+          
+
+          <p>On each of these intervals the function is continuous.  In fact we can say more.  In the first integral we will have \(x\) between -2 and 1 and this means that we can use the second equation for \(f\left( x \right)\) and likewise for the second integral \(x\) will be between 1 and 3 and so we can use the first function for \(f\left( x \right)\).  The integral in this case is then,</p>
+
+          
+
+            \[\begin{align*}\int_{{\, - 2}}^{{\,3}}{{f\left( x \right)\,dx}} &amp; = \int_{{\, - 2}}^{{\,1}}{{f\left( x \right)\,dx}} + \int_{{\,1}}^{{\,3}}{{f\left( x \right)\,dx}}\\ &amp;  = \int_{{\, - 2}}^{{\,1}}{{3{x^2}\,dx}} + \int_{{\,1}}^{{\,3}}{{6\,dx}}\\ &amp;  = \left. {{x^3}} \right|_{ - 2}^1 + \left. {6x} \right|_1^3\\ &amp;  = 1 - \left( { - 8} \right) + \left( {18 - 6} \right)\\ &amp;  = 21\end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>So, to integrate a piecewise function, all we need to do is break up the integral at the break point(s) that happen to occur in the interval of integration and then integrate each piece.</p>
+<p>Next, we need to look at is how to integrate an absolute value function.</p>
+<a class="anchor" href="6.210.html"></a>
+<div class="example">
+<span class="example-title">Example 5</span> Evaluate the following integral.
+
+          
+
+              \[\int_{0}^{3}{{\left| {3t - 5} \right|\,dt}}\]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Recall that the point behind indefinite integration (which we’ll need to do in this problem) is to determine what function we differentiated to get the integrand.  To this point we’ve not seen any functions that will differentiate to get an absolute value nor will we ever see a function that will differentiate to get an absolute value.</p>
+<p>The only way that we can do this problem is to get rid of the absolute value.  To do this we need to recall the definition of absolute value.</p>
+
+          
+
+            \[\left| x \right| = \left\{ {\begin{array}{*{20}{l}}x&amp;{{\mbox{if }}x \ge 0}\\{ - x}&amp;{{\mbox{if }}x &lt; 0}\end{array}} \right.\]
+
+          
+
+          <p>Once we remember that we can define absolute value as a piecewise function we can use the work from Example 4 as a guide for doing this integral.</p>
+<p>What we need to do is determine where the quantity on the inside of the absolute value bars is negative and where it is positive.  It looks like if \(t &gt; \frac{5}{3}\) the quantity inside the absolute value is positive and if \(t &lt; \frac{5}{3}\)the quantity inside the absolute value is negative.</p>
+<p>Next, note that \(t = \frac{5}{3}\) is in the interval of integration and so, if we break up the integral at this point we get,</p>
+
+          
+
+            \[\int_{{\,0}}^{{\,3}}{{\left| {3t - 5} \right|\,dt}} = \int_{{\,0}}^{{\,\frac{5}{3}}}{{\left| {3t - 5} \right|\,dt}} + \int_{{\,\frac{5}{3}}}^{{\,3}}{{\left| {3t - 5} \right|\,dt}}\]
+
+          
+
+          <p>Now, in the first integral we have \(t &lt; \frac{5}{3}\) and so \(3t - 5 &lt; 0\) in this interval of integration.  That means we can drop the absolute value bars if we put in a minus sign.  Likewise, in the second integral we have \(t &gt; \frac{5}{3}\) which means that in this interval of integration we have \(3t - 5 &gt; 0\) and so we can just drop the absolute value bars in this integral.</p>
+<p>After getting rid of the absolute value bars in each integral we can do each integral.  So, doing the integration gives,</p>
+
+
+
+            \[\begin{align*}\int_{{\,0}}^{{\,3}}{{\left| {3t - 5} \right|\,dt}} &amp; = \int_{{\,0}}^{{\,\frac{5}{3}}}{{ - \left( {3t - 5} \right)\,dt}} + \int_{{\,\frac{5}{3}}}^{{\,3}}{{3t - 5\,dt}}\\ &amp;  = \int_{{\,0}}^{{\,\frac{5}{3}}}{{ - 3t + 5\,dt}} + \int_{{\,\frac{5}{3}}}^{{\,3}}{{3t - 5\,dt}}\\ &amp;  = \left. {\left( { - \frac{3}{2}{t^2} + 5t} \right)} \right|_0^{\frac{5}{3}} + \left. {\left( {\frac{3}{2}{t^2} - 5t} \right)} \right|_{\frac{5}{3}}^3\\ &amp;  =  - \frac{3}{2}{\left( {\frac{5}{3}} \right)^2} + 5\left( {\frac{5}{3}} \right) - \left( 0 \right) + \left( {\frac{3}{2}{{\left( 3 \right)}^2} - 5\left( 3 \right) - \left( {\frac{3}{2}{{\left( {\frac{5}{3}} \right)}^2} - 5\left( {\frac{5}{3}} \right)} \right)} \right)\\ &amp;  = \frac{{25}}{6} + 
+
+            \frac{8}{3}\\ &amp;  = \frac{{41}}{6}\end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>Integrating absolute value functions isn’t too bad.  It’s a little more work than the “standard” definite integral, but it’s not really all that much more work.  First, determine where the quantity inside the absolute value bars is negative and where it is positive.  When we’ve determined that point all we need to do is break up the integral so that in each range of limits the quantity inside the absolute value bars is always positive or always negative.  Once this is done we can drop the absolute value bars (adding negative signs when the quantity is negative) and then we can do the integral as we’ve always done.</p>
+<a class="anchor" href="6.210.html"></a>
+<h4>Even and Odd Functions</h4>
+<p>This is the last topic that we need to discuss in this section.</p>
+<p>First, recall that an even function is any function which satisfies,</p>
+
+    
+
+        \[f\left( { - x} \right) = f\left( x \right)\]
+
+
+
+    <p>Typical examples of even functions are,</p>
+
+    
+
+      \[f\left( x \right) = {x^2}\hspace{0.5in}f\left( x \right) = \cos \left( x \right)\]
+
+    
+
+    <p>An odd function is any function which satisfies,</p>
+
+    
+
+        \[f\left( { - x} \right) =  - f\left( x \right)\]
+
+    <p>The typical examples of odd functions are,</p>
+
+    
+
+      \[f\left( x \right) = {x^3}\hspace{0.5in}f\left( x \right) = \sin \left( x \right)\]
+
+    
+
+    <p>There are a couple of nice facts about integrating even and odd functions over the interval \(\left[ { - a,a} \right]\).  If \(f\left( x \right)\) is an even function then,</p>
+
+    
+
+      \[\int_{{\, - a}}^{{\,a}}{{f\left( x \right)\,dx}} = 2\int_{{\,0}}^{{\,a}}{{f\left( x \right)\,dx}}\]
+
+    <p>Likewise, if \(f\left( x \right)\) is an odd function then,</p>
+
+    
+
+        \[\int_{{\, - a}}^{{\,a}}{{f\left( x \right)\,dx}} = 0\]
+
+    
+
+    <p>Note that in order to use these facts the limit of integration must be the same number, but opposite signs!</p>
+<a class="anchor" href="6.210.html"></a>
+<div class="example">
+<span class="example-title">Example 6</span> Integrate each of the following.
+
+    <ol class="example_parts_list">
+<li>\( \displaystyle \int_{{\, - 2}}^{{\,2}}{{4{x^4} - {x^2} + 1\,dx}}\)</li>
+<li>\( \displaystyle \int_{{\, - 10}}^{{\,10}}{{{x^5} + \sin \left( x \right)\,dx}}\)</li>
+</ol>
+<span class="SH-Link SH-All">Show All Solutions</span> <span class="SH-Link SH-All">Hide All Solutions</span>
+<div class="example-content">
+<p>Neither of these are terribly difficult integrals, but we can use the facts on them anyway.</p>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">a</span> \( \displaystyle \int_{{\, - 2}}^{{\,2}}{{4{x^4} - {x^2} + 1\,dx}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>In this case the integrand is even and the interval is correct so,</p>
+
+          
+
+            \[\begin{align*}\int_{{\, - 2}}^{{\,2}}{{4{x^4} - {x^2} + 1\,dx}} &amp; = 2\int_{{\,0}}^{{\,2}}{{4{x^4} - {x^2} + 1\,dx}}\\ &amp;  = \left. {2\left( {\frac{4}{5}{x^5} - \frac{1}{3}{x^3} + x} \right)} \right|_0^2\\ &amp;  = \frac{{748}}{{15}}\end{align*}\]
+
+          <p>So, using the fact cut the evaluation in half (in essence since one of the new limits was zero).</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">b</span> \( \displaystyle \int_{{\, - 10}}^{{\,10}}{{{x^5} + \sin \left( x \right)\,dx}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>The integrand in this case is odd and the interval is in the correct form and so we don’t even need to integrate.  Just use the fact.</p>
+
+          
+
+              \[\int_{{\, - 10}}^{{\,10}}{{{x^5} + \sin \left( x \right)\,dx}} = 0\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>Note that the limits of integration are important here.  Take the last integral as an example.  A small change to the limits will not give us zero.</p>
+
+
+
+      \[\int_{{\, - 10}}^{{\,9}}{{{x^5} + \sin \left( x \right)\,dx}} = \cos \left( {10} \right) - \cos \left( 9 \right) - \frac{{468559}}{6} =  - 78093.09461\]
+
+    
+
+    <p>The moral here is to be careful and not misuse these facts.</p>
+</div><hr><small>Personal study copy from tutorial.math.lamar.edu. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

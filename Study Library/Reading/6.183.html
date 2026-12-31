@@ -1,0 +1,527 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Chain Rule</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://tutorial.math.lamar.edu/Classes/CalcI/ChainRule.aspx" target="_blank" rel="noopener">tutorial.math.lamar.edu · original online ↗</a><br>Chain Rule</small><div>
+<div class="sh-all-chip">
+<span class="SH-Link SH-All">Show All Solutions</span>
+
+   | 
+
+  <span class="SH-Link SH-All">Hide All Solutions</span>
+</div>
+<h3>Section 3.9 : Chain Rule</h3>
+<p>We’ve taken a lot of derivatives over the course of the last few sections.  However, if you look back they have all been functions similar to the following kinds of functions.</p>
+
+    
+
+      \[R\left( z \right) = \sqrt z \hspace{0.25in}f\left( t \right) = {t^{50}}\hspace{0.25in}y = \tan \left( x \right)\hspace{0.25in}\,\,\,h\left( w \right) = {{\bf{e}}^w}\hspace{0.25in}\,\,\,g\left( x \right) = \,\ln x\]
+
+    
+
+    <p>These are all fairly simple functions in that wherever the variable appears it is by itself.  What about functions like the following,</p>
+
+    
+
+      \[\begin{array}{ll}R\left( z \right) = \sqrt {5z - 8} &amp; \hspace{0.5in}f\left( t \right) = {\left( {2{t^3} + \cos \left( t \right)} \right)^{50}} \hspace{0.5in}\hspace{0.25in}y = \tan \left( {\sqrt[3]{{3{x^2}}} + \tan \left( {5x} \right)} \right)\\ h\left( w \right) = {{\bf{e}}^{{w^4} - 3{w^2} + 9}} &amp; \hspace{0.5in}\,\,\,g\left( x \right) = \,\ln \left( {{x^{ - 4}} + {x^4}} \right)\end{array}\]
+
+    
+
+    <p>None of our rules will work on these functions and yet some of these functions are closer to the derivatives that we’re liable to run into than the functions in the first set.</p>
+<p>Let’s take the first one for example.  Back in the <a>section</a> on the definition of the derivative we actually used the definition to compute this derivative.  In that section we found that,</p>
+
+    
+
+        \[R'\left( z \right) = \frac{5}{{2\sqrt {5z - 8} }}\]
+
+    
+
+    <p>If we were to just use the power rule on this we would get,</p>
+
+    
+
+        \[\frac{1}{2}{\left( {5z - 8} \right)^{ - \frac{1}{2}}} = \frac{1}{{2\sqrt {5z - 8} }}\]
+
+    <p>which is not the derivative that we computed using the definition.  It is close, but it’s not the same.  So, the power rule alone simply won’t work to get the derivative here.</p>
+<p>Let’s keep looking at this function and note that if we define,</p>
+
+    
+
+        \[f\left( z \right) = \sqrt z \hspace{0.25in}\hspace{0.25in}g\left( z \right) = 5z - 8\]
+
+    <p>then we can write the function as a composition.</p>
+
+    
+
+      \[R\left( z \right) = \left( {f \circ g} \right)\left( z \right) = f\left( {g\left( z \right)} \right) = \sqrt {5z - 8} \]
+
+    <p>and it turns out that it’s actually fairly simple to differentiate a function composition using the <strong>Chain Rule</strong>.  There are two forms of the chain rule.  Here they are.</p>
+<h4>Chain Rule</h4>
+<div class="fact">
+<p>Suppose that we have two functions \(f\left( x \right)\) and \(g\left( x \right)\) and they are both differentiable.</p>
+<ol>
+<li>If we define \(F\left( x \right) = \left( {f \circ g} \right)\left( x \right)\) then the derivative of \(F\left( x \right)\) is,
+
+          
+
+              \[F'\left( x \right) = f'\left( {g\left( x \right)} \right)\,\,\,g'\left( x \right)\]
+
+            </li>
+<li>If we have \(y = f\left( u \right)\) and \(u = g\left( x \right)\) then the derivative of \(y\) is,
+
+          
+
+              \[\frac{{dy}}{{dx}} = \frac{{dy}}{{du}}\,\,\frac{{du}}{{dx}}\]
+
+              </li>
+</ol>
+</div>
+<p>Each of these forms have their uses, however we will work mostly with the first form in this class.  To see the proof of the Chain Rule see the <a>Proof of Various Derivative Formulas</a> section of the Extras chapter.</p>
+<p>Now, let’s go back and use the Chain Rule on the function that we used when we opened this section.</p>
+<a class="anchor" href="6.183.html"></a>
+<div class="example">
+<span class="example-title">Example 1</span> Use the Chain Rule to differentiate \(R\left( z \right) = \sqrt {5z - 8} \).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>We’ve already identified the two functions that we needed for the composition, but let’s write them back down anyway and take their derivatives.</p>
+
+          
+
+            \[\begin{array}{ll}f\left( z \right) = \sqrt z &amp; \hspace{0.5in}g\left( z \right) = 5z - 8\\ f'\left( z \right) = \displaystyle \frac{1}{{2\sqrt z }} &amp; \hspace{0.5in}g'\left( z \right) = 5\end{array}\]
+
+          
+
+          <p>So, using the chain rule we get,</p>
+
+          
+
+            \[\begin{align*}R'\left( z \right) &amp; = f'\left( {g\left( z \right)} \right)\,\,g'\left( z \right)\\ &amp;  = f'\left( {5z - 8} \right)\,\,g'\left( z \right)\\ &amp;  = \frac{1}{2}{\left( {5z - 8} \right)^{ - \frac{1}{2}}}\,\left( 5 \right)\\ &amp;  = \frac{1}{{2\sqrt {5z - 8} }}\,\,\left( 5 \right)\\ &amp;  = \frac{5}{{2\sqrt {5z - 8} }}\end{align*}\]
+
+          
+
+          <p>And this is what we got using the definition of the derivative.</p>
+</div>
+</details>
+</div>
+</div>
+<p>In general, we don’t really do all the composition stuff in using the Chain Rule.  That can get a little complicated and in fact obscures the fact that there is a quick and easy way of remembering the chain rule that doesn’t require us to think in terms of function composition.</p>
+<p>Let’s take the function from the previous example and rewrite it slightly.</p>
+
+    
+
+      \[R\left( z \right) = \underbrace {\left( {5z - 8} \right)}_{{\mbox{inside function}}}\,\,\underbrace {^{\,\,\,\,\,\,\frac{1}{2}\,\,\,\,\,\,\,\,}}_{{\mbox{ outside }}\atop {\mbox{function}}}\]
+
+    
+
+    <p>This function has an “inside function” and an “outside function”.  The outside function is the square root or the exponent of \({\textstyle{1 \over 2}}\) depending on how you want to think of it and the inside function is the stuff that we’re taking the square root of or raising to the \({\textstyle{1 \over 2}}\), again depending on how you want to look at it.</p>
+<p>The derivative is then,</p>
+
+    
+
+      \[R'\left( z \right) = \overbrace {\frac{1}{2}{{\underbrace {\left( {5z - 8} \right)}_{{\mbox{inside function}}\atop{\mbox{left alone}}}}^{ - \frac{1}{2}}}}^{{\mbox{derivative of}}\atop{\mbox{outside function}}}\,\,\,\underbrace {\,\,\,\,\left( 5 \right)\,\,\,\,}_{{\mbox{derivative of}}\atop{\mbox{inside function}}}\]
+
+    
+
+    <p>In general, this is how we think of the chain rule.  We identify the “inside function” and the “outside function”.  We then differentiate the outside function leaving the inside function alone and multiply all of this by the derivative of the inside function.  In its general form this is,</p>
+
+    
+
+        \[F'\left( x \right) = \underbrace {\,\,\,\,\,f'\,\,\,\,\,}_{{\mbox{derivative of}}\atop{\mbox{outside function}}}\,\,\,\,\underbrace {\,\,\left( {g\left( x \right)} \right)\,\,}_{{\mbox{inside function}}\atop{\mbox{left alone}}}\,\,\,\,\,\underbrace {\,\,\,g'\left( x \right)\,\,\,}_{{\mbox{times derivative}}\atop{\mbox{of inside function}}}\]
+
+    
+
+    <p>We can always identify the “outside function” in the examples below by asking ourselves how we would evaluate the function.  For instance in the \(R\left( z \right)\) case if we were to ask ourselves what \(R\left( 2 \right)\) is we would first evaluate the stuff under the radical and then finally take the square root of this result.  The square root is the last operation that we perform in the evaluation and this is also the outside function.  The outside function will always be the last operation you would perform if you were going to evaluate the function.</p>
+<p>Let’s take a look at some examples of the Chain Rule.</p>
+<a class="anchor" href="6.183.html"></a>
+<div class="example">
+<span class="example-title">Example 2</span> Differentiate each of the following. 
+
+    <ol class="example_parts_list">
+<li>\(f\left( x \right) = \sin \left( {3{x^2} + x} \right)\)</li>
+<li>\(f\left( t \right) = {\left( {2{t^3} + \cos \left( t \right)} \right)^{50}}\)</li>
+<li>\(h\left( w \right) = {{\bf{e}}^{{w^4} - 3{w^2} + 9}}\)</li>
+<li>\(g\left( x \right) = \,\ln \left( {{x^{ - 4}} + {x^4}} \right)\)</li>
+<li>\(y = \sec \left( {1 - 5x} \right)\)</li>
+<li>\(P\left( t \right) = {\cos ^4}\left( t \right) + \cos \left( {{t^4}} \right)\)</li>
+</ol>
+<span class="SH-Link SH-All">Show All Solutions</span> <span class="SH-Link SH-All">Hide All Solutions</span>
+<div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">a</span> \(f\left( x \right) = \sin \left( {3{x^2} + x} \right)\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>It looks like the outside function is the sine and the inside function is 3<em>x<sup>2</sup>+x</em>.  The derivative is then.</p>
+
+          
+
+              \[f'\left( x \right) = \underbrace {\,\,\,\,\,\,\cos \,\,\,\,\,\,}_{{\mbox{derivative of}}\atop{\mbox{outside function}}}\,\,\,\,\,\underbrace {\left( {3{x^2} + x} \right)}_{{\mbox{leave inside}}\atop{\mbox{function alone}}}\,\,\,\,\underbrace {\,\,\left( {6x + 1} \right)\,\,}_{{\mbox{times derivative}}\atop{\mbox{of inside function}}}\]
+
+          
+
+          <p>Or with a little rewriting,</p>
+
+          
+
+              \[f'\left( x \right) = \left( {6x + 1} \right)\cos \left( {3{x^2} + x} \right)\]
+
+      </div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">b</span> \(f\left( t \right) = {\left( {2{t^3} + \cos \left( t \right)} \right)^{50}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>In this case the outside function is the exponent of 50 and the inside function is all the stuff on the inside of the parenthesis.  The derivative is then.</p>
+
+          
+
+            \[\begin{align*}f'\left( t \right) &amp; = 50{\left( {2{t^3} + \cos \left( t \right)} \right)^{49}}\left( {6{t^2} - \sin \left( t \right)} \right)\\ &amp;  = 50\left( {6{t^2} - \sin \left( t \right)} \right){\left( {2{t^3} + \cos \left( t \right)} \right)^{49}}\end{align*}\]
+
+      </div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">c</span> \(h\left( w \right) = {{\bf{e}}^{{w^4} - 3{w^2} + 9}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Identifying the outside function in the previous two was fairly simple since it really was the “outside” function in some sense.  In this case we need to be a little careful.  Recall that the outside function is the last operation that we would perform in an evaluation.  In this case if we were to evaluate this function the last operation would be the exponential.  Therefore, the outside function is the exponential function and the inside function is its exponent.</p>
+<p>Here’s the derivative.</p>
+
+          
+
+            \[\begin{align*}h'\left( w \right) &amp; = {{\bf{e}}^{{w^4} - 3{w^2} + 9}}\left( {4{w^3} - 6w} \right)\\ &amp;  = \left( {4{w^3} - 6w} \right){{\bf{e}}^{{w^4} - 3{w^2} + 9}}\end{align*}\]
+
+          
+
+          <p>Remember, we leave the inside function alone when we differentiate the outside function.  So, the derivative of the exponential function (with the inside left alone) is just the original function.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">d</span> \(g\left( x \right) = \,\ln \left( {{x^{ - 4}} + {x^4}} \right)\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Here the outside function is the natural logarithm and the inside function is stuff on the inside of the logarithm.</p>
+
+          
+
+            \[g'\left( x \right) = \,\frac{1}{{{x^{ - 4}} + {x^4}}}\left( { - 4{x^{ - 5}} + 4{x^3}} \right) = \frac{{ - 4{x^{ - 5}} + 4{x^3}}}{{{x^{ - 4}} + {x^4}}}\]
+
+          
+
+          <p>Again remember to leave the inside function alone when differentiating the outside function.  So, upon differentiating the logarithm we end up not with 1/\(x\) but instead with 1/(inside function).</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">e</span> \(y = \sec \left( {1 - 5x} \right)\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>In this case the outside function is the secant and the inside is the \(1 - 5x\).</p>
+
+          
+
+            \[\begin{align*}y' &amp; = \sec \left( {1 - 5x} \right)\tan \left( {1 - 5x} \right)\left( { - 5} \right)\\ &amp;  =  - 5\sec \left( {1 - 5x} \right)\tan \left( {1 - 5x} \right)\end{align*}\]
+
+          
+
+          <p>In this case the derivative of the outside function is \(\sec \left( x \right)\tan \left( x \right)\).  However, since we leave the inside function alone we don’t get \(x\)’s in both.  Instead we get \(1 - 5x\) in both.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">f</span> \(P\left( t \right) = {\cos ^4}\left( t \right) + \cos \left( {{t^4}} \right)\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>There are two points to this problem.  First, there are two terms and each will require a different application of the chain rule.  That will often be the case so don’t expect just a single chain rule when doing these problems.  Second, we need to be very careful in choosing the outside and inside function for each term.</p>
+<p>Recall that the first term can actually be written as,</p>
+
+          
+
+              \[{\cos ^4}\left( t \right) = {\left( {\cos \left( t \right)} \right)^4}\]
+
+          
+
+          <p>So, in the first term the outside function is the exponent of 4 and the inside function is the cosine.  In the second term it’s exactly the opposite.  In the second term the outside function is the cosine and the inside function is \({t^4}\).  Here’s the derivative for this function.</p>
+
+          
+
+            \[\begin{align*}P'\left( t \right) &amp; = 4{\cos ^3}\left( t \right)\left( { - \sin \left( t \right)} \right) - \sin \left( {{t^4}} \right)\left( {4{t^3}} \right)\\ &amp;  =  - 4\sin \left( t \right){\cos ^3}\left( t \right) - 4{t^3}\sin \left( {{t^4}} \right)\end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>There are a couple of general formulas that we can get for some special cases of the chain rule.  Let’s take a quick look at those.</p>
+<a class="anchor" href="6.183.html"></a>
+<div class="example">
+<span class="example-title">Example 3</span> Differentiate each of the following.
+
+    <ol class="example_parts_list">
+<li>\(f\left( x \right) = {\left[ {g\left( x \right)} \right]^n}\)</li>
+<li>\(f\left( x \right) = {{\bf{e}}^{g\left( x \right)}}\)</li>
+<li>\(f\left( x \right) = \ln \left( {g\left( x \right)} \right)\)</li>
+</ol>
+<div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p><span class="soln-list-item">a</span> The outside function is the exponent and the inside is \(g\left( x \right)\).</p>
+
+          
+
+              \[f'\left( x \right) = n{\left[ {g\left( x \right)} \right]^{n - 1}}g'\left( x \right)\]
+
+
+
+         <p><span class="soln-list-item">b</span> The outside function is the exponential function and the inside is \(g\left( x \right)\).</p>
+
+          
+
+              \[f'\left( x \right) = g'\left( x \right){{\bf{e}}^{g\left( x \right)}}\]
+
+
+
+         <p><span class="soln-list-item">c</span> The outside function is the logarithm and the inside is \(g\left( x \right)\).</p>
+
+          
+
+            \[f'\left( x \right) = \frac{1}{{g\left( x \right)}}g'\left( x \right) = \frac{{g'\left( x \right)}}{{g\left( x \right)}}\]
+
+       </div>
+</details>
+</div>
+</div>
+<p>The formulas in this example are really just special cases of the Chain Rule but may be useful to remember in order to quickly do some of these derivatives.</p>
+<p>Now, let’s also not forget the other rules that we’ve got for doing derivatives.  For the most part we’ll not be explicitly identifying the inside and outside functions for the remainder of the problems in this section.  We will be assuming that you can see our choices based on the previous examples and the work that we have shown.</p>
+<a class="anchor" href="6.183.html"></a>
+<div class="example">
+<span class="example-title">Example 4</span> Differentiate each of the following.
+
+    <ol class="example_parts_list">
+<li>\(T\left( x \right) = {\tan ^{ - 1}}\left( {2x} \right)\,\,\sqrt[3]{{1 - 3{x^2}}}\)</li>
+<li>\(f\left( z \right) = \sin \left( {z{{\bf{e}}^z}} \right)\)</li>
+<li>\(\displaystyle y = \frac{{{{\left( {{x^3} + 4} \right)}^5}}}{{{{\left( {1 - 2{x^2}} \right)}^3}}}\)</li>
+<li>\(\displaystyle h\left( t \right) = {\left( {\frac{{2t + 3}}{{6 - {t^2}}}} \right)^3}\)</li>
+</ol>
+<span class="SH-Link SH-All">Show All Solutions</span> <span class="SH-Link SH-All">Hide All Solutions</span>
+<div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">a</span> \(T\left( x \right) = {\tan ^{ - 1}}\left( {2x} \right)\,\,\sqrt[3]{{1 - 3{x^2}}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Let’s first notice that this problem is first and foremost a product rule problem.  This is  a product of two functions, the inverse tangent and the root and so the first thing we’ll need to do in taking the derivative is use the product rule.  However, in using the product rule and each derivative will require a chain rule application as well.</p>
+
+
+
+            \[\begin{align*}T'\left( x \right) &amp; = \frac{1}{{1 + {{\left( {2x} \right)}^2}}}\left( 2 \right)\,\,{\left( {1 - 3{x^2}} \right)^{\frac{1}{3}}} + {\tan ^{ - 1}}\left( {2x} \right)\left( {\frac{1}{3}} \right){\left( {1 - 3{x^2}} \right)^{ - \frac{2}{3}}}\left( { - 6x} \right)\\ &amp;  = \frac{{2{{\left( {1 - 3{x^2}} \right)}^{\frac{1}{3}}}}}{{1 + {{\left( {2x} \right)}^2}}} - 2x{\left( {1 - 3{x^2}} \right)^{ - \frac{2}{3}}}{\tan ^{ - 1}}\left( {2x} \right)\end{align*}\]
+
+          
+
+          <p>In this part be careful with the inverse tangent.  We know that,</p>
+
+          
+
+            \[\frac{d}{{dx}}\left( {{{\tan }^{ - 1}}x} \right) = \frac{1}{{1 + {x^2}}}\]
+
+          
+
+          <p>When doing the chain rule with this we remember that we’ve got to leave the inside function alone.  That means that where we have the \({x^2}\) in the derivative of \({\tan ^{ - 1}}x\) we will need to have \({\left( {{\mbox{inside function}}} \right)^2}\).</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">b</span> \(f\left( z \right) = \sin \left( {z{{\bf{e}}^z}} \right)\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Now contrast this with the previous problem.  In the previous problem we had a product that required us to use the chain rule in applying the product rule.  In this problem we will first need to apply the chain rule and when we go to differentiate the inside function we’ll need to use the product rule.</p>
+<p>Here is the chain rule portion of the problem.</p>
+
+          
+
+            \[f'\left( z \right) = \cos \left( {z{{\bf{e}}^z}} \right)\frac{d}{{dz}}\left[ {z{{\bf{e}}^z}} \right]\]
+
+          
+
+          <p>In this case we did not actually do the derivative of the inside yet.  We just left it in the derivative notation to make it clear that in order to do the derivative of the inside function we now have a product rule.</p>
+<p>Here is the rest of the work for this problem.</p>
+
+          
+
+          \[f'\left( z \right) = \cos \left( {z{{\bf{e}}^z}} \right)\left( {{{\bf{e}}^z} + z{{\bf{e}}^z}} \right)\]
+
+      </div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem soln-list-subitem-padding-20">c</span> \(\displaystyle y = \frac{{{{\left( {{x^3} + 4} \right)}^5}}}{{{{\left( {1 - 2{x^2}} \right)}^3}}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>For this problem we clearly have a rational expression and so the first thing that we’ll need to do is apply the quotient rule.  In the process of using the quotient rule we’ll need to use the chain rule when differentiating the numerator and denominator.</p>
+
+
+
+            \[y' = \frac{{5{{\left( {{x^3} + 4} \right)}^4}\left( {3{x^2}} \right){{\left( {1 - 2{x^2}} \right)}^3} - {{\left( {{x^3} + 4} \right)}^5}\left( 3 \right){{\left( {1 - 2{x^2}} \right)}^2}\left( { - 4x} \right)}}{{{{\left( {{{\left( {1 - 2{x^2}} \right)}^3}} \right)}^2}}}\]
+
+          
+
+          <p>These tend to be a little messy.  Notice that when we go to simplify that we’ll be able to a fair amount of factoring in the numerator and this will often greatly simplify the derivative.</p>
+
+          
+
+            \[\begin{align*}y' &amp; = \frac{{{{\left( {{x^3} + 4} \right)}^4}{{\left( {1 - 2{x^2}} \right)}^2}\left( {5\left( {3{x^2}} \right)\left( {1 - 2{x^2}} \right) - \left( {{x^3} + 4} \right)\left( 3 \right)\left( { - 4x} \right)} \right)}}{{{{\left( {1 - 2{x^2}} \right)}^6}}}\\ &amp;  = \frac{{3x{{\left( {{x^3} + 4} \right)}^4}\left( {5x - 6{x^3} + 16} \right)}}{{{{\left( {1 - 2{x^2}} \right)}^4}}}\end{align*}\]
+
+          
+
+          <p>After factoring we were able to cancel some of the terms in the numerator against the denominator.  So even though the initial chain rule was fairly messy the final answer is significantly simpler because of the factoring.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">d</span> \(\displaystyle h\left( t \right) = {\left( {\frac{{2t + 3}}{{6 - {t^2}}}} \right)^3}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Unlike the previous problem the first step for derivative is to use the chain rule and then once we go to differentiate the inside function we’ll need to do the quotient rule.</p>
+<p>Here is the work for this problem.</p>
+
+          
+
+          \[\begin{align*}h'\left( t \right) &amp; = 3{\left( {\frac{{2t + 3}}{{6 - {t^2}}}} \right)^2}\frac{d}{{dt}}\left[ {\frac{{2t + 3}}{{6 - {t^2}}}} \right]\\ &amp;  = 3{\left( {\frac{{2t + 3}}{{6 - {t^2}}}} \right)^2}\left[ {\frac{{2\left( {6 - {t^2}} \right) - \left( {2t + 3} \right)\left( { - 2t} \right)}}{{{{\left( {6 - {t^2}} \right)}^2}}}} \right]\\ &amp;  = 3{\left( {\frac{{2t + 3}}{{6 - {t^2}}}} \right)^2}\left[ {\frac{{2{t^2} + 6t + 12}}{{{{\left( {6 - {t^2}} \right)}^2}}}} \right]\end{align*}\]
+
+          
+
+          <p>As with the second part above we did not initially differentiate the inside function in the first step to make it clear that it would be quotient rule from that point on.</p>
+</div>
+</details>
+</div>
+</div>
+<p>There were several points in the last example.  First is to not forget that we’ve still got other derivatives rules that are still needed on occasion.  Just because we now have the chain rule does not mean that the product and quotient rule will no longer be needed.</p>
+<p>In addition, as the last example illustrated, the order in which they are done will vary as well.  Some problems will be product or quotient rule problems that involve the chain rule.  Other problems however, will first require the use the chain rule and in the process of doing that we’ll need to use the product and/or quotient rule.</p>
+<p>Most of the examples in this section won’t involve the product or quotient rule to make the problems a little shorter.  However, in practice they will often be in the same problem so you need to be prepared for these kinds of problems.</p>
+<p>Now, let’s take a look at some more complicated examples.</p>
+<a class="anchor" href="6.183.html"></a>
+<div class="example">
+<span class="example-title">Example 5</span> Differentiate each of the following.
+
+    <ol class="example_parts_list">
+<li>\(\displaystyle h\left( z \right) = \frac{2}{{{{\left( {4z + {{\bf{e}}^{ - 9z}}} \right)}^{10}}}}\)</li>
+<li>\(f\left( y \right) = \sqrt {2y + {{\left( {3y + 4{y^2}} \right)}^3}} \)</li>
+<li>\(y = \tan \left( {\sqrt[3]{{3{x^2}}} + \ln \left( {5{x^4}} \right)} \right)\)</li>
+<li>\(g\left( t \right) = {\sin ^3}\left( {{{\bf{e}}^{1 - t}} + 3\sin \left( {6t} \right)} \right)\)</li>
+</ol>
+<span class="SH-Link SH-All">Show All Solutions</span> <span class="SH-Link SH-All">Hide All Solutions</span>
+<div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem soln-list-subitem-padding-20">a</span> \(\displaystyle h\left( z \right) = \frac{2}{{{{\left( {4z + {{\bf{e}}^{ - 9z}}} \right)}^{10}}}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>In this case let’s first rewrite the function in a form that will be a little easier to deal with.</p>
+
+          
+
+              \[h\left( z \right) = 2{\left( {4z + {{\bf{e}}^{ - 9z}}} \right)^{ - 10}}\]
+
+          <p>Now, let’s start the derivative.</p>
+
+          
+
+            \[h'\left( z \right) =  - 20{\left( {4z + {{\bf{e}}^{ - 9z}}} \right)^{ - 11}}\frac{d}{{dz}}\left( {4z + {{\bf{e}}^{ - 9z}}} \right)\]
+
+          
+
+          <p>Notice that we didn’t actually do the derivative of the inside function yet.  This is to allow us to notice that when we do differentiate the second term we will require the chain rule again.  Notice as well that we will only need the chain rule on the exponential and not the first term.  In many functions we will be using the chain rule more than once so don’t get excited about this when it happens.</p>
+<p>Let’s go ahead and finish this example out.</p>
+
+          
+
+            \[h'\left( z \right) =  - 20{\left( {4z + {{\bf{e}}^{ - 9z}}} \right)^{ - 11}}\left( {4 - 9{{\bf{e}}^{ - 9z}}} \right)\]
+
+          
+
+          <p>Be careful with the second application of the chain rule.  Only the exponential gets multiplied by the “-9” since that’s the derivative of the inside function for that term only.  One of the more common mistakes in these kinds of problems is to multiply the whole thing by the “-9” and not just the second term.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">b</span> \(f\left( y \right) = \sqrt {2y + {{\left( {3y + 4{y^2}} \right)}^3}} \) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>We’ll not put as many words into this example, but we’re still going to be careful with this derivative so make sure you can follow each of the steps here.</p>
+
+          
+
+            \[\begin{align*}f'\left( y \right) &amp; = \frac{1}{2}{\left( {2y + {{\left( {3y + 4{y^2}} \right)}^3}} \right)^{ - \frac{1}{2}}}\frac{d}{{dy}}\left( {2y + {{\left( {3y + 4{y^2}} \right)}^3}} \right)\\ &amp;  = \frac{1}{2}{\left( {2y + {{\left( {3y + 4{y^2}} \right)}^3}} \right)^{ - \frac{1}{2}}}\left( {2 + 3{{\left( {3y + 4{y^2}} \right)}^2}\left( {3 + 8y} \right)} \right)\\ &amp;  = \frac{1}{2}{\left( {2y + {{\left( {3y + 4{y^2}} \right)}^3}} \right)^{ - \frac{1}{2}}}\left( {2 + \left( {9 + 24y} \right){{\left( {3y + 4{y^2}} \right)}^2}} \right)\end{align*}\]
+
+          
+
+          <p>As with the first example the second term of the inside function required the chain rule to differentiate it.  Also note that again we need to be careful when multiplying by the derivative of the inside function when doing the chain rule on the second term.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">c</span> \(y = \tan \left( {\sqrt[3]{{3{x^2}}} + \ln \left( {5{x^4}} \right)} \right)\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Let’s jump right into this one.</p>
+
+          
+
+              \[\begin{align*}y' &amp; = {\sec ^2}\left( {\sqrt[3]{{3{x^2}}} + \ln \left( {5{x^4}} \right)} \right)\frac{d}{{dx}}\left( {{{\left( {3{x^2}} \right)}^{\frac{1}{3}}} + \ln \left( {5{x^4}} \right)} \right)\\ &amp;  = {\sec ^2}\left( {\sqrt[3]{{3{x^2}}} + \ln \left( {5{x^4}} \right)} \right)\left( {\frac{1}{3}{{\left( {3{x^2}} \right)}^{ - \frac{2}{3}}}\left( {6x} \right) + \frac{{20{x^3}}}{{5{x^4}}}} \right)\\ &amp;  = \left( {2x{{\left( {3{x^2}} \right)}^{ - \frac{2}{3}}} + \frac{4}{x}} \right){\sec ^2}\left( {\sqrt[3]{{3{x^2}}} + \ln \left( {5{x^4}} \right)} \right)\end{align*}\]
+
+          
+
+          <p>In this example both of the terms in the inside function required a separate application of the chain rule.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">d</span> \(g\left( t \right) = {\sin ^3}\left( {{{\bf{e}}^{1 - t}} + 3\sin \left( {6t} \right)} \right)\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>We’ll need to be a little careful with this one.</p>
+
+          
+
+            \[\begin{align*}g'\left( t \right) &amp; = 3{\sin ^2}\left( {{{\bf{e}}^{1 - t}} + 3\sin \left( {6t} \right)} \right)\frac{d}{{dt}}\sin \left( {{{\bf{e}}^{1 - t}} + 3\sin \left( {6t} \right)} \right)\\ &amp;  = 3{\sin ^2}\left( {{{\bf{e}}^{1 - t}} + 3\sin \left( {6t} \right)} \right)\cos \left( {{{\bf{e}}^{1 - t}} + 3\sin \left( {6t} \right)} \right)\frac{d}{{dt}}\left( {{{\bf{e}}^{1 - t}} + 3\sin \left( {6t} \right)} \right)\\ &amp;  = 3{\sin ^2}\left( {{{\bf{e}}^{1 - t}} + 3\sin \left( {6t} \right)} \right)\cos \left( {{{\bf{e}}^{1 - t}} + 3\sin \left( {6t} \right)} \right)\left( {{{\bf{e}}^{1 - t}}\left( { - 1} \right) + 3\cos \left( {6t} \right)\left( 6 \right)} \right)\\ &amp;  = 3\left( { - {{\bf{e}}^{1 - t}} + 18\cos \left( {6t} \right)} \right){\sin ^2}\left( 
+
+            {{{\bf{e}}^{1 - t}} + 3\sin \left( {6t} \right)} \right)\cos \left( {{{\bf{e}}^{1 - t}} + 3\sin \left( {6t} \right)} \right)\end{align*}\]
+
+          
+
+          <p>This problem required a total of 4 chain rules to complete.</p>
+</div>
+</details>
+</div>
+</div>
+<p>Sometimes these can get quite unpleasant and require many applications of the chain rule.  Initially, in these cases it’s usually best to be careful as we did in this previous set of examples and write out a couple of extra steps rather than trying to do it all in one step in your head.  Once you get better at the chain rule you’ll find that you can do these fairly quickly in your head.</p>
+<a class="anchor" href="6.183.html"></a>
+<p>Finally, before we move onto the next section there is one more issue that we need to address.  In the <a>Derivatives of Exponential and Logarithm Functions</a> section we claimed that,</p>
+
+    
+
+      \[f\left( x \right) = {a^x}\hspace{0.25in}\hspace{0.25in} \Rightarrow \hspace{0.25in}\hspace{0.25in}f'\left( x \right) = {a^x}\ln \left( a \right)\]
+
+    <p>but at the time we didn’t have the knowledge to do this.  We now do.  What we needed was the chain rule.</p>
+<p>First, notice that using a property of logarithms we can write \(a\) as,</p>
+
+    
+
+        \[a = {{\bf{e}}^{\ln a}}\]
+
+    
+
+    <p>This may seem kind of silly, but it is needed to compute the derivative.  Now, using this we can write the function as,</p>
+
+    
+
+      \[\begin{align*}f\left( x \right) &amp; = {a^x}\\ &amp;  = {\left( a \right)^x}\\ &amp;  = {\left( {{{\bf{e}}^{\ln a}}} \right)^x}\\ &amp;  = {{\bf{e}}^{\left( {\ln a} \right)x}}\\ &amp;  = {{\bf{e}}^{x\,\,\ln a}}\end{align*}\]
+
+    
+
+    <p>Okay, now that we’ve gotten that taken care of all we need to remember is that \(a\) is a constant and so \(\ln a\) is also a constant.  Now, differentiating the final version of this function is a (hopefully) fairly simple Chain Rule problem.</p>
+
+    
+
+        \[f'\left( x \right) = {{\bf{e}}^{x\,\,\ln a}}\left( {\ln a} \right)\]
+
+    
+
+    <p>Now, all we need to do is rewrite the first term back as \({a^x}\) to get,</p>
+
+    
+
+        \[f'\left( x \right) = {a^x}\ln \left( a \right)\]
+
+    
+
+    <p>So, not too bad if you can see the trick to rewriting the \(a\) and with using the Chain Rule.</p>
+</div><hr><small>Personal study copy from tutorial.math.lamar.edu. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

@@ -1,0 +1,263 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>The Beta Prime Distribution</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/special/BetaPrime.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>The Beta Prime Distribution</small><div>
+<div class="latex">
+	\(\newcommand{\R}{\mathbb{R}}\)
+	\(\newcommand{\N}{\mathbb{N}}\)
+	\(\newcommand{\E}{\mathbb{E}}\)
+	\(\newcommand{\P}{\mathbb{P}}\)
+	\(\newcommand{\var}{\text{var}}\)
+	\(\newcommand{\sd}{\text{sd}}\)
+	\(\newcommand{\cov}{\text{cov}}\)
+	\(\newcommand{\cor}{\text{cor}}\)
+	\(\newcommand{\skw}{\text{skew}}\)
+	\(\newcommand{\kur}{\text{kurt}}\)
+</div>
+<header>
+
+<h2>The Beta Prime Distribution</h2>
+</header>
+<h3>Basic Theory</h3>
+<p>The beta prime distribution is the distribution of the odds ratio associated with a random variable with the <a href="book35.html">beta distribution</a>. Since variables with beta distributions are often used to model random probabilities and proportions, the corresponding odds ratios occur naturally as well.</p>
+<h4>Definition</h4>
+<div class="unit" id="dfn">
+<p class="dfn">Suppose that \( U \) has the beta distribution with shape parameters \( a, \, b \in (0, \infty) \). Random variable \( X = U \big/ (1 - U) \) has the <dfn>beta prime distribution</dfn> with shape parameters \( a \) and \( b \).</p>
+</div>
+<p>The special case \( a = b = 1 \) is known as the <dfn>standard beta prime distribution</dfn> and corresponds to the odds ratio of a variable with the standard uniform distribution. Since \( U \) has a <a>continuous distribution</a> on the interval \( (0, 1) \), random variable \( X \) has a continuous distribution on the interval \( (0, \infty) \).</p>
+<h4>Distribution Functions</h4>
+<p>Suppose that \( X \) has the beta prime distribution with shape parameters \( a, \, b \in (0, \infty) \), and as usual, let \( B \) denote the <a href="book35.html#bet">beta function</a>.</p>
+<div class="unit" id="pdf">
+<p class="math">\( X \) has probability density function \( f \) given by
+	\[ f(x) = \frac{1}{B(a, b)} \frac{x^{a - 1}}{(1 + x)^{a + b}}, \quad x \in (0, \infty) \]</p>
+<details>
+<summary>Details:</summary>
+<p>First, recall that the beta PDF \( g \) with parameters \( a \) and \( b \) is 
+		\[ g(u) = u^{a-1} (1 - u)^{b-1}, \quad u \in (0, 1) \]
+		The transformation \( x = u \big/ (1 - u) \) maps \( (0, 1) \) onto \( (0, \infty) \) and is increasing. The inverse transformation is \( u = x \big/ (x + 1) \), and \( 1 - u = 1 \big/ (x + 1) \) and \( du / dx = 1 \big/ (x + 1)^2 \).  Thus, by the <a href="book226.html#cov2">change of variables formula</a>,
+		\[ f(x) = g(u) \frac{du}{dx} = \frac{1}{B(a, b)} \left(\frac{x}{x+1}\right)^{a-1} \left(\frac{1}{x + 1}\right)^{b-1} \frac{1}{(x + 1)^2} = \frac{1}{B(a, b)} \frac{x^{a-1}}{(x + 1)^{a + b}}, \quad x \in (0, \infty) \]</p>
+</details>
+</div>
+<p>If \( a \ge 1 \), the probability density function is defined at \( x = 0 \), so in this case, it's customary add this endpoint to the domain. In particular, for the standard beta prime distribution,
+\[ f(x) = \frac{1}{(1 + x)^2}, \quad x \in [0, \infty) \]
+Qualitatively, the first order properties of the probability density function \( f \) depend only on \( a \), and in particular on how \( a \) compares in order to 1.</p>
+<div class="unit">
+<p class="math">The probability density function \( f \) satisfies the following properties:</p>
+<ol class="sub">
+<li>If \( 0 \lt a \lt 1 \), \( f \) is decreasing with \( f(x) \to \infty \) as \( x \downarrow 0 \).</li>
+<li>If \( a = 1 \), \( f \) is decreasing  with mode at \( x = 0 \).</li>
+<li>If \( a \gt 1 \), \( f \) increases and then decreases with mode at \( x = (a - 1) \big/ (b + 1) \).</li></ol>
+<details>
+<summary>Details:</summary>
+<p>These properties follow from standard calculus. The first derivative of \( f \) is
+	\[ f^\prime(x) = \frac{1}{B(a, b)} \frac{x^{a-2}}{(1 + x)^{a + b + 1}} [(a - 1) - x(b + 1)], \quad x \in (0, \infty) \]</p>
+</details>
+</div>
+<p>Qualitatively, the second order properties of \( f \) also depend only on \( a \), with transitions at \( a = 1 \) and \( a = 2 \).</p>
+<div class="unit">
+<p class="math">For \( a \gt 1 \), define
+	\begin{align}
+		x_1 &amp; = \frac{(a - 1)(b + 2) - \sqrt{(a - 1)(b + 2)(a + b)}}{(b + 1)(b + 2)} \\
+		x_2 &amp; = \frac{(a - 1)(b + 2) + \sqrt{(a - 1)(b + 2)(a + b)}}{(b + 1)(b + 2)}
+	\end{align}
+	The probability density function \( f \) satisfies the following properties:</p>
+<ol class="sub">
+<li>If \( 0 \lt a \le 1 \), \( f \) is concave upward.</li>
+<li>If \( 1 \lt a \le 2 \), \( f \) is concave downward and then upward, with inflection point at \( x_2 \).</li>
+<li>If \( a \gt 2 \), \( f \) is concave upward, then downward, then upward again, with inflection points at \( x_1 \) and \( x_2 \).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>These results follow from standard calculus. The second derivative of \( f \) is
+		\[ f^{\prime\prime}(x) = \frac{1}{B(a, b)} \frac{x^{a-3}}{(1 + x)^{a + b + 2}}\left[(a - 1)(a - 2) - 2 (a - 1)(b + 2) x + (b + 1)(b + 2)x^2\right], \quad x \in (0, \infty) \]</p>
+</details>
+</div>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">special distribution simulator</a> and select the beta prime distribution. Vary the parameters and note the shape of the probability density function.  For selected values of the parameters, run the simulation 1000 times and compare the empirical density function to the probability density function.</p>
+</div>
+<p>Because of the definition of the beta prime variable, the <a href="book225.html">distribution function</a> of \( X \) has a simple expression in terms of the beta distribution function with the same parameters, which in turn is the <a href="book35.html#bet">regularized incomplete beta function</a>. So let \( G \) denote the distribution function of the beta distribution with parameters \( a, \, b \in (0, \infty) \), and recall that
+\[ G(x) = \frac{B(x; a, b)}{B(a, b)}, \quad x \in (0, 1) \]</p>
+<div class="unit" id="cdf">
+<p class="math">\( X \) has  distribution function \( F \) given by
+	\[ F(x) = G\left(\frac{x}{x + 1}\right), \quad x \in [0, \infty) \]</p>
+<details>
+<summary>Details:</summary>
+<p>As noted in the proof of <a class="ref" href="#pdf">linked result</a>, \( x = u \big/ (1 - u) \) is strictly increasing with inverse \( u = x \big/ (x + 1) \). Hence
+		\[ F(x) = \P(X \le x) = \P\left(\frac{U}{U - 1} \le x\right) = \P\left(U \le \frac{x}{x + 1}\right) = G\left(\frac{x}{x + 1}\right), \quad x \in [0, \infty)\]</p>
+</details>
+</div>
+<p>Similarly, the <a href="book225.html#qnt">quantile function</a> of \( X \) has a simple expression in terms of the beta quantile function \( G^{-1} \) with the same parameters.</p>
+<div class="unit">
+<p class="math">\( X \) has quantile function \( F^{-1} \) given by
+	\[ F^{-1}(p) = \frac{G^{-1}(p)}{1 - G^{-1}(p)}, \quad p \in [0, 1) \]</p>
+<details>
+<summary>Details:</summary>
+<p>This follows from <a class="ref" href="#cdf">linked result</a> by solving \( p = F(x) = G\left(\frac{x}{x+1}\right) \) for \( x \) in terms of \( p \).</p>
+</details>
+</div>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">quantile app</a> and choose the beta prime distribution. Vary the parameters and note the shape of the distribution function. For selected values of the parameters, find the median and the first and third quartiles.</p>
+</div>
+<p>For certain values of the parameters, the distribution and quantile functions have simple, closed form expressions.</p>
+<div class="unit">
+<p class="math">If \( a \in (0, \infty) \) and \( b = 1 \) then</p>
+<ol class="sub">
+<li>\( F(x) = \left(\frac{x}{x + 1}\right)^a \) for \( x \in [0, \infty) \)</li>
+<li>\( F^{-1}(p) = \frac{p^{1/a}}{1 - p^{1/a}} \) for \( p \in [0, 1) \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>For \( a \gt 0 \) and \( b = 1 \), \( G(u) = u^a \) for \( u \in [0, 1] \) and \( G^{-1}(p) = p^{1/a} \) for \( p \in [0, 1] \)</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">If \( a = 1 \) and \( b \in (0, \infty) \) then</p>
+<ol class="sub">
+<li>\( F(x) = 1 - \left(\frac{1}{x + 1}\right)^b \) for \( x \in [0, \infty) \)</li>
+<li>\( F^{-1}(p) = \frac{1 - (1 - p)^{1/b}}{(1 - p)^{1/b}} \) for \( p \in [0, 1) \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>For \( a = 1 \) and \( b \gt 0 \), \( G(u) = 1 - (1 - u)^b \) for \( u \in [0, 1] \) and \( G^{-1}(p) = 1 - (1 - p)^{1/b} \) for \( p \in [0, 1] \).</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">If \( a = b = \frac{1}{2} \) then</p>
+<ol class="sub">
+<li>\( F(x) = \frac{2}{\pi} \arcsin\left(\sqrt{\frac{x}{x + 1}}\right) \) for \( x \in [0, \infty) \)</li>
+<li>\( F^{-1}(p) = \frac{\sin^2\left(\frac{\pi}{2} p\right)}{1 - \sin^2\left(\frac{\pi}{2} p\right)} \) for \( p \in [0, 1) \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>For \( a = b = \frac{1}{2} \), \( G(u) = \frac{2}{\pi} \arcsin\left(\sqrt{u}\right)  \) for \( u \in (0, 1) \) and \( G^{-1}(p) = \sin^2\left(\frac{\pi}{2} p\right) \) for \( p \in [0, 1] \)</p>
+</details>
+</div>
+<p>When \( a = b = \frac{1}{2} \), \( X \) is the odds ratio for a variable with the <a>standard arcsine distribution</a>.</p>
+<h3>Moments</h3>
+<p>As before, \( X \) denotes a random variable with the beta prime distribution, with parameters \( a, \, b \in (0, \infty) \). The <a href="book86.html#mom">moments</a> of \( X \) have a simple expression in terms of the beta function.</p>
+<div class="unit" id="mom">
+<p class="math">If \( t \in (-a, b) \) then 
+	\[ \E\left(X^t\right) = \frac{B(a + t, b - t)}{B(a, b)}  \]
+	If \(t \in (-\infty, -a] \cup [b, \infty)\) then \( \E(X^t) = \infty \).</p>
+<details>
+<summary>Details:</summary>
+<p>Once again, let \( g \) denote the beta PDF with parameters \( a \) and \( b \). With the transformation \( x = u \big/ (1 - u) \), as in the proof of <a class="ref" href="#pdf">linked result</a>, we have \( f(x) dx = g(u) du \). Hence
+		\[ \int_0^\infty x^t f(x) dx = \int_0^1 \left(\frac{u}{1 - u}\right)^t g(u) du = \frac{1}{B(a, b)} \int_0^1 u^{a + t - 1} (1 - u)^{b - t - 1} du \]
+		If \( t \le -a \) the improper integral diverges to \( \infty \) at 0. If \( t \ge b \) the improper integral diverges to \( \infty \) at 1. If \( -a \lt t \lt b \) the integral is \( B(a + t, b - t) \) by definition of the beta function.</p>
+</details>
+</div>
+<p>Of course, we are usually most interested in the integer moments of \( X \). Recall that for \( x \in \R \) and \( n \in \N \), the <dfn>rising power</dfn> of \( x \) of order \( n \) is \( x^{[n]} = x (x + 1) \cdots (x + n - 1) \).</p>
+<div class="unit">
+<p class="math">Suppose that \( n \in \N \). If \( n \lt b \) Then
+	\[ \E\left(X^n\right) = \prod_{k=1}^n \frac{a + k - 1}{b - k} \]
+	If \( n \ge b \) then \( \E\left(X^n\right) = \infty \).</p>
+<details>
+<summary>Details:</summary>
+<p>From <a class="ref" href="#mom">linked result</a>,
+		\[ \E(X^n) = \frac{B(a + n, b - n)}{B(a, b)} = \frac{\Gamma(a + n) \Gamma(a - n)}{\Gamma(a + b)} \frac{\Gamma(a + b)}{\Gamma(a) \Gamma(b)} = \frac{\Gamma(a + n)}{\Gamma(a)} \frac{\Gamma(b - n)}{\Gamma(b)} = \frac{a^{[n]}}{(b - n)^{[n]}} \]
+		by a basic property of the <a href="book26.html#gam2">gamma function</a>.</p>
+</details>
+</div>
+<p>As a corollary, we have the <a href="book86.html">mean</a> and <a>variance</a>.</p>
+<div class="unit">
+<p class="math">If \( b \gt 1 \) then
+	\[ \E(X) = \frac{a}{b - 1} \]</p>
+</div>
+<div class="unit">
+<p class="math">If \( b \gt 2 \) then
+	\[ \var(X) = \frac{a (a + b - 1)}{(b - 1)^2 (b - 2)} \]</p>
+<details>
+<summary>Details:</summary>
+<p>This follows from <a class="ref" href="#mom">linked result</a> and the computational formula \( \var(X) = \E\left(X^2\right) = [\E(X)]^2 \).</p>
+</details>
+</div>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">Special Distribution Simulator</a> and select the beta prime distribution. Vary the parameters and note the size and location of the mean\(\pm\)standard deviation bar. For selected values of the parameters, run the simulation 1000 times and compare the empirical mean and standard deviation to the distribution mean and standard deviation.</p>
+</div>
+<p>Finally, the general moment result in <a class="ref" href="#mom">linked result</a> leads to the <a href="book89.html#skw">skewness</a> and <a href="book89.html#kur">kurtosis</a> of \( X \).</p>
+<div class="unit">
+<p class="math">If \( b \gt 3 \) then
+	\[ \skw(X) =  \frac{2 (2 a + b - 1)}{b - 3} \sqrt{\frac{b - 2}{a (a + b - 1)}}\]</p>
+<details>
+<summary>Details:</summary>
+<p>This follows from the usual computational formula for skewness in terms of the moments \( \E(X^n) \) for \( n \in \{1, 2, 3\} \) and <a class="ref" href="#mom">linked result</a>.</p>
+</details>
+</div>
+<p>In particular, the distibution is positively skewed for all \( a \gt 0 \) and \( b \gt 3 \).</p>
+<div class="unit">
+<p class="math">If \( b \gt 4 \) then
+	\[ \kur(X) = \frac{3 a^3 b^2 + 69 a^3 b - 30 a^3 + 6 a^2 b^3 +12 a^2 b^2 -78 a^2 b +60 a^2 + 3 a b^4 + 9 a b^3 - 69 a b^2 + 99 a b - 42 a + 6 b^4 - 30 b^3 + 54 b^2- 42 b + 12}{(a + b - 1)(b - 3)(b - 4)} \]</p>
+<details>
+<summary>Details:</summary>
+<p>This follows from the usual computational formula for kurtosis in terms of the moments \( \E(X^n) \) for \( n \in \{1, 2, 3, 4\} \) and <a class="ref" href="#mom">linked result</a>.</p>
+</details>
+</div>
+<h3>Related Distributions</h3>
+<p>The most important connection is the one between the beta prime distribution and the beta distribution given in definition <a class="ref" href="#dfn">linked result</a>. We repeat this for emphasis.</p>
+<div class="unit">
+<p class="math">Suppose that \( a, \, b \in (0, \infty) \).</p>
+<ol class="sub">
+<li>If \( U \) has the beta distribution with parameters \( a \) and \( b \), then \( X = U \big/ (1 - U) \) has the beta prime distribution with parameters \( a \) and \( b \).</li>
+<li>If \( X \) has the beta prime distribution with parameters \( a \) and \( b \), then \( U = X \big/ (X + 1) \) has the beta distribution with parameters \( a \) and \( b \).</li>
+</ol>
+</div>
+<p>The beta prime family is closed under the reciprocal transformation.</p>
+<div class="unit">
+<p class="math">If \( X \) has the beta prime distribution with parameters \( a, \, b \in (0, \infty) \) then \( 1 / X \) has the beta prime distribution with parameters \( b \) and \( a \).</p>
+<details>
+<summary>Details:</summary>
+<p>A direct proof using the change of variables formula is possible, of course, but a better proof uses a corresponding property of the beta distribution. By definition, we can take \( X = U \big/ (1 - U) \) where \( U \) has the beta distribution with parameters \( a \) and \( b \). But then \( 1 / X = (1 - U) \big/ U \), and \( 1 - U \) has the beta distribution with parameters \( b \) and \( a \). By another application of the definition, \( 1 / X \) has the beta prime distribution with parameters \( b \) and \( a \).</p>
+</details>
+</div>
+<p>The beta prime distribution is closely related to the <a href="book29.html">\( F \) distribution</a> by a simple <a>scale transformation</a>.</p>
+<div class="unit">
+<p class="math">Connections with the \( F \) distributions.</p>
+<ol class="sub">
+<li>If \( X \) has the beta prime distribution with parameters \( a, \, b \in (0, \infty) \) then \( Y = \frac{b}{a} X \) has the \( F \) distribution with \( 2 a \) degrees of the freedom in the numerator and \( 2 b \) degrees of freedom in the denominator.</li>
+<li>If \( Y \) has the \( F \) distribution with \( n \in (0, \infty) \) degrees of freedom in the numerator and \( d \in (0, \infty) \) degrees of freedom in the denominator, then \( X = \frac{n}{d} Y \) has the beta prime distribution with parameters \( n / 2 \) and \( d / 2 \).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Let \( f \) denote the PDF of \( X \) and \( g \) the PDF of \( Y \).</p>
+<ol class="sub">
+<li>By the <a href="book226.html#cov">change of variables formula</a>,
+			\[ g(y) = \frac{a}{b} f\left(\frac{a}{b} y\right), \quad x \in (0, \infty) \]
+			Substituting into the beta prime PDF shows that \( Y \) has the appropriate \( F \) distribution.</li>
+<li>Again using the <a href="book226.html#cov">change of variables formula</a>,
+			\[ f(x) = \frac{d}{n} g\left(\frac{d}{n} x\right), \quad x \in (0, \infty) \]
+			Substituting into the \( F \) PDF shows that \( X \) has the appropriate beta prime PDF.</li>
+</ol>
+</details>
+</div>
+<p>The beta prime is the distribution of the ratio of independent variables with standard <a href="book26.html">gamma distributions</a>. (Recall that <em>standard</em> here means that the scale parameter is 1.)</p>
+<div class="unit">
+<p class="math">Suppose that \( Y \) and \( Z \) are independent and have standard gamma distributions with shape parameters \( a \in (0, \infty) \) and \( b \in (0, \infty) \), respectively. Then \( X = Y / Z \) has the beta prime distribution with parameters \( a \) and \( b \).</p>
+<details>
+<summary>Details:</summary>
+<p>Of course, a direct proof can be constructed, but a better approach is to use the previous result.  Thus suppose that \( Y \) and \( Z \) are as stated in the theorem.  Then \( 2 Y \) and \( 2 Z \) are independent <a href="book27.html">chi-square</a> variables with \( 2 a \) and \( 2 b \) degrees of freedom, respectively.  Hence
+		\[ W = \frac{Y / 2a}{Z / 2b} \]
+		has the \( F \) distribution with \( 2 a \) degrees of freedom in the numerator and \( 2 b \) degrees of freedom in the denominator.  By the previous result, 
+		\[ X = \frac{2 a}{2 b} W = \frac{Y}{Z} \]
+		has the beta prime distribution with parameters \( a \) and \( b \).</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">The standard beta prime distribution is the same as the <a>standard log-logistic distribution</a>.</p>
+<details>
+<summary>Details:</summary>
+<p>The PDF of the standard beta prime distribution is \( f(x) = 1 \big/ (1 + x)^2 \) for \( x \in [0, \infty) \), which is the same as the PDF of the standard log-logistic distribution.</p>
+</details>
+</div>
+<p>Finally, the beta prime distribution is a member of the <a>general exponential</a> family of distributions.</p>
+<div class="unit">
+<p class="math">Suppose that \( X \) has the beta prime distribution with parameters \( a, \, b \in (0, \infty) \). Then \( X \) has a two-parameter general exponential distribution with natural parameters \( a - 1 \) and \( -(a + b) \) and natural statistics \( \ln(X) \) and \( \ln(1 + X) \).</p>
+<details>
+<summary>Details:</summary>
+<p>This follows from the definition of the general exponential family, since the PDF can be written in the form
+		\[ f(x) = \frac{1}{B(a, b)} \exp[(a - 1) \ln(x) - (a + b) \ln(1 + x)], \quad x \in (0, \infty) \]</p>
+</details>
+</div>
+
+
+</div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

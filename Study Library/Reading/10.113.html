@@ -1,0 +1,239 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>8.2.5 Solved Problems</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter8/8_2_5_solved_probs.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>8.2.5 Solved Problems</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>8.2.5 Solved Problems</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+<span class="problem">Problem </span>
+<p>Let $X$ be the height of a randomly chosen individual from a population. In order to estimate the mean and variance of $X$, we observe a random sample $X_1$,$X_2$,$\cdots$,$X_7$. Thus, $X_i$'s are i.i.d. and have the same distribution as $X$. We obtain the following values (in centimeters):</p>
+  \begin{equation}%\label{}
+    166.8, 171.4,  169.1,  178.5,  168.0,  157.9,  170.1
+  \end{equation}
+  <p>Find the values of the sample mean, the sample variance, and the sample standard deviation for the observed sample.</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+  \begin{align}%\label{}
+  \overline{X}&amp;=\frac{X_1+X_2+X_3+X_4+X_5+X_6+X_7}{7}\\
+   &amp;=\frac{166.8+171.4+169.1+178.5+168.0+157.9+170.1}{7}\\
+  &amp;=168.8
+  \end{align}
+  The sample variance is given by
+  \begin{align}%\label{}
+  {S}^2=\frac{1}{7-1} \sum_{k=1}^7 (X_k-168.8)^2&amp;=37.7
+  \end{align}
+  Finally, the sample standard deviation is given by
+  \begin{align}%\label{}
+  &amp;= \sqrt{S^2}=6.1
+  \end{align}
+  The following MATLAB code can be used to obtain these values:
+
+
+<div class="cbox">
+<code>x=[166.8, 171.4,  169.1,  178.5,  168.0,  157.9,  170.1];</code><br/>
+<code>m=mean(x);</code><br/>
+<code>v=var(x);</code><br/>
+<code>s=std(x);</code><br/>
+</div>
+</li></ul></details></div><hr/><br/>
+<span class="problem">Problem </span>
+<p>Prove the following:</p>
+<ol type="a">
+<li><p>If $\hat{\Theta}_1$ is an unbiased estimator for $\theta$, and $W$ is a zero mean random variable, then</p>
+    \begin{align}%\label{}
+     \hat{\Theta}_2=\hat{\Theta}_1+W
+    \end{align}
+    is also an unbiased estimator for $\theta$. </li>
+<li> If $\hat{\Theta}_1$ is an estimator for $\theta$ such that $E[\hat{\Theta}_1]=a \theta+b$, where $a \neq 0$, show that
+    \begin{align}%\label{}
+     \hat{\Theta}_2=\frac{\hat{\Theta}_1-b}{a}
+    \end{align}
+    <p>is an unbiased estimator for $\theta$.</p> </li> </ol>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+<ol type="a">
+<li> We have
+    \begin{align}
+     E[\hat{\Theta}_2]&amp;=E[\hat{\Theta}_1]+E[W] &amp; (\textrm{by linearity of expectation})\\
+     &amp;=\theta+0  &amp; (\textrm{since $\hat{\Theta}_1$ is unbiased and } EW=0)\\
+     &amp;=\theta.
+    \end{align}
+    Thus, $\hat{\Theta}_2$ is an unbiased estimator for $\theta$. </li>
+<li> We have
+    \begin{align}%\label{}
+     E[\hat{\Theta}_2]&amp;=\frac{E[\hat{\Theta}_1]-b}{a}  (\textrm{by linearity of expectation})\\
+     &amp;=\frac{a \theta+b-b}{a}\\
+     &amp;=\theta.
+    \end{align}
+    Thus, $\hat{\Theta}_2$ is an unbiased estimator for $\theta$. </li> </ol>
+</li></ul></details></div><hr/><br/>
+<span class="problem">Problem </span>
+<p>Let $X_1$, $X_2$, $X_3$, $...$, $X_n$  be a random sample from a $Uniform(0,\theta)$ distribution, where $\theta$ is unknown. Define the estimator</p>
+      \begin{align}
+      \hat{\Theta}_n=\max \{X_1, X_2, \cdots, X_n \}.
+      \end{align}
+ <ol type="a">
+<li> Find the bias of $\hat{\Theta}_n$, $B(\hat{\Theta}_n)$. </li>
+<li> Find the MSE of $\hat{\Theta}_n$, $MSE(\hat{\Theta}_n)$. </li>
+<li> Is $\hat{\Theta}_n$ a consistent estimator of $\theta$?</li>
+</ol>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+
+If $X \sim Uniform (0, \theta)$, then the PDF and CDF of $X$ are given by
+  \begin{align}
+  \nonumber f_X(x) = \left\{
+  \begin{array}{l l}
+    \frac{1}{\theta}  &amp;  \quad 0 \leq x \leq \theta  \\
+      &amp;  \quad   \\
+    0 &amp;  \quad \text{otherwise}
+  \end{array} \right.
+  \end{align}
+  and
+  \begin{align}
+  \nonumber F_X(x) = \left\{
+  \begin{array}{l l}
+    0 &amp;   \quad x&lt;0   \\
+      &amp;  \quad   \\
+    \frac{x}{\theta}  &amp;  \quad 0 \leq x \leq \theta \\
+       &amp;  \quad   \\
+    1 &amp;   \quad x&gt;1
+  \end{array} \right.
+  \end{align}
+
+  By <a href="10.107.html#theorem1">Theorem 8.1</a>, the PDF of $\hat{\Theta}_n$ is given by
+  \begin{align}%\label{}
+    f_{\hat{\Theta}_n}(y)&amp;=n f_X(x) \big[ F_X(x)\big]^{n-1}\\
+	&amp;=\left\{
+  \begin{array}{l l}
+    \frac{ny^{n-1}}{\theta^n}  &amp;  \quad 0 \leq y \leq \theta  \\
+      &amp;  \quad   \\
+    0 &amp;  \quad \text{otherwise}
+  \end{array} \right.
+  \end{align}
+ <ol type="a">
+<li> To find the bias of $\hat{\Theta}_n$, we have
+     \begin{align}
+        E[\hat{\Theta}_n]&amp;= \int_{0}^{\theta} y \cdot \frac{ny^{n-1}}{\theta^n} dy \\
+        &amp;=\frac{n}{n+1} \theta.
+     \end{align}
+     Thus, the bias is given by
+     \begin{align}
+        B(\hat{\Theta}_n)&amp;=E[\hat{\Theta}_n]-\theta \\
+        &amp;= \frac{n}{n+1} \theta-\theta\\
+        &amp;= -\frac{\theta}{n+1}.
+     \end{align}
+	</li>
+<li> To find $MSE(\hat{\Theta}_n)$, we can write
+     \begin{align}%\label{}
+       MSE(\hat{\Theta}_n)&amp;=\textrm{Var}(\hat{\Theta}_n)+B(\hat{\Theta}_n)^2\\
+      &amp;=\textrm{Var}(\hat{\Theta}_n)+ \frac{\theta^2}{(n+1)^2}.
+     \end{align}
+     Thus, we need to find $\textrm{Var}(\hat{\Theta})$. We have
+     \begin{align}
+        E\left[\hat{\Theta}_n^2\right]&amp;= \int_{0}^{\theta} y^2 \cdot \frac{ny^{n-1}}{\theta^n} dy \\
+        &amp;=\frac{n}{n+2} \theta^2.
+     \end{align}
+     Thus,
+     \begin{align}
+        \textrm{Var}(\hat{\Theta}_n)&amp;=E\left[\hat{\Theta}_n^2\right]- \big(E[\hat{\Theta}_n]\big)^2\\
+        &amp;=\frac{n}{(n+2)(n+1)^2} \theta^2.
+     \end{align}
+     Therefore,
+     \begin{align}%\label{}
+       MSE(\hat{\Theta}_n)&amp;=\frac{n}{(n+2)(n+1)^2} \theta^2+ \frac{\theta^2}{(n+1)^2}\\
+      &amp;=\frac{2\theta^2}{(n+2)(n+1)}.
+     \end{align}</li>
+<li>Note that
+     \begin{align}%\label{eq:union-bound}
+      \lim_{n \rightarrow \infty} MSE(\hat{\Theta}_n)=\lim_{n \rightarrow \infty} \frac{2\theta^2}{(n+2)(n+1)}=0.
+     \end{align}
+     Thus, by <a href="10.109.html#theorem2">Theorem 8.2</a>, $\hat{\Theta}_n$ is a consistent estimator of $\theta$.
+	</li>
+</ol>
+</li></ul></details></div><hr/><br/>
+<span class="problem">Problem </span>
+<p>Let $X_1$, $X_2$, $X_3$, $...$, $X_n$  be a random sample from a $Geometric(\theta)$ distribution, where $\theta$ is unknown. Find the maximum likelihood estimator (MLE) of $\theta$ based on this random sample.</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+If $X_i \sim Geometric(\theta)$, then
+  \begin{align}
+    P_{X_i}(x;\theta) =  (1-\theta)^{x-1} \theta.
+  \end{align}
+  Thus, the likelihood function is given by
+  \begin{align}
+   L(x_1, x_2, \cdots, x_n; \theta)&amp;=P_{X_1 X_2 \cdots X_n}(x_1, x_2, \cdots, x_n; \theta)\\
+   &amp;=P_{X_1}(x_1;\theta) P_{X_2}(x_2;\theta) \cdots P_{X_n}(x_n;\theta)\\
+   &amp;=(1-\theta)^{\left[\sum_{i=1}^n x_i-n\right]} \theta^{n}.
+  \end{align}
+  Then, the log likelihood function is given by
+  \begin{align}
+   \ln L(x_1, x_2, \cdots, x_n; \theta)= \bigg({\sum_{i=1}^n x_i-n} \bigg) \ln (1-\theta)+ n \ln {\theta}.
+  \end{align}
+  Thus,
+  \begin{align}
+   \frac{d \ln L(x_1, x_2, \cdots, x_n; \theta)}{d\theta}= \bigg({\sum_{i=1}^n x_i-n} \bigg) \cdot \frac{-1}{1-\theta}+ \frac{n} {\theta}.
+  \end{align}
+  By setting the derivative to zero, we can check that the maximizing value of $\theta$ is given by
+  \begin{align}
+   \hat{\theta}_{ML}= \frac{n} {\sum_{i=1}^n x_i}.
+  \end{align}
+  Thus, the MLE can be written as
+  \begin{align}
+   \hat{\Theta}_{ML}= \frac{n} {\sum_{i=1}^n X_i}.
+  \end{align}
+</li></ul></details></div><hr/><br/>
+<span class="problem">Problem </span>
+<p>Let $X_1$, $X_2$, $X_3$, $...$, $X_n$  be a random sample from a $Uniform(0,\theta)$ distribution, where $\theta$ is unknown. Find the maximum likelihood estimator (MLE) of $\theta$ based on this random sample.</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+If $X_i \sim Uniform(0,\theta)$, then
+  \begin{align}
+  \nonumber f_X(x) = \left\{
+  \begin{array}{l l}
+    \frac{1}{\theta}  &amp;  \quad 0 \leq x \leq \theta  \\
+      &amp;  \quad   \\
+    0 &amp;  \quad \text{otherwise}
+  \end{array} \right.
+  \end{align}
+  The likelihood function is given by
+  \begin{align}
+   L(x_1, x_2, \cdots, x_n; \theta)&amp;=f_{X_1 X_2 \cdots X_n}(x_1, x_2, \cdots, x_n; \theta)\\
+   &amp;=f_{X_1}(x_1;\theta) f_{X_2}(x_2;\theta) \cdots f_{X_n}(x_n;\theta)\\
+   &amp;=\left\{
+  \begin{array}{l l}
+    \frac{1}{\theta^n}  &amp;  \quad 0 \leq x_1, x_2, \cdots, x_n \leq \theta  \\
+      &amp;  \quad   \\
+    0 &amp;  \quad \text{otherwise}
+  \end{array} \right.
+  \end{align}
+  Note that $\frac{1}{\theta^n}$ is a decreasing function of $\theta$. Thus, to maximize it, we need to choose the smallest possible value for $\theta$. For $i=1,2,...,n$, we need to have $\theta \geq x_i$. Thus, the smallest possible value for $\theta$ is
+  \begin{align}
+   \hat{\theta}_{ML}= \max(x_1,x_2, \cdots, x_n).
+  \end{align}
+  Therefore, the MLE can be written as
+  \begin{align}
+   \hat{\Theta}_{ML}= \max(X_1,X_2, \cdots, X_n).
+  \end{align}
+  Note that this is one of those cases wherein $\hat{\theta}_{ML}$ cannot be obtained by setting the derivative of the likelihood function to zero. Here, the maximum is achieved at an endpoint of the acceptable interval.
+</li></ul></details></div><hr/><br/>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.112.html" id="previous">previous</a></div>
+<div class="right"><a href="10.114.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

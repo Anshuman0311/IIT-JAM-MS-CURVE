@@ -1,0 +1,775 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Basis and Dimension</title><style id="pretex-style">
+.pretex-bind {
+  display: inline-block;
+}
+.pretex-inline {
+  display: inline-block;
+}
+.pretex-inline span {
+  display: inline-block;
+}
+.pretex-inline span:last-child {
+  position: relative;
+}
+.pretex-inline span:last-child svg.pretex {
+  position: absolute;
+  bottom:   0;
+  height:   1em;
+}
+svg.pretex {
+  display:      inline-block;
+  overflow:     visible;
+  font-variant: normal;
+  font-weight:  normal;
+  font-style:   normal;
+}
+.pretex-display {
+  text-align:  center;
+  margin:      1em 0;
+  padding:     0;
+  text-indent: 0;
+  text-transform: none;
+  position: relative;
+}
+.pretex-display svg.pretex {
+  /* hack to adjust spacing */
+  vertical-align: middle;
+}
+.pretex-display .tag {
+  position:    absolute;
+  right:       0;
+  top:         0;
+}
+.pretex-display .tag > span {
+  display: inline-block;
+}
+
+svg.pretex text {
+  writing-mode:horizontal-tb;fill:#000000;fill-rule:nonzero;fill-opacity:1;stroke:none;font-size:11.477041095890412px
+}
+svg.pretex path {
+  fill:none;fill-rule:nonzero;fill-opacity:1;stroke:#000000;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1
+}
+</style><style id="pretex-fonts">
+/* pretex cache: SMqeLTm2idCedQl2t-5q */
+
+@font-face {
+  font-family: "f3m3yDJQwczt4B21MEgZO";
+  src: url(data:application/font-woff;base64,d09GRk9UVE8AAATwAAoAAAAAB3gAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABDRkYgAAADhAAAAUEAAAFOFVkIpkZGVE0AAATIAAAAGgAAAByIIw0FT1MvMgAAAVAAAABFAAAAYFW3X9tjbWFwAAADKAAAAEAAAAFKAlMD8mhlYWQAAAD0AAAAMQAAADYUSApxaGhlYQAAASgAAAAgAAAAJAVFA3ZobXR4AAAE5AAAAAoAAAAKBlgAVG1heHAAAAFIAAAABgAAAAYAA1AAbmFtZQAAAZgAAAGQAAADIXANUvJwb3N0AAADaAAAABkAAAAg/5AAN3icY2BkYGAA4mk1UuXx/DZfGbiZXwBFGG5KPV4Gpy0YGJj2MDkAuRwMTCBRADZRCnUAAAB4nGNgZGBgcmBgYIhiFgCSDEx7GFL+v2NABkwARkcDwgAAUAAAAwAAeJxjYGYWYJzAwMrAwNTFtOf/C4YeEM0QzPiAwZCRCSjKwMrJAAOMDEggIM01BUjZMNgxK/y3YIhickBTowCEjACsCAs+AAAAeJylks1Kw0AUhU9irYg/SxFXd9lKW5K2tNSVUC0tKJQiXTvGMQ2EpKQJ+AxufQh3+gQ+gksfR/BkHBTFhWBgMt/N/Tt3MgB28QgHH4+HK8sOdvBk2cUGXiyv4dRRlis4dN4sr2PLPbZcxbZ7w0insknr0mSV7OAA95Zd9n22vIY7vFqu4MJ5sLyOPbdmuYp99ww1BKhD0KZSD13SFAoFYkMRvQtjZ9Bmb/B7gQTXtDNyTr/mHmJpcmKToxlRvltALahL2/O6MlVFLNMoWKgi06poSJFc60zyhZZwGUscBToJNDPO2agse8ICK5YLWayJIcZ0qXxxoldRmDSHNGeMCI1YRTGY6bCIFWGElDm52TNGaDNgiwMKjrh+6yCmg/yoKZgwUtmxvjK/f/U/K3eotMdVHqePAaWkST5Ks1BLu+XJkXxNIMOxWMUyyRXnN06Lfhncafaabc8f/H4m/1WMv2sB5uZ/l61T09o3x4m5zlZRmojforE0tyTnujW36eNG9enIdK5vPT7dPt4BjrmPWnicY2BgYGaAYBkGRgYQcAHyGMF8FgYNIM0GpBkZmBhsGOz+/wfywfT/o/+PQNUDASMbA4JDBgAZP9QBABvACUR4nGNgZmBg4GJg+N/MYAZkMTKgAQAptwHHAAAAeJxjZGBhYWBkZOQtKEotSa0wAAITcwZGJgZGBuMf0ow/ZJh+yDL/kGDp4WGcysOkycN8kIflcPfPgB9XWGUYDvHLMDAIyDAcF5Rh0JJhVBFiYAZpNGSIZsjQSNZUMAIaphCQWJqjEJCZnJFYWpSaWKqjUJqXklqkUJKRqpBekKOQk5mcmpecquebWJLhklqcmZ6n4OyhEJSaXpqTWKTgWZIIVKAAkoQyDQ0QKnWdPRiAQJZBnoGZkVHJNrx77w/XvYx79/64s5d5r9hPhx8r/zqw7f1TLvrD9cedP67sfD99f1wR/fPz94Lu5B8g8uyfCd+LfgAxK9/hH5NEf6z5XfQHiLu9fkp8n9+9+S+QZOX7uUSkW7Rpyo+y/u++09nkuBhn6PNwTuLh6ubh3sq1dS4PzwPu40t4eLt5+ABOT3rEAAAAeJxjYGBgZACCq29dd4Dom1KPl8FoAFOeB7kAAAMQAAADEABUADgAAA==) format('woff');
+}
+
+@font-face {
+  font-family: "fluKW5s8a2vxNrSjfbrte";
+  src: url(data:application/font-woff;base64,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) format('woff');
+}
+
+@font-face {
+  font-family: "fUGGeTIrmmGRq1GrJpnLh";
+  src: url(data:application/font-woff;base64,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) format('woff');
+}
+
+@font-face {
+  font-family: "fOC-j0YRsWWugID606ZT6";
+  src: url(data:application/font-woff;base64,d09GRk9UVE8AAAVYAAoAAAAAB7AAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABDRkYgAAADgAAAAagAAAHJZF554kZGVE0AAAUoAAAAGgAAAByIIw0FT1MvMgAAAVAAAABFAAAAYFZeX4NjbWFwAAADIAAAAEsAAAFSAEQEOmhlYWQAAAD0AAAAMgAAADYUZQpxaGhlYQAAASgAAAAeAAAAJAYwAlpobXR4AAAFRAAAABQAAAAUCuwA4G1heHAAAAFIAAAABgAAAAYABVAAbmFtZQAAAZgAAAGHAAACzaxfhONwb3N0AAADbAAAABMAAAAg/4YANnicY2BkYGAA4vKSq5vi+W2+MnAzvwCKMNyUerwMTlv8d2G6wfQHyOVgYAKJAgB20A1fAAB4nGNgZGBg+vPfhSGKWYABCJhuMDAyoAJWAGBDA5AAAAAAUAAABQAAeJxjYGayY5zAwMrAwNTFtIeBgaEHQjM+YDBkZAKKMrAyM8AAIwMSCEhzTQFSGgy2zAr/LRiimP4w7EFRowCEjAAjCAqOAAAAeJyNkc9Kw0AQxr+tbUX8c/AgIh7mqGBL0oZqe22VXsRSxLMxXdJASEqaQC8+he+hR08+gjd9Cx/Ao1+2i4IUMbCZ32RmvpnNANjBIxSWj4M7ywrbeLJcwTpeLa/hVJ1bruJQPVuuYVN9WK5jq7LLTFXdoHdrqkpWOMCD5Qr7vlheQ4J3y1WcqXvLNeypN8t17KtPHCHAMQQtTurAI43go0BsKGJ0avwM2tgTfi+oPqGfkXPGNW2ImamJTY1mRvluAkfBsbQcx5ORX8QyioKpX2TaL06kSCY6k3yqJZzFEkeBTgLNiks2KmUHFJhTLqRYA30MGfLz6UDPozBp9OmOmRGaYX0Og7EOi9gnXCBlTW5sxgxtLtjkBQU9nlUdxHSQX5qCK1zDpXW/q9ucpsNT/jIXXbZLk/wizUItraYjPfmZUvpDsVPJ1bUrbhluNzqNluN2V9/0P3Pgrw7AjdlNKZgaQddcHTc6m0dpIm6TzsxsNOdZmM0vt+8xkOlcLxw+nocvseh6GQB4nGNgYGBmgGAZBkYGEPAB8hjBfBYGAyDNAYRMQFqTQZvB9v9/IEsDwvp/8/+N/8ehusCAkY0BmYsXMDKBbUUFLERqHsQAAKuIC3sAeJxjYGYAg//NDGYMWAAAKJgBvAB4nEWMzWsTURTF38tMZ9L0dfzAEcFneUIW1o+YSDamyxrIpiSIK8HFEB9JYAglZhjXbmfRUrQUig64KHY2biyYxUhNFvNHFIr0L3DlfcON4AsiHg6Xw7n3dykxTUIpXd0eybF8XdWq1wktEEoq6iZVvKBuGeqGuc6M78ycYSf3890lTj5f4oRc5uTrFU7ucfrhKjEWTI1sked3uuvikf4jOl7gi86g2/eCkfSC+yIYvpQjMe5L0dv2hT/oymFXVra8cf+JfDXoDcVmSzyVvcD3RqL9rCZq1f+7B5storVMSoSRNbJEadmLp+fYjFLVTGmawmlqpNdVWR3Py1Y6D13VhNN503awM8l/TujshwG34YsbwdEZcLDj4sTGRogWViKcaoNO0AgXtR1vANeHxX8w7Gh6Z0Hj0QZytMPiCxsaMVhQiWCqjTphI17UdniGXB8WnW+wn1G4yAy4gH0XkwwSSDLUo40JJu1j2/kFdzOoZnSmCm5ez37XLfxk/g2O4tfyx+6btyp4B61Da61EDx6y5T1WitjKSenkPWPnK9lHthox5w/lNr+UeJxjYGBgZACCq29dd4Dom1KPl8FoAFOeB7kAAAH0AAABiAA4AYgAOALYADgDEAA4) format('woff');
+}
+
+@font-face {
+  font-family: "fPHt-tDmHkk2YtlSHvqmB";
+  src: url(data:application/font-woff;base64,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) format('woff');
+}
+
+@font-face {
+  font-family: "f3UuBMzPU5SqBwIPYqQG9";
+  src: url(data:application/font-woff;base64,d09GRk9UVE8AAAWAAAoAAAAAB/QAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAABDRkYgAAADpAAAAbUAAAHAyOGfWUZGVE0AAAVcAAAAGgAAAByIIw0FT1MvMgAAAVAAAABFAAAAYFmeYqJjbWFwAAADVAAAADgAAAFCAQ0C+GhlYWQAAAD0AAAAMwAAADYUKQrJaGhlYQAAASgAAAAgAAAAJAWwAoZobXR4AAAFeAAAAAgAAAAIBT4AH21heHAAAAFIAAAABgAAAAYAAlAAbmFtZQAAAZgAAAG6AAADOVl7P2xwb3N0AAADjAAAABYAAAAg/2kAW3icY2BkYGBgYmCItBSQjee3+crAzfwCKMJwU+rxMjgt//8n0xam+UAuB0gtAwMAL3oLyAB4nGNgZGBgmv//J0MU03wGhv+vmbYwAEVQABMAneAGOQAAUAAAAgAAeJxjYGaaz7SHgZWBgakLSDMw9EBoxgcMhoxMQFEGDk4GGGBkQAIBaa4pQCqIIYhZ4b8FQxTTfAZ2hBogTwEIGQFPPQrzAAAAeJyNUsFu1DAQfU63FUgI0QtCnEacySrZlkrbWzfSoh4R0h64JY27GzV1Itvbdi98EifEgW/qR/TFsSiIImErM8/jmec3jgG8xDcojOMLfkSscKg+RJxgoj5FvIdc/Yx4gtfJ24j38Sr5HPEBXiRfmakmz7n6HqoGrPBOHUac4Jn6GPEeKrWKeIL36j7ifUiSR3yAN0mNAh167GDRYI0NPAQ55pwZUQkXrKHd0va0FVrmOuZq1IzfksHiiqgij2DBXc99z6hm7TVj56y9wJTojNUt/eN5Lqw0vaa/CaxD5qDM4JJ5NWOGmQ3ZWu6h6PqdbdYbL/l8nknppDSyNf22ahu30bXcdvZKqp0sGu+81eW1nJuLqZy1rYQ6J1Y7bW90PZWiM5dNrY1vypbcT8kvKLTk2geJeGQtNqX1eghRbEuhWHQt7TJo98Fb9qlJMqPy4U5P/3FHfx4ivyjHiiOkOOE3I8fwf7DsjF92dq1lNs3kVP4SJYMUbhylJ+ksy+f/05r81siTfMAqJDpSdeFZjG2lFDW2h5W2runMICvNKQ18NcN5wwl3TBnnMT/0Vnt9l3EcZ3gAkrGYAgAAeJxjYGBgZoBgGQZGBhCwAfIYwXwWBgUgzQKEIH7Q//8Q8v96qEoGRjYGGJOKgPom0hIAAJB1BwV4nGNgZgCD/2kMUUCKkQENAAApAgHEAAB4nGNkYGFhYGRk5C0oSi1JrTAAAhMDBkYmBkYGkx/SDD9kGH/IMv2QY/4hwtLDw/ibkYf5KQ/LqpafHj+NWWUYnvHLMDAIyDC8FJRh0JJhnCbEwALSycGQxFDB0GmkZ6BrqGfgnF9QWZSZnlGiYGhpaaCQWKyQmKdQmldQmpSTWZyRmqJQnl+UrZBUqeCUWVJcUpSamKvgmZesp+CYk6MA1lesUJRanFpUlpqip+Ccn5eWmZKaV5KZmKOH0OCckVhUklqk4JSfk4IhygAExgxMjIxKK7r3/nDdy7h374/svcx7xX6c/7Hyz3m2vX/KRX+4/sj+48rO173ne9eR77OOMH79LvY97LsC86qfxqLdUcfaZtd2/1lZXR3Q1h31fV139x6/CdWzu7+Xzulm/dC9NGGVzuzoKXH7kxdXbKjf1r2qe23fugkcu+vYPbpzZ5UdqtjbfDBne8nqzHnR076zLjh2tPs5x3dm6+O/9eU0gkR3sr3ZF2upH5GoIN/QXd9d18PB99NYpFu0evaPqpnf7Wfv72f7nd/NLsfFPE31Pw/nJB6uHh7uA1zf+bi7efgA5NiuHgAAAHicY2BgYGQAgqtvXXeA6JtSj5fBaABTnge5AAACnwAAAp8AHw==) format('woff');
+}
+
+@font-face {
+  font-family: "feLaeMqSVHf-IBizpaFeM";
+  src: url(data:application/font-woff;base64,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) format('woff');
+}
+
+@font-face {
+  font-family: "flX1OatG5KaAbEFjhcBOA";
+  src: url(data:application/font-woff;base64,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) format('woff');
+}
+
+.CSMqeLTm2idCedQl2t-5q svg.pretex tspan.a { font-size:11.47700024px;font-family:f3UuBMzPU5SqBwIPYqQG9 }
+.CSMqeLTm2idCedQl2t-5q svg.pretex tspan.b { font-size:7.65140009px;font-family:fUGGeTIrmmGRq1GrJpnLh }
+.CSMqeLTm2idCedQl2t-5q svg.pretex tspan.c { font-size:11.47700024px;font-family:fUGGeTIrmmGRq1GrJpnLh }
+.CSMqeLTm2idCedQl2t-5q svg.pretex tspan.d { font-size:11.47700024px;font-family:fPHt-tDmHkk2YtlSHvqmB }
+.CSMqeLTm2idCedQl2t-5q svg.pretex tspan.e { font-size:7.65140009px;font-family:fPHt-tDmHkk2YtlSHvqmB }
+.CSMqeLTm2idCedQl2t-5q svg.pretex tspan.f { font-size:11.47700024px;font-family:fluKW5s8a2vxNrSjfbrte }
+.CSMqeLTm2idCedQl2t-5q svg.pretex tspan.g { font-size:11.47700024px;font-family:fOC-j0YRsWWugID606ZT6 }
+.CSMqeLTm2idCedQl2t-5q svg.pretex tspan.h { font-size:11.47700024px;font-family:feLaeMqSVHf-IBizpaFeM }
+.CSMqeLTm2idCedQl2t-5q svg.pretex tspan.i { font-size:10.47280025px;font-family:fUGGeTIrmmGRq1GrJpnLh }
+.CSMqeLTm2idCedQl2t-5q svg.pretex tspan.j { font-size:10.47280025px;font-family:fOC-j0YRsWWugID606ZT6 }
+.CSMqeLTm2idCedQl2t-5q svg.pretex tspan.k { font-size:11.27359962px;font-family:flX1OatG5KaAbEFjhcBOA }
+.CSMqeLTm2idCedQl2t-5q svg.pretex tspan.l { font-size:7.65140009px;font-family:fOC-j0YRsWWugID606ZT6 }
+.CSMqeLTm2idCedQl2t-5q svg.pretex tspan.m { font-size:11.47700024px;font-family:f3m3yDJQwczt4B21MEgZO }
+.CSMqeLTm2idCedQl2t-5q svg.pretex tspan.n { font-size:7.65140009px;font-family:fluKW5s8a2vxNrSjfbrte }
+.CSMqeLTm2idCedQl2t-5q svg.pretex path.a { stroke-width:0.3985px }
+</style><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://textbooks.math.gatech.edu/ila/dimension.html" target="_blank" rel="noopener">textbooks.math.gatech.edu · original online ↗</a><br>Basis and Dimension</small><div>
+<section class="section" id="dimension"><header title="Section 2.7 Basis and Dimension"><h1 alt="Section 2.7 Basis and Dimension" class="heading hide-type">
+<span class="type">Section</span><span class="codenumber">2.7</span><span class="title">Basis and Dimension</span>
+</h1></header><article class="objectives" id="objectives-10"><h5 class="heading"><span class="type">Objectives</span></h5>
+<ol id="ol-30" style="list-style-type: decimal;">
+<li id="li-176">Understand the definition of a basis of a subspace.</li>
+<li id="li-177">Understand the basis theorem.</li>
+<li id="li-178">
+<em>Recipes:</em> basis for a column space, basis for a null space, basis of a span.</li>
+<li id="li-179">
+<em>Picture:</em> basis of a subspace of <span class="pretex-inline" style="width:1.08507em"><span style="height:0.86467em;vertical-align:-0.008em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="a" x="0" y="0">R</tspan></text>
+<text transform="translate(7.701 -4.579)"><tspan class="b" x="0" y="0">2</tspan></text>
+</svg></span></span> or <span class="pretex-inline" style="width:1.36307em"><span style="height:0.87066em;vertical-align:-0.014em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="a" x="0" y="0">R</tspan></text>
+<text transform="translate(7.701 -4.579)"><tspan class="b" x="0" y="0">3</tspan></text>
+<text transform="translate(12.453)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span>
+</li>
+<li id="li-180">
+<em>Theorem:</em> basis theorem.</li>
+<li id="li-181">
+<em>Essential vocabulary words:</em> <em class="terminology">basis</em>, <em class="terminology">dimension</em>.</li>
+</ol></article><section class="subsection" id="subsection-25"><header title="Subsection 2.7.1 Basis of a Subspace"><h1 alt="Subsection 2.7.1 Basis of a Subspace" class="heading hide-type">
+<span class="type">Subsection</span><span class="codenumber">2.7.1</span><span class="title">Basis of a Subspace</span>
+</h1></header><p id="p-375">As we discussed in <a alt="Section 2.6 Subspaces" title="Section 2.6 Subspaces">Section 2.6</a>, a subspace is the same as a span, except we do not have a set of spanning vectors in mind.  There are infinitely many choices of spanning sets for a nonzero subspace; to avoid reduncancy, usually it is most convenient to choose a spanning set with the <em>minimal</em> number of vectors in it.  This is the idea behind the notion of a basis.</p>
+<article class="definition-like" id="dimension-defn-basis"><h5 class="heading important">
+<span class="type">Definition</span>
+</h5>
+<p id="p-376">Let <span class="pretex-inline" style="width:0.749em"><span style="height:0.6775em;vertical-align:-0.0035em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+</svg></span></span> be a subspace of <span class="pretex-inline" style="width:1.37973em"><span style="height:0.73633em;vertical-align:-0.014em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="a" x="0" y="0">R</tspan></text>
+<text transform="translate(7.892 -4.579)"><tspan class="e" x="0" y="0">n</tspan></text>
+<text transform="translate(12.645)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span>  A <em class="terminology">basis</em> of <span class="pretex-inline" style="width:0.749em"><span style="height:0.6775em;vertical-align:-0.0035em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+</svg></span></span> is a set of vectors <span class="pretex-inline" style="width:6.27352em"><span style="height:0.998em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(5.739)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(10.662 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(15.414)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(20.78)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(25.704 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(30.456)"><tspan class="c" x="0 4.7859092 9.5832949 14.369204 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(54.988)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(60.103 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(66.837)"><tspan class="f" x="0" y="0">}</tspan></text>
+</svg></span></span> in <span class="pretex-inline" style="width:0.749em"><span style="height:0.6775em;vertical-align:-0.0035em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+</svg></span></span> such that: </p>
+<ol id="ol-31" style="list-style-type: decimal;">
+<li id="li-182">
+<span class="pretex-inline" style="width:10.7345em"><span style="height:0.998em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(11.265)"><tspan class="g" x="0" y="0">=</tspan></text>
+<text transform="translate(22.965)"><tspan class="c" x="0 6.3812122 12.705039 18.523878" y="0">Span</tspan></text>
+<text transform="translate(48.008)"><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(53.747)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(58.67 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(63.423)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(68.788)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(73.712 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(78.464)"><tspan class="c" x="0 4.7973862 9.5832949 14.380681 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(102.996)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(108.111 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(114.845)"><tspan class="f" x="0" y="0">}</tspan></text>
+<text transform="translate(120.01)"><tspan class="c" x="0" y="0">,</tspan></text>
+</svg></span></span> and</li>
+<li id="li-183">the set <span class="pretex-inline" style="width:6.27352em"><span style="height:0.998em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(5.739)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(10.662 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(15.414)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(20.78)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(25.704 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(30.456)"><tspan class="c" x="0 4.7859092 9.5832949 14.369204 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(54.988)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(60.103 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(66.837)"><tspan class="f" x="0" y="0">}</tspan></text>
+</svg></span></span> is linearly independent.</li>
+</ol></article><p id="p-377">Recall that a set of vectors is <em>linearly independent</em> if and only if, when you remove any vector from the set, the span shrinks (<a alt="Theorem 2.5.12 " href="book268.html" title="Theorem 2.5.12 ">Theorem 2.5.12</a>).  In other words, if <span class="pretex-inline" style="width:6.27352em"><span style="height:0.998em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(5.739)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(10.662 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(15.414)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(20.78)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(25.704 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(30.456)"><tspan class="c" x="0 4.7859092 9.5832949 14.369204 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(54.988)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(60.103 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(66.837)"><tspan class="f" x="0" y="0">}</tspan></text>
+</svg></span></span> is a basis of a subspace <span class="pretex-inline" style="width:1.027em"><span style="height:0.844em;vertical-align:-0.17em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(8.596)"><tspan class="c" x="0" y="0">,</tspan></text>
+</svg></span></span> then no proper subset of <span class="pretex-inline" style="width:6.27352em"><span style="height:0.998em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(5.739)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(10.662 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(15.414)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(20.78)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(25.704 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(30.456)"><tspan class="c" x="0 4.7859092 9.5832949 14.369204 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(54.988)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(60.103 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(66.837)"><tspan class="f" x="0" y="0">}</tspan></text>
+</svg></span></span> will span <span class="pretex-inline" style="width:1.068em"><span style="height:0.688em;vertical-align:-0.014em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(8.596)"><tspan class="c" x="0" y="0">:</tspan></text>
+</svg></span></span> it is a <em>minimal</em> spanning set.  Any subspace admits a basis by this <a alt="Theorem 2.6.15 Spans are Subspaces and Subspaces are Spans" href="book268.html" title="Theorem 2.6.15 Spans are Subspaces and Subspaces are Spans">theorem in Section 2.6</a>.</p>
+<article class="bluebox" id="bluebox-35"><p id="p-378">A nonzero subspace has <em>infinitely many</em> different bases, but they all contain the same number of vectors.</p></article><p id="p-379">We leave it as an exercise to prove that any two bases have the same number of vectors; one might want to wait until after learning the invertible matrix theorem in <a alt="Section 3.5 Matrix Inverses" href="book276.html" title="Section 3.5 Matrix Inverses">Section 3.5</a>.</p>
+<article class="definition-like" id="dimension-defn-dimension"><h5 class="heading important">
+<span class="type">Definition</span>
+</h5>
+<p id="p-380">Let <span class="pretex-inline" style="width:0.749em"><span style="height:0.6775em;vertical-align:-0.0035em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+</svg></span></span> be a subspace of <span class="pretex-inline" style="width:1.37973em"><span style="height:0.73633em;vertical-align:-0.014em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="a" x="0" y="0">R</tspan></text>
+<text transform="translate(7.892 -4.579)"><tspan class="e" x="0" y="0">n</tspan></text>
+<text transform="translate(12.645)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span>  The number of vectors in any basis of <span class="pretex-inline" style="width:0.749em"><span style="height:0.6775em;vertical-align:-0.0035em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+</svg></span></span> is called the <em class="terminology">dimension</em> of <span class="pretex-inline" style="width:1.027em"><span style="height:0.844em;vertical-align:-0.17em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(8.596)"><tspan class="c" x="0" y="0">,</tspan></text>
+</svg></span></span> and is written <span class="pretex-inline" style="width:2.85449em"><span style="height:0.754em;vertical-align:-0.014em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="c" x="0 6.4845052 9.6980648" y="0">dim</tspan></text>
+<text transform="translate(21.261)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(29.571)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span></p></article><div class="hidden-knowl-wrapper"><a alt="Example 2.7.4 A basis of \R^2" href="book268.html" title="Example 2.7.4 A basis of \R^2"><article class="example-like"><h5 class="heading">
+<span class="type">Example</span><span class="title">(A basis of <span class="pretex-bind"><span class="pretex-inline" style="width:1.08507em"><span style="height:0.86467em;vertical-align:-0.008em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="a" x="0" y="0">R</tspan></text>
+<text transform="translate(7.701 -4.579)"><tspan class="b" x="0" y="0">2</tspan></text>
+</svg></span></span>)</span></span>
+</h5></article></a></div>
+<div class="hidden-knowl-wrapper"><a alt="Example 2.7.5 All bases of \R^2" href="book268.html" title="Example 2.7.5 All bases of \R^2"><article class="example-like"><h5 class="heading">
+<span class="type">Example</span><span class="title">(All bases of <span class="pretex-bind"><span class="pretex-inline" style="width:1.08507em"><span style="height:0.86467em;vertical-align:-0.008em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="a" x="0" y="0">R</tspan></text>
+<text transform="translate(7.701 -4.579)"><tspan class="b" x="0" y="0">2</tspan></text>
+</svg></span></span>)</span></span>
+</h5></article></a></div>
+<div class="hidden-knowl-wrapper"><a alt="Example 2.7.6 The standard basis of \R^n" href="book268.html" title="Example 2.7.6 The standard basis of \R^n"><article class="example-like"><h5 class="heading">
+<span class="type">Example</span><span class="title">(The standard basis of <span class="pretex-bind"><span class="pretex-inline" style="width:1.10174em"><span style="height:0.73033em;vertical-align:-0.008em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="a" x="0" y="0">R</tspan></text>
+<text transform="translate(7.892 -4.579)"><tspan class="e" x="0" y="0">n</tspan></text>
+</svg></span></span>)</span></span>
+</h5></article></a></div>
+<article class="example-like" id="dimension-eg-Rn-any"><h5 class="heading"><span class="type">Example</span></h5>
+<p id="p-387">The previous <a alt="Example 2.7.6 The standard basis of \R^n" href="book268.html" title="Example 2.7.6 The standard basis of \R^n">example</a> implies that any basis for <span class="pretex-inline" style="width:1.10174em"><span style="height:0.73033em;vertical-align:-0.008em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="a" x="0" y="0">R</tspan></text>
+<text transform="translate(7.892 -4.579)"><tspan class="e" x="0" y="0">n</tspan></text>
+</svg></span></span> has <span class="pretex-inline" style="width:0.581em"><span style="height:0.4925em;vertical-align:-0.0075em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">n</tspan></text>
+</svg></span></span> vectors in it.  Let <span class="pretex-inline" style="width:5.20085em"><span style="height:0.716em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.574)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(5.498 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(10.25)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(15.615)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(20.539 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(25.291)"><tspan class="c" x="0 4.7973862 9.5832949 14.380681 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(49.823)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(54.938 2.594)"><tspan class="e" x="0" y="0">n</tspan></text>
+</svg></span></span> be vectors in <span class="pretex-inline" style="width:1.37973em"><span style="height:0.89233em;vertical-align:-0.17em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="a" x="0" y="0">R</tspan></text>
+<text transform="translate(7.892 -4.579)"><tspan class="e" x="0" y="0">n</tspan></text>
+<text transform="translate(12.645)"><tspan class="c" x="0" y="0">,</tspan></text>
+</svg></span></span> and let <span class="pretex-inline" style="width:0.556em"><span style="height:0.674em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="d" x="0" y="0">A</tspan></text>
+</svg></span></span> be the <span class="pretex-inline" style="width:2.26499em"><span style="height:0.609em;vertical-align:-0.014em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">n</tspan></text>
+<text transform="translate(8.803)"><tspan class="f" x="0" y="0">×</tspan></text>
+<text transform="translate(19.614)"><tspan class="d" x="0" y="0">n</tspan></text>
+</svg></span></span> matrix with columns <span class="pretex-inline" style="width:5.47885em"><span style="height:0.716em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.574)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(5.498 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(10.25)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(15.615)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(20.539 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(25.291)"><tspan class="c" x="0 4.7973862 9.5832949 14.380681 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(49.823)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(54.938 2.594)"><tspan class="e" x="0" y="0">n</tspan></text>
+<text transform="translate(59.69)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span> </p>
+<ol id="ol-34" style="list-style-type: decimal;">
+<li id="li-188">To say that <span class="pretex-inline" style="width:6.10085em"><span style="height:0.998em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(5.739)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(10.662 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(15.414)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(20.78)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(25.704 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(30.456)"><tspan class="c" x="0 4.7859092 9.5832949 14.369204 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(54.988)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(60.103 2.594)"><tspan class="e" x="0" y="0">n</tspan></text>
+<text transform="translate(64.855)"><tspan class="f" x="0" y="0">}</tspan></text>
+</svg></span></span> spans <span class="pretex-inline" style="width:1.10174em"><span style="height:0.73033em;vertical-align:-0.008em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="a" x="0" y="0">R</tspan></text>
+<text transform="translate(7.892 -4.579)"><tspan class="e" x="0" y="0">n</tspan></text>
+</svg></span></span> means that <span class="pretex-inline" style="width:0.556em"><span style="height:0.674em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="d" x="0" y="0">A</tspan></text>
+</svg></span></span> has a <a alt="Definition 1.2.18 " href="book268.html" title="Definition 1.2.18 ">pivot position</a> in every <em>row</em>: see this <a alt="Theorem 2.3.20 " href="book268.html" title="Theorem 2.3.20 ">theorem in Section 2.3</a>.</li>
+<li id="li-189">To say that <span class="pretex-inline" style="width:6.10085em"><span style="height:0.998em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(5.739)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(10.662 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(15.414)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(20.78)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(25.704 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(30.456)"><tspan class="c" x="0 4.7859092 9.5832949 14.369204 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(54.988)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(60.103 2.594)"><tspan class="e" x="0" y="0">n</tspan></text>
+<text transform="translate(64.855)"><tspan class="f" x="0" y="0">}</tspan></text>
+</svg></span></span> is linearly independent means that <span class="pretex-inline" style="width:0.556em"><span style="height:0.674em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="d" x="0" y="0">A</tspan></text>
+</svg></span></span> has a pivot position in every <em>column</em>: see this <a alt="Important Note 2.5.9 Recipe: Checking linear independence" href="book268.html" title="Important Note 2.5.9 Recipe: Checking linear independence">important note in Section 2.5</a>.</li>
+</ol>
+<p> Since <span class="pretex-inline" style="width:0.556em"><span style="height:0.674em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="d" x="0" y="0">A</tspan></text>
+</svg></span></span> is a square matrix, it has a pivot in every row if and only if it has a pivot in every column. We will see in <a alt="Section 3.5 Matrix Inverses" href="book276.html" title="Section 3.5 Matrix Inverses">Section 3.5</a> that the above two conditions are equivalent to the <em>invertibility</em> of the matrix <span class="pretex-inline" style="width:0.834em"><span style="height:0.688em;vertical-align:-0.014em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="d" x="0" y="0">A</tspan></text>
+<text transform="translate(6.381)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span></p></article><div class="hidden-knowl-wrapper"><a alt="Example 2.7.8 " href="book268.html" title="Example 2.7.8 "><article class="example-like"><h5 class="heading"><span class="type">Example</span></h5></article></a></div></section><section class="subsection" id="subsection-26"><header title="Subsection 2.7.2 Computing a Basis for a Subspace"><h1 alt="Subsection 2.7.2 Computing a Basis for a Subspace" class="heading hide-type">
+<span class="type">Subsection</span><span class="codenumber">2.7.2</span><span class="title">Computing a Basis for a Subspace</span>
+</h1></header><p id="p-391">Now we show how to find bases for the column space of a matrix and the null space of a matrix.  In order to find a basis for a given subspace, it is usually best to rewrite the subspace as a column space or a null space first: see this <a alt="Important Note 2.6.22 " href="book268.html" title="Important Note 2.6.22 ">important note in Section 2.6</a>.</p>
+<article class="paragraphs" id="paragraphs-13"><h5 class="heading"><span class="title">A basis for the column space</span></h5>
+<p id="p-392">First we show how to compute a basis for the column space of a matrix.</p>
+<article class="theorem-like" id="dimension-basis-colspace"><h5 class="heading"><span class="type">Theorem</span></h5>
+<p id="p-393">The pivot columns of a matrix <span class="pretex-inline" style="width:0.556em"><span style="height:0.674em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="d" x="0" y="0">A</tspan></text>
+</svg></span></span> form a basis for <span class="pretex-inline" style="width:3.07299em"><span style="height:0.956em;vertical-align:-0.189em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="c" x="0 7.2534642 13.439567" y="0">Col</tspan></text>
+<text transform="translate(16.676)"><tspan class="g" x="0" y="0">(</tspan></text>
+<text transform="translate(21.187)"><tspan class="d" x="0" y="0">A</tspan></text>
+<text transform="translate(27.568)"><tspan class="g" x="0" y="0">)</tspan></text>
+<text transform="translate(32.078)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span></p></article><div class="posterior">
+<span class="hidden-knowl-wrapper"><a class="id-ref" href="book268.html" id="proof-8"><article class="hiddenproof"><h5 class="heading"><span class="type">Proof</span></h5></article></a></span><span class="tex2jax_ignore" id="hk-proof-8" style="display: none;"><article class="hiddenproof"><p id="p-394">This is a restatement of a <a alt="Theorem 2.5.25 " href="book268.html" title="Theorem 2.5.25 ">theorem in Section 2.5</a>.</p></article></span>
+</div>
+<article class="bluebox" id="bluebox-36"><p id="p-395">The above theorem is referring to the pivot columns in the <em>original</em> matrix, not its reduced row echelon form.  Indeed, a matrix and its reduced row echelon form generally have different column spaces.  For example, in the matrix <span class="pretex-inline" style="width:0.556em"><span style="height:0.674em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="d" x="0" y="0">A</tspan></text>
+</svg></span></span> below: </p>
+<div class="pretex-display"><svg class="pretex" height="6.44765em" version="1.1" viewbox="2 0 327 74"><g transform="matrix(1,0,0,-1,16.869,21.138)"><g><g><g><g transform="translate(-13.044 -3.868)"><g><g transform="translate(-3.825 -766.994)"><text transform="matrix(1,0,0,-1,3.825,766.994)"><tspan class="d" x="0" y="0">A</tspan></text>
+<text transform="matrix(1,0,0,-1,12.875,766.994)"><tspan class="g" x="0" y="0">=</tspan></text>
+</g></g></g></g><g><g transform="translate(17.267 -16.49)"><g transform="translate(14.97 25.525)"><g><g><g transform="translate(-6.58)"><g><g transform="translate(-42.526 -779.897)"><text transform="matrix(1,0,0,-1,42.526,779.897)"><tspan class="c" x="0" y="0">1</tspan></text>
+</g></g></g></g></g><g transform="translate(25.25)"><g><g><g transform="translate(-6.581)"><g><g transform="translate(-67.775 -779.897)"><text transform="matrix(1,0,0,-1,67.775,779.897)"><tspan class="c" x="0" y="0">2</tspan></text>
+</g></g></g></g></g><g transform="translate(25.249)"><g><g><g transform="translate(-6.58)"><g><g transform="translate(-93.025 -779.897)"><text transform="matrix(1,0,0,-1,93.025,779.897)"><tspan class="c" x="0" y="0">0</tspan></text>
+</g></g></g></g></g><g transform="translate(25.25)"><g><g><g transform="translate(-14.971)"><g><g transform="translate(-109.884 -779.897)"><text transform="matrix(1,0,0,-1,109.884,779.897)"><tspan class="f" x="0" y="0">−</tspan></text>
+<text transform="matrix(1,0,0,-1,118.274,779.897)"><tspan class="c" x="0" y="0">1</tspan></text>
+</g></g></g></g></g><g transform="translate(-75.749 -12.63)"><g><g><g transform="translate(-14.97)"><g><g transform="translate(-34.136 -767.267)"><text transform="matrix(1,0,0,-1,34.136,767.267)"><tspan class="f" x="0" y="0">−</tspan></text>
+<text transform="matrix(1,0,0,-1,42.526,767.267)"><tspan class="c" x="0" y="0">2</tspan></text>
+</g></g></g></g></g><g transform="translate(25.25)"><g><g><g transform="translate(-14.97)"><g><g transform="translate(-59.386 -767.267)"><text transform="matrix(1,0,0,-1,59.386,767.267)"><tspan class="f" x="0" y="0">−</tspan></text>
+<text transform="matrix(1,0,0,-1,67.775,767.267)"><tspan class="c" x="0" y="0">3</tspan></text>
+</g></g></g></g></g><g transform="translate(25.249)"><g><g><g transform="translate(-6.58)"><g><g transform="translate(-93.025 -767.267)"><text transform="matrix(1,0,0,-1,93.025,767.267)"><tspan class="c" x="0" y="0">4</tspan></text>
+</g></g></g></g></g><g transform="translate(25.25)"><g><g><g transform="translate(-6.581)"><g><g transform="translate(-118.274 -767.267)"><text transform="matrix(1,0,0,-1,118.274,767.267)"><tspan class="c" x="0" y="0">5</tspan></text>
+</g></g></g></g></g><g transform="translate(-75.749 -12.894)"><g><g><g transform="translate(-6.58)"><g><g transform="translate(-42.526 -754.373)"><text transform="matrix(1,0,0,-1,42.526,754.373)"><tspan class="c" x="0" y="0">2</tspan></text>
+</g></g></g></g></g><g transform="translate(25.25)"><g><g><g transform="translate(-6.581)"><g><g transform="translate(-67.775 -754.373)"><text transform="matrix(1,0,0,-1,67.775,754.373)"><tspan class="c" x="0" y="0">4</tspan></text>
+</g></g></g></g></g><g transform="translate(25.249)"><g><g><g transform="translate(-6.58)"><g><g transform="translate(-93.025 -754.373)"><text transform="matrix(1,0,0,-1,93.025,754.373)"><tspan class="c" x="0" y="0">0</tspan></text>
+</g></g></g></g></g><g transform="translate(25.25)"><g><g><g transform="translate(-14.971)"><g><g transform="translate(-109.884 -754.373)"><text transform="matrix(1,0,0,-1,109.884,754.373)"><tspan class="f" x="0" y="0">−</tspan></text>
+<text transform="matrix(1,0,0,-1,118.274,754.373)"><tspan class="c" x="0" y="0">2</tspan></text>
+</g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g><g><g transform="translate(7.884 -3.317)"><g><g transform="translate(-24.753 -767.545)"><text transform="matrix(1,0,0,-1,24.753,787.406)"><tspan class="h" x="0" y="0">F</tspan></text>
+</g></g></g></g><g><g transform="translate(107.986 -3.317)"><g><g transform="translate(-124.855 -767.545)"><text transform="matrix(1,0,0,-1,126.05,787.406)"><tspan class="h" x="0" y="0">G</tspan></text>
+</g></g></g></g><g><g transform="translate(152.987 -7.008)"><g><g transform="translate(-169.856 -763.854)"><text transform="matrix(1,0,0,-1,171.813,771.791)"><tspan class="b" x="0 4.9428043 9.8856087 14.292815" y="0">RREF</tspan></text>
+<text transform="matrix(1,0,0,-1,169.856,763.854)"><tspan class="f" x="0 5.8842578 11.768516" y="0">−−→</tspan></text>
+</g></g></g></g><g><g transform="translate(221.571 -16.794)"><g transform="translate(6.58 25.789)"><g><g><g transform="translate(-6.58)"><g><g transform="translate(-238.44 -779.857)"><text transform="matrix(1,0,0,-1,238.44,779.857)"><tspan class="c" x="0" y="0">1</tspan></text>
+</g></g></g></g></g><g transform="translate(25.25)"><g><g><g transform="translate(-6.581)"><g><g transform="translate(-263.689 -779.857)"><text transform="matrix(1,0,0,-1,263.689,779.857)"><tspan class="c" x="0" y="0">0</tspan></text>
+</g></g></g></g></g><g transform="translate(25.249)"><g><g><g transform="translate(-14.97)"><g><g transform="translate(-280.549 -779.857)"><text transform="matrix(1,0,0,-1,280.549,779.857)"><tspan class="f" x="0" y="0">−</tspan></text>
+<text transform="matrix(1,0,0,-1,288.939,779.857)"><tspan class="c" x="0" y="0">8</tspan></text>
+</g></g></g></g></g><g transform="translate(25.25)"><g><g><g transform="translate(-14.971)"><g><g transform="translate(-305.798 -779.857)"><text transform="matrix(1,0,0,-1,305.798,779.857)"><tspan class="f" x="0" y="0">−</tspan></text>
+<text transform="matrix(1,0,0,-1,314.188,779.857)"><tspan class="c" x="0" y="0">7</tspan></text>
+</g></g></g></g></g><g transform="translate(-75.749 -12.894)"><g><g><g transform="translate(-6.58)"><g><g transform="translate(-238.44 -766.963)"><text transform="matrix(1,0,0,-1,238.44,766.963)"><tspan class="c" x="0" y="0">0</tspan></text>
+</g></g></g></g></g><g transform="translate(25.25)"><g><g><g transform="translate(-6.581)"><g><g transform="translate(-263.689 -766.963)"><text transform="matrix(1,0,0,-1,263.689,766.963)"><tspan class="c" x="0" y="0">1</tspan></text>
+</g></g></g></g></g><g transform="translate(25.249)"><g><g><g transform="translate(-6.58)"><g><g transform="translate(-288.939 -766.963)"><text transform="matrix(1,0,0,-1,288.939,766.963)"><tspan class="c" x="0" y="0">4</tspan></text>
+</g></g></g></g></g><g transform="translate(25.25)"><g><g><g transform="translate(-6.581)"><g><g transform="translate(-314.188 -766.963)"><text transform="matrix(1,0,0,-1,314.188,766.963)"><tspan class="c" x="0" y="0">3</tspan></text>
+</g></g></g></g></g><g transform="translate(-75.749 -12.895)"><g><g><g transform="translate(-6.58)"><g><g transform="translate(-238.44 -754.068)"><text transform="matrix(1,0,0,-1,238.44,754.068)"><tspan class="c" x="0" y="0">0</tspan></text>
+</g></g></g></g></g><g transform="translate(25.25)"><g><g><g transform="translate(-6.581)"><g><g transform="translate(-263.689 -754.068)"><text transform="matrix(1,0,0,-1,263.689,754.068)"><tspan class="c" x="0" y="0">0</tspan></text>
+</g></g></g></g></g><g transform="translate(25.249)"><g><g><g transform="translate(-6.58)"><g><g transform="translate(-288.939 -754.068)"><text transform="matrix(1,0,0,-1,288.939,754.068)"><tspan class="c" x="0" y="0">0</tspan></text>
+</g></g></g></g></g><g transform="translate(25.25)"><g><g><g transform="translate(-6.581)"><g><g transform="translate(-314.188 -754.068)"><text transform="matrix(1,0,0,-1,314.188,754.068)"><tspan class="c" x="0" y="0">0</tspan></text>
+</g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g><g><g transform="translate(212.188 -3.317)"><g><g transform="translate(-229.057 -767.545)"><text transform="matrix(1,0,0,-1,229.057,787.406)"><tspan class="h" x="0" y="0">F</tspan></text>
+</g></g></g></g><g><g transform="translate(303.9 -3.317)"><g><g transform="translate(-320.769 -767.545)"><text transform="matrix(1,0,0,-1,321.964,787.406)"><tspan class="h" x="0" y="0">G</tspan></text>
+</g></g></g></g><g><g><path class="a" d="m 32.07813,20.93893 h -6.46024 c -2.20094,0 -3.98511,-1.78416 -3.98511,-3.9851 V -16.5292 c 0,-2.20095 1.78417,-3.98511 3.98511,-3.98511 h 6.46024 c 2.20094,0 3.9851,1.78416 3.9851,3.98511 v 33.48303 c 0,2.20094 -1.78416,3.9851 -3.9851,3.9851 z" style="stroke:#ff8000"></path></g></g><g><g><path class="a" d="m 57.3279,20.93893 h -6.46024 c -2.20094,0 -3.98511,-1.78416 -3.98511,-3.9851 v -33.90769 c 0,-2.20094 1.78417,-3.9851 3.98511,-3.9851 h 6.46024 c 2.20094,0 3.9851,1.78416 3.9851,3.9851 v 33.90769 c 0,2.20094 -1.78416,3.9851 -3.9851,3.9851 z" style="stroke:#ff8000"></path></g></g><g><g transform="translate(-8.771 -49.272)"><g><g transform="translate(-8.098 -721.59)"><text transform="matrix(1,0,0,-1,8.098,721.59)"><tspan class="i" style="fill:#8080ff" x="0 5.7705126 8.7028971 13.87646 19.521299 25.941126 30.611994 36.256832 39.210163 45.169186 53.997757 59.946308" y="0">pivotcolumns</tspan></text>
+<text transform="matrix(1,0,0,-1,75.155,721.59)"><tspan class="j" style="fill:#8080ff" x="0" y="0">=</tspan></text>
+<text transform="matrix(1,0,0,-1,86.319,721.59)"><tspan class="i" style="fill:#8080ff" x="0 5.6448393 10.954549 15.143669 18.076054" y="0">basis</tspan></text>
+</g></g></g></g><g><path class="a" d="m 41.47289,-37.68669 c 0,8.25763 -12.62489,8.7155 -12.62489,15.57834" style="stroke:#8080ff"></path><g transform="matrix(0,1,-1,0,28.848,-21.9091)"><g><path class="a" d="M -2.07224,2.39104 C -1.69365,0.95639 -0.84999,0.27895 0,0 -0.84999,-0.27895 -1.69365,-0.95639 -2.07224,-2.39104" style="stroke:#8080ff;stroke-linecap:round;stroke-linejoin:round"></path></g></g></g><g><path class="a" d="m 41.47289,-37.68669 c 0,8.13002 12.62489,8.41846 12.62489,15.15369" style="stroke:#8080ff"></path><g transform="matrix(0,1,-1,0,54.09778,-22.33376)"><g><path class="a" d="M -2.07224,2.39104 C -1.69365,0.95639 -0.84999,0.27895 0,0 -0.84999,-0.27895 -1.69365,-0.95639 -2.07224,-2.39104" style="stroke:#8080ff;stroke-linecap:round;stroke-linejoin:round"></path></g></g></g><g><g transform="translate(185.363 -49.272)"><g><g transform="translate(-202.232 -721.59)"><text transform="matrix(1,0,0,-1,202.232,721.59)"><tspan class="i" style="fill:#8080ff" x="0 5.7705126 8.7028971 13.87646 19.521299 25.941126 30.611994 36.256832 39.210163 45.169186 53.997757 59.946308 67.057335 69.989723 78.860184 85.62561 92.391045 98.423378" y="0">pivotcolumnsinRREF</tspan></text>
+</g></g></g></g><g><path class="a" d="m 237.38927,-37.68669 c 0,9.43335 -12.62488,11.17989 -12.62488,19.21846" style="stroke:#8080ff"></path><g transform="matrix(0,1,-1,0,224.76438,-18.26898)"><g><path class="a" d="M -2.07224,2.39104 C -1.69365,0.95639 -0.84999,0.27895 0,0 -0.84999,-0.27895 -1.69365,-0.95639 -2.07224,-2.39104" style="stroke:#8080ff;stroke-linecap:round;stroke-linejoin:round"></path></g></g></g><g><path class="a" d="m 237.38927,-37.68669 c 0,9.43335 12.62489,11.17989 12.62489,19.21846" style="stroke:#8080ff"></path><g transform="matrix(0,1,-1,0,250.01416,-18.26898)"><g><path class="a" d="M -2.07224,2.39104 C -1.69365,0.95639 -0.84999,0.27895 0,0 -0.84999,-0.27895 -1.69365,-0.95639 -2.07224,-2.39104" style="stroke:#8080ff;stroke-linecap:round;stroke-linejoin:round"></path></g></g></g><path class="a" d="m 181.34048,-46.67542 v 0 c -0.35432,0 -0.53149,-1.13385 -0.88581,-1.13385 -0.25864,0 -0.48308,0.56693 -0.70865,1.13385 -0.22557,0.56693 -0.45002,1.13386 -0.70867,1.13386 -0.25863,0 -0.48307,-0.56693 -0.70865,-1.13386 -0.22557,-0.56692 -0.45,-1.13385 -0.70866,-1.13385 -0.25862,0 -0.48306,0.56693 -0.70865,1.13385 -0.22557,0.56693 -0.45001,1.13386 -0.70866,1.13386 -0.25863,0 -0.48306,-0.56693 -0.70865,-1.13386 -0.22557,-0.56692 -0.45001,-1.13385 -0.70866,-1.13385 -0.25862,0 -0.48307,0.56693 -0.70865,1.13385 -0.22557,0.56693 -0.45002,1.13386 -0.70865,1.13386 -0.25864,0 -0.48308,-0.56693 -0.70867,-1.13386 -0.22557,-0.56692 -0.45001,-1.13385 -0.70865,-1.13385 -0.25863,0 -0.48307,0.56693 -0.70866,1.13385 -0.22555,0.56693 -0.45001,1.13386 -0.70864,1.13386 -0.25864,0 -0.48308,-0.56693 -0.70867,-1.13386 -0.22556,-0.56692 -0.45,-1.13385 -0.70865,-1.13385 -0.25864,0 -0.48308,0.56693 -0.70865,1.13385 -0.22557,0.56693 -0.45001,1.13386 -0.70866,1.13386 -0.25864,0 -0.48308,-0.56693 -0.70865,-1.13386 -0.22557,-0.56692 -0.45002,-1.13385 -0.70866,-1.13385 -0.25863,0 -0.48308,0.56693 -0.70866,1.13385 -0.22556,0.56693 -0.45,1.13386 -0.70866,1.13386 -0.25862,0 -0.48306,-0.56693 -0.70864,-1.13386 -0.22558,-0.56692 -0.45002,-1.13385 -0.70867,-1.13385 -0.25862,0 -0.48306,0.56693 -0.70865,1.13385 -0.22557,0.56693 -0.45001,1.13386 -0.70865,1.13386 -0.25863,0 -0.48308,-0.56693 -0.70866,-1.13386 -0.22557,-0.56692 -0.45001,-1.13385 -0.70865,-1.13385 -0.25864,0 -0.48308,0.56693 -0.70866,1.13385 -0.22557,0.56693 -0.45002,1.13386 -0.70866,1.13386 -0.25863,0 -0.48307,-0.56693 -0.70866,-1.13386 -0.22555,-0.56692 -0.44999,-1.13385 -0.70864,-1.13385 -0.25864,0 -0.48308,0.56693 -0.70867,1.13385 -0.22555,0.56693 -0.45,1.13386 -0.70865,1.13386 -0.25863,0 -0.48308,-0.56693 -0.70865,-1.13386 -0.22557,-0.56692 -0.45001,-1.13385 -0.70866,-1.13385 -0.25864,0 -0.48308,0.56693 -0.70865,1.13385 -0.22557,0.56693 -0.45001,1.13386 -0.70866,1.13386 -0.25862,0 -0.48306,-0.56693 -0.70865,-1.13386 -0.22557,-0.56692 -0.45001,-1.13385 -0.70867,-1.13385 -0.25862,0 -0.48306,0.56693 -0.70864,1.13385 -0.22558,0.56693 -0.45002,1.13386 -0.70867,1.13386 -0.25862,0 -0.48306,-0.56693 -0.70865,-1.13386 -0.22557,-0.56692 -0.45001,-1.13385 -0.70865,-1.13385 -0.25863,0 -0.48307,0.56693 -0.70866,1.13385 -0.22557,0.56693 -0.45001,1.13386 -0.70865,1.13386 -0.25863,0 -0.48308,-0.56693 -0.70866,-1.13386 -0.22557,-0.56692 -0.45001,-1.13385 -0.70865,-1.13385 -0.25864,0 -0.48308,0.56693 -0.70866,1.13385 -0.22556,0.56693 -0.45,1.13386 -0.70865,1.13386 -0.25864,0 -0.48308,-0.56693 -0.70867,-1.13386 -0.22555,-0.56692 -0.44999,-1.13385 -0.70865,-1.13385 -0.25863,0 -0.48308,0.56693 -0.70864,1.13385 -0.22558,0.56693 -0.45002,1.13386 -0.70867,1.13386 -0.25864,0 -0.48307,-0.56693 -0.70865,-1.13386 -0.22557,-0.56692 -0.45001,-1.13385 -0.70866,-1.13385 -0.25862,0 -0.48306,0.56693 -0.70865,1.13385 -0.22557,0.56693 -0.45001,1.13386 -0.70866,1.13386 -0.25863,0 -0.48307,-0.56693 -0.70865,-1.13386 -0.22557,-0.56692 -0.45002,-1.13385 -0.70867,-1.13385 -0.25862,0 -0.48306,0.56693 -0.70865,1.13385 -0.22557,0.56693 -0.45001,1.13386 -0.70864,1.13386 -0.25864,0 -0.48308,-0.56693 -0.70867,-1.13386 -0.22557,-0.56692 -0.45001,-1.13385 -0.70865,-1.13385 -0.25863,0 -0.48307,0.56693 -0.70866,1.13385 -0.22556,0.56693 -0.45,1.13386 -0.70865,1.13386 -0.25864,0 -0.48308,-0.56693 -0.70866,-1.13386 -0.22556,-0.56692 -0.45,-1.13385 -0.70865,-1.13385 -0.25864,0 -0.48308,0.56693 -0.70865,1.13385 -0.22557,0.56693 -0.45001,1.13386 -0.70866,1.13386 -0.25864,0 -0.48309,-0.56693 -0.70865,-1.13386 -0.22557,-0.56692 -0.45002,-1.13385 -0.70867,-1.13385 -0.25862,0 -0.48306,0.56693 -0.70865,1.13385 -0.22557,0.56693 -0.45001,1.13386 -0.70866,1.13386 -0.25862,0 -0.48306,-0.56693 -0.70865,-1.13386 -0.22557,-0.56692 -0.45001,-1.13385 -0.70866,-1.13385 -0.25862,0 -0.48307,0.56693 -0.70865,1.13385 -0.22557,0.56693 -0.45001,1.13386 -0.70865,1.13386 -0.25864,0 -0.48308,-0.56693 -0.70866,-1.13386 -0.22557,-0.56692 -0.45002,-1.13385 -0.70865,-1.13385 -0.25864,0 -0.48308,0.56693 -0.70867,1.13385 -0.22557,0.56693 -0.45001,1.13386 -0.70865,1.13386 -0.25863,0 -0.48307,-0.56693 -0.70866,-1.13386 -0.22556,-0.56692 -0.45,-1.13385 -0.70865,-1.13385 -0.25863,0 -0.48308,0.56693 -0.70866,1.13385 -0.22555,0.56693 -0.45,1.13386 -0.70865,1.13386 -0.25864,0 -0.48308,-0.56693 -0.70865,-1.13386 -0.22557,-0.56692 -0.45001,-1.13385 -0.70866,-1.13385 -0.25864,0 -0.48308,0.56693 -0.70865,1.13385 -0.22557,0.56693 -0.45001,1.13386 -0.70867,1.13386 -0.25862,0 -0.48306,-0.56693 -0.70864,-1.13386 -0.22557,-0.56692 -0.45002,-1.13385 -0.70867,-1.13385 -0.25862,0 -0.48306,0.56693 -0.70865,1.13385 -0.22557,0.56693 -0.45001,1.13386 -0.70866,1.13386 -0.25862,0 -0.48306,-0.56693 -0.70865,-1.13386 -0.22557,-0.56692 -0.45001,-1.13385 -0.70865,-1.13385 -0.25863,0 -0.48308,0.56693 -0.70866,1.13385 -0.22557,0.56693 -0.45001,1.13386 -0.70865,1.13386 -0.25864,0 -0.48308,-0.56693 -0.70866,-1.13386 -0.22556,-0.56692 -0.45002,-1.13385 -0.70865,-1.13385 -0.25864,0 -0.48308,0.56693 -0.70867,1.13385 -0.22556,0.56693 -0.44999,1.13386 -0.70865,1.13386 -0.25863,0 -0.48307,-0.56693 -0.70866,-1.13386 -0.22555,-0.56692 -0.45,-1.13385 -0.70865,-1.13385 -0.25864,0 -0.48308,0.56693 -0.70865,1.13385 -0.22557,0.56693 -0.45001,1.13386 -0.70866,1.13386 -0.25862,0 -0.48308,-0.56693 -0.70865,-1.13386 -0.22557,-0.56692 -0.45001,-1.13385 -0.70866,-1.13385 -0.25863,0 -0.48307,0.56693 -0.70865,1.13385 -0.22557,0.56693 -0.45001,1.13386 -0.70867,1.13386 -0.25862,0 -0.48306,-0.56693 -0.70865,-1.13386 -0.22557,-0.56692 -0.45001,-1.13385 -0.70864,-1.13385 -0.25864,0 -0.48308,0.56693 -0.70867,1.13385 -0.22557,0.56693 -0.45001,1.13386 -0.70865,1.13386 -0.25863,0 -0.48307,-0.56693 -0.70866,-1.13386 -0.22557,-0.56692 -0.45001,-1.13385 -0.70865,-1.13385 -0.35521,0 -0.53238,1.13385 -0.8867,1.13385 v 0 h -1.22415"></path><g transform="matrix(-1,0,0,-1,95.94054,-46.67542)"><g><path class="a" d="M -2.07224,2.39104 C -1.69365,0.95639 -0.84999,0.27895 0,0 -0.84999,-0.27895 -1.69365,-0.95639 -2.07224,-2.39104" style="stroke-linecap:round;stroke-linejoin:round"></path></g></g></g></g></g></svg></div><p> the pivot columns are the first two columns, so a basis for <span class="pretex-inline" style="width:2.79499em"><span style="height:0.956em;vertical-align:-0.189em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="c" x="0 7.2534642 13.439567" y="0">Col</tspan></text>
+<text transform="translate(16.676)"><tspan class="g" x="0" y="0">(</tspan></text>
+<text transform="translate(21.187)"><tspan class="d" x="0" y="0">A</tspan></text>
+<text transform="translate(27.568)"><tspan class="g" x="0" y="0">)</tspan></text>
+</svg></span></span> is</p>
+<div class="pretex-display"><svg class="pretex" height="3.48522em" version="1.1" viewbox="205 2 95 40"><text transform="translate(204.491 3.417)"><tspan class="h" x="0 9.031251" y="0">DB</tspan></text>
+<text transform="translate(226.108 10.76)"><tspan class="c" x="0" y="0">1</tspan></text>
+<text transform="translate(221.913 24.707)"><tspan class="f" x="0" y="0">−</tspan></text>
+<text transform="translate(230.303 24.707)"><tspan class="c" x="0" y="0">2</tspan><tspan class="c" x="-4.1950002" y="13.948">2</tspan></text>
+<text transform="translate(236.684 3.417)"><tspan class="h" x="0" y="0">C</tspan></text>
+<text transform="translate(246.675 25.235)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(254.135 3.417)"><tspan class="h" x="0" y="0">B</tspan></text>
+<text transform="translate(266.719 10.76)"><tspan class="c" x="0" y="0">2</tspan></text>
+<text transform="translate(262.524 24.707)"><tspan class="f" x="0" y="0">−</tspan></text>
+<text transform="translate(270.914 24.707)"><tspan class="c" x="0" y="0">3</tspan><tspan class="c" x="-4.1950002" y="13.948">4</tspan></text>
+<text transform="translate(277.295 3.417)"><tspan class="h" x="0 8.3862438" y="0">CE</tspan></text>
+<text transform="translate(296.319 25.235)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></div>
+<p>The first two columns of the reduced row echelon form certainly span a different subspace, as</p>
+<div class="pretex-display"><svg class="pretex" height="3.48522em" version="1.1" viewbox="111 2 282 40"><text transform="translate(111.381 25.235)"><tspan class="c" x="0 6.3812122 12.705039 18.523878" y="0">Span</tspan></text>
+<text transform="translate(138.025 3.417)"><tspan class="h" x="0 9.031251" y="0">DB</tspan></text>
+<text transform="translate(155.447 10.76)"><tspan class="c" x="0" y="0">1</tspan><tspan class="c" x="0" y="13.947">0</tspan><tspan class="c" x="0" y="27.895">0</tspan></text>
+<text transform="translate(161.828 3.417)"><tspan class="h" x="0" y="0">C</tspan></text>
+<text transform="translate(171.819 25.235)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(179.279 3.417)"><tspan class="h" x="0" y="0">B</tspan></text>
+<text transform="translate(187.668 10.76)"><tspan class="c" x="0" y="0">0</tspan><tspan class="c" x="0" y="13.947">1</tspan><tspan class="c" x="0" y="27.895">0</tspan></text>
+<text transform="translate(194.05 3.417)"><tspan class="h" x="0 8.3862438" y="0">CE</tspan></text>
+<text transform="translate(214.14 25.235)"><tspan class="g" x="0" y="0">=</tspan></text>
+<text transform="translate(225.841 3.417)"><tspan class="h" x="0 9.031251" y="0">DB</tspan></text>
+<text transform="translate(243.734 10.76)"><tspan class="d" x="0" y="0">a</tspan><tspan class="d" x="0.38999999" y="13.947">b</tspan></text>
+<text transform="translate(243.556 38.655)"><tspan class="c" x="0" y="0">0</tspan></text>
+<text transform="translate(250.23 3.417)"><tspan class="h" x="0" y="0">C</tspan><tspan class="h" x="11.058" y="7.276">A</tspan><tspan class="h" x="11.058" y="14.759">A</tspan><tspan class="h" x="11.058" y="22.242001">A</tspan></text>
+<text transform="translate(268.111 25.235)"><tspan class="d" x="0" y="0">a</tspan></text>
+<text transform="translate(274.423 25.235)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(280.076 25.235)"><tspan class="d" x="0" y="0">b</tspan></text>
+<text transform="translate(289.384 25.235)"><tspan class="c" x="0 3.2135601" y="0">in</tspan></text>
+<text transform="translate(302.318 25.235)"><tspan class="a" x="0" y="0">R</tspan></text>
+<text transform="translate(310.019 3.417)"><tspan class="h" x="0" y="0">E</tspan></text>
+<text transform="translate(321.72 25.235)"><tspan class="g" x="0" y="0">=</tspan></text>
+<text transform="translate(333.421 25.235)"><tspan class="c" x="0" y="0">(</tspan></text>
+<text transform="translate(339.067 25.235)"><tspan class="d" x="0 7.9650378" y="0">xy</tspan></text>
+<text transform="translate(353.448 25.235)"><tspan class="c" x="0 3.6611631 9.9849901 13.221504 19.040342 25.559278 31.194487 35.980396" y="0">-plane),</tspan></text>
+</svg></div>
+<p>but <span class="pretex-inline" style="width:2.79499em"><span style="height:0.956em;vertical-align:-0.189em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="c" x="0 7.2534642 13.439567" y="0">Col</tspan></text>
+<text transform="translate(16.676)"><tspan class="g" x="0" y="0">(</tspan></text>
+<text transform="translate(21.187)"><tspan class="d" x="0" y="0">A</tspan></text>
+<text transform="translate(27.568)"><tspan class="g" x="0" y="0">)</tspan></text>
+</svg></span></span> contains vectors whose last coordinate is nonzero.</p></article><article class="theorem-like" id="dimension-basis-colspace-dim"><h5 class="heading"><span class="type">Corollary</span></h5>
+<p id="p-396">The dimension of <span class="pretex-inline" style="width:2.79499em"><span style="height:0.956em;vertical-align:-0.189em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="c" x="0 7.2534642 13.439567" y="0">Col</tspan></text>
+<text transform="translate(16.676)"><tspan class="g" x="0" y="0">(</tspan></text>
+<text transform="translate(21.187)"><tspan class="d" x="0" y="0">A</tspan></text>
+<text transform="translate(27.568)"><tspan class="g" x="0" y="0">)</tspan></text>
+</svg></span></span> is the number of pivots of <span class="pretex-inline" style="width:0.834em"><span style="height:0.688em;vertical-align:-0.014em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="d" x="0" y="0">A</tspan></text>
+<text transform="translate(6.381)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span></p></article></article><article class="paragraphs" id="paragraphs-14"><h5 class="heading"><span class="title">A basis of a span</span></h5>
+<p id="p-397">  Computing a basis for a span is the same as computing a basis for a column space.  Indeed, the span of finitely many vectors <span class="pretex-inline" style="width:5.37352em"><span style="height:0.716em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.574)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(5.498 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(10.25)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(15.615)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(20.539 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(25.291)"><tspan class="c" x="0 4.7973862 9.5832949 14.380681 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(49.823)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(54.938 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+</svg></span></span> <em>is</em> the column space of a matrix, namely, the matrix <span class="pretex-inline" style="width:0.556em"><span style="height:0.674em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="d" x="0" y="0">A</tspan></text>
+</svg></span></span> whose columns are <span class="pretex-inline" style="width:5.69252em"><span style="height:0.7245em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.574)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(5.498 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(10.25)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(15.615)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(20.539 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(25.291)"><tspan class="c" x="0 4.7973862 9.5832949 14.380681 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(49.823)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(54.938 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(61.672)"><tspan class="c" x="0" y="0">:</tspan></text>
+</svg></span></span></p>
+<div class="pretex-display"><svg class="pretex" height="3.57235em" version="1.1" viewbox="189 1 125 41"><text transform="translate(190.594 25.235)"><tspan class="d" x="0" y="0">A</tspan></text>
+<text transform="translate(199.644 25.235)"><tspan class="g" x="0" y="0">=</tspan></text>
+<text transform="translate(211.344 3.417)"><tspan class="h" x="0" y="0">B</tspan></text>
+<text transform="translate(224.848 10.76)"><tspan class="f" x="0 20.210997 65.946838" y="0">|||</tspan></text>
+<text transform="translate(221.909 24.707)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(226.833 27.301)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(242.121 24.707)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(247.045 27.301)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(261.76 24.707)"><tspan class="f" x="0 4.8203402 9.6521568" y="0">···</tspan></text>
+<text transform="translate(286.775 24.707)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(291.89 27.301)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(224.848 38.655)"><tspan class="f" x="0 20.210997 65.946838" y="0">|||</tspan></text>
+<text transform="translate(300.225 3.417)"><tspan class="h" x="0" y="0">C</tspan></text>
+<text transform="translate(310.215 25.235)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></div>
+<div class="hidden-knowl-wrapper"><a alt="Example 2.7.13 A basis of a span" href="book268.html" title="Example 2.7.13 A basis of a span"><article class="example-like"><h5 class="heading">
+<span class="type">Example</span><span class="title">(A basis of a span)</span>
+</h5></article></a></div>
+<div class="hidden-knowl-wrapper"><a alt="Example 2.7.15 Another basis of the same span" href="book268.html" title="Example 2.7.15 Another basis of the same span"><article class="example-like"><h5 class="heading">
+<span class="type">Example</span><span class="title">(Another basis of the same span)</span>
+</h5></article></a></div></article><article class="paragraphs" id="paragraphs-15"><h5 class="heading"><span class="title">A basis for the null space</span></h5>
+<p id="p-403">In order to compute a basis for the null space of a matrix, one has to find the parametric vector form of the solutions of the homogeneous equation <span class="pretex-inline" style="width:3.28599em"><span style="height:0.7005em;vertical-align:-0.014em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="d" x="0 7.2419872" y="0">Ax</tspan></text>
+<text transform="translate(16.441)"><tspan class="g" x="0" y="0">=</tspan></text>
+<text transform="translate(28.142)"><tspan class="c" x="0 6.3812122" y="0">0.</tspan></text>
+</svg></span></span></p>
+<article class="theorem-like" id="dimension-basis-nulspace"><h5 class="heading"><span class="type">Theorem</span></h5>
+<p id="p-404">The vectors attached to the free variables in the parametric vector form of the solution set of <span class="pretex-inline" style="width:3.00799em"><span style="height:0.694em;vertical-align:-0.0075em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="d" x="0 7.2419872" y="0">Ax</tspan></text>
+<text transform="translate(16.441)"><tspan class="g" x="0" y="0">=</tspan></text>
+<text transform="translate(28.142)"><tspan class="c" x="0" y="0">0</tspan></text>
+</svg></span></span> form a basis of <span class="pretex-inline" style="width:3.18399em"><span style="height:0.956em;vertical-align:-0.189em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="c" x="0 8.1831007 14.713514" y="0">Nul</tspan></text>
+<text transform="translate(17.95)"><tspan class="g" x="0" y="0">(</tspan></text>
+<text transform="translate(22.461)"><tspan class="d" x="0" y="0">A</tspan></text>
+<text transform="translate(28.842)"><tspan class="g" x="0" y="0">)</tspan></text>
+<text transform="translate(33.352)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span></p></article><p id="p-405">The proof of the theorem has two parts.  The first part is that every solution lies in the span of the given vectors.  This is automatic: the vectors are exactly chosen so that every solution is a linear combination of those vectors.  The second part is that the vectors are linearly independent.  This part was discussed in this <a alt="Example 2.5.8 Vector parametric form" href="book268.html" title="Example 2.5.8 Vector parametric form">example in Section 2.5</a>.</p></article><article class="paragraphs" id="paragraphs-16"><h5 class="heading"><span class="title">A basis for a general subspace</span></h5>
+<p id="p-406">As mentioned at the beginning of this subsection, when given a subspace written in a different form, in order to compute a basis it is usually best to rewrite it as a column space or null space of a matrix.</p>
+<div class="hidden-knowl-wrapper"><a alt="Example 2.7.18 A basis of a subspace" href="book268.html" title="Example 2.7.18 A basis of a subspace"><article class="example-like"><h5 class="heading">
+<span class="type">Example</span><span class="title">(A basis of a subspace)</span>
+</h5></article></a></div></article></section><section class="subsection" id="subsection-27"><header title="Subsection 2.7.3 The Basis Theorem"><h1 alt="Subsection 2.7.3 The Basis Theorem" class="heading hide-type">
+<span class="type">Subsection</span><span class="codenumber">2.7.3</span><span class="title">The Basis Theorem</span>
+</h1></header><p id="p-409">Recall that <span class="pretex-inline" style="width:6.10085em"><span style="height:0.998em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(5.739)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(10.662 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(15.414)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(20.78)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(25.704 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(30.456)"><tspan class="c" x="0 4.7859092 9.5832949 14.369204 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(54.988)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(60.103 2.594)"><tspan class="e" x="0" y="0">n</tspan></text>
+<text transform="translate(64.855)"><tspan class="f" x="0" y="0">}</tspan></text>
+</svg></span></span> forms a basis for <span class="pretex-inline" style="width:1.10174em"><span style="height:0.73033em;vertical-align:-0.008em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="a" x="0" y="0">R</tspan></text>
+<text transform="translate(7.892 -4.579)"><tspan class="e" x="0" y="0">n</tspan></text>
+</svg></span></span> if and only if the matrix <span class="pretex-inline" style="width:0.556em"><span style="height:0.674em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="d" x="0" y="0">A</tspan></text>
+</svg></span></span> with columns <span class="pretex-inline" style="width:5.20085em"><span style="height:0.716em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.574)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(5.498 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(10.25)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(15.615)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(20.539 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(25.291)"><tspan class="c" x="0 4.7973862 9.5832949 14.380681 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(49.823)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(54.938 2.594)"><tspan class="e" x="0" y="0">n</tspan></text>
+</svg></span></span> has a pivot in every row and column (see this <a alt="Example 2.7.7 " href="book268.html" title="Example 2.7.7 ">example</a>).  Since <span class="pretex-inline" style="width:0.556em"><span style="height:0.674em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="d" x="0" y="0">A</tspan></text>
+</svg></span></span> is an <span class="pretex-inline" style="width:2.26499em"><span style="height:0.609em;vertical-align:-0.014em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">n</tspan></text>
+<text transform="translate(8.803)"><tspan class="f" x="0" y="0">×</tspan></text>
+<text transform="translate(19.614)"><tspan class="d" x="0" y="0">n</tspan></text>
+</svg></span></span> matrix, these two conditions are equivalent: the vectors span if and only if they are linearly independent. The basis theorem is an abstract version of the preceding statement, that applies to any subspace.</p>
+<article class="theorem-like" id="basis-theorem"><h5 class="heading"><span class="type">Basis Theorem</span></h5>
+<p id="p-410">Let <span class="pretex-inline" style="width:0.749em"><span style="height:0.6775em;vertical-align:-0.0035em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+</svg></span></span> be a subspace of dimension <span class="pretex-inline" style="width:1.118em"><span style="height:0.499em;vertical-align:-0.014em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">m</tspan></text>
+<text transform="translate(9.641)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span>  Then: </p>
+<ul id="ul-25" style="list-style-type: disc;">
+<li id="li-193">Any <span class="pretex-inline" style="width:0.84em"><span style="height:0.4925em;vertical-align:-0.0075em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">m</tspan></text>
+</svg></span></span> linearly independent vectors in <span class="pretex-inline" style="width:0.749em"><span style="height:0.6775em;vertical-align:-0.0035em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+</svg></span></span> form a basis for <span class="pretex-inline" style="width:1.027em"><span style="height:0.688em;vertical-align:-0.014em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(8.596)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span>
+</li>
+<li id="li-194">Any <span class="pretex-inline" style="width:0.84em"><span style="height:0.4925em;vertical-align:-0.0075em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">m</tspan></text>
+</svg></span></span> vectors that span <span class="pretex-inline" style="width:0.749em"><span style="height:0.6775em;vertical-align:-0.0035em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+</svg></span></span> form a basis for <span class="pretex-inline" style="width:1.027em"><span style="height:0.688em;vertical-align:-0.014em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(8.596)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span>
+</li>
+</ul></article><div class="posterior">
+<span class="hidden-knowl-wrapper"><a class="id-ref" href="book268.html" id="proof-9"><article class="hiddenproof"><h5 class="heading"><span class="type">Proof</span></h5></article></a></span><span class="tex2jax_ignore" id="hk-proof-9" style="display: none;"><article class="hiddenproof"><p id="p-411">Suppose that <span class="pretex-inline" style="width:8.20055em"><span style="height:0.998em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="k" x="0" y="0">B</tspan></text>
+<text transform="translate(10.416)"><tspan class="g" x="0" y="0">=</tspan></text>
+<text transform="translate(22.117)"><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(27.855)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(32.779 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(37.531)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(42.897)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(47.82 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(52.573)"><tspan class="c" x="0 4.7859092 9.5832949 14.369204 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(77.105)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(82.219 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(88.953)"><tspan class="f" x="0" y="0">}</tspan></text>
+</svg></span></span> is a set of linearly independent vectors in <span class="pretex-inline" style="width:1.027em"><span style="height:0.688em;vertical-align:-0.014em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(8.596)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span>  In order to show that <span class="pretex-inline" style="width:0.67504em"><span style="height:0.67122em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="k" x="0" y="0">B</tspan></text>
+</svg></span></span> is a basis for <span class="pretex-inline" style="width:1.027em"><span style="height:0.844em;vertical-align:-0.17em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(8.596)"><tspan class="c" x="0" y="0">,</tspan></text>
+</svg></span></span> we must prove that <span class="pretex-inline" style="width:10.7345em"><span style="height:0.998em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(11.265)"><tspan class="g" x="0" y="0">=</tspan></text>
+<text transform="translate(22.965)"><tspan class="c" x="0 6.3812122 12.705039 18.523878" y="0">Span</tspan></text>
+<text transform="translate(48.008)"><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(53.747)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(58.67 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(63.423)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(68.788)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(73.712 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(78.464)"><tspan class="c" x="0 4.7973862 9.5832949 14.380681 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(102.996)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(108.111 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(114.845)"><tspan class="f" x="0" y="0">}</tspan></text>
+<text transform="translate(120.01)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span>  If not, then there exists some vector <span class="pretex-inline" style="width:1.9404em"><span style="height:0.724em;vertical-align:-0.239em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.574)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(5.689 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(11.925 2.594)"><tspan class="l" x="0" y="0">+</tspan></text>
+<text transform="translate(17.518 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+</svg></span></span> in <span class="pretex-inline" style="width:0.749em"><span style="height:0.6775em;vertical-align:-0.0035em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+</svg></span></span> that is not contained in <span class="pretex-inline" style="width:8.73351em"><span style="height:0.998em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="c" x="0 6.3812122 12.705039 18.523878" y="0">Span</tspan></text>
+<text transform="translate(25.043)"><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(30.781)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(35.705 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(40.457)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(45.823)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(50.746 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(55.499)"><tspan class="c" x="0 4.7859092 9.5832949 14.369204 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(80.031)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(85.146 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(91.88)"><tspan class="f" x="0" y="0">}</tspan></text>
+<text transform="translate(97.044)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span>  By the <a alt="Theorem 2.5.14 Increasing Span Criterion" href="book268.html" title="Theorem 2.5.14 Increasing Span Criterion">increasing span criterion in Section 2.5</a>, the set <span class="pretex-inline" style="width:8.63141em"><span style="height:1.006em;vertical-align:-0.239em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(5.739)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(10.662 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(15.414)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(20.78)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(25.704 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(30.456)"><tspan class="c" x="0 4.7859092 9.5832949 14.369204 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(54.988)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(60.103 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(66.837)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(72.202)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(77.317 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(83.553 2.594)"><tspan class="l" x="0" y="0">+</tspan></text>
+<text transform="translate(89.146 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(93.898)"><tspan class="f" x="0" y="0">}</tspan></text>
+</svg></span></span> is also linearly independent.  Continuing in this way, we keep choosing vectors until we eventually do have a linearly independent spanning set: say <span class="pretex-inline" style="width:14.76772em"><span style="height:1.006em;vertical-align:-0.239em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(11.265)"><tspan class="g" x="0" y="0">=</tspan></text>
+<text transform="translate(22.965)"><tspan class="c" x="0 6.3812122 12.705039 18.523878" y="0">Span</tspan></text>
+<text transform="translate(48.008)"><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(53.747)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(58.67 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(63.423)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(68.788)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(73.712 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(78.464)"><tspan class="c" x="0 4.7973862 9.5832949 14.380681 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(102.996)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(108.111 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(114.845)"><tspan class="c" x="0 4.7973862 9.5832949 14.369204 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(139.377)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(144.492 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(150.728 2.594)"><tspan class="l" x="0" y="0">+</tspan></text>
+<text transform="translate(156.512 2.594)"><tspan class="e" x="0" y="0">k</tspan></text>
+<text transform="translate(161.134)"><tspan class="f" x="0" y="0">}</tspan></text>
+<text transform="translate(166.299)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span>  Then <span class="pretex-inline" style="width:7.13685em"><span style="height:1.006em;vertical-align:-0.239em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(5.739)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(10.662 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(15.414)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(20.78)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(25.704 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(30.456)"><tspan class="c" x="0 4.7859092 9.5832949 14.369204 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(54.988)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(60.103 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(66.339 2.594)"><tspan class="l" x="0" y="0">+</tspan></text>
+<text transform="translate(72.123 2.594)"><tspan class="e" x="0" y="0">k</tspan></text>
+<text transform="translate(76.745)"><tspan class="f" x="0" y="0">}</tspan></text>
+</svg></span></span> is a basis for <span class="pretex-inline" style="width:1.027em"><span style="height:0.844em;vertical-align:-0.17em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(8.596)"><tspan class="c" x="0" y="0">,</tspan></text>
+</svg></span></span> which implies that <span class="pretex-inline" style="width:9.35197em"><span style="height:0.956em;vertical-align:-0.189em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="c" x="0 6.4845052 9.6980648" y="0">dim</tspan></text>
+<text transform="translate(19.373)"><tspan class="g" x="0" y="0">(</tspan></text>
+<text transform="translate(24.171)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(32.48)"><tspan class="g" x="0 7.1788635" y="0">)=</tspan></text>
+<text transform="translate(51.647)"><tspan class="d" x="0" y="0">m</tspan></text>
+<text transform="translate(63.135)"><tspan class="g" x="0" y="0">+</tspan></text>
+<text transform="translate(73.946)"><tspan class="d" x="0" y="0">k</tspan></text>
+<text transform="translate(82.801)"><tspan class="m" x="0" y="0">&gt;</tspan></text>
+<text transform="translate(94.789)"><tspan class="d" x="0" y="0">m</tspan></text>
+<text transform="translate(104.142)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span>  But we were assuming that <span class="pretex-inline" style="width:0.749em"><span style="height:0.6775em;vertical-align:-0.0035em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+</svg></span></span> has dimension <span class="pretex-inline" style="width:1.118em"><span style="height:0.655em;vertical-align:-0.17em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">m</tspan></text>
+<text transform="translate(9.641)"><tspan class="c" x="0" y="0">,</tspan></text>
+</svg></span></span> so <span class="pretex-inline" style="width:0.67504em"><span style="height:0.67122em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="k" x="0" y="0">B</tspan></text>
+</svg></span></span> must have already been a basis.</p>
+<p id="p-412">Now suppose that <span class="pretex-inline" style="width:8.20055em"><span style="height:0.998em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="k" x="0" y="0">B</tspan></text>
+<text transform="translate(10.416)"><tspan class="g" x="0" y="0">=</tspan></text>
+<text transform="translate(22.117)"><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(27.855)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(32.779 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(37.531)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(42.897)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(47.82 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(52.573)"><tspan class="c" x="0 4.7859092 9.5832949 14.369204 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(77.105)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(82.219 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(88.953)"><tspan class="f" x="0" y="0">}</tspan></text>
+</svg></span></span> spans <span class="pretex-inline" style="width:1.027em"><span style="height:0.688em;vertical-align:-0.014em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(8.596)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span>  If <span class="pretex-inline" style="width:0.67504em"><span style="height:0.67122em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="k" x="0" y="0">B</tspan></text>
+</svg></span></span> is not linearly independent, then by this <a alt="Theorem 2.5.12 " href="book268.html" title="Theorem 2.5.12 ">theorem in Section 2.5</a>, we can remove some number of vectors from <span class="pretex-inline" style="width:0.67504em"><span style="height:0.67122em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="k" x="0" y="0">B</tspan></text>
+</svg></span></span> without shrinking its span.  After reordering, we can assume that we removed the last <span class="pretex-inline" style="width:0.564em"><span style="height:0.7375em;vertical-align:-0.0035em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">k</tspan></text>
+</svg></span></span> vectors without shrinking the span, and that we cannot remove any more. Now <span class="pretex-inline" style="width:11.59783em"><span style="height:1.00233em;vertical-align:-0.23533em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(11.265)"><tspan class="g" x="0" y="0">=</tspan></text>
+<text transform="translate(22.965)"><tspan class="c" x="0 6.3812122 12.705039 18.523878" y="0">Span</tspan></text>
+<text transform="translate(48.008)"><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(53.747)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(58.67 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(63.423)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(68.788)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(73.712 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(78.464)"><tspan class="c" x="0 4.7973862 9.5832949 14.380681 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(102.996)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(108.111 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(114.347 2.594)"><tspan class="n" x="0" y="0">−</tspan></text>
+<text transform="translate(120.131 2.594)"><tspan class="e" x="0" y="0">k</tspan></text>
+<text transform="translate(124.754)"><tspan class="f" x="0" y="0">}</tspan></text>
+<text transform="translate(129.918)"><tspan class="c" x="0" y="0">,</tspan></text>
+</svg></span></span> and <span class="pretex-inline" style="width:7.13685em"><span style="height:1.00233em;vertical-align:-0.23533em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(5.739)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(10.662 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(15.414)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(20.78)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(25.704 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(30.456)"><tspan class="c" x="0 4.7859092 9.5832949 14.369204 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(54.988)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(60.103 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(66.339 2.594)"><tspan class="n" x="0" y="0">−</tspan></text>
+<text transform="translate(72.123 2.594)"><tspan class="e" x="0" y="0">k</tspan></text>
+<text transform="translate(76.745)"><tspan class="f" x="0" y="0">}</tspan></text>
+</svg></span></span> is a basis for <span class="pretex-inline" style="width:0.749em"><span style="height:0.6775em;vertical-align:-0.0035em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+</svg></span></span> because it is linearly independent.  This implies that <span class="pretex-inline" style="width:8.70547em"><span style="height:0.754em;vertical-align:-0.014em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="c" x="0 6.4845052 9.6980648" y="0">dim</tspan></text>
+<text transform="translate(21.261)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(32.239)"><tspan class="g" x="0" y="0">=</tspan></text>
+<text transform="translate(44.227)"><tspan class="d" x="0" y="0">m</tspan></text>
+<text transform="translate(55.715)"><tspan class="f" x="0" y="0">−</tspan></text>
+<text transform="translate(66.526)"><tspan class="d" x="0" y="0">k</tspan></text>
+<text transform="translate(75.381)"><tspan class="m" x="0" y="0">&lt;</tspan></text>
+<text transform="translate(87.369)"><tspan class="d" x="0" y="0">m</tspan></text>
+<text transform="translate(96.722)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span>  But we were assuming that <span class="pretex-inline" style="width:4.94649em"><span style="height:0.91em;vertical-align:-0.17em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="c" x="0 6.4845052 9.6980648" y="0">dim</tspan></text>
+<text transform="translate(21.261)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(32.239)"><tspan class="g" x="0" y="0">=</tspan></text>
+<text transform="translate(44.227)"><tspan class="d" x="0" y="0">m</tspan></text>
+<text transform="translate(53.58)"><tspan class="c" x="0" y="0">,</tspan></text>
+</svg></span></span> so <span class="pretex-inline" style="width:0.67504em"><span style="height:0.67122em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="k" x="0" y="0">B</tspan></text>
+</svg></span></span> must have already been a basis.</p></article></span>
+</div>
+<p id="p-413">In other words, if you <em>already</em> know that <span class="pretex-inline" style="width:4.94649em"><span style="height:0.91em;vertical-align:-0.17em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="c" x="0 6.4845052 9.6980648" y="0">dim</tspan></text>
+<text transform="translate(21.261)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(32.239)"><tspan class="g" x="0" y="0">=</tspan></text>
+<text transform="translate(44.227)"><tspan class="d" x="0" y="0">m</tspan></text>
+<text transform="translate(53.58)"><tspan class="c" x="0" y="0">,</tspan></text>
+</svg></span></span> and if you have a set of <span class="pretex-inline" style="width:0.84em"><span style="height:0.4925em;vertical-align:-0.0075em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">m</tspan></text>
+</svg></span></span> vectors <span class="pretex-inline" style="width:8.20055em"><span style="height:0.998em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="k" x="0" y="0">B</tspan></text>
+<text transform="translate(10.416)"><tspan class="g" x="0" y="0">=</tspan></text>
+<text transform="translate(22.117)"><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(27.855)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(32.779 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(37.531)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(42.897)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(47.82 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(52.573)"><tspan class="c" x="0 4.7859092 9.5832949 14.369204 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(77.105)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(82.219 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(88.953)"><tspan class="f" x="0" y="0">}</tspan></text>
+</svg></span></span> in <span class="pretex-inline" style="width:1.027em"><span style="height:0.844em;vertical-align:-0.17em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(8.596)"><tspan class="c" x="0" y="0">,</tspan></text>
+</svg></span></span> then you only have to check <em>one</em> of: </p>
+<ol id="ol-36" style="list-style-type: decimal;">
+<li id="li-195">
+<span class="pretex-inline" style="width:0.67504em"><span style="height:0.67122em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="k" x="0" y="0">B</tspan></text>
+</svg></span></span> is linearly independent, <em>or</em>
+</li>
+<li id="li-196">
+<span class="pretex-inline" style="width:0.67504em"><span style="height:0.67122em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="k" x="0" y="0">B</tspan></text>
+</svg></span></span> spans <span class="pretex-inline" style="width:1.027em"><span style="height:0.844em;vertical-align:-0.17em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(8.596)"><tspan class="c" x="0" y="0">,</tspan></text>
+</svg></span></span>
+</li>
+</ol>
+<p> in order for <span class="pretex-inline" style="width:0.67504em"><span style="height:0.67122em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="k" x="0" y="0">B</tspan></text>
+</svg></span></span> to be a basis of <span class="pretex-inline" style="width:1.027em"><span style="height:0.688em;vertical-align:-0.014em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(8.596)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span>  If you did not already know that <span class="pretex-inline" style="width:4.94649em"><span style="height:0.91em;vertical-align:-0.17em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="c" x="0 6.4845052 9.6980648" y="0">dim</tspan></text>
+<text transform="translate(21.261)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(32.239)"><tspan class="g" x="0" y="0">=</tspan></text>
+<text transform="translate(44.227)"><tspan class="d" x="0" y="0">m</tspan></text>
+<text transform="translate(53.58)"><tspan class="c" x="0" y="0">,</tspan></text>
+</svg></span></span> then you would have to check <em>both</em> properties.</p>
+<p id="p-414">To put it yet another way, suppose we have a set of vectors <span class="pretex-inline" style="width:8.20055em"><span style="height:0.998em;vertical-align:-0.231em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="k" x="0" y="0">B</tspan></text>
+<text transform="translate(10.416)"><tspan class="g" x="0" y="0">=</tspan></text>
+<text transform="translate(22.117)"><tspan class="f" x="0" y="0">{</tspan></text>
+<text transform="translate(27.855)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(32.779 2.594)"><tspan class="b" x="0" y="0">1</tspan></text>
+<text transform="translate(37.531)"><tspan class="c" x="0" y="0">,</tspan></text>
+<text transform="translate(42.897)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(47.82 2.594)"><tspan class="b" x="0" y="0">2</tspan></text>
+<text transform="translate(52.573)"><tspan class="c" x="0 4.7859092 9.5832949 14.369204 19.16659" y="0">,...,</tspan></text>
+<text transform="translate(77.105)"><tspan class="d" x="0" y="0">v</tspan></text>
+<text transform="translate(82.219 2.594)"><tspan class="e" x="0" y="0">m</tspan></text>
+<text transform="translate(88.953)"><tspan class="f" x="0" y="0">}</tspan></text>
+</svg></span></span> in a subspace <span class="pretex-inline" style="width:1.027em"><span style="height:0.688em;vertical-align:-0.014em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(8.596)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span>  Then if any two of the following statements is true, the third must also be true: </p>
+<ol id="ol-37" style="list-style-type: decimal;">
+<li id="li-197">
+<span class="pretex-inline" style="width:0.67504em"><span style="height:0.67122em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="k" x="0" y="0">B</tspan></text>
+</svg></span></span> is linearly independent,</li>
+<li id="li-198">
+<span class="pretex-inline" style="width:0.67504em"><span style="height:0.67122em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="k" x="0" y="0">B</tspan></text>
+</svg></span></span> spans <span class="pretex-inline" style="width:1.027em"><span style="height:0.844em;vertical-align:-0.17em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(8.596)"><tspan class="c" x="0" y="0">,</tspan></text>
+</svg></span></span> and</li>
+<li id="li-199"><span class="pretex-inline" style="width:4.94649em"><span style="height:0.7475em;vertical-align:-0.0075em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text><tspan class="c" x="0 6.4845052 9.6980648" y="0">dim</tspan></text>
+<text transform="translate(21.261)"><tspan class="d" x="0" y="0">V</tspan></text>
+<text transform="translate(32.239)"><tspan class="g" x="0" y="0">=</tspan></text>
+<text transform="translate(44.227)"><tspan class="d" x="0" y="0">m</tspan></text>
+<text transform="translate(53.58)"><tspan class="c" x="0" y="0">.</tspan></text>
+</svg></span></span></li>
+</ol>
+<p id="p-415">For example, if <span class="pretex-inline" style="width:0.749em"><span style="height:0.6775em;vertical-align:-0.0035em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+</svg></span></span> is a plane, then any two noncollinear vectors in <span class="pretex-inline" style="width:0.749em"><span style="height:0.6775em;vertical-align:-0.0035em"></span><span><svg class="pretex" version="1.1" viewbox="0 -11.47704 11.47704 11.47704"><text transform="translate(0.287)"><tspan class="d" x="0" y="0">V</tspan></text>
+</svg></span></span> form a basis.</p>
+<div class="hidden-knowl-wrapper"><a alt="Example 2.7.20 Two noncollinear vectors form a basis of a plane" href="book268.html" title="Example 2.7.20 Two noncollinear vectors form a basis of a plane"><article class="example-like"><h5 class="heading">
+<span class="type">Example</span><span class="title">(Two noncollinear vectors form a basis of a plane)</span>
+</h5></article></a></div>
+<div class="hidden-knowl-wrapper"><a alt="Example 2.7.22 Finding a basis by inspection" href="book268.html" title="Example 2.7.22 Finding a basis by inspection"><article class="example-like"><h5 class="heading">
+<span class="type">Example</span><span class="title">(Finding a basis by inspection)</span>
+</h5></article></a></div></section></section><div class="feedback-link"><a class="feedback-link">Comments, corrections or suggestions?<span class="feedback-link">(Free GitHub account required)</span></a></div>
+</div><hr><small>Personal study copy from textbooks.math.gatech.edu. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

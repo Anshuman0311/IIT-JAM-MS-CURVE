@@ -1,0 +1,835 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Conditional Expected Value</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/expect/Conditional.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>Conditional Expected Value</small><div>
+<div class="latex">
+	\(\newcommand{\var}{\text{var}}\) 
+	\(\newcommand{\sd}{\text{sd}}\)
+	\(\newcommand{\cov}{\text{cov}}\)
+	\(\newcommand{\cor}{\text{cor}}\)
+	\(\newcommand{\mse}{\text{MSE}}\)
+	\(\renewcommand{\P}{\mathbb{P}}\)
+	\(\newcommand{\E}{\mathbb{E}}\) 
+	\(\newcommand{\R}{\mathbb{R}}\) 
+	\(\newcommand{\N}{\mathbb{N}}\)
+	\( \newcommand{\bs}{\boldsymbol} \)
+</div>
+<header>
+
+<h2>7. Conditional Expected Value</h2>
+</header>
+<p>As usual, our starting point is a <a>random experiment</a>, modeled by a <a href="book156.html">probability space</a> \((\Omega, \mathscr F, \P)\). So to review, \( \Omega \) is the set of outcomes, \( \mathscr F \) the collection of events, and \( \P \) the probability measure on the sample space \((\Omega, \mathscr F)\). Suppose next that \(X\) is a random variable with values in a set \(S\) and that \(Y\) is a random variable with values in \(T \subseteq \R\). We assume that either \(Y\) has a <a>discrete distribution</a> so that \(T\) is countable, or that \(Y\) has a <a href="book224.html">continuous distribution</a> so that \(T\) is an interval (or perhaps a union of intervals). In this section, we will study the conditional expected value of \(Y\) given \(X\), a concept of fundamental importance in probability. As we will see, the expected value of \(Y\) given \(X\) is the function of \(X\) that best approximates \(Y\) in the mean square sense. Note that \(X\) is a general random variable, not necessarily real-valued, but as usual, we will assume that either \(X\) has a discrete distribution, so that \(S\) is countable or that \(X\) has a continuous distribution on \(S \subseteq \R^n\) for some \(n \in \N_+\). In the latter case, \(S\) is typically a region defined by inequalites involving elementary functions. We will also assume that all expected values that are mentioned exist (as real numbers).</p>
+<h3>Basic Theory</h3>
+<h4>Definitions</h4>
+<p>Note that we can think of \((X, Y)\) as a random variable that takes values in the Cartesian product set \(S \times T\). We need recall some basic facts from our work with <a href="book223.html">joint distributions</a> and <a href="book224.html">conditional distributions</a>.</p>
+<div class="unit">
+<p class="math">We assume that \( (X, Y) \) has joint probability density function \( f \) and we let \(g\) denote the (marginal) probability density function  \( X \). Recall that if \(Y\) has a discrte distribution then
+	\[ g(x) = \sum_{y \in T} f(x, y), \quad x \in S \]
+	and if \(Y\) has a continuous distribution then
+	\[ g(x) = \int_T f(x, y) \, dy, \quad x \in S \]
+	In either case, for \( x \in S \), the conditional probability density function of \( Y \) given  \( X = x \) is defined by
+	\[ h(y \mid x) = \frac{f(x, y)}{g(x)}, \quad y \in T \]</p>
+</div>
+<p>We are now ready for the basic definitions:</p>
+<div class="unit" id="dfn1">
+<p class="dfn">For \( x \in S \), the <dfn>conditional expected value</dfn> of \(Y\) given \(X = x \in S\) is simply the mean computed relative to the conditional distribution. So if \(Y\) has a discrete distribution then
+	\[E(Y \mid X = x) = \sum_{y \in T} y h(y \mid x), \quad x \in S\]
+	and if \(Y\) has a continuous distribution then
+	\[ \E(Y \mid X = x) = \int_T y h(y \mid x) \, dy, \quad x \in S \]</p>
+<ol class="sub">
+<li>The function \(v: S \to \R\) defined by \( v(x) = \E(Y \mid X = x)\) for \( x \in S \) is the <dfn>regression function</dfn> of \(Y\) based on \(X\).</li>
+<li>The random variable \(v(X)\) is called the <dfn>conditional expected value</dfn> of \(Y\) given \(X\) and is denoted \(\E(Y \mid X)\). </li>
+</ol>
+</div>
+<p>Intuitively, we treat \(X\) as known, and therefore not random, and we then average \(Y\) with respect to the probability distribution that remains. The more advanced sectin on <a>conditional expected value</a> gives a much more general definition that unifies the definitions given here for the various distribution types. </p>
+<h4>Properties</h4>
+<p>The most important property of the random variable \(\E(Y \mid X)\) is given in the following theorem.  In a sense, this result states that \( \E(Y \mid X) \) behaves just like \( Y \) in terms of other functions of \( X \), and is essentially the only function of \( X \) with this property.</p>
+<div class="unit" id="prp1">
+<p class="math">The fundamental property</p>
+<ol class="sub">
+<li>\( \E\left[r(X) \E(Y \mid X)\right] = \E\left[r(X) Y\right] \) for every function \( r: S \to \R \).
+		<li>If \(u: S \to \R\) satisfies \(\E[r(X) u(X)] = \E[r(X) Y]\) for every \(r: S \to \R\) then \( \P\left[u(X) = \E(Y \mid X)\right] = 1 \). </li>
+</li></ol>
+<details>
+<summary>Details:</summary>
+<p>We give the proof in the continuous case. The discrete case is analogous, with sums replacing integrals.</p>
+<ol class="sub">
+<li>From the <a href="book86.html#cov">change of variables theorem</a> for expected value,
+			\begin{align}
+				\E\left[r(X) \E(Y \mid X)\right] &amp; = \int_S r(x) \E(Y \mid X = x) g(x) \, dx = \int_S r(x) \left(\int_T y h(y \mid x) \, dy \right) g(x) \, dx\\
+				&amp; = \int_S \int_T r(x) y h(y \mid x) g(x) \, dy \, dx = \int_{S \times T} r(x) y f(x, y) \, d(x, y) = \E[r(X) Y]
+			\end{align}
+			</li>
+<li>Suppose that \( u_1: S \to \R \) and \( u_2: S \to \R \) satisfy the condition in (b). Define \(r: S \to \R\) by \(r(x) = \bs 1[u_1(x) \gt u_2(x)]\). Then by assumption, \(\E\left[r(X) u_1(X)\right] = \E\left[r(X) Y\right] = \E\left[r(X) u_2(X)\right]\)
+			But if \( \P\left[u_1(X) \gt u_2(X)\right] \gt 0 \) then \( \E\left[r(X) u_1(X)\right] \gt \E\left[r(X) u_2(X)\right] \), a contradiction. Hence we must have \( \P\left[u_1(X) \gt u_2(X)\right] = 0 \) and by a symmetric argument, \( \P[u_1(X) \lt u_2(X)] = 0 \).</li>
+</ol>
+</details>
+</div>
+<p>Recall that two random variables that are equal with probability 1 are said to be <a>equivalent</a>. We often think of equivalent random variables as being essentially the same object, so <a class="ref" href="#prp1">linked result</a> essentially characterizes \( \E(Y \mid X) \). That is, we can think of \( \E(Y \mid X) \) as any random variable that is a function of \( X \) and satisfies this property. Moreover, <a class="ref" href="#prp1">linked result</a> can be used as a <a>definition of conditional expected value</a>, regardless of the type of the distribution of \((X, Y)\).</p>
+<p>Suppose that \( X \) is also real-valued. Recall that the <a>best linear predictor</a> of \( Y \) based on \( X \) was characterized by property (a), but with just two functions: \( r(x) = 1 \) and \( r(x) = x \). Thus the characterization in <a class="ref" href="#prp1">linked result</a> is certainly reasonable, since (as we show below) \( \E(Y \mid X) \) is the best predictor of \( Y \) among <em>all</em> functions of \( X \), not just linear functions.</p>
+<p>Proposition <a class="ref" href="#prp1">linked result</a> is also very useful for establishing other properties of conditional expected value. Our first consequence is the fact that \( Y \) and \( \E(Y \mid X) \) have the same mean.</p>
+<div class="unit" id="prp2">
+<p class="math">\(\E\left[\E(Y \mid X)\right] = \E(Y)\).</p>
+<details>
+<summary>Details:</summary>
+<p>Let \(r\) be the constant function 1 in <a class="ref" href="#prp1">linked result</a>.</p>
+</details>
+</div>
+<p>Aside from the theoretical interest, <a class="ref" href="#prp2">linked result</a> is often a good way to compute \(\E(Y)\) when we know the conditional distribution of \(Y\) given \(X\). We say that we are computing the expected value of \(Y\) by <dfn>conditioning</dfn> on \(X\).</p>
+<p>Many of the <a href="book86.html#prp">basic properties</a> of ordinary expected value have analogs for conditional expected value. We start with two of the most important: every type of expected value must satisfy two critical properties: linearity and monotonicity. In the following two theorems, the random variables \( Y \) and \( Z \) are real-valued, and as before, \( X \) is a general random variable.</p>
+<div class="unit" id="prp3">
+<p class="math">Linear Properties</p>
+<ol class="sub">
+<li>\(\E(Y + Z \mid X) = \E(Y \mid X) + \E(Z \mid X)\).</li>
+<li>\(\E(c \, Y \mid X) = c \, \E(Y \mid X)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Note that \( \E(Y \mid X) + \E(Z \mid X) \) is a function of \( X \). If \( r: S \to \R \) then
+		\[ \E\left(r(x) \left[\E(Y \mid X) + \E(Z \mid X)\right]\right) = \E\left[r(X) \E(Y \mid X)\right] + \E\left[r(X) \E(Z \mid X)\right] = E\left[r(X) Y\right] + \E\left[r(X) Z\right] = \E\left[r(X) (Y + Z)\right] \]
+		Hence the result follows from <a class="ref" href="#prp1">linked result</a>.</li>
+<li>Note that \( c \E(Y \mid X) \) is a function of \( X \). If \( r: S \to \R \) then
+		\[ \E\left[r(X) c \E(Y \mid X)\right] = c \E\left[r(X) \E(Y \mid X)\right] = c \E\left[r(X) Y\right] = \E\left[r(X) (c Y)\right] \]
+		Hence the result follows <a class="ref" href="#prp1">linked result</a></li>
+</ol>
+</details>
+</div>
+<p>Part (a) is the additive property and part (b) is the scaling property. The scaling property will be significantly generalized in <a class="ref" href="#prp6">linked result</a>.</p>
+<div class="unit" id="prp4">
+<p class="math">Positive and Increasing Properties</p>
+<ol class="sub">
+<li>If \(Y \ge 0\) then \(\E(Y \mid X) \ge 0\).</li>
+<li>If \(Y \le Z\) then \(\E(Y \mid X) \le \E(Z \mid X)\).</li>
+<li>\( \left|\E(Y \mid X)\right| \le \E\left(\left|Y\right| \mid X\right)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>This follows directly from the definition.</li>
+<li>Note that if \( Y \le Z \) then \( Z - Y \ge 0 \) so by part (a) and linearity,
+			\[ \E(Z - Y \mid X) = \E(Z \mid X) - \E(Y \mid X) \ge 0 \]
+			</li>
+<li>Note that \( -\left|Y\right| \le Y \le \left|Y\right| \) and hence by part (b) and linearity, \(-\E\left(\left|Y\right| \mid X \right) \le \E(Y \mid X) \le \E\left(\left|Y\right| \mid X\right)\). </li>
+</ol>
+</details>
+</div>
+<p>Our next few properties relate to the idea that \( \E(Y \mid X) \) is the expected value of \( Y \) <em>given</em> \( X \). The first property is essentially a restatement of tproposition <a class="ref" href="#prp1">linked result</a>.</p>
+<div class="unit" id="prp5">
+<p class="math">If \(r: S \to \R\), then \(Y - \E(Y \mid X)\) and \(r(X)\) are uncorrelated.</p>
+<details>
+<summary>Details:</summary>
+<p>Note that \( Y - \E(Y \mid X) \) has mean 0 by proposition<a class="ref" href="#prp2">linked result</a>. Hence, by <a class="ref" href="#prp1">linked result</a>,
+		\[ \cov\left[Y - \E(Y \mid X), r(X)\right] = \E\left\{\left[Y - \E(Y \mid X)\right] r(X)\right\} = \E\left[Y r(X)\right] - \E\left[\E(Y \mid X) r(X)\right] = 0 \]</p>
+</details>
+</div>
+<p>The next result states that any (deterministic) function of \(X\) acts like a constant in terms of the conditional expected value with respect to \(X\).</p>
+<div class="unit" id="prp6">
+<p class="math">If \(s: S \to \R\) then
+	\[ \E\left[s(X)\,Y \mid X\right] = s(X)\,\E(Y \mid X) \]</p>
+<details>
+<summary>Details:</summary>
+<p>Note that \( s(X) \E(Y \mid X) \) is a function of \( X \). If \( r: S \to \R \) then
+		\[ \E\left[r(X) s(X) \E(Y \mid X)\right] = \E\left[r(X) s(X) Y\right] \]
+		So the result now follow from <a class="ref" href="#prp1">linked result</a>.</p>
+</details>
+</div>
+<p>The following rule generalizes <a class="ref" href="#prp6">linked result</a> and is sometimes referred to as the <dfn>substitution rule</dfn> for conditional expected value.</p>
+<div class="unit" id="prp7">
+<p class="math">If \(s: S \times T \to \R\) then
+	\[ \E\left[s(X, Y) \mid X = x\right] = \E\left[s(x, Y) \mid X = x\right] \]</p>
+</div>
+<p>In particular, it follows from <a class="ref" href="#prp5">linked result</a> that \(\E[s(X) \mid X] = s(X)\). At the opposite extreme, we have the next result: If \(X\) and \(Y\) are <a href="book158.html">independent</a> then knowledge of \(X\) gives no information about \(Y\) and so the conditional expected value with respect to \(X\) reduces to the ordinary (unconditional) expected value of \(Y\).</p>
+<div class="unit" id="prp8">
+<p class="math">If \(X\) and \(Y\) are independent then
+	\[ \E(Y \mid X) = \E(Y) \]</p>
+<details>
+<summary>Details:</summary>
+<p>Trivially, \( \E(Y) \) is a (constant) function of \( X \). If \( r: S \to \R \) then \( \E\left[\E(Y) r(X)\right] = \E(Y) \E\left[r(X)\right] = \E\left[Y r(X)\right] \), the last equality by independence. Hence the result follows from <a class="ref" href="#prp1">linked result</a>.</p>
+</details>
+</div>
+<p>Suppose now that \(Z\) is real-valued and that \(X\) and \(Y\) are random variables (all defined on the same probability space, of course). The following theorem gives a consistency condition of sorts. Iterated conditional expected values reduce to a single conditional expected value with respect to the minimum amount of information. For simplicity, we write \( \E(Z \mid X, Y) \) rather than \( \E\left[Z \mid (X, Y)\right] \).</p>
+<div class="unit" id="prp9">
+<p class="math">Consistency</p>
+<ol class="sub">
+<li>\(\E\left[\E(Z \mid X, Y) \mid X\right] = \E(Z \mid X)\)</li>
+<li>\(\E\left[\E(Z \mid X) \mid X, Y\right] = \E(Z \mid X)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Suppose that \( X \) takes values in \( S \) and \( Y \) takes values in \( T \), so that \( (X, Y) \) takes values in \( S \times T \). By definition, \( \E(Z \mid X) \) is a function of \( X \). If \( r: S \to \R \) then trivially \( r \) can be thought of as a function on \( S \times T \) as well.  Hence
+			\[ \E\left[r(X) \E(Z \mid X)\right] = \E\left[r(X) Z\right] = \E\left[r(X) \E(Z \mid X, Y)\right] \]
+			It follows from <a class="ref" href="#prp1">linked result</a> that \(\E\left[\E(Z \mid X, Y) \mid X\right] = \E(Z \mid X) \). </li>
+<li>Note that since \( \E(Z \mid X) \) is a function of \( X \), it is trivially a function of \( (X, Y) \). Hence from <a class="ref" href="#prp6">linked result</a>, \( \E\left[\E(Z \mid X) \mid X, Y\right] = \E(Z \mid X) \).</li>
+</ol>
+</details>
+</div>
+<p>Finally we show that \( \E(Y \mid X) \) has the same covariance with \( X \) as does \( Y \), not surprising since again, \( \E(Y \mid X) \) behaves just like \( Y \) in its relations with \( X \).</p>
+<div class="unit" id="prp10">
+<p class="math">\(\cov\left[X, \E(Y \mid X)\right] = \cov(X, Y)\).</p>
+<details>
+<summary>Details:</summary>
+<p>\( \cov\left[X, \E(Y \mid X)\right] = \E\left[X \E(Y \mid X)\right] - \E(X) \E\left[\E(Y \mid X)\right] \). But \( \E\left[X \E(Y \mid X)\right] = \E(X Y) \) by <a class="ref" href="#prp1">linked result</a>, and \( \E\left[\E(Y \mid X)\right] = \E(Y) \) by <a class="ref" href="#prp2">linked result</a>. Hence \( \cov\left[X, \E(Y \mid X)\right] = \E(X Y) - \E(X) \E(Y) = \cov(X, Y) \).</p>
+</details>
+</div>
+<h4>Conditional Probability</h4>
+<p>The conditional probability of an event \(A\), given random variable \(X\) (as above), can be defined as a special case of the conditional expected value. As usual, let \(\bs 1_A\) denote the indicator random variable of \(A\).</p>
+<div class="unit" id="prb1">
+<p class="dfn">If \(A\) is an event, defined
+	\[ \P(A \mid X) = \E\left(\bs{1}_A \mid X\right) \]</p>
+</div>
+<p>Here is the fundamental property for conditional probability:</p>
+<div class="unit" id="prb2">
+<p class="math">The fundamental property</p>
+<ol class="sub">
+<li>\( \E\left[r(X) \P(A \mid X)\right] = \E\left[r(X) \bs{1}_A\right] \) for every function \( r: S \to \R \).</li>
+<li>If \( u: S \to \R \) and \( u(X) \) satisfies \( \E[r(X) u(X)] = \E\left[r(X) \bs 1_A\right] \) for every function \( r: S \to \R \), then \( \P\left[u(X) = \P(A \mid X)\right] = 1 \).</li>
+</ol>
+</div>
+<p>For example, suppose that \( X \) has a discrete distribution on a countable set \( S \) with probability density function \( g \). Then (a) becomes
+\[ \sum_{x \in S} r(x) \P(A \mid X = x) g(x) = \sum_{x \in S} r(x) \P(A, X = x) \]
+But this is obvious since \( \P(A \mid X = x) = \P(A, X = x) \big/ \P(X = x) \) and \( g(x) = \P(X = x) \). Similarly, if \( X \) has a continuous distribution on \( S \subseteq \R^n \) then (a) states that
+\[ \E\left[r(X) \bs{1}_A\right] = \int_S r(x) \P(A \mid X = x) g(x) \, dx \]</p>
+<p>The properties above for conditional expected value, of course, have special cases for conditional probability.</p>
+<div class="unit" id="prb3">
+<p class="math">\(\P(A) = \E\left[\P(A \mid X)\right]\).</p>
+<details>
+<summary>Details:</summary>
+<p>This is a direct result of <a class="ref" href="#prp2">linked result</a>, since \( \E(\bs{1}_A) = \P(A) \).</p>
+</details>
+</div>
+<p>Proposition <a class="ref" href="#prb3">linked result</a> is often a good way to compute \(\P(A)\) when we know the conditional probability of \(A\) given \(X\). We say that we are computing the probability of \(A\) by <dfn>conditioning</dfn> on \(X\). This is a very compact and elegant version of the conditioning result for <a href="book157.html#bay">events</a> and for <a>discrete random variables</a>.</p>
+<p>The following result gives the conditional version of the axioms of probability.</p>
+<div class="unit" id="prb4">
+<p class="math">Axioms of probability</p>
+<ol class="sub">
+<li>\( \P(A \mid X) \ge 0 \) for every event \( A \).</li>
+<li>\( \P(\Omega \mid X) = 1 \)</li>
+<li>If \( \{A_i: i \in I\} \) is a countable collection of disjoint events then \( \P\left(\bigcup_{i \in I} A_i \bigm| X\right) = \sum_{i \in I} \P(A_i \mid X)\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>There are some technical issues involving the countable additivity property (c). The conditional probabilities are random variables, and so for a given collection \(\{A_i: i \in I\}\), the left and right sides are the same with probability 1. We will return to this point in the more advanced section on <a>conditional expected value</a>.</p>
+</details>
+</div>
+<p>From <a class="ref" href="#prb4">linked result</a>, it follows that other <a href="book156.html">standard probability rules</a> hold for conditional probability given \( X \). These results include</p>
+<ul>
+<li>the complement rule</li>
+<li>the increasing property</li>
+<li>Boole's inequality</li>
+<li>Bonferroni's inequality</li>
+<li>the inclusion-exclusion laws</li>
+</ul>
+<h4 id="prd">The Best Predictor</h4>
+<p>The next result shows that, of all functions of \(X\), \(\E(Y \mid X)\) is closest to \(Y\), in the sense of mean square error. This is fundamentally important in statistical problems where the <dfn>predictor vector</dfn> \(X\) can be observed but not the <dfn>response variable</dfn> \(Y\). In this subsection and the next, we assume that the real-valued random variables have finite variance.</p>
+<div class="unit">
+<p class="math">If \(u: S \to \R\), then
+	<ol class="sub">
+<li>\(\E\left(\left[\E(Y \mid X) - Y\right]^2\right) \le \E\left(\left[u(X) - Y\right]^2\right)\)</li>
+<li>Equality holds in (a) if and only if \(u(X) = \E(Y \mid X)\) with probability 1.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Note that
+			\begin{align}
+				\E\left(\left[Y - u(X)\right]^2\right) &amp; = \E\left(\left[Y - \E(Y \mid X) + \E(Y \mid X) - u(X)\right]^2\right) \\
+				&amp; = \E\left(\left[Y - \E(Y \mid X)\right]^2 \right) + 2 \E\left(\left[Y - \E(Y \mid X)\right] \left[\E(Y \mid X) - u(X)\right]\right) + \E\left(\left[\E(Y \mid X) - u(X)\right]^2\right)
+			\end{align}
+			But \( Y - \E(Y \mid X) \) has mean 0, so the middle term on the right is \( 2 \cov\left[Y - \E(Y \mid X), \E(Y \mid X) - u(X)\right] \). Moreover, \( \E(Y \mid X) - u(X) \) is a function of \( X \) and hence is uncorrelated with \( Y - \E(Y \mid X) \) by the general uncorrelated property in <a class="ref" href="#prp5">linked result</a>. Hence the middle term is 0, so
+			\[ \E\left(\left[Y - u(X)\right]^2\right) =  \E\left(\left[Y - \E(Y \mid X)\right]^2 \right) + \E\left(\left[\E(Y \mid X) - u(X)\right]^2\right) \]
+			and therefore \(  \E\left(\left[Y - \E(Y \mid X)\right]^2 \right) \le \E\left(\left[Y - u(X)\right]^2\right) \).</li>
+<li>Equality holds if and only if \( \E\left(\left[\E(Y \mid X) - u(X)\right]^2\right) = 0 \), if and only if \( \P\left[u(X) = \E(Y \mid X)\right] = 1 \).</li>
+</ol>
+</details>
+</p></div>
+<p>Suppose now that \(X\) is real-valued. Recall that the <a>best <em>linear</em> predictor</a> of \(Y\) given \(X\) is
+\[ L(Y \mid X) = \E(Y) + \frac{\cov(X,Y)}{\var(X)} \left[X - \E(X)\right] \]
+On the other hand, \(\E(Y \mid X)\) is the best predictor of \(Y\) among <em>all</em> functions of \(X\). It follows that if \(\E(Y \mid X)\) happens to be a linear function of \(X\) then it must be the case that \(\E(Y \mid X) = L(Y \mid X)\). However, we will give a direct proof also:</p>
+<div class="unit">
+<p class="math">If \(\E(Y \mid X) = a + b X\) for constants \(a\) and \(b\) then \( \E(Y \mid X) = L(Y \mid X) \); that is,</p>
+<ol class="sub">
+<li>\(b = \cov(X,Y) \big/ \var(X) \)</li>
+<li>\(a = \E(Y) - \E(X) \cov(X,Y) \big/ \var(X) \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>First, \( \E(Y) = \E\left[\E(Y \mid X)\right] = a + b \E(X) \), so \( a = \E(Y) - b \E(X) \). Next, \( \cov(X, Y) = \cov[X \E(Y \mid X)] = \cov(X, a + b X) = b \var(X) \) and therefore \( b = \cov(X, Y) \big/ \var(X) \).</p>
+</details>
+</div>
+<h4 id="var">Conditional Variance</h4>
+<p>The conditional variance of \( Y \) given \( X \) is defined like the ordinary variance, but with all expected values conditioned on \( X \).</p>
+<div class="unit" id="var1">
+<p class="dfn">The <dfn>conditional variance</dfn> of \(Y\) given \(X\) is defined as
+	\[ \var(Y \mid X) = \E\left(\left[Y - \E(Y \mid X)\right]^2 \biggm| X \right) \]</p>
+</div>
+<p>So \( \var(Y \mid X) \) is a function of \( X \), and in particular, is a random variable. Our first result is a computational formula that is analogous to the one for standard <a>variance</a>: the variance is the mean of the square minus the square of the mean, but now with all expected values conditioned on \( X \):</p>
+<div class="unit" id="var2">
+<p class="math">\(\var(Y \mid X) = \E\left(Y^2 \mid X\right) - \left[\E(Y \mid X)\right]^2\).</p>
+<details>
+<summary>Details:</summary>
+<p>Expanding the square in the definition and using basic properties of conditional expectation, we have</p>
+		\begin{align}
+			\var(Y \mid X) &amp; = \E\left(Y^2 - 2 Y \E(Y \mid X) + \left[\E(Y \mid X)\right]^2 \biggm| X \right) = \E(Y^2 \mid X) - 2 \E\left[Y \E(Y \mid X) \mid X\right] + \E\left(\left[\E(Y \mid X)\right]^2 \mid X\right) \\
+			&amp; = \E\left(Y^2 \mid X\right) - 2 \E(Y \mid X) \E(Y \mid X) + \left[\E(Y \mid X)\right]^2 = \E\left(Y^2 \mid X\right) - \left[\E(Y \mid X)\right]^2
+		\end{align}
+	</details>
+</div>
+<p>Our next result shows how to compute the ordinary variance of \( Y \) by <dfn>conditioning on \( X \)</dfn>.</p>
+<div class="unit" id="var3">
+<p class="math">\(\var(Y) = \E\left[\var(Y \mid X)\right] + \var\left[\E(Y \mid X)\right]\).</p>
+<details>
+<summary>Details:</summary>
+<p>From the previous theorem and properties of conditional expected value we have \( \E\left[\var(Y \mid X)\right] = \E\left(Y^2\right) - \E\left(\left[\E(Y \mid X)\right]^2\right) \). But \( \E\left(Y^2\right) = \var(Y) + \left[\E(Y)\right]^2 \) and similarly, \(\E\left(\left[\E(Y \mid X)\right]^2\right) = \var\left[\E(Y \mid X)\right] + \left(\E\left[\E(Y \mid X)\right]\right)^2 \). But also, \( \E\left[\E(Y \mid X)\right] = \E(Y) \) so subsituting we get \( \E\left[\var(Y \mid X)\right] = \var(Y) - \var\left[\E(Y \mid X)\right] \).</p>
+</details>
+</div>
+<p>So the variance of \( Y \) is the expected conditional variance plus the variance of the conditional expected value. This result is often a good way to compute \(\var(Y)\) when we know the conditional distribution of \(Y\) given \(X\). With the help of <a class="ref" href="#var3">linked result</a> we can give a formula for the mean square error when \(\E(Y \mid X)\) is used a predictor of \(Y\).</p>
+<div class="unit">
+<p class="math">Mean square error:
+	\[ \E\left(\left[Y - \E(Y \mid X)\right]^2\right) = \var(Y) - \var\left[E(Y \mid X)\right] \]</p>
+<details>
+<summary>Details:</summary>
+<p>From definition <a class="ref" href="#var1">linked result</a>, <a class="ref" href="#prp2">linked result</a> and <a class="ref" href="#var3">linked result</a> we have
+		\[ \E\left(\left[Y - \E(Y \mid X)\right]^2\right) = \E\left[\var(Y \mid X)\right] = \var(Y) - \var\left[E(Y \mid X)\right] \]</p>
+</details>
+</div>
+<p>Let us return to the study of predictors of the real-valued random variable \(Y\), and compare the three predictors we have studied in terms of mean square error.</p>
+<div class="unit">
+<p class="math">Suppose that \( Y \) is a real-valued random variable.
+	<ol class="sub">
+<li>The best <dfn>constant predictor</dfn> of \(Y\) is \(\E(Y)\) with mean square error \(\var(Y)\).</li>
+<li>If \(X\) is another real-valued random variable, then the best <dfn>linear predictor</dfn> of \(Y\) given \(X\) is 
+		\[ L(Y \mid X) = \E(Y) + \frac{\cov(X,Y)}{\var(X)}\left[X - \E(X)\right] \]
+		with mean square error \(\var(Y)\left[1 - \cor^2(X,Y)\right]\).</li>
+<li>If \(X\) is a general random variable, then the best <dfn>overall predictor</dfn> of \(Y\) given \(X\) is \(\E(Y \mid X)\) with mean square error \(\var(Y) - \var\left[\E(Y \mid X)\right]\).</li>
+</ol>
+</p></div>
+<h4 id="cov">Conditional Covariance</h4>
+<p>Suppose that \( Y \) and \( Z \) are real-valued random variables, and that \( X \) is a general random variable, all defined on our underlying probability space. Analogous to variance, the conditional covariance of \( Y \) and \( Z \) given \( X \) is defined like the ordinary covariance, but with all expected values conditioned on \( X \).</p>
+<div class="unit" id="cov1">
+<p class="dfn">The <dfn>conditional covariance</dfn> of \(Y\) and \( Z \) given \(X\) is defined as
+	\[ \cov(Y, Z \mid X) = \E\left([Y - \E(Y \mid X)] [Z - \E(Z \mid X) \biggm| X \right) \]</p>
+</div>
+<p>So \( \cov(Y, Z \mid X) \) is a function of \( X \), and in particular, is a random variable. Our first result is a computational formula that is analogous to the one for <a>standard covariance</a>: the covariance is the mean of the product minus the product of the means, but now with all expected values conditioned on \( X \):</p>
+<div class="unit" id="cov2">
+<p class="math">\(\cov(Y, Z \mid X) = \E\left(Y Z \mid X\right) - \E(Y \mid X) E(Z \mid X)\).</p>
+<details>
+<summary>Details:</summary>
+<p>Expanding the product in the definition and using basic properties of conditional expectation, we have</p>
+		\begin{align}
+			\cov(Y, Z \mid X) &amp; = \E\left(Y Z - Y \E(Z \mid X) - Z E(Y \mid X) + \E(Y \mid X) E(Z \mid X) \biggm| X \right) = \E(Y Z \mid X) - \E\left[Y \E(Z \mid X) \mid X\right] - \E\left[Z \E(Y \mid X) \mid X\right] + \E\left[\E(Y \mid X) \E(Z \mid X) \mid X\right] \\
+			&amp; = \E\left(Y Z \mid X\right) - \E(Y \mid X) \E(Z \mid X) - \E(Y \mid X) \E(Z \mid X) + \E(Y \mid X) \E(Z \mid X) = \E\left(Y Z \mid X\right) - \E(Y \mid X) E(Z \mid X)
+		\end{align}
+	</details>
+</div>
+<p>Our next result shows how to compute the ordinary covariance of \( Y \) and \( Z \) by <dfn>conditioning on \( X \)</dfn>.</p>
+<div class="unit">
+<p class="math">\(\cov(Y, Z) = \E\left[\cov(Y, Z \mid X)\right] + \cov\left[\E(Y \mid X), \E(Z \mid X) \right]\).</p>
+<details>
+<summary>Details:</summary>
+<p>From <a class="ref" href="#cov2">linked result</a> and properties of conditional expected value we have 
+		\[ \E\left[\cov(Y, Z \mid X)\right] = \E(Y Z) - \E\left[\E(Y\mid X) \E(Z \mid X) \right] \]
+		But \( \E(Y Z) = \cov(Y, Z) + \E(Y) \E(Z)\) and similarly, 
+		\[\E\left[\E(Y \mid X) \E(Z \mid X)\right] = \cov[\E(Y \mid X), \E(Z \mid X) + \E[\E(Y\mid X)] \E[\E(Z \mid X)]\]
+		But also, \( \E[\E(Y \mid X)] = \E(Y) \) and \( \E[\E(Z \mid X)] = \E(Z) \) so subsituting we get
+		\[ \E\left[\cov(Y, Z \mid X)\right] = \cov(Y, Z) - \cov\left[E(Y \mid X), E(Z \mid X)\right] \]</p>
+</details>
+</div>
+<p>So the covariance of \( Y \) and \( Z \) is the expected conditional covariance plus the covariance of the conditional expected values. This result is often a good way to compute \(\cov(Y, Z)\) when we know the conditional distribution of \((Y, Z)\) given \(X\).</p>
+<h3>Examples and Applications</h3>
+<p>As always, be sure to try the proofs and computations yourself before expanding the details.</p>
+<h4>Simple Continuous Distributions</h4>
+<div class="unit">
+<p class="math">Suppose that \((X,Y)\) has probability density function \(f\) defined by \(f(x,y) = x + y\) for \(0 \le x \le 1\), \(0 \le y \le 1\).</p>
+<ol class="sub">
+<li>Find \(L(Y \mid X)\).	</li>
+<li>Find \(\E(Y \mid X)\).</li>
+<li>Graph \(L(Y \mid X = x)\) and \(\E(Y \mid X = x)\) as functions of \(x\), on the same axes.</li>
+<li>Find \(\var(Y)\).</li>
+<li>Find \(\var(Y)\left[1 - \cor^2(X, Y)\right]\).</li>
+<li>Find \(\var(Y) - \var\left[\E(Y \mid X)\right]\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{7}{11} - \frac{1}{11} X\)</li>
+<li>\(\frac{3 X + 2}{6 X + 3}\)</li>
+<li>\(\frac{11}{144} = 0.0764\)</li>
+<li>\(\frac{5}{66} = 0.0758\)</li>
+<li>\(\frac{1}{12} - \frac{1}{144} \ln 3 = 0.0757\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \((X,Y)\) has probability density function \(f\) defined by \(f(x,y) = 2 (x + y)\) for \(0 \le x \le y \le 1\).</p>
+<ol class="sub">
+<li>Find \(L(Y \mid X)\).	</li>
+<li>Find \(\E(Y \mid X)\).</li>
+<li>Graph \(L(Y \mid X = x)\) and \(\E(Y \mid X = x)\) as functions of \(x\), on the same axes.</li>
+<li>Find \(\var(Y)\).</li>
+<li>Find \(\var(Y)\left[1 - \cor^2(X, Y)\right]\).</li>
+<li>Find \(\var(Y) - \var\left[\E(Y \mid X)\right]\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{26}{43} + \frac{15}{43} X\)</li>
+<li>\(\frac{5 X^2 + 5 X + 2}{9 X + 3}\)</li>
+<li>\(\frac{3}{80} = 0.0375\)</li>
+<li>\(\frac{13}{430} = 0.0302\)</li>
+<li>\(\frac{1837}{21\;870} - \frac{512}{6561} \ln(2) = 0.0299\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \((X,Y)\) has probability density function \(f\) defined by \(f(x,y) = 6 x^2 y\) for \(0 \le x \le 1\), \(0 \le y \le 1\).</p>
+<ol class="sub">
+<li>Find \(L(Y \mid X)\).	</li>
+<li>Find \(\E(Y \mid X)\).</li>
+<li>Graph \(L(Y \mid X = x)\) and \(\E(Y \mid X = x)\) as functions of \(x\), on the same axes.</li>
+<li>Find \(\var(Y)\).</li>
+<li>Find \(\var(Y)\left[1 - \cor^2(X, Y)\right]\).</li>
+<li>Find \(\var(Y) - \var\left[\E(Y \mid X)\right]\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Note that \(X\) and \(Y\) are independent.</p>
+<ol class="sub">
+<li>\(\frac{2}{3}\)</li>
+<li>\(\frac{2}{3}\)</li>
+<li>\(\frac{1}{18}\)</li>
+<li>\(\frac{1}{18}\)</li>
+<li>\(\frac{1}{18}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \((X,Y)\) has probability density function \(f\) defined by \(f(x,y) = 15 x^2 y\) for \(0 \le x \le y \le 1\).</p>
+<ol class="sub">
+<li>Find \(L(Y \mid X)\).</li>
+<li>Find \(\E(Y \mid X)\).</li>
+<li>Graph \(L(Y \mid X = x)\) and \(\E(Y \mid X = x)\) as functions of \(x\), on the same axes.</li>
+<li>Find \(\var(Y)\).</li>
+<li>Find \(\var(Y)\left[1 - \cor^2(X, Y)\right]\).</li>
+<li>Find \(\var(Y) - \var\left[\E(Y \mid X)\right]\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{30}{51} + \frac{20}{51}X\)</li>
+<li>\(\frac{2(X^2 + X + 1)}{3(X + 1)}\)</li>
+<li>\(\frac{5}{252} = 0.0198\)</li>
+<li>\(\frac{5}{357} = 0.0140\)</li>
+<li>\(\frac{292}{63} - \frac{20}{3} \ln(2) = 0.0139\)</li>
+</ol>
+</details>
+</div>
+<h4>Exercises on Basic Properties</h4>
+<div class="unit">
+<p class="math">Suppose that \(X\), \(Y\), and \(Z\) are real-valued random variables with \(\E(Y \mid X) = X^3\) and \(\E(Z \mid X) = \frac{1}{1 + X^2}\). Find \(\E\left(Y\,e^X - Z\,\sin X \mid X\right)\).</p>
+<details>
+<summary>Details:</summary>
+<p>\(X^3 e^X - \frac{\sin X}{1 + X^2}\)</p>
+</details>
+</div>
+<h4>Uniform Distributions</h4>
+<p>As usual, continuous uniform distributions can give us some geometric insight.</p>
+<div class="unit">
+<p class="math">Recall first that for \( n \in \N_+ \), the standard measure on \(\R^n\) is
+	\[\lambda^n(A) = \int_A 1 dx, \quad A \subseteq \R^n\]
+	In particular, \(\lambda_1(A)\) is the length of \(A \subseteq \R\), \(\lambda_2(A)\) is the area of \(A \subseteq \R^2\), and \(\lambda_3(A)\) is the volume of \(A \subseteq \R^3\).</p>
+<details>
+<summary>Details:</summary>
+<p>Technically \(\lambda^n\) is <a>Lebesgue measure</a> on the measurable subsets of \(\R^n\). The integral representation is valid for the types of sets that occur in applications. In the discussion below, all subsets are assumed to be measurable.</p>
+</details>
+</div>
+<p>With our usual setup, suppose that \(X\) takes values in \(S \subseteq \R^n\), \(Y\) takes values in \(T \subseteq \R\), and that \((X, Y)\) is uniformly distributed on \(R \subseteq S \times T \subseteq \R^{n+1}\). So \(0 \lt \lambda_{n+1}(R) \lt \infty\), and the joint probability density function \(f\) of \((X, Y)\) is given by \(f(x, y) = 1 / \lambda_{n+1}(R)\) for \((x, y) \in R\). Recall that uniform distributions, whether discrete or continuous, always have constant densities. Finally, recall that the <dfn>cross section</dfn> of \(R\) at \(x \in S\) is \(T_x = \{y \in T: (x, y) \in R\}\).</p>
+<div class="unit">
+<p class="math">In the setting above, suppose that \( T_x \) is a bounded interval with midpoint \( m(x) \)  and length \( l(x) \) for each \( x \in S \). Then
+	<ol class="sub">
+<li>\( \E(Y \mid X) = m(X) \)</li>
+<li>\( \var(Y \mid X) = \frac{1}{12}l^2(X) \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>This follows immediately from the fact that the conditional distribution of \( Y \) given \( X = x \) is uniformly distributed on \( T_x \) for each \( x \in S \).</p>
+</details>
+</p></div>
+<p>So in particular, the regression curve \(x \mapsto \E(Y \mid X = x)\) follows the midpoints of the cross-sectional intervals.</p>
+<div class="unit">
+<p class="math">In each case below, suppose that \( (X,Y) \) is uniformly distributed on the give region. Find \(\E(Y \mid X)\) and \( \var(Y \mid X) \)</p>
+<ol class="sub">
+<li>The rectangular region \(R = [a, b] \times [c, d]\) where \(a \lt b\) and \(c \lt d\).</li>
+<li>The triangular region \(T = \left\{(x,y) \in \R^2: -a \le x \le y \le a\right\}\) where \(a \gt 0\).</li>
+<li>The circular region \( C = \left\{(x, y) \in \R^2: x^2 + y^2 \le r\right\} \) where \( r \gt 0 \).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\E(Y \mid X) = \frac{1}{2}(c + d)\), \( \var(Y \mid X) = \frac{1}{12}(d - c)^2 \). Note that \( X \) and \( Y \) are independent.</li>
+<li>\(\E(Y \mid X) = \frac{1}{2}(a + X)\), \( \var(Y \mid X) = \frac{1}{12}(a - X)^2 \)</li>
+<li>\( \E(Y \mid X) = 0 \), \( \var(Y \mid X) = 4 (r^2 - X^2) \)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">bivariate uniform experiment</a>, select each of the following regions. In each case, run the simulation 2000 times and note the relationship between the cloud of points and the graph of the regression function.</p>
+<ol class="sub">
+<li>square</li>
+<li>triangle</li>
+<li>circle</li>
+</ol>
+</div>
+<div class="unit">
+<p class="math">Suppose that \(X\) is uniformly distributed on the interval \((0, 1)\), and that given \(X\), random variable \(Y\) is uniformly distributed on \((0, X)\). Find each of the following:</p>
+<ol class="sub">
+<li>\(\E(Y \mid X)\)</li>
+<li>\(\E(Y)\)</li>
+<li>\(\var(Y \mid X)\)</li>
+<li>\(\var(Y)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{1}{2} X\)</li>
+<li>\(\frac{1}{4}\)</li>
+<li>\(\frac{1}{12} X^2\)</li>
+<li>\(\frac{7}{144}\)</li>
+</ol>
+</details>
+</div>
+<h4>The Hypergeometric Distribution</h4>
+<p>Suppose that a population consists of \(m\) objects, and that each object is one of three types. There are \(a\) objects of type 1, \(b\) objects of type 2, and \(m - a - b\) objects of type 0. The parameters \(a\) and \(b\) are positive integers with \(a + b \lt m\). We sample \(n\) objects from the population at random, and without replacement, where \( n \in \{0, 1, \ldots, m\} \). Denote the number of type 1 and 2 objects in the sample by \(X\) and \(Y\), so that the number of type 0 objects in the sample is \(n - X - Y\). Recall that the <a href="book223.html">joint and marginal distributions</a>, and the <a href="book224.html">conditional distributions</a> of \( X \) and \( Y \) are all hypergeometric—only the parameters change. Here is the relevant result for this section:</p>
+<div class="unit">
+<p class="math">In the setting above,</p>
+<ol class="sub">
+<li>\( \E(Y \mid X) = \frac{b}{m - a}(n - X) \)</li>
+<li>\( \var(Y \mid X) = \frac{b (m - a - b)}{(m - a)^2 (m - a - 1)} (n - X) (m - a - n + X)\)</li>
+<li>\( \E\left([Y - \E(Y \mid X)]^2\right) = \frac{n(m - n)b(m - a - b)}{m (m - 1)(m - a)} \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Recall that \( (X, Y) \) has the (multivariate) hypergeometric distribution with parameters \( m \), \( a \), \( b \), and \( n \). Marginally, \( X \) has the hypergeometric distribution with parameters \( m \), \( a \), and \( n \), and \( Y \) has the hypergeometric distribution with parameters \( m \), \( b \), and \( n \). Given \( X = x \in \{0, 1, \ldots, n\} \), the remaining \( n - x \) objects are chosen at random from a population of \( m - a \) objects, of which \( b \) are type 2 and \( m - a - b \) are type 0. Hence, the conditional distribution of \( Y \) given \( X = x \) is hypergeometric with parameters \( m - a \), \( b \), and \( n - x \). Parts (a) and (b) then follow from the standard formulas for the mean and variance of the hypergeometric distribution, as functions of the parameters. Part (c) is the mean square error, and in this case can be computed most easily as
+		\[ \var(Y) - \var[\E(Y \mid X)] = \var(Y) - \left(\frac{b}{m - a}\right)^2 \var(X) = n \frac{b}{m} \frac{m - b}{m} \frac{m - n}{m - 1} - \left(\frac{b}{m - a}\right)^2 n \frac{a}{m} \frac{m - a}{m} \frac{m - n}{m - 1} \]
+		Simplifying gives the result.</p>
+</details>
+</div>
+<p>Note that \( \E(Y \mid X) \) is a linear function of \( X \) and hence \( \E(Y \mid X) = L(Y \mid X) \).</p>
+<div class="unit">
+<p class="math">In a collection of 120 objects, 50 are classified as <em>good</em>, 40 as <em>fair</em> and 30 as <em>poor</em>. A sample of 20 objects is selected at random and without replacement. Let \( X \) denote the number of good objects in the sample and \( Y \) the number of poor objects in the sample. Find each of the following:</p>
+<ol class="sub">
+<li>\( \E(Y \mid X) \)</li>
+<li>\( \var(Y \mid X) \)</li>
+<li>The predicted value of \( Y \) given \( X = 8 \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\( \E(Y \mid X) = \frac{80}{7} - \frac{4}{7} X \)</li>
+<li>\( \var(Y \mid X) = \frac{4}{1127}(20 - X)(50 + X) \)</li>
+<li>\( \frac{48}{7} \)</li>
+</ol>
+</details>
+</div>
+<h4>The Multinomial Trials Model</h4>
+<p>Suppose that we have a sequence of \( n \) independent trials, and that each trial results in one of three outcomes, denoted 0, 1, and 2. On each trial, the probability of outcome 1 is \( p \), the probability of outcome 2 is \( q \), so that the probability of outcome 0 is \( 1 - p - q \). The parameters \( p, \, q \in (0, 1) \) with \( p + q \lt 1 \), and of course \( n \in \N_+ \). Let \( X \) denote the number of trials that resulted in outcome 1, \( Y \) the number of trials that resulted in outcome 2, so that \( n - X - Y \) is the number of trials that resulted in outcome 0. Recall that the <a href="book223.html">joint and marginal distributions</a>, and the <a href="book224.html">conditional distributions</a> of \( X \) and \( Y \) are all multinomial—only the parameters change. Here is the relevant result for this section:</p>
+<div class="unit">
+<p class="math">In the setting above,</p>
+<ol class="sub">
+<li>\( \E(Y \mid X) = \frac{q}{1 - p}(n - X) \)</li>
+<li>\( \var(Y \mid X) = \frac{q (1 - p - q)}{(1 - p)^2}(n - X)\)</li>
+<li>\( \E\left([Y - \E(Y \mid X)]^2\right) = \frac{q (1 - p - q)}{1 - p} n \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Recall that \( (X, Y) \) has the multinomial distribution with parameters \( n \), \( p \), and \( q \). Marginally, \( X \) has the binomial distribution with parameters \( n \) and \( p \), and \( Y \) has the binomial distribution with parameters \( n \) and \( q \). Given \( X = x \in \{0, 1, \ldots, n\} \), the remaining \( n - x \) trials are independent, but with just two outcomes: outcome 2 occurs with probability \( q / (1 - p) \) and outcome 0 occurs with probability \( 1 - q / (1 - p) \). (These are the conditional probabilities of outcomes 2 and 0, respectively, given that outcome 1 did not occur.) Hence the conditional distribution of \( Y \) given \( X = x \) is binomial with parameters \( n - x \) and \( q / (1 - p) \). Parts (a) and (b) then follow from the standard formulas for the mean and variance of the binomial distribution, as functions of the parameters. Part (c) is the mean square error and in this case can be computed most easily from
+		\[ \E[\var(Y \mid X)] = \frac{q (1 - p - q)}{(1 - p)^2} [n - \E(X)] = \frac{q (1 - p - q)}{(1 - p)^2} (n - n p) = \frac{q (1 - p - q)}{1 - p} n\]</p>
+</details>
+</div>
+<p>Note again that \( \E(Y \mid X) \) is a linear function of \( X \) and hence \( \E(Y \mid X) = L(Y \mid X) \).</p>
+<div class="unit">
+<p class="math">Suppose that a fair, 12-sided die is thrown 50 times. Let \( X \) denote the number of throws that resulted in a number from 1 to 5, and \( Y \) the number of throws that resulted in a number from 6 to 9. Find each of the following:</p>
+<ol class="sub">
+<li>\( \E(Y \mid X) \)</li>
+<li>\( \var(Y \mid X) \)</li>
+<li>The predicted value of \( Y \) given \( X = 20 \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\( \E(Y \mid X) = \frac{4}{7}(50 - X) \)</li>
+<li>\( \var(Y \mid X) = \frac{12}{49}(50 - X) \)</li>
+<li>\( \frac{120}{7} \)</li>
+</ol>
+</details>
+</div>
+<h4>The Poisson Distribution</h4>
+<p>Recall that the <a href="book75.html">Poisson distribution</a>, named for <a class="ancillary">Simeon Poisson</a>, is widely used to model the number of <q>random points</q> in a region of time or space, under certain ideal conditions. The Poisson distribution with parameter \( r \in (0, \infty) \) has probability density function \(f\) defined by
+\[ f(x) = e^{-r} \frac{r^x}{x!}, \quad x \in \N \]
+The parameter \( r \) is the mean and variance of the distribution.</p>
+<div class="unit">
+<p class="math">Suppose that \( X \) and \( Y \) are independent random variables, and that \( X \) has the Poisson distribution with parameter \( a \in (0, \infty) \) and \( Y \) has the Poisson distribution with parameter \( b \in (0, \infty) \). Let \( N = X + Y \). Then</p>
+<ol class="sub">
+<li>\( \E(X \mid N) = \frac{a}{a + b}N\)</li>
+<li>\( \var(X \mid N) = \frac{a b}{(a + b)^2} N \)</li>
+<li>\( \E\left([X - \E(X \mid N)]^2\right) = \frac{a b}{a + b} \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>We have shown before that the distribution of \( N \) is also Poisson, with parameter \( a + b \), and that the conditional distribution of \( X \) given \( N = n \in \N \) is binomial with parameters \( n \) and \( a / (a + b) \). Hence parts (a) and (b) follow from the standard formulas for the mean and variance of the binomial distribution, as functions of the parameters. Part (c) is the mean square error, and in this case can be computed most easily as
+		\[ \E[\var(X \mid N)] = \frac{a b}{(a + b)^2} \E(N) = \frac{ab}{(a + b)^2} (a + b) = \frac{a b}{a + b} \]</p>
+</details>
+</div>
+<p>Once again, \( \E(X \mid N) \) is a linear function of \( N \) and so \( \E(X \mid N) = L(X \mid N) \). If we reverse the roles of the variables, the conditional expected value is trivial from our basic properties: 
+\[ \E(N \mid X) = \E(X + Y \mid X) = X + b \]</p>
+<h4>Coins and Dice</h4>
+<div class="unit">
+<p class="math">A pair of fair dice are thrown, and the scores \((X_1, X_2)\) recorded. Let \(Y = X_1 + X_2\) denote the sum of the scores and \(U = \min\left\{X_1, X_2\right\}\) the minimum score. Find each of the following:</p>
+<ol class="sub">
+<li>\(\E\left(Y \mid X_1\right)\)</li>
+<li>\(\E\left(U \mid X_1\right)\)</li>
+<li>\(\E\left(Y \mid U\right)\)</li>
+<li>\(\E\left(X_2 \mid X_1\right)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{7}{2} + X_1\)</li>
+<li>
+<table>
+<tbody>
+<tr>
+<th>\(x\)</th>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr>
+<th>\(\E(U \mid X_1 = x)\)</th>
+<td>1</td>
+<td>\(\frac{11}{6}\)</td>
+<td>\(\frac{5}{2}\)</td>
+<td>3</td>
+<td>\(\frac{10}{3}\)</td>
+<td>\(\frac{7}{2}\)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<table>
+<tbody>
+<tr>
+<th>\(u\)</th>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr>
+<th>\(\E(Y \mid U = u)\)</th>
+<td>\(\frac{52}{11}\)</td>
+<td>\(\frac{56}{9}\)</td>
+<td>\(\frac{54}{7}\)</td>
+<td>\(\frac{46}{5}\)</td>
+<td>\(\frac{32}{3}\)</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>\(\frac{7}{2}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">A box contains 10 coins, labeled 0 to 9. The probability of heads for coin \(i\) is \(\frac{i}{9}\). A coin is chosen at random from the box and tossed. Find the probability of heads.  </p>
+<details>
+<summary>Details:</summary>
+<p>\(\frac{1}{2}\)</p>
+</details>
+</div>
+<p>This problem is an example of <a href="book158.html#lap">Laplace's rule of succession</a>, named for <a class="biogrpahy">Pierre Simon Laplace</a>.
+
+<h4 id="sum">Random Sums of Random Variables</h4>
+<p>Suppose that \(\bs{X} = (X_1, X_2, \ldots)\) is a sequence of independent and identically distributed real-valued random variables. We will denote the common mean, variance, and moment generating function, respectively, by \(\mu = \E(X_i)\), \(\sigma^2 = \var(X_i)\), and \(G(t) = \E\left(e^{t\,X_i}\right)\). Let
+\[ Y_n = \sum_{i=1}^n X_i, \quad n \in \N \]
+so that \((Y_0, Y_1, \ldots)\) is the partial sum process associated with \(\bs{X}\). Suppose now that \(N\) is a random variable taking values in \(\N\), independent of \(\bs{X}\). Then
+\[ Y_N = \sum_{i=1}^N X_i \]
+is a random sum of random variables; the terms in the sum are random, and the number of terms is random. This type of variable occurs in many different contexts. For example, \(N\) might represent the number of customers who enter a store in a given period of time, and \(X_i\) the amount spent by the customer \(i\), so that \( Y_N \) is the total revenue of the store during the period.</p>
+<div class="unit" id="sum1">
+<p class="math">The conditional and ordinary expected value of \(Y_N\) are</p>
+<ol class="sub">
+<li>\(\E\left(Y_N \mid N\right) = N \mu\)</li>
+<li>\(\E\left(Y_N\right) = \E(N) \mu\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Using the substitution rule and the independence of \( N \) and \( \bs{X} \) we have
+			\[ \E\left(Y_N \mid N = n\right) = \E\left(Y_n \mid N = n\right) = \E(Y_n) = \sum_{i=1}^n \E(X_i) = n \mu \]
+			so \(\E\left(Y_N \mid N\right) = N \mu\).</li>
+<li>From (a) and conditioning, \( E\left(Y_N\right) = \E\left[\E\left(Y_N \mid N\right)\right] = \E(N \mu) = \E(N) \mu \).</li>
+</ol>
+</details>
+</div>
+<p><a href="book145.html#wld">Wald's equation</a>, named for <a class="ancillary">Abraham Wald</a>, is a generalization of <a class="ref" href="#sum1">linked result</a> to the case where \(N\) is not necessarily independent of \(\bs{X}\), but rather is a <a>stopping time</a> for \(\bs{X}\). Roughly, this means that the event \( N = n \) depends only \( (X_1, X_2, \ldots, X_n) \). An elegant proof uses <a>martingales</a>.</p>
+<div class="unit">
+<p class="math">The conditional and ordinary variance of \(Y_N\) are</p>
+<ol class="sub">
+<li>\(\var\left(Y_N \mid N\right) = N \sigma^2\)</li>
+<li>\(\var\left(Y_N\right) = \E(N) \sigma^2 + \var(N) \mu^2\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Using the substitution rule, the independence of \( N \) and \( \bs{X} \), and the fact that \( \bs{X} \) is an IID sequence, we have
+			\[ \var\left(Y_N \mid N = n\right) = \var\left(Y_n \mid N = n\right) = \var\left(Y_n\right) = \sum_{i=1}^n \var(X_i) = n \sigma^2 \]
+			so \( \var\left(Y_N \mid N\right) = N \sigma^2 \).</li>
+<li>From (a) and the previous result, 
+			\[ \var\left(Y_N\right) = \E\left[\var\left(Y_N \mid N\right)\right] + \var\left[\E(Y_N \mid \N)\right] = \E(\sigma^2 N) + \var(\mu N) = \E(N) \sigma^2 + \mu^2 \var(N)\]</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Let \(H\) denote the probability generating function of \(N\). The conditional and ordinary moment generating function of \(Y_N\) are</p>
+<ol class="sub">
+<li>\(\E\left(e^{t Y_N} \mid N\right) = \left[G(t)\right]^N\)</li>
+<li>\(\E\left(e^{t N}\right) = H\left(G(t)\right)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Using the substitution rule, the independence of \( N \) and \( \bs{X} \), and the fact that \( \bs{X} \) is an IID sequence, we have
+			\[ \E\left(e^{t Y_N} \mid N = n\right) = \E\left(e^{t Y_n} \mid N = n\right) = \E\left(e^{t Y_n}\right) = \left[G(t)\right]^n \]
+			(Recall that the MGF of the sum of independent variables is the product of the individual MGFs.)</li>
+<li>From (a) and conditioning, \( \E\left(e^{t N}\right) = \E\left[\E\left(e^{t N} \mid N\right)\right] = \E\left(G(t)^N\right) = H(G(t)) \).</li>
+</ol>
+</details>
+</div>
+<p>Thus the moment generating function of \( Y_N \) is \( H \circ G \), the composition of the probability generating function of \( N \) with the common moment generating function of \( \bs{X} \), a simple and elegant result.</p>
+<div class="unit">
+<p class="math">In the die-coin experiment, a fair die is rolled and then a fair coin is tossed the number of times showing on the die. Let \(N\) denote the die score and \(Y\) the number of heads. Find each of the following:</p>
+<ol class="sub">
+<li>The conditional distribution of \(Y\) given \(N\).</li>
+<li>\(\E\left(Y \mid N\right)\)</li>
+<li>\(\var\left(Y \mid N\right)\)</li>
+<li>\(\E\left(Y_i\right)\)</li>
+<li>\(\var(Y)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Binomial with parameters \(N\) and \(p = \frac{1}{2}\)</li>
+<li>\(\frac{1}{2} N\)</li>
+<li>\(\frac{1}{4} N\)</li>
+<li>\(\frac{7}{4}\)</li>
+<li>\(\frac{7}{3}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">Run the <a class="ancillary">die-coin experiment</a> 1000 times and compare the empirical mean and standard deviation to the distribution mean and standard deviation.</p>
+</div>
+<div class="unit">
+<p class="math">The number of customers entering a store in a given hour is a random variable with mean 20 and standard deviation 3. Each customer, independently of the others, spends a random amount of money with mean $50 and standard deviation $5. Find the mean and standard deviation of the amount of money spent during the hour.</p>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\($1000\)</li>
+<li>\($30.82\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">A coin has a random probability of heads \(V\) and is tossed a random number of times \(N\). Suppose that \(V\) is uniformly distributed on \([0, 1]\); \(N\) has the Poisson distribution with parameter \(a \gt 0\); and \(V\) and \(N\) are independent. Let \(Y\) denote the number of heads. Compute the following: </p>
+<ol class="sub">
+<li>\(\E(Y \mid N, V)\)</li>
+<li>\(\E(Y \mid N)\)</li>
+<li>\(\E(Y \mid V)\)</li>
+<li>\(\E(Y)\)</li>
+<li>\(\var(Y \mid N, V)\)	</li>
+<li>\(\var(Y)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(N V\)</li>
+<li>\(\frac{1}{2} N\)</li>
+<li>\(a V\)</li>
+<li>\(\frac{1}{2} a\)</li>
+<li>\(N V (1 - V)\)</li>
+<li>\(\frac{1}{12} a^2 + \frac{1}{2} a\)</li>
+</ol>
+</details>
+</div>
+<h4>Mixtures of Distributions</h4>
+<p>Suppose that \(\bs{X} = (X_1, X_2, \ldots)\) is a sequence of real-valued random variables. Denote the mean, variance, and moment generating function of \( X_i \) by \(\mu_i = \E(X_i)\), \(\sigma_i^2 = \var(X_i)\), and \(M_i(t) = \E\left(e^{t\,X_i}\right)\), for \(i \in \N_+\). Suppose also that \(N\) is a random variable taking values in \(\N_+\), independent of \(\bs{X}\). Denote the probability density function of \(N\) by \(p_n = \P(N = n)\) for \(n \in \N_+\). The distribution of the random variable \(X_N\) is a <a href="book222.html">mixture</a> of the distributions of \(\bs{X} = (X_1, X_2, \ldots)\), with the distribution of \(N\) as the mixing distribution.</p>
+<div class="unit">
+<p class="math">The conditional and ordinary expected value of \( X_N \) are</p>
+<ol class="sub">
+<li>\(\E(X_N \mid N) = \mu_N\)</li>
+<li>\(\E(X_N) = \sum_{n=1}^\infty p_n\,\mu_n\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Using the substitution rule and the independence of \( N \) and \( \bs{X} \), we have \( \E(X_N \mid N = n) = \E(X_n \mid N = n) = \E(X_n) = \mu_n \)</li>
+<li>From (a) and the conditioning rule,
+			\[ \E\left(X_N\right) = \E\left[\E\left(X_N\right)\right] = \E\left(\mu_N\right) = \sum_{n=1}^\infty p_n \mu_n\]</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">The conditional and ordinary variance of \( X_N \) are</p>
+<ol class="sub">
+<li>\(\var\left(X_N \mid N\right) = \sigma_N^2\)</li>
+<li>\(\var(X_N) = \sum_{n=1}^\infty p_n (\sigma_n^2 + \mu_n^2) - \left(\sum_{n=1}^\infty p_n\,\mu_n\right)^2\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Using the substitution rule and the independence of \( N \) and \(\bs{X}\), we have \( \var\left(X_N \mid N = n\right) = \var\left(X_n \mid N = n\right) = \var\left(X_n\right) = \sigma_n^2 \)</li>
+<li>From (a) we have
+			\begin{align} \var\left(X_N\right) &amp; = \E\left[\var\left(X_N \mid N\right)\right] + \var\left[\E\left(X_N \mid N\right)\right] = \E\left(\sigma_N^2\right) + \var\left(\mu_N\right) = \E\left(\sigma_N^2\right) + \E\left(\mu_N^2\right) - \left[\E\left(\mu_N\right)\right]^2 \\ &amp; = \sum_{n=1}^\infty p_n \sigma_n^2 + \sum_{n=1}^\infty p_n \mu_n^2 - \left(\sum_{n=1}^\infty p_n \mu_n\right)^2 \end{align}
+			</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">The conditional and ordinary moment generating function of \( X_N \) are</p>
+<ol class="sub">
+<li>\( \E\left(e^{t X_N} \mid N\right) = M_N(t) \)</li>
+<li>\(\E\left(e^{tX_N}\right) = \sum_{i=1}^\infty p_i M_i(t)\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Using the substitution rule and the independence of \( N \) and \( \bs{X} \), we have \( \E\left(e^{t X_N} \mid N = n\right) = \E\left(e^{t X_n} \mid N = n\right) = \E\left(^{t X_n}\right) = M_n(t) \)</li>
+<li>From (a) and the conditioning rule, \( \E\left(e^{t X_N}\right) = \E\left[\E\left(e^{t X_N} \mid N\right)\right] = \E\left[M_N(t)\right] = \sum_{n=1}^\infty p_n M_n(t)\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">In the coin-die experiment, a biased coin is tossed with probability of heads \(\frac{1}{3}\). If the coin lands tails, a fair die is rolled; if the coin lands heads, an ace-six flat die is rolled (faces 1 and 6 have probability \(\frac{1}{4}\) each, and faces 2, 3, 4, 5 have probability \(\frac{1}{8}\) each). Find the mean and standard deviation of the die score. </p>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{7}{2}\)</li>
+<li>\(1.8634\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">Run the <a class="ancillary">coin-die experiment</a> 1000 times and note the apparent convergence of the empirical mean and standard deviation to the distribution mean and standard deviation.</p>
+</div>
+
+
+</p></div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

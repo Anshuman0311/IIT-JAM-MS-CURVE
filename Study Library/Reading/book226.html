@@ -1,0 +1,1012 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Transformations of Variables</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/dist/Transformations.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>Transformations of Variables</small><div>
+<div class="latex">
+	\(\renewcommand{\P}{\mathbb{P}}\)
+	\(\newcommand{\R}{\mathbb{R}}\)
+	\(\newcommand{\N}{\mathbb{N}}\)
+	\(\newcommand{\Z}{\mathbb{Z}}\)
+	\(\newcommand{\bs}{\boldsymbol}\)
+	\( \newcommand{\sgn}{\text{sgn}} \)
+	\(\newcommand{\ms}{\mathscr}\)
+</div>
+<header>
+
+<h2>8. Transformations of Random Variables</h2>
+</header>
+<p>This section studies how the distribution of a random variable changes when the variable is transfomred in a deterministic way. If you are a new student of probability, you should skip the technical details.</p>
+<h3 id="Theory">Basic Theory</h3>
+<h4>The Problem</h4>
+<p>As usual, our starting point is a <a>random experiment</a>, modeled by a <a href="book156.html">probability space</a> \((\Omega, \ms F, \P)\). So to review, \(\Omega\) is the set of outcomes, \(\ms F\) is the collection of events, and \(\P\) is the probability measure on the sample space \((\Omega, \ms F)\). Suppose now that \((S, \ms S)\) and \((T, \ms T)\) are measurable spaces and that \(X\) is a random variable for the experiment, with values in \(S\). If \(r: S \to T\) is measurable function, then \(Y = r(X)\) is a new random variable with values in \(T\). If the distribution of \(X\) is known, how do we find the distribution of \(Y\)? This is a very basic and important question. In applications, random variables are variables or measurements of interest in the experiment, and transformations of such variables are ubiquitous. In a superficial sense, the solution is easy, but first recall that the <dfn>inverse image</dfn> of \(B \in \ms T\) under \(r\) is \(r^{-1}(B) = \{x \in S: r(x) \in B\} \in \ms S\).</p>
+<div class="unit" id="trn">
+<p class="math">\(\P(Y \in B) = \P\left[X \in r^{-1}(B)\right]\) for \(B \in \ms T\).</p>
+<details>
+<summary>Details:</summary>
+<p>\( \P(Y \in B) = \P\left[r(X) \in B\right] = \P\left[X \in r^{-1}(B)\right] \) for \( B \in \ms T \). This is just the probability version of the general theorem that a measurable function on a measure space produces a new measure on the range space.</p>
+</details>
+</div>
+<figure>
+<figcaption>A function \( r: S \to T \). How is a probability distribution on \( S \) transformed by \( r \) to a distribution on \( T \)?</figcaption>
+<img alt="Transformation.png" src="fig/bd02f2e516fb3d42.png"/>
+</figure>
+<p>Suppose now that \(\mu\) and \(\nu\) are \(\sigma\)-finite positive measures for \((S, \ms S)\) and \((T, \ms T)\). Frequently the distribution of \(X\) is known through its probability density function \(f\), and we would similarly like to find the probability density function of \(Y\). This is a difficult problem in general, because as we will see, even simple transformations of variables with simple distributions can lead to variables with complex distributions. We will solve the problem in various special cases. As always, density functions are with respect to the associated reference measures, and the two most important special cases are discrete measure spaces and Euclidean measure spaces as described in the <a href="book219.html">introduction</a>.</p>
+<h4>Transformed Variables with Discrete Distributions</h4>
+<p>When the transformed variable \(Y\) has a <a>discrete distribution</a>, the probability density function of \(Y\) can be computed using basic rules of probability.</p>
+<div class="unit" id="dsc">
+<p class="math">Suppose that \(Y\) has a discrete distribution, and that \(X\) has probability density function \(f\). Then \(Y\) has probability density function \(g\) given by
+	\[g(y) = \int_{r^{-1}(y)} f(x) \, d\mu(x), \quad y \in T\]
+	</p>
+<details>
+<summary>Details:</summary>
+<p>The hypothesis means that \(T\) is countable, \(\ms T\) is the collection of all subsets of \(T\), and the reference measure is counting measure \(\#\). So by definition of the densities of \(Y\) and \(X\),
+		\[g(y) = \P(Y = y) = \P[X \in r^{-1}(y)] = \int_{r^{-1}(y)} f(x) \, d\mu(x), \quad y \in T\]
+		</p>
+</details>
+</div>
+<p>Here are two special cases for the distribution of \(X\).</p>
+<div class="unit" id="dsc1">
+<p class="math">As a special case, if \(X\) also has a discrete distribution, then the integral in <a class="ref" href="#dsc">linked result</a> is a sum and 
+	\[ g(y) = \sum_{x \in r^{-1}\{y\}} f(x), \quad y \in T \]</p>
+</div>
+<figure>
+<figcaption>A transformation of a discrete probability distribution.</figcaption>
+<img alt="DiscreteDiscrete.png" src="fig/081d7a2001997d35.png"/>
+</figure>
+<div class="unit" id="dsc2">
+<p class="math">As another special case, suppose that \(X\) has a <a>continuous distribution</a> on an \(n\)-dimensional Euclidean space for some \(n \in \N_+\). Then the integral in <a class="ref" href="#dsc">linked result</a> is the Lebesgue integral and 
+	\[ g(y) = \int_{r^{-1}\{y\}} f(x) \, dx, \quad y \in T \]</p>
+<details>
+<summary>Details:</summary>
+<p>The assumptin that \(X\) has a density function actually means that \(X\) is absolutely continuous with respect to Lebesgue measure. Recall also that the Lebesgue integral agrees with the ordinary Riemann integral of calculus for the density functions that usually occur in applications. </p>
+</details>
+</div>
+<figure>
+<figcaption>A continuous distribution on \( S \) transformed by a discrete function \( r: S \to T \)</figcaption>
+<img alt="ContinuousDiscrete.png" src="fig/c6fb1a3066333f75.png"/>
+</figure>
+<p>So the main problem is often computing the inverse images \(r^{-1}\{y\}\) for \(y \in T\). The formulas in the discrete in <a class="ref" href="#dsc1">linked result</a> and the Euclidean case in <a class="ref" href="#dsc2">linked result</a> cases are not worth memorizing explicitly; it's usually better to just work each problem from scratch. The main step is to write the event \(\{Y = y\}\) in terms of \(X\), and then find the probability of this event using the probability density function of \( X \).</p>
+<h4>Transformed Variables in \(\R^n\)</h4>
+<p>Suppose now that \(T \in \ms R^n\) for some \(n \in \N_+\). In some cases, the <a href="book225.html">distribution function</a> of \(Y\) can be found by using basic rules of probability. Then the probability density function of \(Y\), if it exists, can be found form the distribution function. This general method is referred to, appropriately enough, as the <dfn>distribution function method</dfn>. Here is the case with \(n = 1\).</p>
+<div class="unit" id="cnt1">
+<p class="math">Suppose that \(Y\) is real valued. The distribution function \(G\) of \(Y\) is given by</p>
+	\[ G(y) = \int_{r^{-1}(-\infty, y]} f(x) \, d\mu(x), \quad y \in \R \]
+	<details>
+<summary>Details:</summary>
+<p>Again, this follows from the definition of \(f\) as a density of \(X\). For \( y \in \R \),
+		\[ G(y) = \P(Y \le y) = \P\left[r(X) \in (-\infty, y]\right] = \P\left[X \in r^{-1}(-\infty, y]\right] = \int_{r^{-1}(-\infty, y]} f(x) \, d\mu(x) \]</p>
+</details>
+</div>
+<p>As in the discrete case, the formula above not much help, and it's usually better to work each problem from scratch.  The main step is to write the event \(\{Y \le y\}\) in terms of \(X\), and then find the probability of this event using the probability density function of \( X \).</p>
+<h4 id="cov">The Change of Variables Formula</h4>
+<p>Suppose now that \(S, \, T \in \ms R^n\) for some \(n \in \N_+\), and suppose that \(X\) has a continuous distribution probability density function \(f\). When the transformation \(r: S \to T\) is one-to-one and smooth, there is a formula for the probability density function of \(Y\) directly in terms of \(f\). This is known as the <dfn>change of variables</dfn> formula. Note that since \(r\) is one-to-one, it has an inverse <em>function</em> \(r^{-1}\). We will explore the one-dimensional case first, where the concepts and formulas are simplest. Thus, suppose that \(S \subseteq \R\) is an interval, and that \(X\) has a continuous distribution on \(S\) with probability density function \(f\). Suppose  \(Y = r(X)\) where \(r\) is a one-to-one, continuously differentiable function from \(S\) onto an interval \(T \subseteq R\). Clearly \(r\) is either strictly increasing or strictly decreasing.</p>
+<div class="unit" id="cov1">
+<p class="math">If \(r\) is strictly increasing then \(Y\) has a continuous distribution on \(T\) with density function \(g\) given by 
+	\[ g(y) = f\left[r^{-1}(y)\right] \frac{d}{dy} r^{-1}(y), \quad y \in T \]</p>
+<details>
+<summary>Details:</summary>
+<p>Let \(G\) denote the distribution function of \(Y\). Then 
+		\[ G(y) = \P(Y \le y) = \P[r(X) \le y] = \P\left[X \le r^{-1}(y)\right] = F\left[r^{-1}(y)\right], \quad y \in T \]
+		Note that the inquality is preserved since \( r \) is increasing. Taking derivatives with respect to \( y \) and using the chain rule gives the result. Recall that \( F^\prime = f \) at the points of continuity of \(f\).</p>
+</details>
+</div>
+<div class="unit" id="cov2">
+<p class="math">If \(r\) is strictly decreasing then \(Y\) has a continuous distribution on \(T\) with density function \(g\) given by 
+	\[ g(y) = -f\left[r^{-1}(y)\right] \frac{d}{dy} r^{-1}(y), \quad y \in T \]</p>
+<details>
+<summary>Details:</summary>
+<p>Again let \(G\) denote the distribution function of \(Y\). Then 
+		\[ G(y) = \P(Y \le y) = \P[r(X) \le y] = \P\left[X \ge r^{-1}(y)\right] = 1 - F\left[r^{-1}(y)\right], \quad y \in T \]
+		Note that the inquality is reversed since \( r \) is decreasing. Taking derivatives with respect to \( y \) and using the chain rule gives the result. Recall again that \( F^\prime = f \) at the points of continuity of \(f\).</p>
+</details>
+</div>
+<p>The formulas for the probability density functions in the increasing case in propostion <a class="ref" href="#cov1">linked result</a> and the decreasing case in <a class="ref" href="#cov2">linked result</a> can be combined:</p>
+<div class="unit" id="cov3">
+<p class="math">Under the assumptions on \(r\), the probability density function \(g\) of \(Y\) is given by
+	\[ g(y) = f\left[ r^{-1}(y) \right] \left| \frac{d}{dy} r^{-1}(y) \right|, \quad y \in T \]</p>
+</div>
+<p>Letting \(x = r^{-1}(y)\), the change of variables formula can be written more compactly as \( g(y) = f(x) |dx / dy| \) or even in differential form as \( g(y) |dy| = f(x) |dx| \). Although succinct and easy to remember, the formulas are a bit less clear.  It must be understood that \(x\) on the right should be written in terms of \(y\) via the inverse function. The images below give a graphical interpretation of the formula in the two cases where \(r\)  is increasing and where \(r\) is decreasing.</p>
+<figure>
+<figcaption>The change of variables theorems in the increasing and decreasing cases</figcaption>
+<img alt="CVIncreasing.png" src="fig/01508dfcef4f64ee.png"/>
+<img alt="CVDecreasing.png" src="fig/c78e7b08e3dfc041.png"/>
+</figure>
+<p>The generalization of this result to dimension \(n \in \N_+\) is basically a theorem in multivariate calculus. First we need some notation.  Suppose \(S\) and \(T\) are open subsets of \(\R^n\) and that \( r: S \to T \) is a one-to-one, continuously differentiable fucntion from \(S\) onto \(T\). We will use the notation \(x = (x_1, x_2, \ldots, x_n) \in S\) and \(y = (y_1, y_2, \ldots, y_n) \in T\). The <dfn>first derivative</dfn> of the inverse function \(x = r^{-1}(y)\) is the \(n \times n\) matrix \( dx / dy \) of first partial derivatives: \( (dx / dy)_{i j} = \partial x_i / \partial y_j \). The <dfn>Jacobian</dfn> (named in honor of <a class="ancillary">Karl Gustav Jacobi</a>) of the inverse function is the determinant of the first derivative matrix \( \det (dx / dy) \).
+With this compact notation, the multivariate change of variables formula is easy to state.</p>
+<div class="unit" id="cov4">
+<p class="math">Suppose that \(X\) has a continuous distribution on \(S\) with probability density function \(f\). Then \(Y = r(X)\) has a continuous distribution on \(T\) with density function \(g\) given by
+	\[ g(y) = f(x) \left| \det \left( \frac{dx}{dy} \right) \right|, \quad y \in T \]</p>
+<details>
+<summary>Details:</summary>
+<p>The result follows from the multivariate change of variables formula in calculus. The probability distribution of \(Y\) is given by
+		\[\P(Y \in B) = \P[r(X) \in B] = \P[X \in r^{-1}(B)] = \int_{r^{-1}(B)} f(x) \, dx, \quad B \in \ms T\]
+		This is just a special case of <a class="ref" href="#trn">linked result</a>, and only requires that \(r\) be measurable. The next step is to use the change of variables \(x = r^{-1}(y)\), \(dx = \left|\det \left( dx / dy \right)\right|\, dy\). Under the assumptions on \(r\),
+		\[\P(Y \in B) = \int_B f[r^{-1}(y)] \left|\det \left( \frac{dx}{dy} \right)\right|\, dy\]
+		So it follows that \(g\) defined in the theorem is a density function for \(Y\).</p>
+</details>
+</div>
+<p>The Jacobian is the infinitesimal scale factor that describes how \(n\)-dimensional volume changes under the transformation, as illustrated in the graphic below.</p>
+<figure>
+<figcaption>The multivariate change of variables theorem</figcaption>
+<img alt="CVGeneral.png" src="fig/28721603486d7229.png"/>
+</figure>
+<h3>Special Transformations</h3>
+<h4 id="lin">Linear Transformations</h4>
+<p><dfn>Linear transformations</dfn> (or more technically <dfn>affine transformations</dfn>) are among the most common and important transformations. Moreover, this type of transformation leads to simple applications of the change of variable theorems. Suppose first that \(X\) has a continuous distribution on an interval \(S \subseteq \R\) with probability density function \(f\). Let \(Y = a + b \, X\) where \(a \in \R\) and \(b \in \R \setminus\{0\}\). Note that \(Y\) has values in the interval \(T = \{y = a + b x: x \in S\}\).</p>
+<div class="unit" id="lin1">
+<p class="math">\(Y\) has a continuous distribution on \(T\) with probability density function \( g \) given by
+	\[ g(y) = \frac{1}{\left|b\right|} f\left(\frac{y - a}{b}\right), \quad y \in T \]</p>
+<details>
+<summary>Details:</summary>
+<p>The transformation is \( y  = a + b \, x \) so the inverse transformation is \( x = (y - a) / b \) and \( dx / dy = 1 / b \). The result now follows from the change of variables <a class="ref" href="#cov3">linked result</a>.</p>
+</details>
+</div>
+<p>When \(b \gt 0\) (which is often the case in applications), this transformation is known as a <a>location-scale transformation</a>; \(a\) is the <dfn>location parameter</dfn> and \(b\) is the <dfn>scale parameter</dfn>. Scale transformations arise naturally when physical units are changed (from feet to meters, for example). Location transformations arise naturally when the physical reference point is changed (measuring time relative to 9:00 AM as opposed to 8:00 AM, for example). The change of temperature measurement from Fahrenheit to Celsius is a location <em>and</em> scale transformation.</p>
+<p>The multivariate version of this result has a simple and elegant form when the linear transformation is expressed in matrix-vector form. Thus suppose that \(X\) has a continuous distribution on \(S \in \ms R^n\) with probability density function \(f\). Let \(Y = a + B X\) where \(a \in \R^n\) and \(B\) is an invertible \(n \times n\) matrix. Note that \(Y\) has values in \(T = \{a + B x: x \in S\} \in \ms R^n\).</p>
+<div class="unit" id="lin2">
+<p class="math">\(Y\) has a continuous distribution on \(T\) with probability density function \(g\) given by
+	\[ g(y) = \frac{1}{\left| \det(B)\right|} f\left[ B^{-1}(y - a) \right], \quad y \in T \]</p>
+<details>
+<summary>Details:</summary>
+<p>The transformation \(y = a + B x\) maps \(\R^n\) one-to-one and onto \(\R^n\). The inverse transformation is \(x = B^{-1}(y - a)\). The Jacobian of the inverse transformation is the constant function \(\det(B^{-1}) = 1 / \det(B)\). The result now follows from the change of variables <a class="ref" href="#cov4">linked result</a>.</p>
+</details>
+</div>
+<h4 id="sum">Sums and Convolution</h4>
+<p>Simple addition of independent real-valued random variables is perhaps the most important of all transformations. Indeed, much of classical probability theory is concerned with sums of independent variables, in particular the <a href="book144.html">law of large numbers</a>, and the <a href="book145.html">central limit theorem</a>. In addition, aside from myriad applications, in many cases a variable with a <a href="book50.html">special distribution</a> can be decomposed inot a sum of independent random variables with simpler distributions. We will consider sums of independent variables in terms of their probability distributions, distribution functions, and density functions. Each case leads to a type of <dfn>convolution</dfn>.</p>
+<div class="unit" id="sum1">
+<p class="math">Suppose that \(X\) and \(Y\) are independent, real-value random variables with distributions \(P\) and \(Q\) respectively. Then the distribution of \(Z = X + Y\) is the <dfn>convolution</dfn> \(P * Q\) of \(P\) and \(Q\) defined by
+	\[(P * Q)(A) = \int_\R Q(A - x) \, dP(x), \quad A \in \ms R\]
+	</p>
+<details>
+<summary>Details:</summary>
+<p>Since \(X\) and \(Y\) are independent, the distribution of \((X, Y)\) on \(\R^2\) is the product probability measure \(P \times Q\).
+		\begin{align*}
+			\P(Z \in A) &amp; = \P(X + Y \in A) = \int_{\R^2} \bs 1(x + y \in A) \, d(P \times Q)(x, y) = \int_{\R^2} \bs 1(y \in A - x) \, d(P \times Q)(x, y) \\
+			&amp; = \int_\R \int_\R \bs 1(y \in A - x) \, dQ(y) \, dP(x) = \int_R Q(A - x) \, dP(x), \quad A \in \ms R
+		\end{align*}
+		Writing the double integral as an iterated integral is justified by <a>Fubini's theorem</a>. A more elegant and intutive proof can be given in terms of <a>expected value</a>.</p>
+</details>
+</div>
+<p>Since addition of independent random variables is trivially commutative and assoicative, the same is true of the convolution of probability measures on \(\R\).</p>
+<div class="unit" id="sum2">
+<p class="math">Suppose that \(P\), \(Q\), and \(R\) are probability measures on \(\R\). Then</p>
+<ol class="sub">
+<li>\(P * Q = Q * P \)</li>
+<li>\(P * (Q * R) = (P * Q) * R\)</li>
+</ol>
+</div>
+<p>We can restate <a class="ref" href="#sum1">linked result</a> in terms of <a href="book225.html">distribution functions</a>.</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) and \(Y\) are independent, real-valued random variables with distribution functions \(F\) and \(G\) respectively. The distribution function of \(Z = X + Y\) is the <dfn>convoluation</dfn> \(F * G\) of \(F\) and \(G\), defined by 
+	\[ (F * G)(z) = \int_\R G(z - x) \, dF(x), \quad z \in \R \]
+	</p>
+<details>
+<summary>Details:</summary>
+<p>Suppose that \(x, \, z \in \R\). If \(A = (-\infty, z]\) then \(A - x = (-\infty, z - x]\). Hence from the first convolution result in <a class="ref" href="#sum1">linked result</a>,
+		\[ \P(Z \le z) = \P(X + Y \le z) = \int_\R Q(-\infty, z - x] \, dP(x) = \int_\R G(z - x) \, dF(x), \quad z \in \R \]
+		The last equation is simply notation: \(P\) is the Lebesgue-Stieljes integral associated with the distribution function \(F\), so an integral with respect to \(F\) means the same thing as an integral with respect ot \(P\).</p>
+</details>
+</div>
+<p>Convolution of probability distribution functions is commutative and associative.</p>
+<div class="unit" id="sum2">
+<p class="math">Suppose that \(F\), \(G\), and \(H\) are distribution functions on \(\R\). Then</p>
+<ol class="sub">
+<li>\(F * G = G * F \)</li>
+<li>\(F * (G * H) = (F * G) * H\)</li>
+</ol>
+</div>
+<p>If the independent random variables \(X\) and \(Y\) are of the same type (either discrete or continuous) then we can find the density function of \(X + Y\) in terms of the density functions of \(X\) and \(Y\).</p>
+<div class="unit" id="sum3">
+<p class="math">Suppose that \(X\) and \(Y\) are independent, real-valued random variables.</p>
+<ol class="sub">
+<li>If \( X \) and \( Y \) have discrete distributions with density functions \(f\) and \(g\) (with respect to counting measure) then the density function \( Z = X + Y \) is the (discrete) <dfn>convolution</dfn> \(f * g\) of \(f\) and \(g\) defined by
+		\[ (f * g)(z) = \sum_{x \in \R} f(x) g(z - x), \quad z \in \R \]
+		</li>
+<li>If \( X \) and \( Y \) have continuous distributions with density functions \(f\) and \(g\) (with respect to Lebesgue measure) then the density function of \( Z = X + Y \) is the (continuous) <dfn>convolution</dfn> \( f * g \) define by
+		\[ (f * g)(z) = \int_\R f(x) g(z - x) \, dx, \quad z \in \R \]
+		</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Both results follow from the previous convolution results, but it's also instructive to give direct proofs.</p>
+<ol class="sub">
+<li>Using independence and simple rules of probability,
+			\[ \P(Z = z) = \sum_{x \in \R} \P(X = x, Y = z - x) = \sum_{x \in \R} \P(X = x) \P(Y = z - x) = \sum_{x \in \R} f(x) g(z - x), \quad z \in \R \]
+			Of course, the sum is actually over the countable set \( \{x \in \R: f(x) \gt 0, g(z - x) \gt 0\} \)</li>
+<li>We can use the linear transformation in <a class="ref" href="#lin2">linked result</a>. The joint density of \((X, Y)\) is \( (x, y) \mapsto f(x) g(y) \). The linear transformation we need is \( (x, y) \mapsto (x, x + y) \), with inverse \( (x, z) \mapsto (x, z - x) \). The Jacobian of the inverse transformation is 1. Hence the density function of \( (X, Z) \) is \( (x, z) \mapsto f(x) g(z - x) \). Integrating the joint density over \(x \in \R\) gives the density of \(Z\).</li>
+</ol>
+</details>
+</div>
+<p>The formulas are simple and elegant, but gloss over domain complications. Suppose that \(X\) and \(Y\) have support sets \(S\) and \(T\), respectively. In part (a), as noted in the proof, \(S\) and \(T\) are countable and the sum is actually over the countable set \(\{x \in S: z - x \in T\}\). In part (b), \(S\) and \(T\) are typically intervals, and again, the integration is over the set \(\{x \in S: z - x \in T\}\). Determining this set for each possible value \(z\) of \(Z\) is often the most challenging part. However, when the variables are nonnegative, the complications are much reduced.</p>
+<div class="unit" id="sum4">
+<p class="math">Suppose again that \( X \) and \( Y \) are independent random variables.</p>
+<ol class="sub">
+<li>If \( X \) and \( Y \) have discrete distributions on \( \N \), with probability density functions \(f\) and \(g\), then \( Z = X + Y \) has probability density function \(f * g \) given by
+		\[ (f * g)(z) = \sum_{x = 0}^z f(x) g(z - x), \quad z \in \N \]
+		</li>
+<li>If \( X \) and \( Y \) have continuous distributions on \( [0, \infty) \) with probability density functions \(f\) and \(g\) then \( Z = X + Y \) and has probability density function \(f * g\) given by
+		\[ (f * g)(z) = \int_0^z f(x) g(z - x) \, dx, \quad z \in [0, \infty) \]
+		</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>In this case, \( D_z = \{0, 1, \ldots, z\} \) for \( z \in \N \).</li>
+<li>In this case, \( D_z = [0, z] \) for \( z \in [0, \infty) \).</li>
+</ol>
+</details>
+</div>
+<p>Convolution of density functions, like the two other forms of convolution, is commutative and associative.</p>
+<div class="unit">
+<p class="math">Suppose that \(f\), \(g\), and \(h\) are probability density functions of the same type. Then</p>
+<ol class="sub">
+<li>\(f * g = g * f\)</li>
+<li>\((f * g) * h = f * (g * h)\)</li>
+</ol>
+</div>
+<p>We have now seen three types of convolution—one for probability measures, one for distribution functions, and one for probabiity density functions. One of the takeaways is that convolution means different things depending on the type of objects involved. Moreover, convolution is a very important mathematical operation that occurs in areas of mathematics outside of probability.</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) is a real-valued random variable and that \(\bs X = (X_1, X_2, \ldots)\) is a sequence of independent copies of \(X\). Let \(Y_n = X_1 + X_2 + \cdots + X_n\) for \(n \in \N_+\).</p>
+<ol class="sub">
+<li>If \(P\) denotes the probability distribution of \(X\) then \(Y_n\) had distribution \(P^{*n}\), the convolution power of \(P\) of order \(n\).</li>
+<li>If \(F\) denotes the distribution function of \(X\) then \(Y_n\) has distribution function \(F^{*n}\), the convolution power of \(F\) of order \(n\).</li>
+<li>If \(X\) has either a discrete or continuous distribution with probability density function \(f\) then \(Y_n\) has density function \(f^{*n}\), the convolution power of \(f\) of order \(n\).</li>
+</ol>
+</div>
+<p>In statistical terms, \( \bs X \) corresponds to <dfn>sampling</dfn> from the distribution of \(X\). When appropriately scaled and centered, the distribution of \(Y_n\) converges to the standard normal distribution as \(n \to \infty\). The precise statement of this result is the <a href="book145.html">central limit theorem</a>, one of the fundamental theorems of probability.</p>
+<h4 id="prd">Products and Quotients</h4>
+<p>While not as important as sums, products and quotients of independent, real-valued random variables also occur frequently. We will limit our discussion to positive random variables with continuous distributions, the most important case.</p>
+<div class="unit" id="prd2">
+<p class="math">Suppose that \( X \) and \( Y \) are independent and have continuous distributions on \( (0, \infty) \) with probability density functions \( f \) and \( g \), respectively. </p>
+<ol class="sub">
+<li>Random variable \( V = X Y \) has a continuous distribution on \((0, \infty)\) with probability density function \(h\) given by
+		\[ h(v) = \int_0^\infty f(x) g(v / x) \frac{1}{x} dx, \quad v \in (0, \infty) \]
+		</li>
+<li>Random variable \( W = Y / X \) has a continuous distribution on \((0, \infty)\) with probability density function \(k\) given by
+		\[ k(w) = \int_0^\infty f(x) g(w x) x dx, \quad w \in (0, \infty) \]
+		</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>First recall that \((X, Y)\) has probability density function \((x, y) \mapsto f(x) g(y)\) on \((0, \infty)^2\). We introduce the auxiliary variable \( U = X \) so that we have bivariate transformations and can use our change of variables formula <a class="ref" href="#cov4">linked result</a>.</p>
+<ol class="sub">
+<li>We have the transformation \( u = x \), \( v = x y\) and so the inverse transformation is \( x = u \), \( y = v / u\). Hence
+			\[ \frac{\partial(x, y)}{\partial(u, v)} = \left[\begin{matrix} 1 &amp; 0 \\ -v/u^2 &amp; 1/u\end{matrix} \right] \]
+			and so the Jacobian is \( 1 / u \). Using the change of variables theorem, the density function of \( (U, V) \) is \( (u, v) \mapsto f(u) g(v / u)|1 / u \). Hence the denstiy \(h\) of \( V \) is
+			\[ h(v) = \int_0^\infty f(u) g(v / u) \frac{1}{ u } du, \quad v \in (0, \infty) \]
+			</li>
+<li>We have the transformation \( u = x \), \( w = y / x \) and so the inverse transformation is \( x = u \), \( y = u w \). Hence
+			\[ \frac{\partial(x, y)}{\partial(u, w)} = \left[\begin{matrix} 1 &amp; 0 \\ w &amp; u\end{matrix} \right] \]
+			and so the Jacobian is \( u \). Using the change of variables formula, the density function of \( (U, W) \) is \( (u, w) \mapsto f(u) g(u w) u \). Hence the density function \(k\) of W is
+			\[ k(w) = \int_0^\infty f(u) g(u w) u du, \quad w \in (0, \infty) \]
+			</li>
+</ol>
+</details>
+</div>
+<p>If \( X \) is supported on a subset \( S \subseteq (0, \infty) \) and \( Y \) is supported on a subset \( T \subseteq (0, \infty) \), then for a given \( v \in (0, \infty) \), the integral in (a) is over \( \{x \in S: v / x \in T\} \), and for a given \( w \in (0, \infty) \), the integral in (b) is over \( \{x \in S: w x \in T\} \). As with convolution, determining the domain of integration is often the most challenging step.</p>
+<h4 id="ext">Minimum and Maximum</h4>
+<p>Suppose that \(n \in \N_+\) and that \((X_1, X_2, \ldots, X_n)\) is a sequence of independent real-valued random variables.  The <dfn>minimum</dfn> and <dfn>maximum</dfn> transformations
+\[U = \min\{X_1, X_2, \ldots, X_n\}, \quad V = \max\{X_1, X_2, \ldots, X_n\} \]
+are very important in a number of applications. For example, recall that in the standard model of <dfn>structural reliability</dfn>, a system consists of \(n\) components that operate independently. Suppose that \(X_i\) represents the lifetime of component \(i \in \{1, 2, \ldots, n\}\). Then \(U\) is the lifetime of the  <dfn>series system</dfn> which operates if and only if each component is operating.  Similarly, \(V\) is the lifetime of the <dfn>parallel system</dfn> which operates if and only if at least one component is operating.</p>
+<p>A particularly important special case occurs when the random variables are <dfn>identically distributed</dfn>, in addition to being independent. In this case, the sequence of variables is a <dfn>random sample</dfn> of size \(n\) from the common distribution. The minimum and maximum variables are the extreme examples of <a href="book147.html">order statistics</a>. Our first result is in terms of distributon functions, and so applies without regard to the type of distributions.</p>
+<div class="unit" id="ext1">
+<p class="math">Suppose that \((X_1, X_2, \ldots, X_n)\) is a sequence of indendent real-valued random variables and that \(X_i\) has distribution function \(F_i\) for \(i \in \{1, 2, \ldots, n\}\). </p>
+<ol class="sub">
+<li>\(V = \max\{X_1, X_2, \ldots, X_n\}\) has distribution function \(H\) given by \(H(x) = F_1(x) F_2(x) \cdots F_n(x)\) for \(x \in \R\).</li>
+<li>\(U = \min\{X_1, X_2, \ldots, X_n\}\) has distribution function \(G\) given by \(G(x) = 1 - \left[1 - F_1(x)\right] \left[1 - F_2(x)\right] \cdots \left[1 - F_n(x)\right]\) for \(x \in \R\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Note that since \( V \) is the maximum of the variables, \(\{V \le x\} = \{X_1 \le x, X_2 \le x, \ldots, X_n \le x\}\). Hence by independence,
+			\[H(x) = \P(V \le x) = \P(X_1 \le x) \P(X_2 \le x) \cdots \P(X_n \le x) = F_1(x) F_2(x) \cdots F_n(x), \quad x \in \R\]
+			</li>
+<li>Note that since \( U \) as the minimum of the variables, \(\{U \gt x\} = \{X_1 \gt x, X_2 \gt x, \ldots, X_n \gt x\}\). Hence by independence,
+			\begin{align*}
+				G(x) &amp; = \P(U \le x) = 1 - \P(U \gt x) = 1 - \P(X_1 \gt x) \P(X_2 \gt x) \cdots P(X_n \gt x)\\
+				&amp; = 1 - [1 - F_1(x)][1 - F_2(x)] \cdots [1 - F_n(x)], \quad x \in \R
+			\end{align*}
+		</li>
+</ol>
+</details>
+</div>
+<p>From part (a), note that the product of \(n\) distribution functions is another distribution function. From part (b), the product of \(n\) right-tail distribution functions is a right-tail distribution function. In the reliability setting, where the random variables are nonnegative, the last statement means that the product of \(n\) reliability functions is another reliability function. If \(X_i\) has a continuous distribution with probability density function \(f_i\) for each \(i \in \{1, 2, \ldots, n\}\), then \(U\) and \(V\) also have continuous distributions, and their probability density functions can be obtained by differentiating the distribution functions in parts (a) and (b) of <a class="ref" href="#ext1">linked result</a>. The computations are straightforward using the product rule for derivatives, but the results are a bit of a mess.</p>
+<p>The formulas in <a class="ref" href="#ext1">linked result</a> are particularly nice when the random variables are identically distributed, in addition to being independent</p>
+<div class="unit" id="ext2">
+<p class="math">Suppose that \((X_1, X_2, \ldots, X_n)\) is a sequence of independent real-valued random variables, with common distribution function \(F\).</p>
+<ol class="sub">
+<li>\(V = \max\{X_1, X_2, \ldots, X_n\}\) has distribution function \(H\) given by \(H(x) = F^n(x)\) for \(x \in \R\).</li>
+<li>\(U = \min\{X_1, X_2, \ldots, X_n\}\) has distribution function \(G\) given by \(G(x) = 1 - \left[1 - F(x)\right]^n\) for \(x \in \R\).</li>
+</ol>
+</div>
+<p>In particular, it follows that a positive integer power of a distribution function is a distribution function. More generally, it's easy to see that every positive power of a distribution function is a distribution function. How could we construct a non-integer power of a distribution function in a probabilistic way?</p>
+<div class="unit" id="ext3">
+<p class="math">Suppose that \((X_1, X_2, \ldots, X_n)\) is a sequence of independent real-valued random variables, with a common continuous distribution that has probability density function \(f\).</p>
+<ol class="sub">
+<li>\(V = \max\{X_1, X_2, \ldots, X_n\}\) has probability density function \(h\) given by \(h(x) = n F^{n-1}(x) f(x)\) for \(x \in \R\).</li>
+<li>\(U = \min\{X_1, X_2, \ldots, X_n\}\) has probability density function \(g\) given by \(g(x) = n\left[1 - F(x)\right]^{n-1} f(x)\) for \(x \in \R\).</li>
+</ol>
+</div>
+<h4>Coordinate Systems</h4>
+<p>For our next discussion, we will consider transformations that correspond to common distance-angle based coordinate systems—polar coordinates in the plane, and cylindrical and spherical coordinates in 3-dimensional space. First, for \( (x, y) \in \R^2 \), let \( (r, \theta) \) denote the standard <dfn>polar coordinates</dfn> corresponding to the Cartesian coordinates \((x, y)\), so that \( r \in [0, \infty) \) is the <dfn>radial distance</dfn> and \( \theta \in [0, 2 \pi) \) is the <dfn>polar angle</dfn>.</p>
+<figure>
+<figcaption>Polar coordinates. Stover, Christopher and Weisstein, Eric W. "Polar Coordinates." From MathWorld—A Wolfram Web Resource. http://mathworld.wolfram.com/PolarCoordinates.html</figcaption>
+<img alt="Spherical coordiantes" src="fig/204e962c6a29ee67.png"/>
+</figure>
+<p>It's best to give the <em>inverse transformation</em>: \( x = r \cos \theta \), \( y = r \sin \theta \). As we all know from calculus, the Jacobian of the transformation is \( r \). Hence the following result is an immediate consequence of our change of variables <a class="ref" href="#cov4">linked result</a>:</p>
+<div class="unit" id="pol">
+<p class="math">Suppose that \( (X, Y) \) has a continuous distribution on \( \R^2 \) with probability density function \( f \), and that \( (R, \Theta) \) are the polar coordinates of \( (X, Y) \). Then \( (R, \Theta) \) has probability density function \( g \) given by
+	\[ g(r, \theta) = f(r \cos \theta , r \sin \theta ) r, \quad (r, \theta) \in [0, \infty) \times [0, 2 \pi) \]</p>
+</div>
+<p>Next, for \( (x, y, z) \in \R^3 \), let \( (r, \theta, z) \) denote the standard <dfn>cylindrical coordinates</dfn>, so that \( (r, \theta) \) are the standard polar coordinates of \( (x, y) \) as above, and coordinate \( z \) is left unchanged. Given our previous result, the one for cylindrical coordinates should come as no surprise.</p>
+<div class="unit" id="cyl">
+<p class="math">Suppose that \( (X, Y, Z) \) has a continuous distribution on \( \R^3 \) with probability density function \( f \), and that \( (R, \Theta, Z) \) are the cylindrical coordinates of \( (X, Y, Z) \). Then \( (R, \Theta, Z) \) has probability density function \( g \) given by
+	\[ g(r, \theta, z) = f(r \cos \theta , r \sin \theta , z) r, \quad (r, \theta, z) \in [0, \infty) \times [0, 2 \pi) \times \R \]
+	</p>
+</div>
+<p>Finally, for \( (x, y, z) \in \R^3 \), let \( (r, \theta, \phi) \) denote the standard <dfn>spherical coordinates</dfn> corresponding to the Cartesian coordinates \((x, y, z)\), so that \( r \in [0, \infty) \) is the <dfn>radial distance</dfn>, \( \theta \in [0, 2 \pi) \) is the <dfn>azimuth angle</dfn>, and \( \phi \in [0, \pi] \) is the <dfn>polar angle</dfn>. (In spite of our use of the word <em>standard</em>, different notations and conventions are used in different subjects.)</p>
+<figure>
+<figcaption>Spherical coordinates, By Dmcq—Own work, CC BY-SA 3.0, <a class="external">Wikipedia</a></figcaption>
+<img alt="Spherical coordiantes" src="fig/aad8a25e491d8861.png"/>
+</figure>
+<p>Once again, it's best to give the <em>inverse transformation</em>: \( x = r \sin \phi \cos \theta  \), \( y = r \sin \phi  \sin \theta  \), \( z = r \cos \phi \). As we remember from calculus, the absolute value of the Jacobian is \( r^2 \sin \phi \). Hence the following result is an immediate consequence of the change of variables theorem in <a class="ref" href="#cov4">linked result</a>:</p>
+<div class="unit" id="sph">
+<p class="math">Suppose that \( (X, Y, Z) \) has a continuous distribution on \( \R^3 \) with probability density function \( f \), and that \( (R, \Theta, \Phi) \) are the spherical coordinates of \( (X, Y, Z) \). Then \( (R, \Theta, \Phi) \) has probability density function \( g \) given by
+	\[ g(r, \theta, \phi) = f(r \sin \phi  \cos \theta , r \sin \phi  \sin \theta , r \cos \phi) r^2 \sin \phi, \quad (r, \theta, \phi) \in [0, \infty) \times [0, 2 \pi) \times [0, \pi] \]</p>
+</div>
+<h4>Sign and Absolute Value</h4>
+<p>Our next discussion concerns the sign and absolute value of a real-valued random variable.</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) has a continuous distribution on \(\R\) with distribution function \(F\) and probability density function \(f\).</p>
+<ol class="sub">
+<li>\(\left|X\right|\) has distribution function \(G\) given by \(G(y) = F(y) - F(-y)\) for \(y \in [0, \infty)\).</li>
+<li>\(\left|X\right|\) has probability density function \(g\) given by \(g(y) = f(y) + f(-y)\) for \(y \in [0, \infty)\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\( \P\left(\left|X\right| \le y\right) = \P(-y \le X \le y) = F(y) - F(-y) \) for \( y \in [0, \infty) \).</li>
+<li>This follows from part (a) by taking derivatives with respect to \( y \).</li>
+</ol>
+</details>
+</div>
+<p>Recall that the <dfn>sign</dfn> function on \( \R \) (not to be confused, of course, with the <em>sine</em> function) is defined as follows:
+\[ \sgn(x) = \begin{cases} -1, &amp; x \lt 0 \\ 0, &amp; x = 0 \\ 1, &amp; x \gt 0 \end{cases} \]</p>
+<div class="unit">
+<p class="math">Suppose again that \( X \) has a continuous distribution on \( \R \) with distribution function \( F \) and probability density function \( f \), and suppose in addition that the distribution of \( X \) is symmetric about 0. Then</p>
+<ol class="sub">
+<li>\(\left|X\right|\) has distribution function \(G\) given by\(G(y) = 2 F(y) - 1\) for \(y \in [0, \infty)\).</li>
+<li>\(\left|X\right|\) has probability density function \(g\) given by \(g(y) = 2 f(y)\) for \(y \in [0, \infty)\).	</li>
+<li>\(\sgn(X)\) is uniformly distributed on \(\{-1, 1\}\).</li>
+<li>\(\left|X\right|\) and \(\sgn(X)\) are independent.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>This follows from the previous theorem, since \( F(-y) = 1 - F(y) \) for \( y \gt 0 \) by symmetry.</li>
+<li>This follows from part (a) by taking derivatives.</li>
+<li>Note that \( \P\left[\sgn(X) = 1\right] = \P(X \gt 0) = \frac{1}{2} \) and so \( \P\left[\sgn(X) = -1\right] = \frac{1}{2} \) also.</li>
+<li>If \( A \subseteq (0, \infty) \) then
+			\[ \P\left[\left|X\right| \in A, \sgn(X) = 1\right] = \P(X \in A) = \int_A f(x) \, dx = \frac{1}{2} \int_A 2 \, f(x) \, dx = \P[\sgn(X) = 1] \P\left(\left|X\right| \in A\right) \]
+			</li>
+</ol>
+</details>
+</div>
+<h3>Examples and Applications</h3>
+<p>This subsection contains computational exercises, many of which involve special parametric families of distributions.  It is always interesting when a random variable from one parametric family can be transformed into a variable from another family.  It is also interesting when a parametric family is <dfn>closed</dfn> or <dfn>invariant</dfn> under some transformation on the variables in the family.  Often, such properties are what make the parametric families <em>special</em> in the first place.  Please note these properties when they occur.</p>
+<h4>Dice</h4>
+<p>Recall that a <dfn>standard die</dfn> is an ordinary 6-sided die, with faces labeled from 1 to 6 (usually in the form of dots). A <dfn>fair</dfn> die is one in which the faces are equally likely.  An <dfn>ace-six flat die</dfn> is a standard die in which faces 1 and 6 occur with probability \(\frac{1}{4}\) each and the other faces with probability \(\frac{1}{8}\) each.</p>
+<div class="unit">
+<p class="math">Suppose that two six-sided dice are rolled and the sequence of scores \((X_1, X_2)\) is recorded. Find the probability density function of \(Y = X_1 + X_2\), the sum of the scores, in each of the following cases: </p>
+<ol class="sub">
+<li>Both dice are standard and fair.</li>
+<li>Both dice are ace-six flat.</li>
+<li>The first die is standard and fair, and the second is ace-six flat</li>
+<li>The dice are both fair, but the first die has faces labeled 1, 2, 2, 3, 3, 4 and the second die has faces labeled 1, 3, 4, 5, 6, 8.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Let \(Y = X_1 + X_2\) denote the sum of the scores.</p>
+<ol class="sub">
+<li>
+<table>
+<tr>
+<th>\(y\)</th>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+<td>10</td>
+<td>11</td>
+<td>12</td>
+</tr>
+<tr>
+<th>\(\P(Y = y)\)</th>
+<td>\(\frac{1}{36}\)</td>
+<td>\(\frac{2}{36}\)</td>
+<td>\(\frac{3}{36}\)</td>
+<td>\(\frac{4}{36}\)</td>
+<td>\(\frac{5}{36}\)</td>
+<td>\(\frac{6}{36}\)</td>
+<td>\(\frac{5}{36}\)</td>
+<td>\(\frac{4}{36}\)</td>
+<td>\(\frac{3}{36}\)</td>
+<td>\(\frac{2}{36}\)</td>
+<td>\(\frac{1}{36}\)</td>
+</tr>
+</table>
+</li>
+<li>
+<table>
+<tr>
+<th>\(y\)</th>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+<td>10</td>
+<td>11</td>
+<td>12</td>
+</tr>
+<tr>
+<th>\(\P(Y = y)\)</th>
+<td>\(\frac{1}{16}\)</td>
+<td>\(\frac{1}{16}\)</td>
+<td>\(\frac{5}{64}\)</td>
+<td>\(\frac{3}{32}\)</td>
+<td>\(\frac{7}{64}\)</td>
+<td>\(\frac{3}{16}\)</td>
+<td>\(\frac{7}{64}\)</td>
+<td>\(\frac{3}{32}\)</td>
+<td>\(\frac{3}{32}\)</td>
+<td>\(\frac{1}{16}\)</td>
+<td>\(\frac{1}{16}\)</td>
+</tr>
+</table>
+</li>
+<li>
+<table>
+<tr>
+<th>\(y\)</th>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+<td>10</td>
+<td>11</td>
+<td>12</td>
+</tr>
+<tr>
+<th>\(\P(Y = y)\)</th>
+<td>\(\frac{2}{48}\)</td>
+<td>\(\frac{3}{48}\)</td>
+<td>\(\frac{4}{48}\)</td>
+<td>\(\frac{5}{48}\)</td>
+<td>\(\frac{6}{48}\)</td>
+<td>\(\frac{8}{48}\)</td>
+<td>\(\frac{6}{48}\)</td>
+<td>\(\frac{5}{48}\)</td>
+<td>\(\frac{4}{48}\)</td>
+<td>\(\frac{3}{48}\)</td>
+<td>\(\frac{2}{48}\)</td>
+</tr>
+</table>
+</li>
+<li>The distribution is the same as for two standard, fair dice in (a).</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">dice experiment</a>, select two dice and select the sum random variable. Run the simulation 1000 times and compare the empirical density function to the probability density function for each of the following cases:</p>
+<ol class="sub">
+<li>fair dice</li>
+<li>ace-six flat dice</li>
+</ol>
+</div>
+<div class="unit">
+<p class="math">Suppose that \(n\) standard, fair dice are rolled. Find the probability density function of the following variables: </p>
+<ol class="sub">
+<li>the minimum score</li>
+<li>the maximum score.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Let \(U\) denote the minimum score and \(V\) the maximum score.</p>
+<ol class="sub">
+<li>\(f(u) = \left(1 - \frac{u-1}{6}\right)^n - \left(1 - \frac{u}{6}\right)^n, \quad u \in \{1, 2, 3, 4, 5, 6\}\)</li>
+<li>\(g(v) = \left(\frac{v}{6}\right)^n - \left(\frac{v - 1}{6}\right)^n, \quad v \in \{1, 2, 3, 4, 5, 6\}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">dice experiment</a>, select fair dice and select each of the following random variables. Vary \(n\) with the scrollbar and note the shape of the density function. With \(n = 4\), run the simulation 1000 times and note the agreement between the empirical density function and the probability density function.</p>
+<ol class="sub">
+<li>minimum score</li>
+<li>maximum score.</li>
+</ol>
+</div>
+<h4 id="uni">Uniform Distributions</h4>
+<p>Recall again that for \(n \in \N_+\), \(\R^n\) is given the Borel \(\sigma\)-algebra \(\ms R^n\) and that \(\lambda^n\) denotes Lebesgue measure on \(\R^n\). So \(\lambda_1\) is <dfn>length</dfn> on sets in \(\ms R_1\), \(\lambda_2\) is <dfn>area</dfn> for sets in \(\ms R_2\), \(\lambda_3\) is <dfn>volume</dfn> for sets in \(\ms R_3\), and in general, \(\lambda^n\) is <dfn>\(n\)-dimensional volume</dfn> for sets in \(\ms R^n\). If \(S \in \ms R^n\) with \(0 \lt \lambda^n(S) \lt \infty\) then the <a>uniform distribution</a> on \( S \) is the continuous distribution with constant probability density function \(f\) defined by \( f(x) = 1 \big/ \lambda^n(S) \) for \( x \in S \).</p>
+<div class="unit" id="uni0">
+<p class="math">Let \(Y = X^2\). Find the probability density function of \(Y\) and sketch the graph in each of the following cases: </p>
+<ol class="sub">
+<li>\(X\) is uniformly distributed on the interval \([0, 4]\).</li>
+<li>\(X\) is uniformly distributed on the interval \([-2, 2]\).</li>
+<li>\(X\) is uniformly distributed on the interval \([-1, 3]\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(g(y) = \frac{1}{8 \sqrt{y}}, \quad 0 \lt y \lt 16\)</li>
+<li>\(g(y) = \frac{1}{4 \sqrt{y}}, \quad 0 \lt y \lt 4\)</li>
+<li>\(g(y) = \begin{cases} \frac{1}{4 \sqrt{y}}, &amp; 0 \lt y \lt 1 \\ \frac{1}{8 \sqrt{y}}, &amp; 1 \lt y \lt 9 \end{cases}\)</li>
+</ol>
+</details>
+</div>
+<p>Compare the distributions in <a class="ref" href="#uni0">linked result</a>. In part (c), note that even a simple transformation of a simple distribution can produce a complicated distribution.  In this particular case, the complexity is caused by the fact that \(x \mapsto x^2\) is one-to-one on part of the domain \(\{0\} \cup (1, 3]\) and two-to-one on the other part \([-1, 1] \setminus \{0\}\).</p>
+<p>On the other hand, the uniform distribution is preserved under a linear transformation of the random variable.</p>
+<div class="unit">
+<p class="math">Suppose that \(S \in \ms R^n\) with \(0 \lt \lambda^n(S) \lt \infty\) and that \(X\) has the uniform distribution on \(S\). Let \(Y = a + B X\), where \(a \in \R^n\) and \(B\) is an invertible \(n \times n\) matrix. Then \(Y\) is uniformly distributed on \(T = \{a + B x: x \in S\}\).</p>
+<details>
+<summary>Details:</summary>
+<p>This follows directly from the general result on linear transformations in <a class="ref" href="#lin2">linked result</a>. Note that the density function \( g \) of \( Y \) is constant on \( T \).</p>
+</details>
+</div>
+<p>For the following three exercises, recall that the <dfn>standard uniform distribution</dfn> is the uniform distribution on the interval \( [0, 1] \).</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) and \(Y\) are independent and that each has the standard uniform distribution. Let \(U = X + Y\), \(V = X - Y\), \( W = X Y \), \( Z = Y / X \). Find the probability density function of each of the follow:</p>
+<ol class="sub">
+<li>\((U, V)\)</li>
+<li>\(U\)</li>
+<li>\(V\)</li>
+<li>\( W \)</li>
+<li>\( Z \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(g(u, v) = \frac{1}{2}\) for \((u, v) \) in the square region \( T \subset \R^2 \) with vertices \(\{(0,0), (1,1), (2,0), (1,-1)\}\). So \((U, V)\) is uniformly distributed on \( T \).</li>
+<li>\(g_1(u) = \begin{cases} u, &amp; 0 \lt u \lt 1 \\ 2 - u, &amp; 1 \lt u \lt 2	\end{cases}\)</li>
+<li>\(g_2(v) = \begin{cases} 1 - v, &amp; 0 \lt v \lt 1 \\ 1 + v, &amp; -1 \lt v \lt 0 \end{cases}\)</li>
+<li>\( h_1(w) = -\ln w \) for \( 0 \lt w \le 1 \)</li>
+<li>\( h_2(z) = \begin{cases} \frac{1}{2} &amp; 0 \le z \le 1 \\ \frac{1}{2 z^2}, &amp; 1 \le z \lt \infty \end{cases} \)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \(X\), \(Y\), and \(Z\) are independent, and that each has the standard uniform distribution. Find the probability density function of \((U, V, W) = (X + Y, Y + Z, X + Z)\).</p>
+<details>
+<summary>Details:</summary>
+<p>\(g(u, v, w) = \frac{1}{2}\) for \((u, v, w)\) in the rectangular region \(T \subset \R^3\) with vertices \(\{(0,0,0), (1,0,1), (1,1,0), (0,1,1), (2,1,1), (1,1,2), (1,2,1), (2,2,2)\}\). So \((U, V, W)\) is uniformly distributed on \(T\).</p>
+</details>
+</div>
+<div class="unit" id="uni1">
+<p class="math">Suppose that \((X_1, X_2, \ldots, X_n)\) is a sequence of independent random variables, each with the standard uniform distribution. Find the distribution function and probability density function of the following variables.</p>
+<ol class="sub">
+<li>\(U = \min\{X_1, X_2 \ldots, X_n\}\)</li>
+<li>\(V = \max\{X_1, X_2, \ldots, X_n\}\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(G(t) = 1 - (1 - t)^n\) and \(g(t) = n(1 - t)^{n-1}\), both for \(t \in [0, 1]\)</li>
+<li>\(H(t) = t^n\) and \(h(t) = n t^{n-1}\), both for \(t \in [0, 1]\)</li>
+</ol>
+</details>
+</div>
+<p>Both distributions in <a class="ref" href="#uni1">linked result</a> are <a href="book35.html">beta distributions</a>. More generally, all of the order statistics from a random sample of standard uniform variables have beta distributions, one of the reasons for the importance of this family of distributions.</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">order statistic experiment</a>, select the uniform distribution. </p>
+<ol class="sub">
+<li>Set \(k = 1\) (this gives the minimum \(U\)). Vary \(n\) with the scrollbar and note the shape of the probability density function. With \(n = 5\), run the simulation 1000 times and note the agreement between the empirical density function and the true probability density function.</li>
+<li>Vary \(n\) with the scrollbar, set \(k = n\) each time (this gives the maximum \(V\)), and note the shape of the probability density function. With \(n = 5\) run the simulation 1000 times and compare the empirical density function and the probability density function.</li>
+</ol>
+</div>
+<div class="unit" id="irh">
+<p class="math">Let \(f\) denote the probability density function of the standard uniform distribution.</p>
+<ol class="sub">
+<li>Compute \(f^{*2}\)</li>
+<li>Compute \(f^{*3}\)</li>
+<li>Graph \( f \), \( f^{*2} \), and \( f^{*3} \)on the same set of axes.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(f^{*2}(z) = \begin{cases} z, &amp; 0 \lt z \lt 1 \\ 2 - z, &amp; 1 \lt z \lt 2 \end{cases}\)</li>
+<li>\(f^{*3}(z) = \begin{cases}
+				\frac{1}{2} z^2, &amp; 0 \lt z \lt 1 \\
+				1 - \frac{1}{2}(z - 1)^2 - \frac{1}{2}(2 - z)^2, &amp; 1 \lt z \lt 2 \\
+				\frac{1}{2} (3 - z)^2, &amp; 2 \lt z \lt 3
+			\end{cases}\)
+			</li>
+</ol>
+</details>
+</div>
+<p>In <a class="ref" href="#irh">linked result</a>, you can see the behavior predicted by the <a href="book145.html">central limit theorem</a> beginning to emerge. Recall that if \((X_1, X_2, X_3)\) is a sequence of independent random variables, each with the standard uniform distribution, then \(f\), \(f^{*2}\), and  \(f^{*3}\) are the probability density functions of \(X_1\), \(X_1 + X_2\), and \(X_1 + X_2 + X_3\), respectively. More generally, if \((X_1, X_2, \ldots, X_n)\) is a sequence of independent random variables, each with the standard uniform distribution, then the distribution of \(\sum_{i=1}^n X_i\) (which has probability density function \(f^{*n}\)) is known as the <a>Irwin-Hall</a> distribution with parameter \(n\).</p>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">Special Distribution Simulator</a> and select the Irwin-Hall distribution. Vary the parameter \(n\) from 1 to 3 and note the shape of the probability density function. (These are the density functions in <a class="ref" href="#irh">linked result</a>). For each value of \(n\), run the simulation 1000 times and compare the empricial density function and the probability density function.</p>
+</div>
+<h4 id="sim">Simulations</h4>
+<p>A remarkable fact is that the standard uniform distribution can be transformed into almost any other distribution on \(\R\). This is particularly important for simulations, since many computer languages have an algorithm for generating <dfn>random numbers</dfn>, which are simulations of independent variables, each with the standard uniform distribution. Conversely, any continuous distribution supported on an interval of \(\R\) can be transformed into the standard uniform distribution.</p>
+<p>Suppose first that \(F\) is a distribution function for a distribution on \(\R\) (which may be discrete, continuous, or mixed), and let \(F^{-1}\) denote the <a href="book225.html#qnt">quantile function</a>.</p>
+<div class="unit" id="sim1">
+<p class="math">Suppose that \(U\) has the standard uniform distribution. Then \(X = F^{-1}(U)\) has distribution function \(F\).</p>
+<details>
+<summary>Details:</summary>
+<p>The critical property satisfied by the quantile function (regardless of the type of distribution) is \( F^{-1}(p) \le x \) if and only if \( p \le F(x) \) for \( p \in (0, 1) \) and \( x \in \R \). Hence for \(x \in \R\), \(\P(X \le x) = \P\left[F^{-1}(U) \le x\right] = \P[U \le F(x)] = F(x)\).</p>
+</details>
+</div>
+<p>Assuming that we can compute \(F^{-1}\), the previous exercise shows how we can simulate a distribution with distribution function \(F\). To rephrase the result, we can simulate a variable with distribution function \(F\) by simply computing a <em>random quantile</em>. Most of the apps in this project use this method of simulation. The first image below shows the graph of the distribution function of a rather complicated mixed distribution, represented in blue on the horizontal axis. In the second image, note how the uniform distribution on \([0, 1]\), represented by the thick red line, is transformed, via the quantile function, into the given distribution.</p>
+<figure>
+<figcaption>The random quantile method of simulation</figcaption>
+<img alt="CDFMixed.png" src="fig/1cae80a49056cb95.png"/>
+<img alt="Simulation.png" src="fig/a93b4ceebb42fc70.png"/>
+</figure>
+<p>There is a partial converse <a class="ref" href="#sim1">linked result</a>, for continuous distributions.</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) has a continuous distribution on an interval \(S \subseteq \R\) Then \(U = F(X)\) has the standard uniform distribution.</p>
+<details>
+<summary>Details:</summary>
+<p>For \( u \in (0, 1) \) recall that \( F^{-1}(u) \) is a quantile of order \( u \). Since \( X \) has a continuous distribution,
+		\[ \P(U \ge u) = \P[F(X) \ge u] = \P[X \ge F^{-1}(u)] = 1 - F[F^{-1}(u)] = 1 - u \]
+		Hence \( U \) is uniformly distributed on \( (0, 1) \).</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">Show how to simulate the uniform distribution on the interval \([a, b]\) with a random number. Using your calculator, simulate 5 values from the uniform distribution on the interval \([2, 10]\).</p>
+<details>
+<summary>Details:</summary>
+<p>\(X = a + U(b - a)\) where \(U\) is a random number.</p>
+</details>
+</div>
+<h4 id="beta">Beta Distributions</h4>
+<div class="unit" id="beta1">
+<p class="math">Suppose that \(X\) has the probability density function \(f\) given by \(f(x) = 3 x^2\) for \(0 \le x \le 1\). Find the probability density function of each of the following:</p>
+<ol class="sub">
+<li>\(U = X^2\)</li>
+<li>\(V = \sqrt{X}\)</li>
+<li>\(W = \frac{1}{X}\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\( g(u) = \frac{3}{2} u^{1/2} \), for \(0 \lt u \le 1\)</li>
+<li>\( h(v) = 6 v^5 \) for \( 0 \le v \le 1 \)</li>
+<li>\( k(w) = \frac{3}{w^4} \) for \( 1 \le w \lt \infty \)</li>
+</ol>
+</details>
+</div>
+<p>Random variables \(X\), \(U\), and \(V\) in <a class="ref" href="#beta1">linked result</a> have <a href="book35.html">beta distributions</a>, the same family of distributions that we saw in <a class="ref" href="#uni1">linked result</a> for the minimum and maximum of independent standard uniform variables. In general, beta distributions are widely used to model random proportions and probabilities, as well as physical quantities that take values in closed bounded intervals (which after a change of units can be taken to be \( [0, 1] \)). On the other hand, \(W\) has a <a>Pareto distribution</a>, named for <a class="ancillary">Vilfredo Pareto</a>.</p>
+<div class="unit">
+<p class="math">Suppose that the radius \(R\) of a sphere has a beta distribution probability density function \(f\) given by \(f(r) = 12 r^2 (1 - r)\) for \(0 \le r \le 1\). Find the probability density function of each of the following:</p>
+<ol class="sub">
+<li>The circumference \(C = 2 \pi R\)</li>
+<li>The surface area \(A = 4 \pi R^2\)</li>
+<li>The volume \(V = \frac{4}{3} \pi R^3\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(g(c) = \frac{3}{4 \pi^4} c^2 (2 \pi - c)\) for \( 0 \le c \le 2 \pi\)</li>
+<li>\(h(a) = \frac{3}{8 \pi^2} \sqrt{a}\left(2 \sqrt{\pi} - \sqrt{a}\right)\) for \( 0 \le a \le 4 \pi\)</li>
+<li>\(k(v) = \frac{3}{\pi} \left[1 - \left(\frac{3}{4 \pi}\right)^{1/3} v^{1/3} \right]\) for \( 0 \le v \le \frac{4}{3} \pi\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that the grades on a test are described by the random variable \( Y = 100 X \) where \( X \) has the beta distribution with probability density function \( f \) given by \( f(x) = 12 x (1 - x)^2 \) for \( 0 \le x \le 1 \). The grades are generally low, so the teacher decides to <q>curve</q> the grades using the transformation \( Z = 10 \sqrt{Y} = 100 \sqrt{X}\). Find the probability density function of</p>
+<ol class="sub">
+<li>\( Y \)</li>
+<li>\( Z \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\( g(y) = \frac{3}{25} \left(\frac{y}{100}\right)\left(1 - \frac{y}{100}\right)^2 \) for \( 0 \le y \le 100 \).</li>
+<li>\( h(z) = \frac{3}{1250} z \left(\frac{z^2}{10\,000}\right)\left(1 - \frac{z^2}{10\,000}\right)^2 \) for \( 0 \le z \le 100 \)</li>
+</ol>
+</details>
+</div>
+<h4>Bernoulli Trials</h4>
+<p>Recall that a <a>Bernoulli trials sequence</a> is a sequence \((X_1, X_2, \ldots)\) of independent, identically distributed indicator random variables. In the usual terminology of reliability theory, \(X_i = 0\) means <dfn>failure</dfn> on trial \(i\), while \(X_i = 1\) means <dfn>success</dfn> on trial \(i\). The basic parameter of the process is the probability of success \(p = \P(X_i = 1)\), so \(p \in [0, 1]\). The random process is named for <a class="ancillary">Jacob Bernoulli</a>.</p>
+<div class="unit">
+<p class="math">For \(i \in \N_+\), the probability density function \(f\) of the trial variable \(X_i\) is \(f(x) = p^x (1 - p)^{1 - x}\) for \(x \in \{0, 1\}\).</p>
+<details>
+<summary>Details:</summary>
+<p>By definition, \( f(0) = 1 - p \) and \( f(1) = p \). These can be combined succinctly with the formula \( f(x) = p^x (1 - p)^{1 - x} \) for \( x \in \{0, 1\} \).</p>
+</details>
+</div>
+<p>Now let \(Y_n\) denote the number of successes in the first \(n\) trials, so that \(Y_n = \sum_{i=1}^n X_i\) for \(n \in \N\).</p>
+<div class="unit">
+<p class="math">\(Y_n\) has the probability density function \(f_n\) given by
+	\[ f_n(y) = \binom{n}{y} p^y (1 - p)^{n - y}, \quad y \in \{0, 1, \ldots, n\}\]</p>
+<details>
+<summary>Details:</summary>
+<p>We have seen this derivation before. The number of bit strings of length \( n \) with 1 occurring exactly \( y \) times is \( \binom{n}{y} \) for \(y \in \{0, 1, \ldots, n\}\). By the Bernoulli trials assumptions, the probability of each such bit string is \( p^n (1 - p)^{n-y} \). </p>
+</details>
+</div>
+<p>The distribution of \( Y_n \) is the <a href="book61.html">binomial distribution</a> with parameters \(n\) and \(p\). </p>
+<div class="unit">
+<p class="math">For \( m, \, n \in \N \)</p>
+<ol class="sub">
+<li>\(f_n = f^{*n}\).	</li>
+<li>\(f_m * f_n = f_{m + n}\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Part (a) can be proved directly from the definition of convolution, but the result also follows simply from the fact that \( Y_n = X_1 + X_2 + \cdots + X_n \). </p>
+</details>
+</div>
+<p>From part (b) it follows that if \(Y\) and \(Z\) are independent variables, and that \(Y\) has the binomial distribution with parameters \(n \in \N\) and \(p \in [0, 1]\) while \(Z\) has the binomial distribution with parameter \(m \in \N\) and \(p\), then \(Y + Z\) has the binomial distribution with parameter \(m + n\) and \(p\).</p>
+<div class="unit">
+<p class="math">Find the probability density function of the difference between the number of successes and the number of failures in \(n \in \N\) Bernoulli trials with success parameter \(p \in [0, 1]\) </p>
+<details>
+<summary>Details:</summary>
+<p>\(f(k) = \binom{n}{(n+k)/2} p^{(n+k)/2} (1 - p)^{(n-k)/2}\) for \(k \in \{-n, 2 - n, \ldots, n - 2, n\}\)</p>
+</details>
+</div>
+<h4>The Poisson Distribution</h4>
+<p>Recall that the <a href="book75.html">Poisson distribution</a> with parameter \(t \in (0, \infty)\) has probability density function \(f\) given by
+\[ f_t(n) = e^{-t} \frac{t^n}{n!}, \quad n \in \N \]
+This distribution is named for <a class="ancillary">Simeon Poisson</a> and is widely used to model the number of random points in a region of time or space; the parameter \(t\) is proportional to the size of the region.</p>
+<div class="unit">
+<p class="math">If \( a, \, b \in (0, \infty) \) then \(f_a * f_b = f_{a+b}\).</p>
+<details>
+<summary>Details:</summary>
+<p>Let \( z \in \N \). Using the definition of convolution and the <a>binomial theorem</a> we have
+		\begin{align}
+			(f_a * f_b)(z) &amp; = \sum_{x = 0}^z f_a(x) f_b(z - x) = \sum_{x = 0}^z e^{-a} \frac{a^x}{x!} e^{-b} \frac{b^{z - x}}{(z - x)!} = e^{-(a + b)} \frac{1}{z!} \sum_{x=0}^z \frac{z!}{x!(z - x)!} a^{x} b^{z  - x} \\
+			&amp; = e^{-(a+b)} \frac{1}{z!} \sum_{x=0}^z \binom{z}{x} a^x b^{n-x} =  e^{-(a + b)} \frac{(a + b)^z}{z!} = f_{a+b}(z)
+		\end{align}</p>
+</details>
+</div>
+<p>The last result means that if \(X\) and \(Y\) are independent variables, and \(X\) has the Poisson distribution with parameter \(a \gt 0\) while \(Y\) has the Poisson distribution with parameter \(b \gt 0\), then \(X + Y\) has the Poisson distribution with parameter \(a + b\). In terms of the Poisson model, \( X \) could represent the number of points in a region \( A \) and \( Y \) the number of points in a region \( B \) (of the appropriate sizes so that the parameters are \( a \) and \( b \) respectively). The independence of \( X \) and \( Y \) corresponds to the regions \( A \) and \( B \) being disjoint. Then \( X + Y \) is the number of points in \( A \cup B \).</p>
+<h4>The Exponential Distribution</h4>
+<p>Recall that the <a href="book73.html">exponential distribution</a> with rate parameter \(r \in (0, \infty)\) has probability density function \(f\) given by \(f(t) = r e^{-r t}\) for \(t \in [0, \infty)\). This distribution is often used to model random times such as failure times and lifetimes. In particular, the times between arrivals in the <a>Poisson model</a> of random points in time have independent, identically distributed exponential distributions.</p>
+<div class="unit" id="exp1">
+<p class="math">Show how to simulate, with a random number, the exponential distribution with rate parameter \(r\). Using your calculator, simulate 5 values from the exponential distribution with parameter \(r = 3\).</p>
+<details>
+<summary>Details:</summary>
+<p>\(X = -\frac{1}{r} \ln(1 - U)\) where \(U\) is a random number. Since \(1 - U\) is also a random number, a simpler solution is \(X = -\frac{1}{r} \ln U\).</p>
+</details>
+</div>
+<p>For <a class="ref" href="#exp2">linked result</a> next, recall that the <dfn>floor</dfn> and <dfn>ceiling</dfn> functions on \(\R\) are defined by
+\[ \lfloor x \rfloor = \max\{n \in \Z: n \le x\}, \; \lceil x \rceil = \min\{n \in \Z: n \ge x\}, \quad x \in \R\]</p>
+<div class="unit" id="exp2">
+<p class="math">Suppose that \(T\) has the exponential distribution with rate parameter \(r \in (0, \infty)\).  Find the probability density function of each of the following random variables: </p>
+<ol class="sub">
+<li>\(Y = \lfloor T \rfloor\)</li>
+<li>\(Z = \lceil T \rceil\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\P(Y = n) = e^{-r n} \left(1 - e^{-r}\right)\) for \(n \in \N\)</li>
+<li>\(\P(Z = n) = e^{-r(n-1)} \left(1 - e^{-r}\right)\) for  \(n \in \N\)</li>
+</ol>
+</details>
+</div>
+<p>Note that the distributions <a class="ref" href="#exp2">linked result</a> are <a href="book62.html">geometric distributions</a> on \(\N\) and on \(\N_+\), respectively. In many respects, the geometric distribution is a discrete version of the exponential distribution.</p>
+<div class="unit" id="exp3">
+<p class="math">Suppose that \(T\) has the exponential distribution with rate parameter \(r \in (0, \infty)\). Find the probability density function of each of the following random variables: </p>
+<ol class="sub">
+<li>\(X = T^2\)</li>
+<li>\(Y = e^{T}\)</li>
+<li>\(Z = \ln T\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(g(x) = r e^{-r \sqrt{x}} \big/ 2 \sqrt{x}\) for \(0 \lt x \lt \infty\)</li>
+<li>\(h(y) = r y^{-(r+1)} \) for \( 1 \lt y \lt \infty\)</li>
+<li>\(k(z) = r \exp\left(-r e^z\right) e^z\) for \(z \in \R\)</li>
+</ol>
+</details>
+</div>
+<p>In <a class="ref" href="#exp2">linked result</a> \(Y\) has a <a>Pareto distribution</a> while \(Z\) has an e<a>extreme value distribution</a>.</p>
+<div class="unit" id="exp4">
+<p class="math">Suppose that \(X\) and \(Y\) are independent random variables, each having the exponential distribution with parameter 1.  Let \(Z = \frac{Y}{X}\).</p>
+<ol class="sub">
+<li>Find the distribution function of \(Z\).</li>
+<li>Find the probability density function of \(Z\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(G(z) = 1 - \frac{1}{1 + z}, \quad 0 \lt z \lt \infty\)</li>
+<li>\(g(z) = \frac{1}{(1 + z)^2}, \quad 0 \lt z \lt \infty\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="exp5">
+<p class="math">Suppose that \(X\) has the exponential distribution with rate parameter \(a \gt 0\), \(Y\) has the exponential distribution with rate parameter \(b \gt 0\), and that \(X\) and \(Y\) are independent. Find the probability density function of \(Z = X + Y\) in each of the following cases. </p>
+<ol class="sub">
+<li>\(a = b\)</li>
+<li>\(a \ne b\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(h(z) = a^2 z e^{-a z}\) for \(0 \lt z \lt \infty\)</li>
+<li>\(h(z) = \frac{a b}{b - a} \left(e^{-a z} - e^{-b z}\right)\) for \(0 \lt z \lt \infty\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="exp6">
+<p class="math">Suppose that \((T_1, T_2, \ldots, T_n)\) is a sequence of independent random variables, and that \(T_i\) has the exponential distribution with rate parameter \(r_i \gt 0\) for each \(i \in \{1, 2, \ldots, n\}\).</p>
+<ol class="sub">
+<li>Find the probability density function of \(U = \min\{T_1, T_2, \ldots, T_n\}\).</li>
+<li>Find the distribution function of \(V = \max\{T_1, T_2, \ldots, T_n\}\).</li>
+<li>Find the probability density function of \(V\) in the special case that \(r_i = r\) for each \(i \in \{1, 2, \ldots, n\}\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(g(t) = a e^{-a t}\) for \(0 \le t \lt \infty\) where \(a = r_1 + r_2 + \cdots + r_n\)</li>
+<li>\(H(t) = \left(1 - e^{-r_1 t}\right) \left(1 - e^{-r_2 t}\right) \cdots \left(1 - e^{-r_n t}\right)\) for \(0 \le t \lt \infty\)</li>
+<li>\(h(t) = n r e^{-r t} \left(1 - e^{-r t}\right)^{n-1}\) for \(0 \le t \lt \infty\)</li>
+</ol>
+</details>
+</div>
+<p>Note that the minimum \(U\) in part (a) of <a class="ref" href="#exp6">linked result</a> has the exponential distribution with parameter \(r_1 + r_2 + \cdots + r_n\). In particular, suppose that a series system has independent components, each with an exponentially distributed lifetime.  Then the lifetime of the system is also exponentially distributed, and the failure rate of the system is the sum of the component failure rates.</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">order statistic experiment</a>, select the exponential distribution. </p>
+<ol class="sub">
+<li>Set \(k = 1\) (this gives the minimum \(U\)). Vary \(n\) with the scrollbar and note the shape of the probability density function. With \(n = 5\), run the simulation 1000 times and compare the empirical density function and the probability density function.</li>
+<li>Vary \(n\) with the scrollbar and set \(k = n\) each time (this gives the maximum \(V\)). Note the shape of the density function. With \(n = 5\), run the simulation 1000 times and compare the empirical density function and the probability density function.</li>
+</ol>
+</div>
+<div class="unit">
+<p class="math">Suppose again that \((T_1, T_2, \ldots, T_n)\) is a sequence of independent random variables, and that \(T_i\) has the exponential distribution with rate parameter \(r_i \gt 0\) for each \(i \in \{1, 2, \ldots, n\}\). Then
+	\[ \P\left(T_i \lt T_j \text{ for all } j \ne i\right) = \frac{r_i}{\sum_{j=1}^n r_j} \]</p>
+<details>
+<summary>Details:</summary>
+<p>When \(n = 2\), the result was shown in the section on <a href="book223.html">joint distributions</a>. Returning to the case of general \(n\), note that \(T_i \lt T_j\) for all \(j \ne i\) if and only if \(T_i \lt \min\left\{T_j: j \ne i\right\}\). Note that he minimum on the right is independent of \(T_i\) and by <a class="ref" href="#exp6">linked result</a>, has an exponential distribution with parameter \(\sum_{j \ne i} r_j\).</p>
+</details>
+</div>
+<p>The result in the previous exercise is very important in the theory of <a>continuous-time Markov chains</a>. If we have a bunch of independent alarm clocks, with exponentially distributed alarm times, then the probability that clock \(i\) is the first one to sound is \(r_i \big/ \sum_{j = 1}^n r_j\).</p>
+<h4>The Gamma Distribution</h4>
+<p>Recall that the (standard) <a href="book26.html">gamma distribution</a> with shape parameter \(n \in \N_+\) has probability density function
+\[ g_n(t) = e^{-t} \frac{t^{n-1}}{(n - 1)!}, \quad t \in (0, \infty) \]
+With a positive integer shape parameter, as we have here, it is also referred to as the <a href="book74.html">Erlang distribution</a>, named for <a class="ancillary">Agner Erlang</a>. This distribution is widely used to model random times under certain basic assumptions. In particular, the \( n \)th arrival times in the  <a>Poisson model</a> of random points in time has the gamma distribution with parameter \( n \).</p>
+<p>Let \( g = g_1 \), and note that this is the probability density function of the exponential distribution with parameter 1, which was the topic of our last discussion.</p>
+<div class="unit">
+<p class="math">If \( m, \, n \in \N_+ \) then</p>
+<ol class="sub">
+<li>\( g_n = g^{*n} \)</li>
+<li>\( g_m * g_n = g_{m+n} \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Part (a) hold trivially when \( n = 1 \). Also, for \( t \in [0, \infty) \),
+		\[ g_n * g(t) = \int_0^t g_n(s) g(t - s) \, ds = \int_0^t e^{-s} \frac{s^{n-1}}{(n - 1)!} e^{t-s} \, ds = e^{-t} \int_0^t \frac{s^{n-1}}{(n - 1)!} \, ds = e^{-t} \frac{t^n}{n!} = g_{n+1}(t) \]
+		Part (b) follows from (a).</p>
+</details>
+</div>
+<p>Part (b) means that if \(X\) has the gamma distribution with shape parameter \(m\) and \(Y\) has the gamma distribution with shape parameter \(n\), and if \(X\) and \(Y\) are independent, then \(X + Y\) has the gamma distribution with shape parameter \(m + n\). In the context of the Poisson model, part (a) means that the \( n \)th arrival time is the sum of the \( n \) independent interarrival times, which have a common exponential distribution.</p>
+<div class="unit">
+<p class="math">Suppose that \(T\) has the gamma distribution with shape parameter \(n \in \N_+\). Find the probability density function of \(X = \ln T\).</p>
+<details>
+<summary>Details:</summary>
+<p>\(h(x) = \frac{1}{(n-1)!} \exp\left(-e^x\right) e^{n x}\) for \(x \in \R\)</p>
+</details>
+</div>
+<h4>The Pareto Distribution</h4>
+<p>Recall that the <a>Pareto distribution</a> with shape parameter \(a \in (0, \infty)\) has probability density function \(f\) given by
+\[ f(x) = \frac{a}{x^{a+1}}, \quad 1 \le x \lt \infty\]
+Members of this family have already come up in several of the previous exercises. The Pareto distribution, named for <a class="ancillary">Vilfredo Pareto</a>, is a heavy-tailed distribution often used for modeling income and other financial variables.</p>
+<div class="unit" id="par1">
+<p class="math">Suppose that \(X\) has the Pareto distribution with shape parameter \(a\). Find the probability density function of each of the following random variables:</p>
+<ol class="sub">
+<li>\(U = X^2\)</li>
+<li>\(V = \frac{1}{X}\)</li>
+<li>\(Y = \ln X\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(g(u) = \frac{a / 2}{u^{a / 2 + 1}}\) for \( 1 \le u \lt \infty\)</li>
+<li>\(h(v) = a v^{a-1}\) for \( 0 \lt v \lt 1\)</li>
+<li>\(k(y) = a e^{-a y}\) for  \( 0 \le y \lt \infty\)</li>
+</ol>
+</details>
+</div>
+<p>In <a class="ref" href="#par1">linked result</a>, \(V\) also has a Pareto distribution but with parameter \(\frac{a}{2}\); \(Y\) has the beta distribution with parameters \(a\) and \(b = 1\); and \(Z\) has theexponential distribution with rate parameter \(a\).</p>
+<div class="unit">
+<p class="math">Show how to simulate, with a random number, the Pareto distribution with shape parameter \(a\). Using your calculator, simulate 5 values from the Pareto distribution with shape parameter \(a = 2\).</p>
+<details>
+<summary>Details:</summary>
+<p>Using the random quantile method in <a class="ref" href="#sim1">linked result</a>, \(X = \frac{1}{(1 - U)^{1/a}}\) where \(U\) is a random number. More simply, \(X = \frac{1}{U^{1/a}}\), since \(1 - U\) is also a random number.</p>
+</details>
+</div>
+<h4>The Normal Distribution</h4>
+<p>Recall that the <dfn>standard normal distribution</dfn> has probability density function \(\phi\) given by
+\[ \phi(z) = \frac{1}{\sqrt{2 \pi}} e^{-\frac{1}{2} z^2}, \quad z \in \R\]</p>
+<div class="unit" id="nor1">
+<p class="math">Suppose that \(Z\) has the standard normal distribution, and that \(\mu \in (-\infty, \infty)\) and \(\sigma \in (0, \infty)\).</p>
+<ol class="sub">
+<li>Find the probability density function \( f \) of \(X = \mu + \sigma Z\)</li>
+<li>Sketch the graph of \( f \), noting the important qualitative features.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(f(x) = \frac{1}{\sqrt{2 \pi} \sigma} \exp\left[-\frac{1}{2} \left(\frac{x - \mu}{\sigma}\right)^2\right]\) for \( x \in \R\)</li>
+<li>\( f \) is symmetric about \( x = \mu \). \( f \) increases and then decreases, with mode \( x = \mu \). \( f \) is concave upward, then downward, then upward again, with inflection points at \( x = \mu \pm \sigma \). \( f(x) \to 0 \) as \( x \to \infty \) and as \( x \to -\infty \)</li>
+</ol>
+</details>
+</div>
+<p>Random variable \(X\) has the <a href="book24.html">normal distribution</a> with <dfn>location parameter</dfn> \(\mu\) and <dfn>scale parameter</dfn> \(\sigma\). The  normal distribution is perhaps the most important distribution in probability and mathematical statistics, primarily because of the <a href="book145.html">cemtral limit theorem</a>, one of the fundamental theorems.  It is widely used to model physical measurements of all types that are subject to small, random errors.</p>
+<div class="unit">
+<p class="math">Suppose that \(Z\) has the standard normal distribution.  Find the probability density function of \(Z^2\) and sketch the graph.</p>
+<details>
+<summary>Details:</summary>
+<p>\(g(v) = \frac{1}{\sqrt{2 \pi v}} e^{-\frac{1}{2} v}\) for \( 0 \lt v \lt \infty\)</p>
+</details>
+</div>
+<p>Random variable \(V\) has the <a href="book27.html">chi-square distribution</a> with 1 <dfn>degree of freedom</dfn>. </p>
+<div class="unit">
+<p class="math">Suppose that \( X \) and \( Y \) are independent random variables, each with the standard normal distribution, and let \( (R, \Theta) \) be the standard polar coordinates \( (X, Y) \). Find the probability density function of </p>
+<ol class="sub">
+<li>\( (R, \Theta) \)</li>
+<li>\( R \)</li>
+<li>\( \Theta \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Note that the joint PDF of \( (X, Y) \) is
+		\[ f(x, y) = \phi(x) \phi(y) = \frac{1}{2 \pi} e^{-\frac{1}{2}\left(x^2 + y^2\right)}, \quad (x, y) \in \R^2 \]
+		From <a class="ref" href="#pol">linked result</a>, the PDF of \( (R, \Theta) \) is
+		\[ g(r, \theta) = f(r \cos \theta , r \sin \theta) r = \frac{1}{2 \pi} r e^{-\frac{1}{2} r^2}, \quad (r, \theta) \in [0, \infty) \times [0, 2 \pi) \]
+		From the factorization theorem for joint PDFs, it follows that \( R \) has probability density function \( h(r) = r e^{-\frac{1}{2} r^2} \) for \( 0 \le r \lt \infty \), \( \Theta \) is uniformly distributed on \( [0, 2 \pi) \), and that \( R \) and \( \Theta \) are independent.</p>
+</details>
+</div>
+<p>The distribution of \( R \) is the (standard) <a>Rayleigh distribution</a>, and is named for <a class="ancillary">John William Strutt, Lord Rayleigh</a>.</p>
+<p>The standard normal distribution does not have a simple, closed form quantile function, so the random quantile method of simulation does not work well. However, the last exercise points the way to an alternative method of simulation.</p>
+<div class="unit">
+<p class="math">Show how to simulate a pair of independent, standard normal variables with a pair of random numbers. Using your calculator, simulate 6 values from the standard normal distribution.</p>
+<details>
+<summary>Details:</summary>
+<p>The Rayleigh distribution in the last exercise has CDF \( H(r) = 1 - e^{-\frac{1}{2} r^2} \) for \( 0 \le r \lt \infty \), and hence quantle function \( H^{-1}(p) = \sqrt{-2 \ln(1 - p)} \) for \( 0 \le p \lt 1 \). Thus we can simulate the polar radius \( R \) with a random number \( U \) by \( R = \sqrt{-2 \ln(1 - U)} \), or a bit more simply by \(R = \sqrt{-2 \ln U}\), since \(1 - U\) is also a random number. We can simulate the polar angle \( \Theta \) with a random number \( V \) by \( \Theta = 2 \pi V \). Then, a pair of independent, standard normal variables can be simulated by \( X = R \cos \Theta  \), \( Y = R \sin \Theta \).</p>
+</details>
+</div>
+<h4>The Cauchy Distribution</h4>
+<div class="unit">
+<p class="math">Suppose that \(X\) and \(Y\) are independent random variables, each with the standard normal distribution.  Find the probability density function of \(T = X / Y\).</p>
+<details>
+<summary>Details:</summary>
+<p>As usual, let \( \phi \) denote the standard normal PDF, so that \( \phi(z) = \frac{1}{\sqrt{2 \pi}} e^{-z^2/2}\) for \( z \in \R \). Using the theorem on quotient in <a class="ref" href="#prd2">linked result</a> above, the PDF \( f \) of \( T \) is given by
+		\[f(t) = \int_{-\infty}^\infty \phi(x) \phi(t x) |x| dx = \frac{1}{2 \pi} \int_{-\infty}^\infty e^{-(1 + t^2) x^2/2} |x| dx, \quad t \in \R\]
+		Using symmetry and a simple substitution,
+		\[ f(t) = \frac{1}{\pi} \int_0^\infty x e^{-(1 + t^2) x^2/2} dx = \frac{1}{\pi (1 + t^2)}, \quad t \in \R  \]
+	</p></details>
+</div>
+<p>Random variable \(T\) has the (standard) <a href="book50.html">Cauchy distribution</a>, named after <a class="ancillary">Augustin Cauchy</a>.</p>
+<div class="unit">
+<p class="math">Suppose that a light source is 1 unit away from position 0 on an infinite straight wall.  We shine the light at the wall an angle \( \Theta \) to the perpendicular, where \( \Theta \) is uniformly distributed on \( \left(-\frac{\pi}{2}, \frac{\pi}{2}\right) \). Find the probability density function of the position of the light beam \( X = \tan \Theta \) on the wall.</p>
+<details>
+<summary>Details:</summary>
+<p>The PDF of \( \Theta \) is \( f(\theta) = \frac{1}{\pi} \) for \( -\frac{\pi}{2} \le \theta \le \frac{\pi}{2} \). The transformation is \( x = \tan \theta \) so the inverse transformation is \( \theta = \arctan x \). Recall that \( \frac{d\theta}{dx} = \frac{1}{1 + x^2} \), so by the change of variables formula <a class="ref" href="#cov3">linked result</a>, \( X \) has PDF \(g\) given by
+		\[ g(x) = \frac{1}{\pi \left(1 + x^2\right)}, \quad x \in \R \]</p>
+</details>
+</div>
+<p>Thus, \( X \) also has the standard Cauchy distribution. Clearly we can simulate a value of the Cauchy distribution by \( X = \tan\left(-\frac{\pi}{2} + \pi U\right) \) where \( U \) is a random number. This is the random quantile method.</p>
+<div class="unit" id="cau3">
+<p class="app">Open the <a class="ancillary">Cauchy experiment</a>, which is a simulation of the light problem in the previous exercise.  Keep the default parameter values and run the experiment in single step mode a few times. Then run the experiment 1000 times and compare the empirical density function and the probability density function.</p>
+</div>
+
+
+</div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

@@ -1,0 +1,731 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Definitions and Basic Properties</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/expect/Properties.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>Definitions and Basic Properties</small><div>
+<div class="latex">
+	\(\renewcommand{\P}{\mathbb{P}}\)
+	\(\newcommand{\E}{\mathbb{E}}\)
+	\(\newcommand{\R}{\mathbb{R}}\)
+	\(\newcommand{\N}{\mathbb{N}}\)
+	\(\newcommand{\bs}{\boldsymbol}\)
+</div>
+<header>
+
+<h2>1. Definitions and Basic Properties</h2>
+</header>
+<p>Expected value is one of the most important concepts in probability. The expected value of a real-valued random variable gives the center of the distribution of the variable, in a special sense. Additionally, by computing expected values of various real transformations of a general random variable, we con extract a number of interesting characteristics of the distribution of the variable, including measures of spread, symmetry, and correlation. In a sense, expected value is a more general concept than probability itself.</p>
+<h3>Basic Concepts</h3>
+<h4>Definitions</h4>
+<p>As usual, we start with a <a>random experiment</a>, modeled by a <a href="book156.html">probability space</a> \((\Omega, \mathscr F, \P)\). So to review, \(\Omega\) is the set of outcomes, \(\mathscr F\) the collection of events, and \(\P\) the probability measure on the sample space \((\Omega, \mathscr F)\). In the following definitions, we assume that \(X\) is a random variable for the experiment, with values in \(S \subseteq \R\).</p>
+<div class="unit">
+<p class="dfn">Suppose that \(X\) has a <a>discrete distribution</a> with probability density function \(f\). The <dfn>expected value</dfn> of \(X\) is defined as follows (assuming that the sum is well defined):
+	\[ \E(X) = \sum_{x \in S} x f(x) \]</p>
+<details>
+<summary>Details</summary>
+<p>Recall that \(S\) is countable and \(f(x) = \P(X = x)\) for \(x \in S\).</p>
+</details>
+</div>
+<p>The sum defining the expected value makes sense if either the sum over the positive \( x \in S \) is finite or the sum over the negative \( x \in S \) is finite (or both). This ensures the that the entire sum exists (as an extended real number) and does not depend on the order of the terms. So as we will see, it's possible for \( \E(X) \) to be a real number or \( \infty \) or \( -\infty \) or to simply not exist. Of course, if \(S\) is finite the expected value always exists as a real number.</p>
+<div class="unit">
+<p class="dfn">Suppose that \(X\) has a <a>continuous distribution</a> with probability density function \(f\). The <dfn>expected value</dfn> of \(X\) is defined as follows (assuming that the integral is well defined):
+	\[ \E(X) = \int_S x f(x) \, dx \]</p>
+<details>
+<summary>Details:</summary>
+<p>In this case, \(S\) is typically an interval or a union of disjoint intervals.</p>
+</details>
+</div>
+<p>The probability density functions in basic applied probability that describe continuous distributions are piecewise continuous. So the integral above makes sense if the integral over positive \( x \in S \) is finite or the integral over negative \( x \in S \) is finite (or both). This ensures that the entire integral exists (as an extended real number). So as in the discrete case, it's possible for \( \E(X) \) to exist as a real number or as \( \infty \) or as \( -\infty \) or to not exist at all. As you might guess, the definition for a mixed distribution is a combination of the definitions for the discrete and continuous cases.</p>
+<div class="unit">
+<p class="dfn">Suppose that \(X\) has a <a href="book222.html">mixed distribution</a> with partial discrete density \(g\) on \(D\) and partial continuous density \(h\) on \(C\), where \(D\) and \(C\) are disjoint and \(S = D \cup C\). The expected value of \(X\) is defined as follows (assuming that the expression on the right is well defined):
+	\[ \E(X) = \sum_{x \in D} x g(x) + \int_C x h(x) \, dx \]</p>
+<details>
+<summary>Details:</summary>
+<p>Recall that \(D\) is countable and \(C\) is typically an interval or a union of disjoint intervals.</p>
+</details>
+</div>
+<p>For the expected value above to make sense, the sum must be well defined, as in the discrete case, the integral must be well defined, as in the continuous case, and we must avoid the dreaded indeterminate form \( \infty - \infty \). As we will see in later, the various definitions given here can be unified into a <a>single definition</a> that works regardless of the type of distribution of \( X \). An even more general definition can be given in terms of <a>integrals</a>.</p>
+<h4>Interpretation</h4>
+<p>The expected value of \(X\) is also called the <dfn>mean</dfn> of the distribution of \(X\) and is frequently denoted \(\mu\). The mean is the center of the probability distribution of \(X\) in a special sense. Indeed, if we think of the distribution as a mass distribution (with total mass 1), then the mean is the <dfn>center of mass</dfn> as defined in physics. The two pictures below show discrete and continuous probability density functions; in each case the mean \(\mu\) is the center of mass, the balance point.</p>
+<figure>
+<figcaption>The mean \( \mu \) as the center of mass of a discrete distribution.</figcaption>
+<img alt="DiscreteCenterMass.png" src="fig/383d5cf08213e084.png"/>
+<figcaption>The mean \( \mu \) as the center of mass of a continuous distribution.</figcaption>
+<img alt="ContinuousCenterMass.png" src="fig/2615b6d28351b0f5.png"/>
+</figure>
+<p>Recall the other measures of the center of a distribution that we have studied:</p>
+<ul>
+<li>A <a href="book219.html">mode</a> is any \(x \in S\) that maximizes \(f\).</li>
+<li>A <a href="book225.html">median</a> is any \(x \in \R\) that satisfies \(\P(X \lt x) \le \frac{1}{2}\) and \(\P(X \le x) \ge \frac{1}{2}\).</li>
+</ul>
+<p>To understand expected value in a probabilistic way, suppose that we create a new, compound experiment by repeating the basic experiment over and over again.  This gives a sequence of <a href="book158.html">independent random variables</a> \((X_1, X_2, \ldots)\), each with the same distribution as \(X\). In statistical terms, we are <dfn>sampling</dfn> from the distribution of \(X\). The average value, or <dfn>sample mean</dfn>, after \(n\) runs is
+\[ M_n = \frac{1}{n} \sum_{i=1}^n X_i \]
+Note that \( M_n \) is a random variable in the compound experiment. The important fact is that the <em>average value</em> \(M_n\) converges to the <em>expected value</em> \(\E(X)\) as \(n \to \infty\). The precise statement of this is the <a href="book143.html">law of large numbers</a>, one of the fundamental theorems of probability. You will see the law of large numbers at work in many of the simulation  exercises given below.</p>
+<h4>Extensions</h4>
+<div class="unit" id="mom">
+<p class="dfn">If \(a \in \R\) and \(n \in \N\), the <dfn>moment of \(X\) about \(a\) of order \(n\)</dfn> is defined to be
+	\[ \E\left[(X - a)^n\right]\]
+	(assuming of course that this expected value exists).</p>
+</div>
+<p>The moments about 0 are simply referred to as <dfn>moments</dfn> (or sometimes <dfn>raw moments</dfn>). The moments about \(\mu\) are the <dfn>central moments</dfn>. The second central moment is particularly important, and is known as the <a>variance</a>. In some cases, if we know <em>all</em> of the moments of \(X\), we can determine the entire distribution of \(X\). This idea is explored in the discussion of <a href="book91.html">generating functions</a>.</p>
+<p>The expected value of a random variable \(X\) is based, of course, on the probability measure \(\P\) for the experiment. This probability measure could be a <a href="book157.html">conditional probability measure</a>, conditioned on a given event \(A \in \mathscr F\) with \(\P(A) \gt 0\). The usual notation is \(\E(X \mid A)\), and this expected value is computed by the definitions given above, except that the conditional probability density function \(x \mapsto f(x \mid A)\) replaces the ordinary probability density function \(f\). It is very important to realize that, except for notation, no new concepts are involved. All results that we obtain for expected value in general have analogues for these conditional expected values. On the other hand, in a later section we will study a more general notion of <a href="book92.html">conditional expected value</a>.</p>
+<h3 id="prp">Basic Properties</h3>
+<p>The purpose of this subsection is to study some of the essential properties of expected value.  Unless otherwise noted, we will assume that the indicated expected values exist, and that the various sets and functions that we use are measurable. We start with two simple but still essential results.</p>
+<h4>Simple Variables</h4>
+<p>First, recall that a constant \(c \in \R\) can be thought of as a random variable (on any probability space) that takes only the value \(c\) with probability 1. The corresponding distribution is sometimes called <dfn>point mass</dfn> at \(c\).</p>
+<div class="unit">
+<p class="math">If \( c \) is a constant random variable, then \(\E(c) = c\).</p>
+<details>
+<summary>Details:</summary>
+<p>As a random variable, \( c \) has a discrete distribution, so \( \E(c) = c \cdot 1 = c \).</p>
+</details>
+</div>
+<p>Next recall that an indicator variable is a random variable that takes only the values 0 and 1.</p>
+<div class="unit" id="ber">
+<p class="math">If \(X\) is an indicator variable then \(\E(X) = \P(X = 1)\).</p>
+<details>
+<summary>Details:</summary>
+<p>\( X \) is discrete so by definition, \( \E(X) = 1 \cdot \P(X = 1) + 0 \cdot \P(X = 0) = \P(X = 1) \).</p>
+</details>
+</div>
+<p>In particular, if \(\bs{1}_A\) is the indicator variable of an event \(A\), then \(\E\left(\bs{1}_A\right) = \P(A)\), so in a sense, expected value subsumes probability. For a book that takes expected value, rather than probability, as the fundamental starting concept, see <a class="external">Probability via Expectation</a>, by Peter Whittle.</p>
+<h4 id="cov">Change of Variables Theorem</h4>
+<p>The expected value of a real-valued random variable gives the center of the distribution of the variable. This idea is much more powerful than might first appear. By finding expected values of various <em>functions</em> of a general random variable, we can measure many interesting features of its distribution.</p>
+<p>So, suppose that \(X\) is a random variable with values in a general set \(S\), and suppose that \(r\) is a function from \(S\) into \(\R\). Then \(r(X)\) is a real-valued random variable, and so it makes sense to compute \(\E\left[r(X)\right]\) (assuming as usual that this expected value exists). However, to compute this expected value from the definition would require that we know the probability density function of the  <a href="book226.html">transformed variable</a> \(r(X)\), a difficult problem in general. Fortunately, there is a much better way, given by the <dfn>change of variables theorem</dfn> for expected value. This theorem is sometimes referred to as the <dfn>law of the unconscious statistician</dfn>, presumably because it is so basic and natural that it is often used without the realization that it <em>is</em> a theorem, and not a definition.</p>
+<div class="unit" id="cov1">
+<p class="math">If \(X\) has a discrete distribution on a countable set \(S\) with probability density function \(f\). then
+	\[ \E\left[r(X)\right] = \sum_{x \in S} r(x) f(x) \]</p>
+<details>
+<summary>Details:</summary>
+<p>Let \(Y = r(X)\) and let \(T \subseteq \R\) denote the range of \(r\). Then \(T\) is countable so \(Y\) has a discrete distribution. Thus
+		\[ \E(Y) = \sum_{y \in T} y \, \P(Y = y) = \sum_{y \in T} y \, \sum_{x \in r^{-1}\{y\}} f(x) = \sum_{y \in T} \sum_{x \in r^{-1}\{y\}} r(x) f(x) = \sum_{x \in S} r(x) f(x) \]</p>
+</details>
+</div>
+<figure>
+<figcaption>The change of variables theorem when \( X \) has a discrete distribution.</figcaption>
+<img alt="DiscreteDiscrete.png" src="fig/ab38023b1896b8c2.png"/>
+</figure>
+<p>The next result is the change of variables theorem when \(X\) has a continuous distribution. We will prove the continuous version in stages, first when \( r \) has discrete range below and then in the next section in <a>full generality</a>. Even though the complete proof is delayed, however, we will use the change of variables theorem in the proofs of many of the other properties of expected value.</p>
+<div class="unit" id="cov2">
+<p class="math">Suppose that \(X\) has a continuous distribution on \( S \subseteq \R^n \) with probability density function \( f \), and that \(r: S \to \R\). Then
+	\[ \E\left[r(X)\right] = \int_S r(x) f(x) \, dx \]</p>
+<details>
+<summary>Details:</summary>
+<p>Suppose that \(r\) has discrete range and let \(T\) denote the set of values of \(Y = r(X)\). By assumption, \(T\) is countable so \(Y\) has a discrete distribution. Thus
+		\[ \E(Y) = \sum_{y \in T} y \, \P(Y = y) = \sum_{y \in T} y \, \int_{r^{-1}\{y\}} f(x) \, dx = \sum_{y \in T} \int_{r^{-1}\{y\}} r(x) f(x) \, dx = \int_{S} r(x) f(x) \, dx \]</p>
+</details>
+</div>
+<figure>
+<figcaption>The change of variables theorem when \( X \) has a continuous distribution and \( r \) has countable range.</figcaption>
+<img alt="ContinuousDiscrete.png" src="fig/dd036a8a94623de8.png"/>
+</figure>
+<p>The results below gives basic properties of expected value. These properties are true in general, but we will restrict the proofs primarily to the continuous case. The proofs for the discrete case are analogous, with sums replacing integrals.  The change of variables theorem is the main tool we will need. In these theorems \(X\) and \(Y\) are real-valued random variables for an experiment (that is, defined on an underlying probability space) and \(c\) is a constant. As usual, we assume that the indicated expected values exist. Be sure to try the proofs yourself before reading the ones in the text.</p>
+<h4 id="lin">Linearity</h4>
+<p>Our first property is the <dfn>additive property</dfn>.</p>
+<div class="unit" id="add">
+<p class="math">\(\E(X + Y) = \E(X) + \E(Y)\)</p>
+<details>
+<summary>Details:</summary>
+<p>We apply the change of variables <a class="ref" href="#cov2">linked result</a> with the function \(r(x, y) = x + y\). Suppose that \( (X, Y) \) has a continuous distribution with PDF \( f \), and that \( X \) takes values in \( S \subseteq \R \) and \( Y \) takes values in \( T \subseteq \R \). Recall that \( X \) has PDF \(g\) given by \( g(x) = \int_T f(x, y) \, dy \) for \( x \in S \) and \( Y \) has PDF \(h\) given by \( h(y) = \int_S f(x, y) \, dx \) for \( y \in T \). Thus
+		\begin{align}
+			\E(X + Y) &amp; = \int_{S \times T} (x + y) f(x, y) \, d(x, y) = \int_{S \times T} x f(x, y) \, d(x, y) + \int_{S \times T} y f(x, y) \, d(x, y) \\
+			&amp; = \int_S x \left( \int_T f(x, y) \, dy \right) \, dx + \int_T y \left( \int_S f(x, y) \, dx \right) \, dy = \int_S x g(x) \, dx + \int_T y h(y) \, dy = \E(X) + \E(Y)
+		\end{align}
+		Writing the double integrals as iterated integrals is a special case of <a>Fubini's theorem</a>. The proof in the discrete case is the same, with sums replacing integrals.</p>
+</details>
+</div>
+<p>Our next property is the <dfn>scaling property</dfn>.</p>
+<div class="unit" id="scl">
+<p class="math">\(\E(c X) = c \, \E(X)\)</p>
+<details>
+<summary>Details:</summary>
+<p>We apply the change of variables <a class="ref" href="#cov2">linked result</a> with the function \(r(x) = c x\). Suppose that \( X \) has a continuous distribution on \( S \subseteq \R \) with PDF \( f \). Then
+		\[ \E(c X) = \int_S c \, x f(x) \, dx = c \int_S x f(x) \, dx = c \E(X) \]
+		Again, the proof in the discrete case is the same, with sums replacing integrals.</p>
+</details>
+</div>
+<p>Here is the linearity of expected value in full generality. It's a simple corollary of <a class="ref" href="#add">linked result</a> and <a class="ref" href="#scl">linked result</a>.</p>
+<div class="unit">
+<p class="math">Suppose that \((X_1, X_2, \ldots, X_n)\) is a sequence of real-valued random variables defined on the underlying probability space and that \((a_1, a_2, \ldots, a_n)\) is a sequence of constants. Then
+	\[\E\left(\sum_{i=1}^n a_i X_i\right) = \sum_{i=1}^n a_i \E(X_i)\]</p>
+</div>
+<p>Thus, expected value is a <dfn>linear operation</dfn> on the collection of real-valued random variables for the experiment. The linearity of expected value is so basic that it is important to understand this property on an intuitive level.  Indeed, it is implied by the interpretation of expected value given in the law of large numbers. </p>
+<div class="unit" id="lin1">
+<p class="math">Suppose that \((X_1, X_2, \ldots, X_n)\) is a sequence of real-valued random variables with common mean \(\mu\).</p>
+<ol class="sub">
+<li>Let \(Y = \sum_{i=1}^n X_i\), the sum of the variables. Then \(\E(Y) = n \mu\).</li>
+<li>Let \(M = \frac{1}{n} \sum_{i=1}^n X_i\), the average of the variables. Then \(\E(M) = \mu\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>By the additive property <a class="ref" href="#add">linked result</a>,
+			\[ \E(Y) = \E\left(\sum_{i=1}^n X_i\right) = \sum_{i=1}^n \E(X_i) = \sum_{i=1}^n \mu = n \mu \]
+			</li>
+<li>Note that \( M = Y / n \). Hence from the scaling property <a class="ref" href="#scl">linked result</a> and part (a), \( \E(M) = \E(Y) / n = \mu \).</li>
+</ol>
+</details>
+</div>
+<p>If the random variables in <a class="ref" href="#lin1">linked result</a> are also independent and identically distributed, then in statistical terms, the sequence is a <dfn>random sample</dfn> of size \(n\) from the common distribution, and \( M \) is the <dfn>sample mean</dfn>.</p>
+<p>In several important cases, a random variable from a special distribution can be decomposed into a sum of simpler random variables, and then part (a) of <a class="ref" href="#lin1">linked result</a> can be used to compute the expected value.</p>
+<h4>Inequalities</h4>
+<p>The following results give some basic inequalities for expected value.  The first, known as the <dfn>positive property</dfn> is the most obvious, but is also the main tool for proving the others.</p>
+<div class="unit" id="pos">
+<p class="math">Suppose that \(\P(X \ge 0) = 1\). Then</p>
+<ol class="sub">
+<li>\(\E(X) \ge 0\)</li>
+<li>If \( \P(X \gt 0) \gt 0 \) then \( \E(X) \gt 0 \).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>This result follows from the definition, since we can take the set of values \( S \) of \( X \) to be a subset of \( [0, \infty) \).</li>
+<li>Suppose that \( \P(X \gt 0) \gt 0 \) (in addition to \( \P(X \ge 0) = 1 \)). By the <a>continuity theorem</a> for increasing events, there exists \( \epsilon \gt 0 \) such that \( \P(X \ge \epsilon) \gt 0 \). Therefore \( X - \epsilon \bs{1}(X \ge \epsilon) \ge 0 \) (with probability 1). By part (a), linearity, and Theorem 2, \( \E(X) - \epsilon \P(X \ge \epsilon) \gt 0 \) so \( \E(X) \ge \epsilon \P(X \ge \epsilon) \gt 0 \).</li>
+</ol>
+</details>
+</div>
+<p>Next is the <dfn>increasing property</dfn>, perhaps the most important property of expected value, after linearity.</p>
+<div class="unit" id="inc">
+<p class="math">Suppose that \(\P(X \le Y) = 1\). Then</p>
+<ol class="sub">
+<li>\(\E(X) \le \E(Y)\)</li>
+<li>If \( \P(X \lt Y) \gt 0 \) then \( \E(X) \lt \E(Y) \).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>The assumption is equivalent to \( \P(Y - X \ge 0) = 1 \). Thus \( \E(Y - X) \ge 0 \) by part (a) of the positive property <a class="ref" href="#pos">linked result</a>. But then \( \E(Y) - \E(X) \ge 0 \) by the linearity of expected value.</li>
+<li>Similarly, this result follows from part (b) of the positive property <a class="ref" href="#pos">linked result</a>.</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="abs">
+<p class="math">Absolute value inequalities:</p>
+<ol class="sub">
+<li>\(\left|\E(X)\right| \le \E\left(\left|X\right|\right)\)	</li>
+<li>If \( \P(X \gt 0) \gt 0 \) and \( \P(X \lt 0) \gt 0 \) then \( \left|\E(X)\right| \lt \E\left(\left|X\right|\right) \).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Note that \( -\left|X\right| \le X \le \left|X\right| \) (with probability 1) so by part (a) of the increasing property <a class="ref" href="#inc">linked result</a>, \( \E\left(-\left|X\right|\right) \le \E(X) \le \E\left(\left|X\right|\right) \). By linearity, \( -\E\left(\left|X\right|\right) \le \E(X) \le \E\left(\left|X\right|\right) \) which implies \( \left|\E(X)\right| \le \E\left(\left|X\right|\right) \).</li>
+<li>If \( \P(X \gt 0) \gt 0 \) then \( \P\left(-\left|X\right| \lt X\right) \gt 0 \), and if \( \P(X \lt 0) \gt 0 \) then \( \P\left(X \lt \left|X\right|\right) \gt 0 \). Hence by part (b) of the increasing property <a class="ref" href="#inc">linked result</a>, \( -\E\left(\left|X\right|\right) \lt \E(X) \lt \E\left(\left|X\right|\right) \) and therefore \( \left|\E(X)\right| \lt \E\left(\left|X\right|\right) \).</li>
+</ol>
+</details>
+</div>
+<p>Only in <a class="external">Lake Woebegone</a> are all of the children above average:</p>
+<div class="unit">
+<p class="math">If \( \P\left[X \ne \E(X)\right] \gt 0 \) then</p>
+<ol class="sub">
+<li>\(\P\left[X \gt \E(X)\right] \gt 0\)</li>
+<li>\(\P\left[X \lt \E(X)\right] \gt 0\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>We prove the contrapositive. Thus suppose that \( \P\left[X \gt \E(X)\right] = 0 \) so that \( \P\left[X \le \E(X)\right] = 1 \). If \( \P\left[X \lt \E(X)\right] \gt 0 \) then by the increasing property <a class="ref" href="#inc">linked result</a> we have \( \E(X) \lt \E(X) \), a contradiction. Thus \( \P\left[X = \E(X)\right] = 1\).</li>
+<li>Similarly, if \( \P\left[X \lt \E(X)\right] = 0 \) then \( \P\left[X = \E(X)\right] = 1 \).</li>
+</ol>
+</details>
+</div>
+<p>Thus, if \( X \) is not a constant (with probability 1), then \( X \) must take values greater than its mean with positive probability and values less than its mean with positive probability.</p>
+<h4>Symmetry</h4>
+<p>Again, suppose that \( X \) is a random variable taking values in \( \R \). The distribution of \( X \) is <dfn>symmetric</dfn> about \( a \in \R \) if the distribution of  \( a - X \) is the same as the distribution of \( X - a \). </p>
+<div class="unit" id="sym">
+<p class="math">Suppose that the distribution of \( X \) is symmetric about \( a \in \R \). If \(\E(X)\) exists, then \(\E(X) = a\).</p>
+<details>
+<summary>Details:</summary>
+<p>By assumption, the distribution of \(X - a\) is the same as the distribution of \(a - X\). Since \( \E(X) \) exists we have \( \E(a - X) = \E(X - a) \) so by linearity \( a - \E(X) = \E(X) - a  \). Equivalently \( 2 \E(X) = 2 a \). </p>
+</details>
+</div>
+<p>The previous result applies if \(X\) has a continuous distribution on \(\R\) with a probability density \(f\) that is symmetric about \(a\); that is, \(f(a + x) = f(a - x)\) for \(x \in \R\).</p>
+<h4 id="ind">Independence</h4>
+<div class="unit" id="ind1">
+<p class="math">If \(X\) and \(Y\) are independent real-valued random variables then \(\E(X Y) = \E(X) \E(Y)\).</p>
+<details>
+<summary>Details:</summary>
+<p>Suppose that \( X \) has a continuous distribution on \( S \subseteq \R \) with PDF \( g \) and that \( Y \) has a continuous distribution on \( T \subseteq \R \) with PDF \( h \). Then  \( (X, Y) \) has PDF \( f(x, y) = g(x) h(y) \) on \( S \times T \). We apply the change of variables <a class="ref" href="#cov2">linked result</a> with the function \(r(x, y) = x y\).
+		\[ \E(X Y) = \int_{S \times T} x y f(x, y) \, d(x, y) = \int_{S \times T} x y g(x) h(y) \, d(x, y) = \int_S x g(x) \, dx \int_T y h(y) \, dy = \E(X) \E(Y) \]
+		The proof in the discrete case is similar with sums replacing integrals.</p>
+</details>
+</div>
+<p>It follows from <a class="ref" href="#ind1">linked result</a> that independent random variables are <a>uncorrelated</a>. Moreover, this result is more powerful than might first appear.  Suppose that \(X\) and \(Y\) are independent random variables taking values in general sets \(S\) and \(T\) respectively, and that \(u: S \to \R\) and \(v: T \to \R\). Then \(u(X)\) and \(v(Y)\) are independent, real-valued random variables and hence
+\[ \E\left[u(X) v(Y)\right] = \E\left[u(X)\right] \E\left[v(Y)\right] \]</p>
+<h3>Examples and Applications</h3>
+<p>As always, be sure to try the proofs and computations yourself before reading the proof and answers in the text.</p>
+<h4 id="uni">Uniform Distributions</h4>
+<p><a>Discrete uniform distributions</a> are widely used in combinatorial probability, and model a point chosen <dfn>at random</dfn> from a finite set.</p>
+<div class="unit" id="uni1">
+<p class="math">Suppose that \(X\) has the discrete uniform distribution on a finite set \(S \subseteq \R\).</p>
+<ol class="sub">
+<li>\(\E(X)\) is the arithmetic average of the numbers in \(S\).</li>
+<li>If the points in \( S \) are evenly spaced with endpoints \(a, \, b\), then \(\E(X) = \frac{a + b}{2}\), the average of the endpoints.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Let \( n = \#(S) \), the number of points in \( S \). Then \( X \) has PDF \( f(x) = 1 / n \) for \( x \in S \) so
+			\[ \E(X) = \sum_{x \in S} x \frac{1}{n} = \frac{1}{n} \sum_{x \in S} x\]
+			</li>
+<li>Suppose that \( S = \{a, a + h, a + 2 h, \ldots a + (n - 1) h\} \) and let \( b = a + (n - 1) h \), the right endpoint.  As in (a), \( S \) has \( n \) points so using (a) and the formula for the sum of the first \( n - 1 \) positive integers, we have
+			\[ \E(X) = \frac{1}{n} \sum_{i=0}^{n-1} (a + i h) = \frac{1}{n}\left(n a + h \frac{(n - 1) n}{2}\right) = a + \frac{(n - 1) h}{2} = \frac{a + b}{2} \]
+			</li>
+</ol>
+</details>
+</div>
+<p>The results in <a class="ref" href="#uni1">linked result</a> are easy to see if we think of \( \E(X) \) as the center of mass, since the discrete uniform distribution corresponds to a finite set of points with equal mass.</p>
+<div class="unit" id="uni2">
+<p class="app">Open the <a class="ancillary">special distribution simulator</a>, and select the discrete uniform distribution.  This is the uniform distribution on \( n \) points, starting at \( a \), evenly spaced at distance \( h \). Vary the parameters and note the location of the mean in relation to the probability density function. For selected values of the parameters, run the simulation 1000 times and compare the empirical mean to the distribution mean.</p>
+</div>
+<p>Recall that the <a>continuous uniform distribution</a> on a bounded interval corresponds to selecting a point <dfn>at random</dfn> from the interval. Continuous uniform distributions arise in <a>geometric probability models</a> and in a variety of other applied problems.</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) has the continuous uniform distribution on an interval \([a, b]\), where \( a, \, b \in \R \) and \( a \lt b \).</p>
+<ol class="sub">
+<li> \(\E(X) = \frac{a + b}{2}\), the midpoint of the interval.</li>
+<li>\( E\left(X^n\right) = \frac{1}{n + 1}\left(a^n + a^{n-1} b + \cdots + a b^{n-1} + b^n\right) \) for \( n \in \N \).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Recall that \( X \) has PDF \( f(x) = \frac{1}{b - a} \). Hence
+			\[ \E(X) = \int_a^b x \frac{1}{b - a} \, dx = \frac{1}{b - a} \frac{b^2 - a^2}{2} = \frac{a + b}{2} \]
+			</li>
+<li>By the change of variables <a class="ref" href="#cov2">linked result</a>,
+			\[\E\left(X^n\right) = \int_a^b \frac{1}{b - a} x^n \, dx = \frac{b^{n+1} - a^{n+1}}{(n + 1)`(b - a)} = \frac{1}{n + 1}\left(a^n + a^{n-1} b + \cdots a b^{n-1} + b^n\right)\]
+			</li>
+</ol>
+</details>
+</div>
+<p>Part (a) is easy to see if we think of the mean as the center of mass, since the uniform distribution corresponds to a uniform distribution of mass on the interval.</p>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">special distribution simulator</a>, and select the continuous uniform distribution.  This is the uniform distribution the interval \( [a, a + w] \). Vary the parameters and note the location of the mean in relation to the probability density function. For selected values of the parameters, run the simulation 1000 times and compare the empirical mean to the distribution mean.</p>
+</div>
+<p>Next, the <dfn>average value</dfn> of a function on an interval, as defined in calculus, has a nice interpretation in terms of the uniform distribution.</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) is uniformly distributed on the interval \([a, b]\), and that \(g\) is an integrable function from \([a, b]\) into \(\R\). Then \(\E\left[g(X)\right]\) is the average value of \(g\) on \([a, b]\):
+	\[ \E\left[g(X)\right] = \frac{1}{b - a} \int_a^b g(x) dx \]</p>
+<details>
+<summary>Details:</summary>
+<p>This result follows immediately from the change of variables <a class="ref" href="#cov2">linked result</a>, since \( X \) has PDF \( f(x) = 1 / (b - a) \) for \( a \le x \le b \).</p>
+</details>
+</div>
+<div class="unit" id="uni6">
+<p class="math">Find the average value of the following functions on the given intervals:</p>
+<ol class="sub">
+<li>\(f(x) = x\) on \([2, 4]\)</li>
+<li>\(g(x) = x^2\) on \([0, 1]\)</li>
+<li>\(h(x) = \sin(x)\) on \([0, \pi]\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(3\)</li>
+<li>\(\frac{1}{3}\)</li>
+<li>\(\frac{2}{\pi}\)</li>
+</ol>
+</details>
+</div>
+<p>Exercise <a class="ref" href="#uni7">linked result</a> given next illustrates the importance of the change of variables <a class="ref" href="#cov2">linked result</a> in computing expected values.</p>
+<div class="unit" id="uni7">
+<p class="math">Suppose that \(X\) is uniformly distributed on \([-1, 3]\).</p>
+<ol class="sub">
+<li>Give the probability density function of \( X \).</li>
+<li>Find the probability density function of \(X^2\).</li>
+<li>Find \(E\left(X^2\right)\)	using the probability density function in (b).</li>
+<li>Find \(\E\left(X^2\right)\) using the change of variables <a class="ref" href="#cov2">linked result</a>.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(f(x) = \frac{1}{4}\) for \( -1 \le x \le 3 \)</li>
+<li>\(g(y) = \begin{cases} \frac{1}{4} y^{-1/2}, &amp; 0 \lt y \lt 1 \\ \frac{1}{8} y^{-1/2}, &amp; 1 \lt y \lt 9 \end{cases}\)</li>
+<li>\(\int_0^9 y g(y) \, dy = \frac{7}{3}\)</li>
+<li>\(\int_{-1}^3 x^2 f(x) \, dx = \frac{7}{3}\)</li>
+</ol>
+</details>
+</div>
+<p>The <a>discrete uniform distribution</a> and the <a>continuous uniform distribution</a> are studied in more detail in the chapter on <a>special distributions</a>.</p>
+<h4>Dice</h4>
+<p>Recall that a <dfn>standard die</dfn> is a six-sided die.  A <dfn>fair</dfn> die is one in which the faces are equally likely. An <dfn>ace-six flat die</dfn> is a standard die in which faces 1 and 6 have probability \(\frac{1}{4}\) each, and faces 2, 3, 4, and 5 have probability \(\frac{1}{8}\) each.</p>
+<div class="unit">
+<p class="math">Two standard, fair dice are thrown, and the scores \((X_1, X_2)\) recorded. Find the expected value of each of the following variables. </p>
+<ol class="sub">
+<li>\(Y = X_1 + X_2\), the sum of the scores.	</li>
+<li>\(M = \frac{1}{2} (X_1 + X_2)\), the average of the scores.</li>
+<li>\(Z = X_1 X_2\), the product of the scores.</li>
+<li>\(U = \min\{X_1, X_2\}\), the minimum score</li>
+<li>\(V = \max\{X_1, X_2\}\), the maximum score.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(7\)</li>
+<li>\(\frac{7}{2}\)</li>
+<li>\(\frac{49}{4}\)</li>
+<li>\(\frac{91}{36}\)</li>
+<li>\(\frac{161}{36}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">dice experiment</a>, select two fair die. Note the shape of the probability density function and the location of the mean for the sum, minimum, and maximum variables. Run the experiment 1000 times and compare the sample mean and the distribution mean for each of these variables.</p>
+</div>
+<div class="unit">
+<p class="math">Two standard, ace-six flat dice are thrown, and the scores \((X_1, X_2)\) recorded. Find the expected value of each of the following variables. </p>
+<ol class="sub">
+<li>\(Y = X_1 + X_2\), the sum of the scores.	</li>
+<li>\(M = \frac{1}{2} (X_1 + X_2)\), the average of the scores.</li>
+<li>\(Z = X_1 X_2\), the product of the scores.</li>
+<li>\(U = \min\{X_1, X_2\}\), the minimum score</li>
+<li>\(V = \max\{X_1, X_2\}\), the maximum score.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(7\)</li>
+<li>\(\frac{7}{2}\)</li>
+<li>\(\frac{49}{4}\)</li>
+<li>\(\frac{77}{32}\)</li>
+<li>\(\frac{147}{32}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">dice experiment</a>, select two ace-six flat die. Note the shape of the probability density function and the location of the mean for the sum, minimum, and maximum variables. Run the experiment 1000 times and compare the sample mean and the distribution mean for each of these variables.</p>
+</div>
+<h4>Bernoulli Trials</h4>
+<p>Recall that a <a>Bernoulli trials process</a> is a sequence \(\bs{X} = (X_1, X_2, \ldots)\) of independent, identically distributed indicator random variables. In the usual language of reliability, \(X_i\) denotes the outcome of trial \(i\), where 1 denotes success and 0 denotes failure.  The probability of success \(p = \P(X_i = 1) \in [0, 1]\) is the basic parameter of the process.  The process is named for <a class="ancillary">Jacob Bernoulli</a>.</p>
+<p>For \(n \in \N_+\), the number of successes in the first \(n\) trials is \(Y = \sum_{i=1}^n X_i\). Recall that this random variable has the <a href="book61.html">binomial distribution</a> with parameters \(n\) and \(p\), and has probability density function \(f\) given by
+\[ f(y) = \binom{n}{y} p^y (1 - p)^{n - y}, \quad y \in \{0, 1, \ldots, n\} \]
+</p>
+<div class="unit">
+<p class="math">If \(Y\) has the binomial distribution with parameters \(n\) and \(p\) then \(\E(Y) = n p\)</p>
+<details>
+<summary>Details:</summary>
+<p>We give two proofs. The first is from the definition. The critical tools that we need involve <a>binomial coefficients</a>: the identity \(y \binom{n}{y} = n \binom{n - 1}{y - 1}\) for \( y, \, n \in \N_+ \), and the binomial theorem
+		\begin{align}
+			\E(Y) &amp; = \sum_{y=0}^n y \binom{n}{y} p^y (1 - p)^{n-y} = \sum_{y=1}^n n \binom{n - 1}{y - 1} p^n (1 - p)^{n-y} \\
+			&amp; = n p \sum_{y=1}^{n-1} \binom{n - 1}{y - 1} p^{y-1}(1 - p)^{(n-1) - (y - 1)} = n p [p + (1 - p)]^{n-1} = n p
+		\end{align}</p>
+<p>The second proof uses the additive property. Since \( Y = \sum_{i=1}^n X_i \), the result follows immediately from <a class="ref" href="#ind">linked result</a> and the additive property <a class="ref" href="#add">linked result</a>, since \( \E(X_i) = p \) for each \( i \in \N_+ \).</p>
+</details>
+</div>
+<p>Note the superiority of the second proof to the first. The result also makes intuitive sense: in \( n \) trials with success probability \( p \), we expect \( n p \) successes.</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">binomial coin experiment</a>, vary \(n\) and \(p\) and note the shape of the probability density function and the location of the mean. For selected values of \(n\) and \(p\), run the experiment 1000 times and compare the sample mean to the distribution mean.</p>
+</div>
+<p>Suppose that \( p \in (0, 1] \), and let \(N\) denote the trial number of the first success. This random variable has the <a href="book62.html">geometric distribution</a> on \(\N_+\) with parameter \(p\), and has probability density function \(g\) given by
+\[ g(n) = p (1 - p)^{n-1}, \quad n \in \N_+ \]</p>
+<div class="unit">
+<p class="math">If \(N\) has the geometric distribution on \(\N_+\) with parameter \(p \in (0, 1]\) then \(\E(N) = 1 / p\).</p>
+<details>
+<summary>Details:</summary>
+<p>The key is the formula for the deriviative of a geometric series:
+		\[ \E(N) = \sum_{n=1}^\infty n p (1 - p)^{n-1} = -p \frac{d}{dp} \sum_{n=0}^\infty (1 - p)^n = -p \frac{d}{dp} \frac{1}{p} = p \frac{1}{p^2} = \frac{1}{p}\]</p>
+</details>
+</div>
+<p>Again, the result makes intuitive sense. Since \( p \) is the probability of success, we expect a success to occur after \( 1 / p \) trials.</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary"> negative binomial experiment</a>, select \(k = 1\) to get the geometric distribution. Vary \(p\) and note the shape of the probability density function and the location of the mean. For selected values of \(p\), run the experiment 1000 times and compare the sample mean to the distribution mean.</p>
+</div>
+<h4>The Hypergeometric Distribution</h4>
+<p>Suppose that a population consists of \(m\) objects; \(r\) of the objects are type 1 and \(m - r\) are type 0. A sample of \(n\) objects is chosen at random, without replacement. The parameters \(m, \, r, \, n \in \N\) with \(r \le m\) and \(n \le m\). Let \(X_i\) denote the type of the \(i\)th object selected. Recall that \(\bs{X} = (X_1, X_2, \ldots, X_n)\) is a sequence of identically distributed (but <em>not</em> independent) indicator random variable with \( \P(X_i = 1) = r / m \) for each \( i \in \{1, 2, \ldots, n\} \).</p>
+<p>Let \(Y\) denote the number of type 1 objects in the sample, so that \(Y = \sum_{i=1}^n X_i\). Recall that \(Y\) has the <a href="book67.html">hypergeometric distribution</a>, which has probability density function \(f\) given by
+\[ f(y) = \frac{\binom{r}{y} \binom{m - r}{n - y}}{\binom{m}{n}}, \quad y \in \{0, 1, \ldots, n\} \]</p>
+<div class="unit">
+<p class="math">If \(Y\) has the hypergeometric distribution with parameters \(m\), \(n\), and \(r\) then \(\E(Y) = n \frac{r}{m}\).</p>
+<details>
+<summary>Details:</summary>
+<p>Our first proof is from the definition: Using the hypergeometric PDF,
+		\[\E(Y) = \sum_{y=0}^n y \frac{\binom{r}{y} \binom{m - r}{n - y}}{\binom{m}{n}}\]
+		Note that the \(y = 0\) term is 0. For the other terms, we can use the identity \(y \binom{r}{y} = r \binom{r-1}{y-1}\) to get
+		\[\E(Y) = \frac{r}{\binom{m}{n}} \sum_{y=1}^n \binom{r - 1}{y - 1} \binom{m - r}{n - y}\]
+		But substituting \(k = y - 1\) and using another fundamental identity,
+		\[\sum_{y=1}^n \binom{r - 1}{y - 1} \binom{m - r}{n - y} = \sum_{k=0}^{n-1} \binom{r - 1}{k} \binom{m - r}{n - 1 - k} = \binom{m - 1}{n - 1}\]
+		So substituting and doing a bit of algebra gives \(\E(Y) = n \frac{r}{m}\). </p>
+<p>A much better proof uses <a class="ref" href="#add">linked result</a> and the representation of \(Y\) as a sum of indicator variables. The result follows immediately since \( \E(X_i) = r / m \) for each \( i \in \{1, 2, \ldots n\} \).</p>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">ball and urn experiment</a>, vary \(n\), \(r\), and \(m\) and note the shape of the probability density function and the location of the mean. For selected values of the parameters, run the experiment 1000 times and compare the sample mean to the distribution mean.</p>
+</div>
+<p>Note that if we select the objects <em>with replacement</em>, then \(\bs{X}\) would be a sequence of Bernoulli trials, and hence \(Y\) would have the binomial distribution with parameters \(n\) and \(p = \frac{r}{m}\). Thus, the mean would still be \(\E(Y) = n \frac{r}{m}\).</p>
+<h4>The Poisson Distribution</h4>
+<p>Recall that the <a href="book75.html">Poisson distribution</a> has probability density function \(f\) given by
+\[ f(n) = e^{-a} \frac{a^n}{n!}, \quad n \in \N \]
+where \(a \in (0, \infty)\) is a parameter. The Poisson distribution is named after <a class="ancillary">Simeon Poisson</a> and is widely used to model the number of <q>random points</q> in a region of time or space; the parameter \(a\) is proportional to the size of the region.</p>
+<div class="unit">
+<p class="math">If \(N\) has the Poisson distribution with parameter \(a\) then \(\E(N) = a\). Thus, the parameter of the Poisson distribution is the mean of the distribution.</p>
+<details>
+<summary>Details:</summary>
+<p>The proof depends on the standard series for the exponential function</p>
+		\[ \E(N) = \sum_{n=0}^\infty n e^{-a} \frac{a^n}{n!}  = e^{-a} \sum_{n=1}^\infty \frac{a^n}{(n - 1)!} = e^{-a} a \sum_{n=1}^\infty \frac{a^{n-1}}{(n-1)!} = e^{-a} a e^a = a.\]
+	</details>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary"> Poisson experiment</a>, the parameter is \(a = r t\). Vary the parameter and note the shape of the probability density function and the location of the mean. For various values of the parameter, run the experiment 1000 times and compare the sample mean to the distribution mean.</p>
+</div>
+<h4>The Exponential Distribution</h4>
+<p>Recall that the <a href="book73.html">exponential distribution</a> is a continuous distribution with probability density function \(f\) given by
+\[ f(t) = r e^{-r t}, \quad t \in [0, \infty) \]
+where \(r \in (0, \infty)\) is the <dfn>rate parameter</dfn>.  This distribution is widely used to model failure times and other <q>arrival times</q>; in particular, the distribution governs the time between arrivals in the <a>Poisson model</a>.</p>
+<div class="unit" id="exp1">
+<p class="math">Suppose that \(T\) has the exponential distribution with rate parameter \(r\). Then \( \E(T) = 1 / r \).</p>
+<details>
+<summary>Details:</summary>
+<p>This result follows from the definition and an integration by parts:</p>
+		\[ \E(T) = \int_0^\infty t r e^{-r t} \, dt = -t e^{-r t} \bigg|_0^\infty + \int_0^\infty e^{-r t} \, dt = 0 - \frac{1}{r} e^{-rt} \bigg|_0^\infty = \frac{1}{r} \]
+	</details>
+</div>
+<p>Recall that the mode of \( T \) is 0 and the median of \( T \) is \( \ln 2 / r \). Note how these measures of center are ordered: \(0 \lt \ln 2 / r \lt 1 / r\)</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">gamma experiment</a>, set \(n = 1\) to get the exponential distribution. This app simulates the first arrival in a Poisson process. Vary \(r\) with the scrollbar and note the position of the mean relative to the graph of the probability density function. For selected values of \(r\), run the experiment 1000 times and compare the sample mean to the distribution mean.</p>
+</div>
+<div class="unit">
+<p class="math">Suppose again that \(T\) has the exponential distribution with rate parameter \(r\) and suppose that \(t \gt 0\). Find \(\E(T \mid T \gt t)\).</p>
+<details>
+<summary>Details:</summary>
+<p> \(t + \frac{1}{r}\)</p>
+</details>
+</div>
+<h4>The Erlang Distribution</h4>
+<p>Recall that the <a href="book74.html">Erlang distribution</a> is a continuous distribution with probability density function \(f\) given by
+\[ f(t) = r^n \frac{t^{n-1}}{(n - 1)!} e^{-r t}, \quad t \in [0, \infty)\]
+where \(n \in N_+\) is the <dfn>shape parameter</dfn> and \(r \in (0, \infty)\) is the <dfn>rate parameter</dfn>.  This distribution is widely used to model failure times and other <q>arrival times</q>, and in particular, models the \( n \)th arrival in the <a>Poisson process</a>. So it follows that if \((X_1, X_2, \ldots, X_n)\) is a sequence of independent random variables, each having the exponential distribution with rate parameter \(r\), then \(T = \sum_{i=1}^n X_i\) has the Erlang distribution with shape parameter \(n\) and rate parameter \(r\). The Erlang distribution is a special case of the <a href="book74.html">gamma distribution</a> which allows non-integer shape parameters.</p>
+<div class="unit">
+<p class="math">Suppose that \(T\) has the Erlang distribution with shape parameter \(n\) and rate parameter \(r\). Then \(\E(T) = n / r\).</p>
+<details>
+<summary>Details:</summary>
+<p>We give two proofs. The first is by induction on \( n \), so let \( \mu_n \) denote the mean when the shape parameter is \( n \in \N_+ \). When \( n = 1 \), we have the exponential distribution with rate parameter \( r \), so we know \( \mu_1 = 1 /r \) by <a class="ref" href="#exp1">linked result</a>. Suppose that \( \mu_n = r / n \) for a given \( n \in \N_+ \). Then
+		\[ \mu_{n+1} = \int_0^\infty t r^{n + 1} \frac{t^n}{n!} e^{-r t} \, dt = \int_0^\infty r^{n+1} \frac{t^{n+1}}{n!} e^{-r t}  \, dt\]
+		Integrate by parts with \( u = \frac{t^{n+1}}{n!} \), \( dv = r^{n+1} e^{-r t} \, dt  \) so that \( du = (n + 1) \frac{t^n}{n!} \, dt \) and \( v = -r^n e^{-r t} \). Then
+		\[ \mu_{n+1} = (n + 1) \int_0^\infty r^n \frac{t^n}{n!} e^{-r t } \, dt = \frac{n+1}{n} \int_0^\infty t r^n \frac{t^{n-1}}{(n - 1)!} \, dt  \]
+		But the last integral is \( \mu_n \), so by the induction hypothesis, \( \mu_{n+1} = \frac{n + 1}{n} \frac{n}{r} = \frac{n + 1}{r}\).</p>
+<p>The second proof is much better. The result follows immediately from the additive property <a class="ref" href="#add">linked result</a> and the fact that \( T \) can be represented in the form \( T = \sum_{i=1}^n X_i \) where \( X_i \) has the exponential distribution with parameter \( r \) for each \( i \in \{1, 2, \ldots, n\} \).</p>
+</details>
+</div>
+<p>Note again how much easier and more intuitive the second proof is than the first.</p>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">gamma experiment</a>, which simulates the arrival times in the Poisson process. Vary the parameters and note the position of the mean relative to the graph of the probability density function. For selected parameter values, run the experiment 1000 times and compare the sample mean to the distribution mean.</p>
+</div>
+<h4>Beta Distributions</h4>
+<p>The distributions in this subsection belong to the family of <a href="book35.html">beta distributions</a>, which are widely used to model random proportions and probabilities.</p>
+<div class="unit" id="bet1">
+<p class="math">Suppose that \(X\) has probability density function \(f\) given by \(f(x) = 3 x^2\) for \(x \in [0, 1]\).</p>
+<ol class="sub">
+<li>Find the mean of \(X\).</li>
+<li>Find the mode of \(X\).</li>
+<li>Find the median of \(X\).</li>
+<li>Sketch the graph of \(f\) and show the location of the mean, median, and mode on the \(x\)-axis.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{3}{4}\)</li>
+<li>\(1\)</li>
+<li>\(\left(\frac{1}{2}\right)^{1/3}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">special distribution simulator</a>, select the beta distribution and set \(a = 3\) and \(b = 1\) to get the distribution in <a class="ref" href="#bet1">linked result</a>. Run the experiment 1000 times and compare the sample mean to the distribution mean.</p>
+</div>
+<div class="unit">
+<p class="math">Suppose that a sphere has a random radius \(R\) with probability density function \(f\) given by \(f(r) = 12 r ^2 (1 - r)\) for \(r \in [0, 1]\). Find the expected value of each of the following:</p>
+<ol class="sub">
+<li>The circumference \(C = 2 \pi R\)</li>
+<li>The surface area \(A = 4 \pi R^2\)</li>
+<li>The volume \(V = \frac{4}{3} \pi R^3\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{6}{5} \pi\)</li>
+<li>\(\frac{8}{5} \pi\)</li>
+<li>\(\frac{8}{21} \pi\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="bet3">
+<p class="math">Suppose that \(X\) has probability density function \(f\) given by \(f(x) = \frac{1}{\pi \sqrt{x (1 - x)}}\) for \(x \in (0, 1)\).</p>
+<ol class="sub">
+<li>Find the mean of \(X\).</li>
+<li>Find median of \(X\).</li>
+<li>Note that \(f\) is unbounded, so \(X\) does not have a mode.</li>
+<li>Sketch the graph of \(f\) and show the location of the mean and median on the \(x\)-axis.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{1}{2}\)</li>
+<li>\(\frac{1}{2}\)</li>
+</ol>
+</details>
+</div>
+<p>The particular beta distribution in <a class="ref" href="#bet3">linked result</a> is also known as the (standard) <a>arcsine distribution</a>. It governs the last time that the <a>Brownian motion process</a> hits 0 during the time interval \( [0, 1] \).</p>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">Brownian motion experiment</a> and select the last zero. Run the simulation 1000 times and compare the sample mean to the distribution mean.</p>
+</div>
+<div class="unit">
+<p class="math">Suppose that the grades on a test are described by the random variable \( Y = 100 X \) where \( X \) has the beta distribution with probability density function \( f \) given by \( f(x) = 12 x (1 - x)^2 \) for \( x \in [0, 1] \). The grades are generally low, so the teacher decides to <q>curve</q> the grades using the transformation \( Z = 10 \sqrt{Y} = 100 \sqrt{X}\). Find the expected value of each of the following variables</p>
+<ol class="sub">
+<li>\( X \)</li>
+<li>\( Y \)</li>
+<li>\( Z \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\( \E(X) = \frac{2}{5} \)</li>
+<li>\( \E(Y) = 40 \)</li>
+<li>\( \E(Z) = \frac{1280}{21} \approx 60.95 \)</li>
+</ol>
+</details>
+</div>
+<h4>The Pareto Distribution</h4>
+<p>Recall that the <a>Pareto distribution</a> is a continuous distribution with probability density function \(f\) given by 
+\[ f(x) = \frac{a}{x^{a + 1}}, \quad x \in [1, \infty) \]
+where \(a \in (0, \infty)\) is a parameter. The Pareto distribution is named for <a class="ancillary">Vilfredo Pareto</a>. It is a heavy-tailed distribution that is widely used to model certain financial variables.</p>
+<div class="unit" id="par1">
+<p class="math">Suppose that \(X\) has the Pareto distribution with shape parameter \(a\). Then</p>
+<ol class="sub">
+<li>\(\E(X) = \infty\) if \(0 \lt a \le 1\)</li>
+<li>\(\E(X) = \frac{a}{a - 1}\) if \(a \gt 1\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>If \( 0 \lt a \lt 1 \),
+			\[ \E(X) = \int_1^\infty x \frac{a}{x^{a+1}} \, dx = \int_1^\infty \frac{a}{x^a} \, dx = \frac{a}{-a + 1} x^{-a + 1} \bigg|_1^\infty = \infty \]
+			since the exponent \( -a + 1 \gt 0 \). If \( a = 1 \), \( \E(X) = \int_1^\infty x \frac{1}{x^2} \, dx = \int_1^\infty \frac{1}{x} \, dx = \ln x \bigg|_1^\infty = \infty \).</li>
+<li>If \( a \gt 1 \) then
+			\[ \E(X) = \int_1^\infty x \frac{a}{x^{a+1}} \, dx = \int_1^\infty \frac{a}{x^a} \, dx = \frac{a}{-a + 1} x^{-a + 1} \bigg|_1^\infty = \frac{a}{a - 1} \]
+			</li>
+</ol>
+</details>
+</div>
+<p>Exercise <a class="ref" href="#par1">linked result</a> gives us our first example of a distribution whose mean is infinite.</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">special distribution simulator</a>, select the Pareto distribution. Note the shape of the probability density function and the location of the mean. For the following values of the shape parameter \(a\), run the experiment 1000 times and note the behavior of the empirical mean.</p>
+<ol class="sub">
+<li>\(a = 1\)</li>
+<li>\(a = 2\)</li>
+<li>\(a = 3\).</li>
+</ol>
+</div>
+<h4>The Cauchy Distribution</h4>
+<p>Recall that the (standard) <a href="book50.html">Cauchy distribution</a> has probability density function \(f\) given by
+\[ f(x) = \frac{1}{\pi \left(1 + x^2\right)}, \quad x \in \R \]
+This distribution is named for <a class="ancillary">Augustin Cauchy</a>.</p>
+<div class="unit" id="cau1">
+<p class="math">If \(X\) has the Cauchy distribution then \( \E(X) \) does not exist.</p>
+<details>
+<summary>Details:</summary>
+<p>By definition,
+		\[ \E(X) = \int_{-\infty}^\infty x \frac{1}{\pi (1 + x^2)} \, dx = \frac{1}{2 \pi} \ln\left(1 + x^2\right) \bigg|_{-\infty}^\infty \]
+		which evaluates to the meaningless expression \( \infty - \infty \).</p>
+</details>
+</div>
+<p>Note that the graph of \( f \) is symmetric about 0 and is unimodal, and so the mode and median of \( X \) are both 0. By the symmetry result <a class="ref" href="#sym">linked result</a>, if \( X \) <em>had</em> a mean, the mean would be 0 also, but alas the mean does not exist. Moreover, the non-existence of the mean is not just a pedantic technicality.  If we think of the probability distribution as a mass distribution, then the moment to the right of \( a \) is \( \int_a^\infty (x - a) f(x) \, dx = \infty \) and the moment to the left of \( a \) is \( \int_{-\infty}^a (x - a) f(x) \, dx = -\infty \) for every \( a \in \R \). The center of mass simply does not exist. Probabilisitically, the law of large numbers fails, as you can see in the following simulation exercise:</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">Cauchy experiment</a> (with the default parameter values), a light sources is 1 unit from position 0 on an infinite straight wall. The angle that the light makes with the perpendicular is uniformly distributed on the interval \( \left(\frac{-\pi}{2}, \frac{\pi}{2}\right) \), so that the position of the light beam on the wall has the Cauchy distribution. Run the simulation 1000 times and note the behavior of the empirical mean.</p>
+</div>
+<h4 id="nor">The Normal Distribution</h4>
+<p>Recall that the standard <a href="book24.html">normal distribution</a> is a continuous distribution with density function \(\phi\) given by
+\[ \phi(z) = \frac{1}{\sqrt{2 \pi}} e^{-\frac{1}{2} z^2}, \quad z \in \R \]
+Normal distributions are widely used to model physical measurements subject to small, random errors.</p>
+<div class="unit" id="nor1">
+<p class="math">If \(Z\) has the standard normal distribution then \( \E(X) = 0 \).</p>
+<details>
+<summary>Details:</summary>
+<p>Using a simple change of variables, we have
+		\[ \E(Z)  = \int_{-\infty}^\infty z   \frac{1}{\sqrt{2 \pi}} e^{-\frac{1}{2} z^2} \, dz = - \frac{1}{\sqrt{2 \pi}} e^{-\frac{1}{2} z^2} \bigg|_{-\infty}^\infty = 0 - 0 \]</p>
+</details>
+</div>
+<p>The standard normal distribution is unimodal and symmetric about \( 0 \), so the median, mean, and mode all agree. More generally, for \(\mu \in (-\infty, \infty)\) and \(\sigma \in (0, \infty)\), recall that \(X = \mu + \sigma Z\) has the normal distribution with <dfn>location parameter</dfn> \(\mu\) and <dfn>scale parameter</dfn> \(\sigma\). \( X \) has probability density function \( f \) given by
+\[ f(x) = \frac{1}{\sqrt{2 \pi} \sigma} \exp\left[-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2\right], \quad x \in \R \]
+The location parameter is the mean of the distribution:</p>
+<div class="unit" id="nor2">
+<p class="math">If \( X \) has the normal distribution with location parameter \( \mu \in \R \) and scale parameter \( \sigma \in (0, \infty) \), then \(\E(X) = \mu\)</p>
+<details>
+<summary>Details:</summary>
+<p>Of course we could use the definition, but a proof using linearity in <a class="ref" href="#lin">linked result</a> and the representation in terms of the standard normal distribution is trivial: \( \E(X) = \mu + \sigma \E(Z) = \mu \).</p>
+</details>
+</div>
+<div class="unit" id="nor3">
+<p class="app">In the <a class="ancillary">special distribution simulator</a>, select the normal distribution. Vary the parameters and note the location of the mean. For selected parameter values, run the simulation 1000 times and compare the sample mean to the distribution mean.</p>
+</div>
+<h4>Additional Exercises</h4>
+<div class="unit">
+<p class="math">Suppose that \((X, Y)\) has probability density function \(f\) given by \(f(x, y) = x + y\) for \((x, y) \in [0, 1] \times [0, 1]\). Find the following expected values:</p>
+<ol class="sub">
+<li>\(\E(X)\)</li>
+<li>\(\E\left(X^2 Y\right)\)</li>
+<li>\(\E\left(X^2 + Y^2\right)\)</li>
+<li>\(\E(X Y \mid Y \gt X)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{7}{12}\)</li>
+<li>\(\frac{17}{72}\)</li>
+<li>\(\frac{5}{6}\)</li>
+<li>\(\frac{1}{3}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \(N\) has a discrete distribution with probability density function \(f\) given by \(f(n) = \frac{1}{50} n^2 (5 - n)\) for \(n \in \{1, 2, 3, 4\}\). Find each of the following:</p>
+<ol class="sub">
+<li>The median of \(N\).</li>
+<li>The mode of \(N\)</li>
+<li>\(\E(N)\).</li>
+<li>\(\E\left(N^2\right)\)</li>
+<li>\(\E(1 / N)\).</li>
+<li>\(\E\left(1 / N^2\right)\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>3</li>
+<li>3</li>
+<li>\(\frac{73}{25}\)</li>
+<li>\(\frac{47}{5}\)</li>
+<li>\(\frac{2}{5}\)</li>
+<li>\(\frac{1}{5}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \(X\) and \(Y\) are real-valued random variables with \(\E(X) = 5\) and \(\E(Y) = -2\). Find \(\E(3 X + 4 Y - 7)\).</p>
+<details>
+<summary>Details:</summary>
+<p>0</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \(X\) and \(Y\) are real-valued, independent random variables, and that \(\E(X) = 5\) and \(\E(Y) = -2\). Find \(\E\left[(3 X - 4) (2 Y + 7)\right]\).</p>
+<details>
+<summary>Details:</summary>
+<p>33</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that there are 5 duck hunters, each a perfect shot. A flock of 10 ducks fly over, and each hunter selects one duck at random and shoots. Find the expected number of ducks killed.</p>
+<details>
+<summary>Details:</summary>
+<p>Number the ducks from 1 to 10. For \(k \in \{1, 2, \ldots, 10\}\), let \(X_k\) be the indicator variable that takes the value 1 if duck \(k\) is killed and 0 otherwise. Duck \(k\) is killed if at least one of the hunters selects her, so \(\E(X_k) = \P(X_k = 1) = 1 - \left(\frac{9}{10}\right)^5\). The number of ducks killed is \(N = \sum_{k=1}^{10} X_k\) so \(\E(N) = 10 \left[1 - \left(\frac{9}{10}\right)^5\right] = 4.095\)</p>
+</details>
+</div>
+<p>For a more complete analysis of the <a>duck hunter problem</a> is given in a separate section.</p>
+<div class="unit">
+<p class="math">Consider the following game: An urn initially contains one red and one green ball. A ball is selected at random, and if the ball is green, the game is over. If the ball is red, the ball is returned to the urn, another red ball is added, and the game continues. At each stage, a ball is selected at random, and if the ball is green, the game is over. If the ball is red, the ball is returned to the urn, another red ball is added, and the game continues. Let \( X \) denote the length of the game (that is, the number of selections required to obtain a green ball). Find \( \E(X) \).</p>
+<details>
+<summary>Details:</summary>
+<p>The probability density function \( f \) of \( X \) was found in in the section on <a>discrete distributions</a>: \(f(x) = \frac{1}{x (x + 1)}\) for \(x \in \N_+\). The expected length of the game is infinite:
+		\[\E(X) = \sum_{x=1}^\infty x \frac{1}{x (x + 1)} = \sum_{x=1}^\infty \frac{1}{x + 1} = \infty\]</p>
+</details>
+</div>
+
+
+</div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

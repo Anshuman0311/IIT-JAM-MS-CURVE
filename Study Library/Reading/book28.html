@@ -1,0 +1,198 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>The Student t Distribution</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/special/Student.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>The Student t Distribution</small><div>
+<div class="latex">
+	\(\newcommand{\R}{\mathbb{R}}\)
+	\(\newcommand{\N}{\mathbb{N}}\)
+	\(\newcommand{\E}{\mathbb{E}}\)
+	\(\newcommand{\P}{\mathbb{P}}\)
+	\(\newcommand{\var}{\text{var}}\)
+	\(\newcommand{\sd}{\text{sd}}\)
+	\(\newcommand{\skw}{\text{skew}}\)
+	\(\newcommand{\kur}{\text{kurt}}\)
+</div>
+<header>
+
+<h2>The Student \(t\) Distribution</h2>
+</header>
+<p>In this section we will study a distribution that has special importance in statistics. In particular, this distribution will arise in the study of a standardized version of the <a href="book143.html">sample mean</a> when the underlying distribution is normal.</p>
+<h3>Basic Theory</h3>
+<h4>Definition</h4>
+<div class="unit" id="dfn">
+<p class="dfn">Suppose that \(Z\) has the <a href="book24.html">standard normal distribution</a>, \(V\) has the <a href="book27.html">chi-squared distribution</a> with \(n \in (0, \infty)\) degrees of freedom, and that \(Z\) and \(V\) are <a href="book158.html">independent</a>. Random variable
+	\[ T = \frac{Z}{\sqrt{V / n}} \]
+	has the <dfn>student \(t\) distribution</dfn> with \(n\) <dfn>degrees of freedom</dfn>.</p>
+</div>
+<p>The student \( t \) distribution is well defined for any \(n \gt 0\), but in usual practice, only positive integer values of \(n\) are of interest. This distribution was first studied by <a class="ancillary">William Gosset</a>, who published under the pseudonym <em>Student</em>.
+
+<h4>Distribution Functions</h4>
+<p>Recall that the <a href="book26.html#gam">gamma function</a> \(\Gamma\) is the special function defined by
+\[ \Gamma(k) = \int_0^\infty x^{k-1} e^{-x} \, dx, \quad k \in (0, \infty) \]</p>
+<div class="unit" id="pdf">
+<p class="math">Suppose that \(T\) has the \( t \) distribution with \( n \in (0, \infty) \) degrees of freedom. Then \( T \) has a <a>continuous distribution</a> on \( \R \) with probability density function \(f\) given by
+	\[ f(t) = \frac{\Gamma[(n + 1) / 2]}{\sqrt{n \pi} \, \Gamma(n / 2)} \left( 1 + \frac{t^2}{n} \right)^{-(n + 1) / 2}, \quad t \in \R \]</p>
+<details>
+<summary>Details:</summary>
+<p>For \( v \gt 0 \), the conditional distribution of \( T \) given \( V = v \) is normal with mean 0 and variance \( n / v \). By definition, \( V \) has the chi-square distribution with \( n \) degrees of freedom. Hence, the joint PDF of \( (T, V) \) is
+		\[ g(t, v) = \sqrt{\frac{v}{2 \pi n}} e^{-v z^2 / 2 n} \frac{1}{2^{n/2} \Gamma(n/2)} v^{n/2-1} e^{-v/2} = \frac{1}{2^{(n+1)/2} \sqrt{n \pi} \, \Gamma(n/2)} v^{(n+1)/2 - 1} e^{-v(1 + t^2/n)/2}, \quad t \in \R, \, v \in (0, \infty)  \]
+		The PDF of \( T \) is
+		\[ f(t) = \int_0^\infty g(t, v) \, dv = \frac{1}{2^{(n+1)/2} \sqrt{n \pi} \, \Gamma(n/2)} \int_0^\infty v^{(n+1)/2 - 1} e^{-v(1 + t^2/n)/2} \, dv, \quad t \in \R \]
+		Except for the missing normalizing constant, the integrand is the gamma PDF with shape parameter \( (n + 1)/2 \) and scale parameter \( 2 \big/ (1 + t^2/n) \). Hence
+		\[ f(t) =  \frac{1}{2^{(n+1)/2} \sqrt{n \pi} \, \Gamma(n/2)} \Gamma\left[(n + 1)/2\right] \left(\frac{2}{1 + t^2/n}\right)^{(n+1)/2}, \quad t \in \R\]
+		Simplifying gives the result.</p>
+</details>
+</div>
+<p>The proof of <a class="ref" href="#pdf">linked result</a> provides a good way of thinking of the \(t\) distribution: the distribution arises when the variance of a mean 0 normal distribution is randomized in a certain way.</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">special distribution simulator</a>, select the student \(t\) distribution. Vary \(n\) and note the shape of the probability density function. For selected values of \(n\), run the simulation 1000 times and compare the empirical density function to the true probability density function.</p>
+</div>
+<div class="unit">
+<p class="math">The student \(t\) probability density function \( f \) with \( n \in (0, \infty) \) degrees of freedom in <a class="ref" href="#pdf">linked result</a> has the following properties:</p>
+<ol class="sub">
+<li>\(f\) is symmetric about \(t = 0\).</li>
+<li>\(f\) is increasing and then decreasing with mode \(t = 0\).</li>
+<li>\(f\) is concave upward, then downward, then upward again with inflection points at \( \pm \sqrt{n / (n + 1)}\).</li>
+<li>\(f(t) \to 0\) as \(t \to \infty\) and as \(t \to -\infty\).</li>
+</ol>
+</div>
+<p>In particular, the distribution is unimodal with mode and median at \(t = 0\). Note also that the inflection points converge to \( \pm 1 \) as \( n \to \infty \).</p>
+<p>The <a href="book225.html">distribution function</a> and the <a href="book225.html#qnt">quantile function</a> of the general \(t\) distribution do not have simple, closed-form representations. Approximate values of these functions can be obtained from most mathematical and statistical software packages.</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">quantile app</a>, select the student distribution. Vary the parameter and note the shape of the probability density, distribution, and quantile functions. In each of the following cases, find the first and third quartiles: </p>
+<ol class="sub">
+<li>\(n = 2\)</li>
+<li>\(n = 5\)</li>
+<li>\(n = 10\)</li>
+<li>\(n = 20\)</li>
+</ol>
+</div>
+<h4>Moments</h4>
+<p>Suppose that \(T\) has a \(t\) distribution. The representation in definition <a class="ref" href="#dfn">linked result</a> can be used to find the <a href="book86.html">mean</a>, <a>variance</a> and other moments of \(T\). The main point to remember in the proofs that follow is that since \( V \) has the chi-square distribution with \( n \) degrees of freedom, \( E\left(V^k\right) = \infty \) if \( k \le -\frac{n}{2} \), while if \( k \gt -\frac{n}{2} \),
+\[ \E\left(V^k\right) = 2^k \frac{\Gamma(k + n / 2)}{\Gamma(n/2)} \]</p>
+<div class="unit" id="mom">
+<p class="math">Suppose that \(T\) has the \(t\) distribution with \(n \in (0, \infty)\) degrees of freedom. Then</p>
+<ol class="sub">
+<li>\(\E(T)\) is undefined if \(0 \lt n \le 1\)</li>
+<li>\(\E(T) = 0\) if \(1 \lt n \lt \infty\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>By independence, \( \E(T) = \sqrt{n} \E\left(V^{-1/2}\right) \E(Z) \). Of course \( \E(Z) = 0\). On the other hand, \( \E\left(V^{-1/2}\right) = \infty \) if \( n \le 1 \) and \( \E\left(V^{-1/2}\right) \lt \infty \) if \( n \gt 1 \).</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose again that \(T\) has the \(t\) distribution with \(n \in (0, \infty)\) degrees of freedom then</p>
+<ol class="sub">
+<li>\(\var(T)\) is undefined if \(0 \lt n \le 1\)</li>
+<li>\(\var(T) = \infty\) if \(1 \lt n \le 2\)</li>
+<li>\(\var(T) = \frac{n}{n - 2}\) if \(2 \lt n \lt \infty\)	</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>By independence, \( \E\left(T^2\right) = n \E\left(Z^2\right) \E\left(V^{-1}\right) \). Of course \( \E\left(Z^2\right) = 1 \). On the other hand, \( \E\left(V^{-1}\right) = \infty \) if \( n \le 2 \) and \( \E\left(V^{-1}\right) = 1 \big/ (n - 2) \) if \( n \gt 2 \). The results now follow from <a class="ref" href="#mom">linked result</a>.</p>
+</details>
+</div>
+<p>Note that \(\var(T) \to 1\) as \(n \to \infty\).</p>
+<div class="unit">
+<p class="app">In the simulation of the <a class="ancillary">special distribution simulator</a>, select the student \(t\) distribution. Vary \(n\) and note the location and shape of the mean \( \pm \) standard deviation bar. For selected values of \(n\), run the simulation 1000 times and compare the empirical mean and standard deviation to the distribution mean and standard deviation.</p>
+</div>
+<p>Next we give the general moments of the \( t \) distribution.</p>
+<div class="unit">
+<p class="math">Suppose again that \(T\) has the \(t\) distribution with \(n \in (0, \infty)\) degrees of freedom and \( k \in \N \). Then</p>
+<ol class="sub">
+<li>\(\E\left(T^k\right)\) is undefined if \(k\) is odd and \(k \ge n\)</li>
+<li>\(\E\left(T^k\right) = \infty\) if \(k\) is even and \(k \ge n\)</li>
+<li>\(\E\left(T^k\right) = 0\) if \(k\) is odd and \(k \lt n\)</li>
+<li>If \(k\) is even and \(k \lt n\) then
+		\[ \E\left(T^k\right) = \frac{n^{k/2} 1 \cdot 3 \cdots (k - 1) \Gamma\left((n - k) \big/ 2\right)}{2^{k/2} \Gamma(n/2)} = \frac{n^{k/2} k! \Gamma\left((n - k)\big/2\right)}{2^k (k/2)! \Gamma(n/2)} \]
+		</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>By independence, \( \E\left(T^k\right) = n^{k/2} \E\left(Z^k\right) \E\left(V^{-k/2}\right) \). Recall that \( \E\left(Z^k\right) = 0 \) if \( k \) is odd, while
+		\[ \E\left(Z^k\right) = 1 \cdot 3 \cdots (k - 1) = \frac{k!}{(k/2)! 2^{k/2}} \]
+		if \( k \) is even. Also, \( \E\left(V^{-k/2}\right) = \infty \) if \( k \ge n \), while
+		\[ \E\left(V^{-k/2}\right) = \frac{2^{-k/2} \Gamma\left((n - k) \big/ 2\right)}{\Gamma(n/2)} \]
+		if \( k \lt n \). The results now follow by considering the various cases.</p>
+</details>
+</div>
+<p>From the general moments, we can compute the <a href="book89.html#skw">skewness</a> and <a href="book89.html#kur">kurtosis</a> of \( T \).</p>
+<div class="unit" id="skew">
+<p class="math">Suppose again that \( T \) has the \( t \) distribution with \( n \in (0, \infty) \) degrees of freedom. Then</p>
+<ol class="sub">
+<li>\( \skw(T) = 0 \) if \( n \gt 3 \)</li>
+<li>\( \kur(T) = 3 + \frac{6}{n - 4} \) if \( n \gt 4 \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>This follows from the symmetry of the distribution of \( T \), although \( \skw(T) \) only exists if \( \E\left(T^3\right) \) exists.</li>
+<li>For \( n \gt 4 \), 
+			\[ \kur(T) = \frac{\E(T^4)}{\left[\E\left(T^2\right)\right]^2} = \frac{3 n^2 \Gamma\left[(n - 4) / 2\right] \big/ 4 \Gamma(n/2)}{\left(n \big/ (n - 2) \right)^2} = \frac{3 (n - 2)^2 \Gamma\left[(n - 4) / 2\right]}{4 \Gamma(n/2)}\]
+			But \( \Gamma(n/2) = (n/2 - 1) (n/2 - 2) \Gamma(n/2 - 2) \). Simplifying gives the result.
+			</li>
+</ol>
+</details>
+</div>
+<p>Note that \( \kur(T) \to 3 \) as \( n \to \infty \) and hence the <dfn>excess kurtosis</dfn> \( \kur(T) - 3 \to 0 \) as \( n \to \infty \).</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">special distribution simulator</a>, select the student \(t\) distribution. Vary \(n\) and note the shape of the probability density function in light of the previous result <a class="ref" href="#skew">linked result</a> on skewness and kurtosis. For selected values of \(n\), run the simulation 1000 times and compare the empirical density function to the true probability density function.</p>
+</div>
+<p>Since \( T \) does not have moments of all orders, there is no interval about 0 on which the <a href="book91.html#mgf">moment generating function</a> of \( T \) is finite. The characteristic function exists, of course, but has no simple representation, except in terms of special functions. </p>
+<h4>Related Distributions</h4>
+<div class="unit">
+<p class="math">The \(t\) distribution with 1 degree of freedom is known as the <a href="book50.html">Cauchy distribution</a>. The probability density function is
+	\[ f(t) = \frac{1}{\pi (1 + t^2)}, \quad t \in \R \]</p>
+</div>
+<p>The Cauchy distribution is named after <a class="ancillary">Augustin Cauchy</a>.</p>
+<p>You probably noticed that, qualitatively at least, the \(t\) probability density function is very similar to the standard normal probability density function. The similarity is quantitative as well:</p>
+<div class="unit">
+<p class="math">Let \( f_n \) denote the \( t \) probability density function with \( n \in (0, \infty) \) degrees of freedom, given in <a class="ref" href="#pdf">linked result</a>. Then for fixed \(t \in \R\),
+	\[ f_n(t) \to \frac{1}{\sqrt{2 \pi}} e^{-\frac{1}{2} t^2} \text{ as } n \to \infty \]</p>
+<details>
+<summary>Details:</summary>
+<p>From a basic limit theorem in calculus,
+		\[  \left( 1 + \frac{t^2}{n} \right)^{-(n + 1) / 2} \to e^{-t^2/2} \text{ as } n \to \infty \]
+		An application of <a href="book26.html#sti">Stirling's approximation</a> shows that 
+		\[ \frac{\Gamma[(n + 1) / 2]}{\sqrt{n \pi} \, \Gamma(n / 2)} \to \frac{1}{\sqrt{2 \pi}} \text{ as } n \to \infty \]</p>
+</details>
+</div>
+<p>Note that the function on the right is the probability density function of the standard normal distribution. We can also get convergence of the \( t \) distribution to the standard normal distribution from the basic random variable representation in definition <a class="ref" href="#dfn">linked result</a>.</p>
+<div class="unit">
+<p class="math">Suppose that \( T_n \) has the \( t \) distribution with \( n \in \N_+ \) degrees of freedom, so that we can represent \( T_n \) as
+	\[ T_n = \frac{Z}{\sqrt{V_n / n}} \]
+	where \( Z \) has the standard normal distribution, \( V_n \) has the chi-square distribution with \( n \) degrees of freedom, and \( Z \) and \( V_n \) are independent. Then \( T_n \to Z \) as \( n \to \infty \) with probability 1.</p>
+<details>
+<summary>Details:</summary>
+<p>We can represent \( V_n \) as \( V_n = Z_1^2 + Z_2^2 + \cdots Z_n^2 \) where \( (Z_1, Z_2, \ldots, Z_n) \) are independent, standard normal variables, independent of \( Z \). Note that \(V_n / n \to 1\) as \(n \to \infty\) with probability 1 by the <a href="book144.html">strong law of large numbers</a>.</p>
+</details>
+</div>
+<p>The \(t\) distribution has more probability in the tails, and consequently less probability near 0, compared to the standard normal distribution.</p>
+<h3 id="non">The Non-Central \( t \) Distribution</h3>
+<p>One natural way to generalize the student \( t \) distribution is to replace the standard normal variable \( Z \) in definition in <a class="ref" href="#dfn">linked result</a> with a normal variable having an arbitrary mean (but still unit variance). The reason this particular generalization is important is because it arises in hypothesis tests about the mean based on a random sample from the normal distribution, when the null hypothesis is false. For details see the sections on <a href="book108.html">tests in the normal model</a> and <a>tests in the bivariate normal model</a> in the chapter on <a>hypothesis testing</a>.</p>
+<div class="unit">
+<p class="dfn">Suppose that \(Z\) has the <a href="book24.html">standard normal distribution</a>, \( \mu \in \R \), \(V\) has the <a href="book27.html">chi-squared distribution</a> with \(n \in (0, \infty)\) degrees of freedom, and that \(Z\) and \(V\) are <a href="book158.html">independent</a>. Random variable
+	\[ T = \frac{Z + \mu}{\sqrt{V / n}} \]
+	has the <dfn>non-central student \(t\) distribution</dfn> with \(n\) <dfn>degrees of freedom</dfn> and <dfn>non-centrality parameter</dfn> \( \mu \).</p>
+</div>
+<p>The standard functions that characterize a distribution—the probability density function, distribution function, and quantile function—do not have simple representations for the non-central \( t \) distribution, but can only be expressed in terms of other special functions. Similarly, the moments do not have simple, closed form expressions either. For the beginning student of statistics, the most important fact is that the probability density function of the non-central \( t \) distribution is similar (but not exactly the same) as that of the standard \( t \) distribution (with the same degrees of freedom), but shifted and scaled. The density function is shifted to the right or left, depending on whether \( \mu \gt 0 \) or \( \mu \lt 0 \).</p>
+<h3>Computational Exercises</h3>
+<div class="unit">
+<p class="math">Suppose that \(T\) has the \(t\) distribution with \(n = 10\) degrees of freedom. For each of the following, compute the true value using the <a class="ancillary">quantile app</a> and then compute the normal approximation. Compare the results. </p>
+<ol class="sub">
+<li>\(\P(-0.8 \lt T \lt 1.2)\)</li>
+<li>The 90th percentile of \(T\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\P(-0.8 \lt T \lt 1.2) = 0.650\), \(\P(-0.8 \lt T \lt 1.2) \approx 0.673\)</li>
+<li>\(x_{0.90} = 1.372\), \(x_{0.90} \approx 1.281\)</li>
+</ol>
+</details>
+</div>
+
+
+</p></div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

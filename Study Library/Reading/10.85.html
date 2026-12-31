@@ -1,0 +1,250 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>6.2.1 Union Bound and Extension</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter6/6_2_1_union_bound_and_exten.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>6.2.1 Union Bound and Extension</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>6.2.1 The Union Bound and Extension</h2></div>
+<div class="clear"></div>
+<p>
+            The <b>union bound</b> or <b>Boole's inequality</b> [<a>13</a>] is applicable when you need to show that the probability of union of some events is less than some value. Remember that for any two events $A$ and $B$ we have
+			</p>
+			\begin{align}%\label{}
+  P(A \cup B)&amp;=P(A)+P(B)-P(A \cap B)\\
+  &amp; \leq P(A)+P(B).
+\end{align}
+Similarly, for three events $A$, $B$, and $C$, we can write
+<table>
+<tr>
+<td>$P(A \cup B \cup C)$</td>
+<td>$= P\big((A \cup B) \cup C\big)$</td>
+</tr>
+<tr>
+<td></td>
+<td>$\leq P(A \cup B)+P(C)$</td>
+</tr>
+<tr>
+<td></td>
+<td>$\leq P(A)+P(B)+P(C).$</td>
+</tr></table>
+<p>In general, using induction we prove the following</p>
+<div>
+<p>
+            The Union Bound</p>
+For any events $A_1, A_2, ..., A_n$, we have
+\begin{align}\label{eq:union-bound}
+   P\biggl(\bigcup_{i=1}^n A_i\biggr) \leq \sum_{i=1}^n P(A_i).&amp;\qquad&amp;\qquad (6.2)
+\end{align}
+</div><br/>
+<p>The union bound is a very simple but useful result. It is used frequently in different applications. Here, we look at one application in the area of <i>random graphs</i>. Random graphs are widely used when analyzing social networks, wireless networks, and the internet. A simple model for random graphs is the Erdös-Rényi model $G(n,p)$ [<a>11</a>,<a>12</a>]. In this model, we have $n$ nodes in the graph. In social networking context, each node might represent a person. Every pair of nodes are connected by an edge with probability $p$. The occurrence of each edge in the graph is independent from other edges in the graph. Figure 6.1 shows an example of a randomly generated graph using this model. Here, $n=5$ and $p$ was chosen to be $\frac{1}{2}$.<br/>
+<figure>
+<img alt="Figure" id="chapter_image" src="fig/c46ed214cbb914b6.png" title="Figure"/>
+<figcaption>Fig.6.1 - An example of a randomly generated graph based on the $G(n,p)$ model. Here $n=5$ and $p$ was chosen to be $\frac{1}{2}$.</figcaption>
+</figure>
+</p>
+<p>
+The question we are interested in here is the probability that there exists an isolated node in the graph [<a>11</a>,<a>12</a>]. An isolated node is a node that is not connected to any other nodes in the graph. In a wireless networking context, an isolated node is a node that cannot communicate with any other node in the network.
+</p>
+<hr/><br/>
+<a></a>
+<span class="example">Example </span><br/>
+<p>
+Let $B_n$ be the event that a graph randomly generated according to $G(n,p)$ model has at least one isolated node. Show that
+\begin{align}%\label{}
+ P(B_n) \leq n(1-p)^{n-1}.
+\end{align}
+And conclude that for any $\epsilon &gt;0$, if $p=p_n=(1+\epsilon)\frac{\ln (n)}{n}$ then
+\begin{align}%\label{}
+  \lim_{n\rightarrow \infty} P(B_n)=0.
+\end{align}
+</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+There are $n$ nodes in the network. Let's call them Node $1$, Node $2$,..., Node $n$. Let $A_i$ be the event that the $i$th node is isolated. Then we have
+\begin{align}%\label{}
+  B_n=\bigcup_{i=1}^n A_i.
+\end{align}
+Thus, using the union bound we conclude that
+\begin{align}
+ P(B_n)=P(\bigcup_{i=1}^n A_i)\leq \sum_{i=1}^n P(A_i).
+\end{align}
+By symmetry, for all $i,j$, we have $P(A_i)=P(A_j)$, so
+\begin{align}
+ P(B_n)\leq n P(A_1).
+\end{align}
+Thus, we only need to find $P(A_1)$. The event $A_1$ occurs if Node $1$ is not connected to any of the other $n-1$ nodes. Since the connections are independent, we conclude that
+\begin{align}
+ P(A_1)=(1-p)^{n-1}.
+\end{align}
+Therefore, we obtain
+\begin{align}%\label{}
+ P(B_n) \leq n(1-p)^{n-1},
+\end{align}
+which is the desired result. To prove the limit result, we use
+\begin{align}%\label{}
+ \lim_{x\rightarrow \infty} \big(1+\frac{c}{x})^{x}= e^{c},        \textrm{ for any constant }c \in \mathbb{R}.
+\end{align}
+So, we obtain
+<table>
+<tr>
+<td>$\lim_{n\rightarrow \infty} P(B_n)$</td>
+<td>$\leq  \lim_{n\rightarrow \infty} n(1-p_n)^{n-1}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$= \lim_{n\rightarrow \infty} n \bigg[1-(1+\epsilon) \frac{\ln n}{n}\bigg]^{n-1}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$= \lim_{n\rightarrow \infty} n \bigg[1-\frac{1+\epsilon}{\frac{n}{\ln n}}\bigg]^{n-1}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$= \lim_{n\rightarrow \infty} n \bigg(\bigg[1-\frac{1+\epsilon}{\frac{n}{\ln n}}\bigg]^{\frac{n}{\ln n}} \bigg)^{\frac{(n-1) \ln n}{n}} $</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\lim_{n\rightarrow \infty} n e^{-(1+\epsilon)\ln n}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\lim_{n\rightarrow \infty} \frac{1}{n^\epsilon}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=0.$</td>
+</tr>
+</table><br/>
+But since $P(B_n) \geq 0$, we conclude
+\begin{align}%\label{}
+  \lim_{n\rightarrow \infty} P(B_n)=0.
+\end{align}
+            </li>
+</ul></details></div>
+<hr/><br/>
+  
+It is an interesting exercise to calculate $P(B_n)$ exactly using the inclusion-exclusion principle:
+
+\begin{align}
+\nonumber P\biggl(\bigcup_{i=1}^n A_i\biggr) &amp; {} =\sum_{i=1}^n P(A_i)
+-\sum_{i&lt;j}P(A_i\cap A_j) \\
+\nonumber  &amp;\qquad+\sum_{i&lt;j&lt;k}P(A_i\cap A_j\cap A_k)-\ \cdots\ +(-1)^{n-1}\, P\biggl(\bigcap_{i=1}^n A_i\biggr).
+\end{align}
+
+<p>In fact, the union bound states that the probability of union of some events is smaller than the first term in the inclusion-exclusion formula. We can in fact extend the union bound to obtain lower and upper bounds on the probability of union of events. These bounds are known as  <b>Bonferroni inequalities</b> [<a>13</a>]. The idea is very simple. Start writing the inclusion-exclusion formula. If you stop at the first term, you obtain an upper bound on the probability of union. If you stop at the second term, you obtain a lower bound. If you stop at the third term, you obtain an upper bound, etc. So in general if you write an odd number of terms, you get an upper bound and if you write an even number of terms, you get a lower bound.</p>
+<div>
+<p>
+            Generalization of the Union Bound: Bonferroni Inequalities</p><br/>
+			
+            For any events $A_1, A_2, ..., A_n$, we have
+\begin{align}%\label{eq:union-bound}
+    &amp;P\biggl(\bigcup_{i=1}^n A_i\biggr) \leq \sum_{i=1}^n P(A_i);\\
+    &amp; P\biggl(\bigcup_{i=1}^n A_i\biggr) \geq \sum_{i=1}^n P(A_i)-\sum_{i&lt;j}P(A_i\cap A_j);\\
+    &amp; P\biggl(\bigcup_{i=1}^n A_i\biggr) \leq \sum_{i=1}^n P(A_i)-\sum_{i&lt;j}P(A_i\cap A_j)+ \sum_{i&lt;j&lt;k}P(A_i\cap A_j\cap A_k).\\
+    &amp; \hspace{160pt} .\\
+    &amp; \hspace{160pt} .\\
+    &amp; \hspace{160pt} .
+\end{align}
+            </div>
+<br/>
+<a></a>
+<span class="example">Example </span><br/>
+<p>
+Let $B_n$ be the event that a graph randomly generated according to $G(n,p)$ model has at least one isolated node. Show that
+\begin{align}%\label{}
+P(B_n) \geq n(1-p)^{n-1}-{n \choose 2} (1-p)^{2n-3}.
+\end{align}
+</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+Similar to Example 6.17, let $A_i$ be the event that the $i$th node is isolated. Then we have
+\begin{align}%\label{}
+  B_n=\bigcup_{i=1}^n A_i.
+\end{align}
+Thus, using two terms in the inclusion-exclusion principle, we obtain
+\begin{align}
+    P(B_n)=P(\bigcup_{i=1}^n A_i)\geq \sum_{i=1}^n P(A_i)-\sum_{i&lt;j}P(A_i\cap A_j).
+\end{align}
+By symmetry, we obtain
+<p>\begin{align}
+    \sum_{i=1}^n P(A_i)= n P(A_1), &amp;\qquad &amp;\qquad
+     \end{align}</p>
+<p>\begin{align}
+    \sum_{i&lt;j}P(A_i\cap A_j)={n \choose 2} P(A_1 \cap A_2).
+    \end{align}</p>
+
+Thus, we conclude
+\begin{align}
+    P(B_n)\geq n P(A_1)-{n \choose 2} P(A_1 \cap A_2).
+\end{align}
+In Example 6.17 we found
+\begin{align}
+   P(A_1)=(1-p)^{n-1}.
+\end{align}
+Similarly, we obtain
+\begin{align}
+   P(A_1 \cap A_2)=(1-p)^{2(n-2)+1}=(1-p)^{2n-3}.
+\end{align}
+The reason for this is that $A_1 \cap A_2$ is the event that Nodes $1$ and $2$ are isolated. There are $2(n-2)$  potential edges from the rest of the graph to Nodes $1$ and $2$, and there also is a potential edge from Node $1$ to Node $2$. These edges exist independently from each other and with probability $p_n$. We conclude
+\begin{align}
+    P(B_n)\geq n (1-p)^{n-1}-{n \choose 2}(1-p)^{2n-3},
+\end{align}
+which is the desired result.
+
+
+             </li>
+</ul></details></div>
+<hr/>
+<p>
+<b>Expected Value of the Number of Events:</b> It is interesting to note that the union bound formula is also equal to the expected value of the number of occurred events. To see this, let  $A_1, A_2, ..., A_n$ be any events. Define the indicator random variables $X_1$, $X_2$,...,$X_n$ as
+
+\begin{equation}
+ \nonumber X_i = \left\{
+  \begin{array}{l l}
+     1  &amp;  \quad \textrm{if }A_i \textrm{ occurs}  \\
+      &amp;  \quad   \\
+    0 &amp;  \quad \text{otherwise}
+  \end{array} \right.
+\end{equation}
+
+If we define $X=X_1+X_2+X_3+...+X_n$, then $X$ shows the number of events that actually occur. We then have
+<table>
+<tr>
+<td>$EX$</td>
+<td>$=EX_1+EX_2+EX_3+...+EX_n$</td>
+<td>$\textrm{(by linearity of expectation)}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=P(A_1)+P(A_2)+...+P(A_n),$</td>
+<td></td>
+</tr>
+</table><br/>
+which is indeed the righthand-side of the union bound. For example, from this we can conclude that the expected number of isolated nodes in a graph randomly generated according to $G(n,p)$ is equal to
+\begin{align}%\label{}
+ EX=n(1-p)^{n-1}.
+\end{align}
+            </p>
+<div class="thinblock">
+<div class="left"><a>← </a><a id="previous">previous</a></div>
+<div class="right"><a href="10.86.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

@@ -1,0 +1,166 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>7.2.4 Convergence in Distribution</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter7/7_2_4_convergence_in_distribution.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>7.2.4 Convergence in Distribution</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>7.2.4 Convergence in Distribution</h2></div>
+<div class="clear"></div><p>Convergence in distribution is in some sense the weakest type of convergence. All it says is that the CDF of $X_n$'s converges to the CDF of $X$ as $n$ goes to infinity. It does not require any dependence between the $X_n$'s and $X$. 
+We saw this type of convergence before when we discussed the central limit theorem. To say that $X_n$ converges in distribution to $X$, we write</p>
+\begin{align}%\label{eq:union-bound}
+    X_n \ \xrightarrow{d}\ X .
+\end{align}
+<p>Here is a formal definition of convergence in distribution:</p>
+<div class="cbox">
+<p>Convergence in Distribution</p>
+<p>A sequence of random variables $X_1$, $X_2$, $X_3$, $\cdots$ converges <b>in distribution</b> to a random variable $X$, shown by $X_n \ \xrightarrow{d}\ X$, if
+\begin{align}%\label{eq:union-bound}
+   \lim_{n \rightarrow \infty} F_{X_n}(x)=F_X(x),
+\end{align}
+for all $x$ at which $F_X(x)$ is continuous.
+
+</p></div>
+<hr/>
+<span class="example">Example </span><br/>
+If $X_1$, $X_2$, $X_3$, $\cdots$ is a sequence of i.i.d. random variables with CDF $F_X(x)$, then $X_n \ \xrightarrow{d}\ X$. This is because
+\begin{align}%\label{eq:union-bound}
+    F_{X_n}(x)=F_X(x), \qquad \textrm{ for all }x.
+\end{align}
+Therefore,
+\begin{align}%\label{eq:union-bound}
+   \lim_{n \rightarrow \infty} F_{X_n}(x)=F_X(x), \qquad \textrm{ for all }x.
+\end{align}
+
+<br/>
+<hr/>
+<span class="example">Example </span><br/>
+Let $X_2$, $X_3$, $X_4$, $\cdots$ be a sequence of random variable such that
+\begin{equation}
+ \nonumber F_{X_n}(x) = \left\{
+  \begin{array}{l l}
+    1-\left(1-\frac{1}{n}\right)^{nx}  &amp;  \quad   x &gt; 0\\
+      &amp;  \quad   \\
+    0 &amp;  \quad \text{otherwise}
+  \end{array} \right.
+\end{equation}
+Show that $X_n$ converges in distribution to $Exponential(1)$.
+
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+
+Let $X \sim Exponential(1)$. For $x \leq 0$, we have
+\begin{align}%\label{}
+ F_{X_n}(x)=F_X(x)=0, \qquad \textrm{ for }n=2,3,4,\cdots.
+\end{align}
+For $x \geq 0$, we have
+\begin{align}%\label{eq:union-bound}
+   \lim_{n \rightarrow \infty} F_{X_n}(x) &amp;= \lim_{n \rightarrow \infty} \left( 1-\left(1-\frac{1}{n}\right)^{nx} \right)\\
+   &amp;=1-\lim_{n \rightarrow \infty} \left(1-\frac{1}{n}\right)^{nx}\\
+   &amp;=1-e^{-x}\\
+   &amp;=F_X(x), \qquad \textrm{ for all }x.
+\end{align}
+Thus, we conclude that $X_n \ \xrightarrow{d}\ X$.
+
+</li></ul></details></div><hr/><br/>
+<p> 
+When working with integer-valued random variables, the following theorem is often useful.</p>
+<br/><span class="theorem">Theorem </span>
+Consider the sequence $X_1$, $X_2$, $X_3$, $\cdots$ and the random variable $X$. Assume that $X$ and $X_n$ (for all $n$) are non-negative and integer-valued, i.e.,
+\begin{align}%\label{}
+ &amp;R_X \subset \{0,1,2,\cdots\}, \\
+ &amp;R_{X_n} \subset \{0,1,2,\cdots\}, \qquad \textrm{ for }n=1,2,3,\cdots.
+\end{align}
+Then $X_n \ \xrightarrow{d}\ X$ if and only if
+\begin{align}%\label{eq:union-bound}
+   \lim_{n \rightarrow \infty} P_{X_n}(k)=P_X(k), \qquad \textrm{ for }k=0,1,2,\cdots.
+\end{align}
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+
+Since $X$ is integer-valued, its CDF, $F_X(x)$, is continuous at all $x \in \mathbb{R}-\{0,1,2,...\}$. If $X_n \ \xrightarrow{d}\ X$, then
+\begin{align}%\label{eq:union-bound}
+   \lim_{n \rightarrow \infty} F_{X_n}(x)=F_X(x), \qquad \textrm{ for all }x \in \mathbb{R}-\{0,1,2,...\}.
+\end{align}
+Thus, for $k=0,1,2,\cdots$, we have
+\begin{align}%\label{eq:union-bound}
+   \lim_{n \rightarrow \infty} P_{X_n}(k)&amp;=\lim_{n \rightarrow \infty} \left[F_{X_n}\left(k+\frac{1}{2}\right)- F_{X_n}\left(k-\frac{1}{2}\right)\right] \hspace{25pt} \textrm{ ($X_n$'s are integer-valued)}\\
+   &amp;= \lim_{n \rightarrow \infty} F_{X_n}\left(k+\frac{1}{2}\right)-  \lim_{n \rightarrow \infty}  F_{X_n}\left(k-\frac{1}{2}\right)\\
+   &amp;=F_{X}\left(k+\frac{1}{2}\right)- F_{X}\left(k-\frac{1}{2}\right)  \hspace{30pt} \textrm{ (since $X_n \ \xrightarrow{d}\ X$)} \\
+   &amp;=P_X(k) \hspace{30pt} \textrm{ (since $X$ is integer-valued).}
+\end{align}
+$\\ \\$
+To prove the converse, assume that we know
+\begin{align}%\label{eq:union-bound}
+   \lim_{n \rightarrow \infty} P_{X_n}(k)=P_X(k), \qquad \textrm{ for }k=0,1,2,\cdots.
+\end{align}
+Then, for all $x \in \mathbb{R}$, we have
+\begin{align}%\label{eq:union-bound}
+   \lim_{n \rightarrow \infty} F_{X_n}(x)&amp;= \lim_{n \rightarrow \infty} P(X_n \leq x)\\
+   &amp;=\lim_{n \rightarrow \infty}  \sum_{k=0}^{\lfloor x\rfloor} P_{X_n}(k),
+\end{align}
+where $\lfloor x\rfloor$ shows the largest integer less than or equal to $x$. Since for any fixed $x$, the set $\{0,1, \cdots, \lfloor x\rfloor\}$ is a finite set, we can change the order of the limit and the sum, so we obtain
+
+\begin{align}%\label{eq:union-bound}
+   \lim_{n \rightarrow \infty} F_{X_n}(x)&amp;= \sum_{k=0}^{\lfloor x\rfloor} \lim_{n \rightarrow \infty}  P_{X_n}(k)\\
+   &amp;= \sum_{k=0}^{\lfloor x\rfloor} P_{X}(k) \qquad \textrm{ (by assumption)}\\
+   &amp;=P(X \leq x)=F_X(x).
+\end{align}
+
+
+</li></ul></details></div><hr/><br/>
+<span class="example">Example </span><br/>
+Let $X_1$, $X_2$, $X_3$, $\cdots$ be a sequence of random variable such that
+\begin{align}%\label{eq:union-bound}
+    X_n \sim Binomial\left(n, \frac{\lambda}{n}\right),  \qquad \textrm{ for }n \in \mathbb{N}, n&gt; \lambda,
+\end{align}
+where $\lambda&gt;0$ is a constant. Show that $X_n$ converges in distribution to $Poisson(\lambda)$.
+
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+
+By <b>Theorem 7.1</b>, it suffices to show that
+\begin{align}%\label{eq:union-bound}
+   \lim_{n \rightarrow \infty} P_{X_n}(k)=P_X(k), \qquad \textrm{ for all }k=0,1,2,\cdots.
+\end{align}
+We have
+\begin{align}%\label{}
+\nonumber  \nonumber \lim_{n \rightarrow \infty} P_{X_n}(k) &amp;= \lim_{n \rightarrow \infty} {n \choose k} \left(\frac{\lambda}{n}\right)^k \left(1-\frac{\lambda}{n}\right)^{n-k} \\
+\nonumber  &amp;= \lambda^k  \lim_{n \rightarrow \infty} {\frac{n!}{k! (n-k)!}} \left(\frac{1}{n^k}\right) \left(1-\frac{\lambda}{n}\right)^{n-k}\\
+\nonumber  &amp;= \frac{\lambda^k}{k!} . \lim_{n \rightarrow \infty} \left(\left[ \frac{n(n-1)(n-2)...(n-k+1)}{n^k}\right] \left[ \left(1-\frac{\lambda}{n}\right)^{n}\right]  \left[\left(1-\frac{\lambda}{n}\right)^{-k}\right]\right).
+\end{align}
+Note that for a fixed $k$, we have
+\begin{align}%\label{}
+\nonumber  &amp;\lim_{n \rightarrow \infty} \frac{n(n-1)(n-2)...(n-k+1)}{n^k} =1,\\
+\nonumber  &amp;\lim_{n \rightarrow \infty} \left(1-\frac{\lambda}{n}\right)^{-k}=1,\\
+\nonumber  &amp;\lim_{n \rightarrow \infty}\left(1-\frac{\lambda}{n}\right)^{n}=e^{-\lambda}.
+\end{align}
+
+Thus, we conclude
+\begin{equation}%\label{}
+  \nonumber \lim_{n \rightarrow \infty} P_{X_n}(k)=\frac{e^{-\lambda} \lambda^k}{k!}.
+\end{equation}
+
+
+</li></ul></details></div><hr/><br/>
+<p>We end this section by reminding you that the most famous example of convergence in distribution is the central limit theorem (CLT). The CLT states that the normalized average of i.i.d. random variables $X_1$, $X_2$, $X_3$, $\cdots$ converges in distribution to a standard normal random variable.</p>
+<hr/>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.99.html" id="previous">previous</a></div>
+<div class="right"><a href="10.101.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

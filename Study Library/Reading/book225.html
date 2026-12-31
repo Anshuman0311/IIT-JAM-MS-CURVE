@@ -1,0 +1,895 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Distribution and Quantile Functions</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/dist/CDF.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>Distribution and Quantile Functions</small><div>
+<div class="latex">
+	\( \renewcommand{\P}{\mathbb{P}} \)
+	\( \newcommand{\R}{\mathbb{R}} \)
+	\( \newcommand{\N}{\mathbb{N}} \)
+	\( \newcommand{\bs}{\boldsymbol} \)
+	\( \newcommand{\ms}{\mathscr} \)
+</div>
+<header>
+
+<h2>7. Distribution and Quantile Functions</h2>
+</header>
+<p>As usual, our starting point is a <a>random experiment</a>, modeled by a <a href="book156.html">probability space</a> \((\Omega, \ms F, \P)\). So to review, \(\Omega\) is the set of outcomes, \(\ms F\) is the collection of events, and \(\P\) is the probability measure on the sample space \((\Omega, \ms F)\). In this section, we will study two types of functions that can be used to specify the distribution of a real-valued random variable, or more generally, a random variable in \(\R^n\). Recall that \(\R^n\) is given the \(\sigma\)-algebra \(\ms R^n\) of Borel measurable sets for \(n \in \N_+\).</p>
+<h3 id="cdf">Distribution Functions</h3>
+<h4>Definition</h4>
+<div class="unit" id="dfn">
+<p class="dfn">Suppose that \(X\) is a real-valured random variable. The (cumulative) <dfn>distribution function</dfn> of \(X\) is the function \(F: \R \to [0, 1]\) defined by
+	\[ F(x) = \P(X \le x), \quad x \in \R\]</p>
+</div>
+<p>The distribution function is important because it makes sense for any type of random variable, regardless of whether the distribution is <a>discrete</a>, <a>continuous</a>, or even <a href="book222.html">mixed</a>, and because it completely determines the distribution of \(X\). In the picture below, the light shading is intended to represent a continuous distribution of probability, while the darker dots represents points of positive probability; \(F(x)\) is the total probability mass to the left of (and including) \(x\).</p>
+<figure>
+<figcaption>\( F(x) \) is the total probability to the left of (and including) \( x \)</figcaption>
+<img alt="The distribution of X" src="fig/8602e4bc729c6ca1.png"/>
+</figure>
+<h4>Basic Properties</h4>
+<p>A few basic properties completely characterize distribution functions. Notationally, it will be helpful to abbreviate the limits of \(F\) from the left and right at \(x \in \R\), and at \(\infty\) and \(-\infty\) as follows:
+\[F(x^+) = \lim_{t \downarrow x} F(t), \; F(x^-) = \lim_{t \uparrow x} F(t), \; F(\infty) = \lim_{t \to \infty} F(t), \; F(-\infty) = \lim_{t \to -\infty} F(t) \]</p>
+<div class="unit" id="prp1">
+<p class="math">Suppose that \( F \) is the distribution function of a real-valued random variable \( X \).</p>
+<ol class="sub">
+<li>\(F\) is increasing: if \(x \le y\) then \(F(x) \le F(y)\).</li>
+<li>\(F(x^+) = F(x)\) for \(x \in \R\). Thus, \(F\) is <dfn>continuous from the right</dfn>.</li>
+<li>\(F(x^-) = \P(X \lt x)\) for \(x \in \R\). Thus, \(F\) has <dfn>limits from the left</dfn>.</li>
+<li>\(F(-\infty) = 0\).</li>
+<li>\(F(\infty) = 1\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The proof relies on the <a href="book156.html#inc">increasing property of probability</a>, relative to the subset partial order, and the <a>continuity theorems</a>.</p>
+<ol class="sub">
+<li>If \( x \le y \) then \( \{X \le x\} \subseteq \{X \le y\} \). Hence the result follows from the increasing property of probability.</li>
+<li>Fix \(x \in \R\). Let \(x_1 \gt x_2 \gt \cdots\) be a decreasing sequence with \(x_n \downarrow x\) as \(n \to \infty\). The events \(\{X \le x_n\}\) are decreasing in \(n \in \N_+\) and have intersection \(\{X \le x\}\). The result now follows from the continuity theorem for decreasing events.</li>
+<li>Fix \(x \in \R\). Let \(x_1 \lt x_2 \lt \cdots\) be an increasing sequence with \(x_n \uparrow x\) as \(n \to \infty\). The events \(\{X \le x_n\}\) are increasing in \(n \in \N_+\) and have union \(\{X \lt x\}\).	The result now follows from the continuity theorem for increasing events.</li>
+<li>Let \(x_1 \gt x_2 \gt \cdots\) be a decreasing sequence with \(x_n \downarrow -\infty\) as \(n \to \infty\). The events \(\{X \le x_n\}\) are decreasing in \(n \in \N_+\) and have intersection \(\emptyset\). The result now follows from the continuity theorem for decreasing events.</li>
+<li>Let \(x_1 \lt x_2 \lt \cdots\) be an increasing sequence with \(x_n \uparrow \infty\) as \(n \to \infty\). The events \(\{X \le x_n\}\) are increasing in \(n \in \N_+\) and have union \(\{X \in \R\}\). The result now follows from the continuity theoremS for increasing events.</li>
+</ol>
+</details>
+</div>
+<figure id="fig2">
+<figcaption>The graph of a distribution function</figcaption>
+<img alt="CDFMixed.png" src="fig/1cae80a49056cb95.png"/>
+</figure>
+<p>The following result shows how the distribution function can be used to compute the probability that \(X\) is in an interval. Recall that a probability distribution on \((\R, \ms R)\) is completely determined by the probabilities of <em>intervals</em>; thus, the <em>distribution function</em> determines the <em>distribution</em> of \(X\). </p>
+<div class="unit" id="prp2">
+<p class="math">Suppose again that \( F \) is the distribution function of a real-valued random  variable \( X \). If \(a, \, b \in \R\) with \(a \lt b\) then</p>
+<ol class="sub">
+<li>\(\P(X = a) = F(a) - F(a^-)\)</li>
+<li>\(\P(a \lt X \le b) = F(b) - F(a)\)	</li>
+<li>\(\P(a \lt X \lt b) = F(b^-) - F(a)\)</li>
+<li>\(\P(a \le X \le b) = F(b) - F(a^-)\)</li>
+<li>\(\P(a \le X \lt b) = F(b^-) - F(a^-)\)	</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>These results follow from definition <a class="ref" href="#dfn">linked result</a>, <a class="ref" href="#prp1">linked result</a>, and the difference rule: \(\P(B \setminus A) = \P(B) - \P(A) \) if \( A, \, B \) are events and \( A \subseteq B\).</p>
+<ol class="sub">
+<li>\(\{X = a\} = \{X \le a\} \setminus \{X \lt a\}\), so \(\P(X = a) = \P(X \le a) - \P(X \lt a) = F(a) - F(a^-)\).</li>
+<li>\(\{a \lt X \le b\} = \{X \le b\} \setminus \{X \le a\}\), so \(\P(a \lt X \le b) = \P(X \le b) - \P(X \le a) = F(b) - F(a)\).</li>
+<li>\(\{a \lt X \lt b\} = \{X \lt b\} \setminus \{X \le a\}\), so \(\P(a \lt X \lt b) = \P(X \lt b) - \P(X \le a) = F(b^-) - F(a)\).</li>
+<li>\(\{a \le X \le b\} = \{X \le b\} \setminus \{X \lt a\}\), so \(\P(a \le X \le b) = \P(X \le b) - \P(X \lt a) = F(b) - F(a^-)\).</li>
+<li>\(\{a \le X \lt b\} = \{X \lt b\} \setminus \{X \lt a\}\), so \(\P(a \le X \lt b) = \P(X \lt b) - \P(X \lt a) = F(b^-) - F(a^-)\).</li>
+</ol>
+</details>
+</div>
+<p>Conversely, if a Function \(F: \R \to [0, 1]\) satisfies the basic properties in <a class="ref" href="#prp1">linked result</a>, then the formulas in <a class="ref" href="#prp2">linked result</a> define a probability distribution on \((\R, \ms R)\), with \(F\) as the distribution function. For more on this point, see the section on <a>existence and uniqueness</a> of positive measures.</p>
+<div class="unit">
+<p class="math">If \(X\) has a continuous distribution, then the distribution function \(F\) is continuous.</p>
+<details>
+<summary>Details:</summary>
+<p>If \( X \) has a continuous distribution, then by definition, \( \P(X = x) = 0 \) so \( \P(X \lt x) = \P(X \le x) \) for \( x \in \R \). Hence from part (a) of <a class="ref" href="#prp2">linked result</a>, \( F(x^-) = F(x^+) = F(x) \).</p>
+</details>
+</div>
+<p>Thus, the two meanings of <em>continuous</em> come together: continuous distribution and continuous function in the calculus sense. Next recall that the distribution of a real-valued random variable \( X \) is <dfn>symmetric</dfn> about a point \( a \in \R \) if the distribution of \( X - a \) is the same as the distribution of \( a - X \).</p>
+<div class="unit" id="prp3">
+<p class="math">Suppose that \(X\) has a continuous distribution on \(\R\) that is symmetric about a point \(a\). Then the distribution function \(F\) satisfies \(F(a - t) = 1 - F(a + t)\) for \(t \in \R\).</p>
+<details>
+<summary>Details:</summary>
+<p>Since \( X - a \) and \( a - X \) have the same distribution,
+		\[ F(a - t) = \P(X \le a - t) = \P(X - a \le -t) = \P(a - X \le -t) = \P(X \ge a + t) = 1 - F(a + t)  \]</p>
+</details>
+</div>
+<h4>Relation to Density Functions</h4>
+<p>There are simple relationships between the distribution function and the probability density function. Recall that if \(X\) takes value in \(S \in \ms R\) and has probability density function \(f\), we can extend \(f\) to all of \(\R\) by the convention that \(f(x) = 0\) for \(x \in S^c\). As in the definition in <a class="ref" href="#cdf">linked result</a>, it's customary to define the distribution function \(F\) on all of \(\R\), even if the random variable takes values in a subset.</p>
+<div class="unit" id="disc">
+<p class="math">Suppose that \(X\) has discrete distribution on a countable subset \(S \subseteq \R\). Let \(f\) denote the probability density function and \(F\) the distribution function.</p>
+<ol class="sub">
+<li>\(F(x) = \sum_{t \in S, \, t \le x} f(t)\) for \(x \in \R\)	</li>
+<li>\(f(x) = F(x) - F(x^-)\) for \(x \in S\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Recall that for a discrete distribution, the density function is with respect to counting measure \(\#\). Hence by definition of the density function the countable additivity of probability,
+			\[F(x) = \P(X \le x) = \sum_{t \in S, t \le x} \P(X = t) = \sum_{t \in S, t \le x} f(t), \quad x \in \R\]
+			</li>
+<li>This is a restatement of part (a) of <a class="ref" href="#prp2">linked result</a>.</li>
+</ol>
+</details>
+</div>
+<p>Thus, \(F\) is a step function with jumps at the points in \(S\); the size of the jump at \(x\) is \(f(x)\).</p>
+<figure>
+<figcaption>The distribution function of a a discrete distribution</figcaption>
+<img alt="CDFDiscrete.png" src="fig/3d5dab7732fc6fed.png"/>
+</figure>
+<p>There is an analogous result for a continuous distribution with a probability density function.</p>
+<div class="unit" id="cont">
+<p class="math">Suppose that \(X\) has a continuous distribution on \(\R\) with distribution function \(F\) and with probability density function \(f\) that is piecewise continuous. Then</p>
+<ol class="sub">
+<li>\(F(x) = \int_{-\infty}^x f(t) \,dt\) for \(x \in \R\).</li>
+<li>\(f(x) = F^\prime(x)\) if \(f\) is continuous at \(x\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Recall that for a continuous distribution, the density function is with respect to Lebesgue measure. Hence
+			\[F(x) = \P(X \le x) = \int_0^x f(t) \, dt\]
+			Since \(f\) is piecewise continuous, this is the ordinary Riemann integral of calculus.</li>
+<li>This follows from (a) and a standard theorem from calculus, since \(F\) is differentiable except at the countable number of points of discontinuity of \(f\). Recall that the probability density function of \(X\) is only unique up to a set of Lebesgue measure 0.</li>
+</ol>
+</details>
+</div>
+<figure>
+<figcaption>The distribution function of a continuous distribution</figcaption>
+<img alt="CDFContinuous.png" src="fig/b108ac3f6eccc582.png"/>
+</figure>
+<p>Proposition <a class="ref" href="#cont">linked result</a> is the basic probabilistic version of the fundamental theorem of calculus. For mixed distributions, we have a combination of <a class="ref" href="#disc">linked result</a> and propostion <a class="ref" href="#cont">linked result</a>.</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) has a mixed distribution, with discrete part on a countable subset \(D \subseteq \R\), and continuous part on \(\R \setminus D\). Let \(g\) denote the partial probability density function of the discrete part and assume that the continuous part has partial probability density function \(h\) that is piecewise continuous. Let \(F\) denote the distribution function.</p>
+<ol class="sub">
+<li>\(F(x) = \sum_{t \in D, \, t \le x} g(t) + \int_{-\infty}^x h(t) dt\) for \(x \in \R\)</li>
+<li>\(g(x) = F(x) - F(x^-)\) for \(x \in D\)</li>
+<li>\(h(x) = F^\prime (x)\) if \(x \notin D\) and \(h\) is continuous at \(x\)</li>
+</ol>
+</div>
+<p>Go back to the graph of a general distribution function. At a point of positive probability, the probability is the size of the jump. At a smooth point of the graph, the continuous probability density is the slope.</p>
+<p>Recall that a continuous distribution has a density function if and only if the distribution is <a>absolutely continuous</a> with respect to Lebesgue measure. But of course the distribution function always makes perfect sense. We have seen an example of a <a>continuous distribution</a> on the interval \((0, 1)\) that has no probability density function. The distribution function is continuous and strictly increases from 0 to 1 on the interval, but has derivative 0 at almost every point!</p>
+<p>Naturally, the distribution function can be defined relative to any of the conditional distributions we have discussed. No new concepts are involved, and all of the results above hold.</p>
+<h4 id="rel">Reliability</h4>
+<p>Suppose again that \(X\) is a real-valued random variable with distribution function \(F\). The function in the following definition clearly gives the same information as \(F\).</p>
+<div class="unit" id="rel1">
+<p class="dfn">The function \(F^c\) defined by
+	\[ F^c(x) = 1 - F(x) = \P(X \gt x), \quad x \in \R\]
+	is the <dfn>right-tail distribution function</dfn> of \(X\). Give the mathematical properties of \(F^c\) analogous to the  properties in proposition of \(F\) in <a class="ref" href="#prp1">linked result</a>.</p>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\( F^c \) is decreasing.</li>
+<li>\( F^c(t) \to F^c(x) \) as \( t \downarrow x \) for \( x \in \R \), so \( F^c \) is continuous from the right.</li>
+<li>\( F^c(t) \to \P(X \ge x) \) as \( t \uparrow x \) for \( x \in \R \), so \( F^c \) has left limits.</li>
+<li>\( F^c(x) \to 0 \) as \( x \to \infty \).</li>
+<li>\( F^c(x) \to 1 \) as \( x \to -\infty \).</li>
+</ol>
+</details>
+</div>
+<p>So \(F\) might be called the <dfn>left-tail distribution function</dfn>. But why have two distribution functions that give essentially the same information? The right-tail distribution function, and related functions, arise naturally in the context of <dfn>reliability theory</dfn>. For the remainder of this subsection, suppose that \(T\) is a random variable with values in \( [0, \infty) \) and that \( T \) has a continuous distribution with probability density function \( f \) that is piecewise continuous. We interpret \(T\) as the <dfn>lifetime</dfn> of a device, and we assume that \(F^c(t) \gt 0\) for \(t \in [0, \infty)\) so that the device can last for arbitrarily large periods of time. Here are the important defintions:</p>
+<div class="unit">
+<p class="math">For the random lifetime \(T\),</p>
+<ol class="sub">
+<li>The right tail distribution function \( F^c \) is the <dfn>reliability function</dfn> of \( T \).</li>
+<li>The function \(h\) defined by \( h(t) = f(t) \big/ F^c(t)\) for \(t \ge 0 \) is the <dfn>failure rate function</dfn> of \( T \).</li>
+</ol>
+</div>
+<p>To interpret the reliability function, note that \(F^c(t) = \P(T \gt t)\) is the probability that the device lasts at least \(t\) time units. To interpret the failure rate function, note that if \( dt \) is <q>small</q> then
+\[ \P(t \lt T \lt t + dt \mid T \gt t) = \frac{\P(t \lt T \lt t + dt)}{\P(T \gt t)} \approx \frac{f(t) \, dt}{F^c(t)} = h(t) \, dt \]
+So \(h(t) \, dt\) is the approximate probability that the device will fail in the interval \((t, t + dt)\), given survival up to time \(t\). Moreover, like the distribution function and the reliability function, the failure rate function also completely determines the distribution of \(T\).</p>
+<div class="unit" id="rel2">
+<p class="math">The reliability function can be expressed in terms of the failure rate function by
+	\[ F^c(t) = \exp\left(-\int_0^t h(s) \, ds\right), \quad t \ge 0 \]</p>
+<details>
+<summary>Details:</summary>
+<p>At the points of continuity of \( f \) we have \( \left[F^c\right]^\prime(t) = -f(t) \). Hence
+		\[ \int_0^t h(s) \, ds = \int_0^t \frac{f(s)}{F^c(s)} \, ds = \int_0^t -\frac{\left[F^c\right]^\prime(s)}{F^c(s)} \, ds = -\ln\left[F^c(t)\right]  \]</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">The failure rate function \(h\) satisfies the following properties:</p>
+<ol class="sub">
+<li>\(h(t) \ge 0\) for \(t \ge 0\)</li>
+<li>\(\int_0^\infty h(t) \, dt = \infty\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>This follows from the definition.</li>
+<li>This follows from the previous result in <a class="ref" href="#rel2">linked result</a> and the fact that \( F^c(t) \to 0 \) as \( t \to \infty \).</li>
+</ol>
+</details>
+</div>
+<p>Conversely, a function that satisfies these properties is the failure rate function for a continuous distribution on \( [0, \infty) \):</p>
+<div class="unit">
+<p class="math">Suppose that \(h: [0, \infty) \to [0, \infty) \) is piecewise continuous and \(\int_0^\infty h(t) \, dt = \infty\). Then the function \( F^c \) defined by
+	\[ F^c(t) = \exp\left(-\int_0^t h(s) \, ds\right), \quad t \ge 0 \]
+	is a reliability function for a continuous distribution on \( [0, \infty) \)</p>
+<details>
+<summary>Details:</summary>
+<p>The function \( F^c \) is continuous, decreasing, and satisfies \( F^c(0) = 1 \) and \( F^c(t) \to 0 \) as \( t \to \infty \). Hence \( F = 1 - F^c \) is the distribution function for a continuous distribution on \( [0, \infty) \).</p>
+</details>
+</div>
+<h4>Multivariate Distribution Functions</h4>
+<p>Suppose now that \(X\) and \(Y\) are real-valued random variables for an experiment (that is, defined on the same probability space), so that \((X, Y)\) is random vector taking values in \(\R^2\).</p>
+<div class="unit">
+<p class="math">The <dfn>distribution function</dfn> of \((X, Y)\) is the function \(F\) defined by
+	\[ F(x, y) = \P(X \le x, Y \le y), \quad (x, y) \in \R^2\]</p>
+</div>
+<figure>
+<figcaption>\( F(x, y) \) is the total probability below and to the left of \( (x, y) \).</figcaption>
+<img alt="A bivariate distribution" src="fig/8f28fb4f4ef4b129.png"/>
+</figure>
+<p>In the graph above, the light shading is intended to suggest a continuous distribution of probability, while the darker dots represent points of positive probability.  Thus, \(F(x, y)\) is the total probability mass below and to the left (that is, southwest) of the point \((x, y)\). As in the single variable case, the distribution function of \((X, Y)\) completely determines the distribution of \((X, Y)\).</p>
+<div class="unit" id="mul1">
+<p class="math">Suppose that \(a, \, b, \, c, \, d \in \R\) with \(a \lt b\) and \(c \lt d\). Then
+	\[ \P(a \lt X \le b, c \lt Y \le d) = F(b, d) - F(a, d) - F(b, c) + F(a, c) \]</p>
+<details>
+<summary>Details:</summary>
+<p>Note that \( \{X \le a, Y \le d\} \cup \{X \le b, Y \le c\} \cup \{a \lt X \le b, c \lt Y \le d\} = \{X \le b, Y \le d\}  \). The intersection of the first two events is \( \{X \le a, Y \le c\} \) while the first and third events and the second and third events are disjoint. Thus, from the <a href="book156.html#inx">inclusion-exclusion rule</a> we have
+		\[ F(a, d) + F(b, c) + \P(a \lt X \le b, c \lt Y \le d) - F(a, c) = F(b, d) \]</p>
+</details>
+</div>
+<p>A probability distribution on \( (\R^2, \ms R_2) \) is <a>completely determined</a> by its values on rectangles of the form \( (a, b] \times (c, d] \), so just as in the single variable case, it follows that the distribution function of \( (X, Y) \) completely determines the distribution of \( (X, Y) \).</p>
+<div class="unit">
+<p class="math">In the setting of <a class="ref" href="#mul1">linked result</a>, give the appropriate formula on the right for all possible combinations of weak and strong inequalities on the left.</p>
+</div>
+<p>The joint distribution function determines the individual (marginal) distribution functions.</p>
+<div class="unit">
+<p class="math">Let \(F\) denote the distribution function of \((X, Y)\), and let \(G\) and \(H\) denote the distribution functions of \(X\) and \(Y\), respectively. Then</p>
+<ol class="sub">
+<li>\(G(x) = F(x, \infty)\) for \( x \in \R \)</li>
+<li>\(H(y) = F(\infty, y)\)	for \( y \in \R \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>These results follow from the <a>continuity theorem</a> for increasing events. For example, in (a)
+		\[ \P(X \le x) = \P(X \le x, Y \lt \infty) = \lim_{y \to \infty} \P(X \le x, Y \le y) = \lim_{y \to \infty} F(x, y) \]</p>
+</details>
+</div>
+<p>On the other hand, we cannot recover the distribution function of \( (X, Y) \) from the individual distribution functions, except when the variables are <a href="book158.html">independent</a>.</p>
+<div class="unit">
+<p class="math">Random variables \(X\) and \(Y\) are independent if and only if
+	\[ F(x, y) = G(x) H(y), \quad (x, y) \in \R^2\]</p>
+<details>
+<summary>Details:</summary>
+<p>If \( X \) and \( Y \) are independent then \( F(x, y) = \P(X \le x, Y \le y) = \P(X \le x) \P(Y \le y) = G(x) H(y) \) for \( (x, y) \in \R^2 \). Conversely, suppose \( F(x, y) = G(x) H(y) \) for \( (x, y) \in \R^2 \). If \( a, \, b, \, c, \, d \in \R \) with \( a \lt b \) and \( c \lt d \) then from <a class="ref" href="#mul1">linked result</a>,
+		\begin{align}
+			\P(a \lt X \le b, c \lt Y \le d) &amp; = G(b)H(d) - G(a)H(d) -G(b)H(c) + G(a)H(c) \\
+			&amp; = [G(b) - G(a)][H(d) - H(c)] = \P(a \lt X \le b) \P(c \lt Y \le d)
+		\end{align}
+		so it follows that \( X \) and \( Y \) are independent. (Recall again that a probability distribution on \( (\R^2, \ms R_2) \) is completely determined by its values on rectangles.)</p>
+</details>
+</div>
+<p>All of the results of this subsection generalize in a straightforward way to \(n\)-dimensional random vectors for \(n \in \N_+\). Only the notation is more complicated.</p>
+<h4 id="emp">The Empirical Distribution Function</h4>
+<p>Suppose now that \( X \) is a real-valued random variable for a basic random experiment and that we repeat the experiment \( n \) times independently for some \(n \in \N_+\). This generates (for the new compound experiment) a sequence of independent variables \( (X_1, X_2, \ldots, X_n) \) each with the same distribution as \( X \). In statistical terms, this sequence is a <dfn>random sample</dfn> of size \( n \) from the distribution of \( X \). In statistical inference, the observed values \((x_1, x_2, \ldots, x_n)\) of the random sample form our <dfn>data</dfn>.</p>
+<div class="unit" id="emp1">
+<p class="math">The <dfn>empirical distribution function</dfn>, based on the data \( (x_1, x_2, \ldots, x_n) \), is defined by
+	\[ F_n(x) = \frac{1}{n} \#\left\{i \in \{1, 2, \ldots, n\}: x_i \le x\right\} = \frac{1}{n} \sum_{i=1}^n \bs{1}(x_i \le x), \quad x \in \R\]</p>
+</div>
+<p>Thus, \(F_n(x)\) gives the proportion of values in the data set that are less than or equal to \(x\). The function \(F_n\) is a <a href="book143.html">statistical estimator</a> of \(F\), based on the given data set. In addition, the empirical distribution function is related to the <a>Brownian bridge</a>.</p>
+<h3 id="qnt">Quantile Functions</h3>
+<h4>Definitions</h4>
+<p>Suppose again that \( X \) is a real-valued random variable with distribution function \( F \).</p>
+<div class="unit">
+<p class="dfn">For \(p \in (0, 1)\), a value of \(x\) such that \( F(x^-) = \P(X \lt x) \le p\) and \(F(x) = \P(X \le x) \ge p\) is called a <dfn>quantile</dfn> of order \(p\) for the distribution.</p>
+</div>
+<p>Roughly speaking, a quantile of order \(p\) is a value where the graph of the distribution function crosses (or jumps over) \(p\). For example, in the picture below, \(a\) is the unique quantile of order \(p\) and \(b\) is the unique quantile of order \(q\). On the other hand, the quantiles of order \(r\) form the interval \([c, d]\), and moreover, \(d\) is a quantile for all orders in the interval \([r, s]\). Note also that if \( X \) has a continuous distribution (so that \( F \) is continuous) and \( x \) is a quantile of order \( p \in (0, 1) \), then \( F(x) = p \).</p>
+<figure>
+<figcaption>Quantiles of various orders</figcaption>
+<img alt="Quantles.png" src="fig/fc6e6b79f46a7266.png"/>
+</figure>
+<p>Note that there is an inverse relation of sorts between the quantiles and the cumulative distribution values, but the relation is more complicated than that of a function and its ordinary <a>inverse function</a> because the distribution function is not one-to-one in general. For many purposes, it is helpful to select a specific quantile for each order; to do this requires defining a <dfn>generalized inverse</dfn> of the distribution function \( F \).</p>
+<div class="unit">
+<p class="dfn">The <dfn>quantile function</dfn> \( F^{-1} \) of \( X \) is defined by
+	\[ F^{-1}(p) = \min\{x \in \R: F(x) \ge p\}, \quad p \in (0, 1)\]</p>
+<details>
+<summary>Details:</summary>
+<p>\( F^{-1} \) is well defined: Since \(F\) is right continuous and increasing, \( \{x \in \R: F(x) \ge p\} \) is an interval of the form \( [a, \infty) \). Thus, the minimum of the set is \( a \).</p>
+</details>
+</div>
+<p>Note that if \(F\) strictly increases from 0 to 1 on an interval \(S\) (so that the underlying distribution is continuous and is supported on \(S\)), then \(F^{-1}\) is the ordinary inverse of \(F\). We do not usually define the quantile function at the endpoints 0 and 1.  If we did, note that \(F^{-1}(0)\) would always be \(-\infty\).</p>
+<h4>Properties</h4>
+<p>The following exercise justifies the name: \(F^{-1}(p)\) is the minimum of the quantiles of order \(p\).</p>
+<div class="unit">
+<p class="math">Let \(p \in (0, 1)\).</p>
+<ol class="sub">
+<li>\(F^{-1}(p)\) is a quantile of order \(p\).</li>
+<li>If \(x\) is a quantile of order \(p\) then \(F^{-1}(p) \le x\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Let \( y = F^{-1}(p) \).</p>
+<ol class="sub">
+<li>Note that \( F(y) \ge p \) by definition, and if \( x \lt y \) then \( F(x) \lt p \). Hence \( F(y^-) \le p \). Therefore \( y \) is a quantile of order \( p \).</li>
+<li>Suppose that \( x \) is a quantile of order \( p \). Then \( F(x) \ge p \) so by definition, \( y \le x \). </li>
+</ol>
+</details>
+</div>
+<p>Other basic properties of the quantile function are given in the following theorem.</p>
+<div class="unit">
+<p class="math">\(F^{-1}\) satisfies the following properties:</p>
+<ol class="sub">
+<li>\(F^{-1}\) is increasing on \((0, 1)\).</li>
+<li>\(F^{-1}\left[F(x)\right] \le x\) for any \(x \in \R\) with \(F(x) \lt 1\).</li>
+<li>\(F\left[F^{-1}(p)\right] \ge p\) for any \(p \in (0, 1)\).</li>
+<li>\(F^{-1}\left(p^-\right) = F^{-1}(p)\) for \(p \in (0, 1)\). Thus \(F^{-1}\) is continuous from the left.</li>
+<li>\(F^{-1}\left(p^+\right) = \inf\{x \in \R: F(x) \gt p\}\) for \(p \in (0, 1)\). Thus \(F^{-1}\) has limits from the right.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Note that if \( p, \; q \in (0, 1) \) with \( p \le q \), then \( \{x \in \R: F(x) \ge q\} \subseteq \{x \in \R: F(x) \ge p\} \).</li>
+<li>This follows from the definition: \( F^{-1}\left[F(x)\right] \) is the smallest \( y \in \R \) with \( F(y) \ge F(x) \).</li>
+<li>This also follows from the definition: \( F^{-1}(p) \) is a value \( y \in \R \) satisfying \( F(y) \ge p \).</li>
+<li>This follows from the fact that \( F \) is continuous from the right</li>
+<li>This follows from the fact that \( F \) has limits from the left.</li>
+</ol>
+</details>
+</div>
+<p>As always, the inverse of a function is obtained essentially by reversing the roles of independent and dependent variables. In the graphs below, note that jumps of \(F\) become flat portions of \(F^{-1}\) while flat portions of \(F\) become jumps of \(F^{-1}\). For \( p \in (0, 1) \), the set of quantiles of order \( p \) is the closed, bounded interval \( \left[F^{-1}(p), F^{-1}(p^+)\right] \). Thus, \( F^{-1}(p) \) is the smallest quantile of order \( p \), as we noted earlier, while \( F^{-1}(p^+) \) is the largest quantile of order \( p \). </p>
+<figure>
+<figcaption>Graphs of the distribution and quantile functions</figcaption>
+<img alt="CDFMIxed.png" src="fig/1cae80a49056cb95.png"/>
+<img alt="QuantileFunction.png" src="fig/513ac6597c2565ae.png"/>
+</figure>
+<p>The following basic property will be useful in <a href="book226.html">simulating random variables</a>.</p>
+<div class="unit" id="qnt1">
+<p class="math">For \(x \in \R\) and \(p \in (0, 1)\), \(F^{-1}(p) \le x\) if and only if \(p \le F(x)\).</p>
+<details>
+<summary>Details:</summary>
+<p>Suppose that \( F^{-1}(p) \le x \). Then, since \( F \) is increasing, \( F\left[F^{-1}(p)\right] \le F(x) \). But \( p \le F\left[F^{-1}(p)\right] \) by part (c) of the previous result, so \( p \le F(x) \). Conversely, suppose that \( p \le F(x) \). Then, since \( F^{-1} \) is increasing, \( F^{-1}(p) \le F^{-1}[F(x)] \).  But \( F^{-1}[F(x)] \le x \) by part (b) of the previous result, so \( F^{-1}(p) \le x \).</p>
+</details>
+</div>
+<h4>Special Quantiles</h4>
+<p>Certain quantiles are important enough to deserve special names.</p>
+<div class="unit">
+<p class="math">Suppose that \( X \) is a real-valued random variable.</p>
+<ol class="sub">
+<li>A quantile of order \(\frac{1}{4}\) is a <dfn>first quartile</dfn> of the distribution.</li>
+<li>A quantile of order \(\frac{1}{2}\) is a <dfn>median</dfn> or <dfn>second quartile</dfn> of the distribution.</li>
+<li>A quantile of order \(\frac{3}{4}\) is a <dfn>third quartile</dfn> of the distribution.</li>
+</ol>
+</div>
+<p>When there is only one median, it is frequently used as a measure of the <dfn>center</dfn> of the distribution, since it divides the set of values of \( X \) in half, by probability.  More generally, the quartiles can be used to divide the set of values into fourths, by probability.</p>
+<div class="unit">
+<p class="math">Assuming uniqueness, let \(q_1\), \(q_2\), and \(q_3\) denote the first, second, and third quartiles of \(X\), respectively, and let \(a = F^{-1}\left(0^+\right)\) and \(b = F^{-1}(1)\).</p>
+<ol class="sub">
+<li>The <dfn>interquartile range</dfn> is defined to be \( q_3 - q_1 \).</li>
+<li>The five parameters \( (a, q_1, q_2, q_3, b) \) are referred to as the <dfn>five number summary</dfn> of the distribution.</li>
+</ol>
+</div>
+<p>Note that the interval \( [q_1, q_3] \) roughly gives the middle half of the distribution, so the interquartile range, the length of the interval, is a natural measure of the dispersion of the distribution about the median. Note also that \(a\) and \(b\) are essentially the minimum and maximum values of \(X\), respectively, although of course, it's possible that \( a = -\infty \) or \( b = \infty \) (or both). Collectively, the five parameters give a great deal of information about the distribution in terms of the center, spread, and skewness. Graphically, the five numbers are often displayed as a <dfn>boxplot</dfn> or <dfn>box and whisker plot</dfn>, which consists of a line extending from the minimum value \(a\) to the maximum value \(b\), with a rectangular box from \(q_1\) to \(q_3\), and <q>whiskers</q> at \(a\), the median \(q_2\), and \(b\). Roughly speaking, the five numbers separate the set of values of \(X\) into 4 intervals of approximate probability \(\frac{1}{4}\) each.</p>
+<figure>
+<figcaption>The probability density function and boxplot for a continuous distribution</figcaption>
+<img alt="BoxPlot.png" src="fig/d546bd8ee33cb66e.png"/>
+</figure>
+<div class="unit">
+<p class="math">Suppose that \( X \) has a continuous distribution that is symmetric about a point \(a \in \R\). If \(a + t\) is a quantile of order \(p \in (0, 1) \) then \(a - t\) is a quantile of order \(1 - p\).</p>
+<details>
+<summary>Details:</summary>
+<p>Note that this is the quantile function version of symmetry result in <a class="ref" href="#prp3">linked result</a> for the distribution function.  If \( a + t \) is a qantile of order \( p \) then (since \( X \) has a continuous distribution) \( F(a + t) = p \). But then \( F(a - t) = 1 - F(a + t) = 1 - p \) so \( a - t \) is a quantile of order \( 1 - p \).</p>
+</details>
+</div>
+<h3>Examples and Applications</h3>
+<h4>Distributions of Different Types</h4>
+<div class="unit">
+<p class="math">Let \(F\) be the function defined by
+	\[ F(x) = \begin{cases}
+		0, &amp; x \lt 1\\
+		\frac{1}{10}, &amp; 1 \le x \lt \frac{3}{2}\\
+		\frac{3}{10}, &amp; \frac{3}{2} \le x \lt 2\\
+		\frac{6}{10}, &amp; 2 \le x \lt \frac{5}{2}\\
+		\frac{9}{10}, &amp; \frac{5}{2} \le x \lt 3\\
+		1, &amp; x \ge 3;
+	\end{cases}\]</p>
+<ol class="sub">
+<li>Sketch the graph of \(F\) and show that \(F\) is the distribution function for a discrete distribution.</li>
+<li>Find the corresponding probability density function \(f\) and sketch the graph.</li>
+<li>Find \(\P(2 \le X \lt 3)\) where \(X\) has this distribution.</li>
+<li>Find the quantile function and sketch the graph.</li>
+<li>Find the five number summary and sketch the boxplot.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Note that \( F \) increases from 0 to 1, is a step function, and is right continuous.</li>
+<li>\(f(x) = \begin{cases}
+				\frac{1}{10}, &amp; x = 1 \\
+				\frac{1}{5}, &amp; x = \frac{3}{2} \\
+				\frac{3}{10}, &amp; x = 2 \\
+				\frac{3}{10}, &amp; x = \frac{5}{2} \\
+				\frac{1}{10}, &amp; x = 3
+			\end{cases}\)
+			</li>
+<li>\(\P(2 \le X \lt 3) = \frac{3}{5}\)</li>
+<li>\(F^{-1}(p) = \begin{cases}
+				1, &amp; 0 \lt p \le \frac{1}{10} \\
+				\frac{3}{2}, &amp; \frac{1}{10} \lt p \le \frac{3}{10} \\
+				2, &amp; \frac{3}{10} \lt p \le \frac{6}{10} \\
+				\frac{5}{2}, &amp; \frac{6}{10} \lt p \le \frac{9}{10} \\
+				3, &amp; \frac{9}{10} \lt p \le 1
+			\end{cases}\)
+			</li>
+<li>\(\left(1, \frac{3}{2}, 2, \frac{5}{2}, 3\right)\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Let \(F\) be the function defined by
+	\[F(x) = \begin{cases}
+		0, &amp; x \lt 0\\
+		\frac{x}{x + 1}, &amp; x \ge 0
+	\end{cases}\]</p>
+<ol class="sub">
+<li>Sketch the graph of \(F\) and show that \(F\) is the distribution function for a continuous distribution.</li>
+<li>Find the corresponding probability density function \(f\) and sketch the graph.</li>
+<li>Find \(\P(2 \le X \lt 3)\) where \(X\) has this distribution.</li>
+<li>Find the quantile function and sketch the graph.</li>
+<li>Find the five number summary and sketch the boxplot.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Note that \( F \) is continuous and increases from 0 to 1.</li>
+<li>\(f(x) = \frac{1}{(x + 1)^2}, \quad x \gt 0\)</li>
+<li>\(\P(2 \le X \lt 3) = \frac{1}{12}\)</li>
+<li>\(F^{-1}(p) = \frac{p}{1 - p}, \quad 0 \lt p \lt 1\)</li>
+<li>\(\left(0, \frac{1}{3}, 1, 3, \infty\right)\)</li>
+</ol>
+</details>
+</div>
+<p>The expression \( \frac{p}{1 - p} \) that occurs in the quantile function in the last exercise is known as the <dfn>odds ratio</dfn> associated with \( p \), particularly in the context of gambling. In statistics, it is sometimes referred to as <dfn>relative risk</dfn>.</p>
+<div class="unit">
+<p class="math">Let \(F\) be the function defined by
+	\[ F(x) = \begin{cases}
+		0, &amp; x \lt 0\\
+		\frac{1}{4} x, &amp; 0 \le x \lt 1\\
+		\frac{1}{3} + \frac{1}{4} (x - 1)^2, &amp; 1 \le x \lt 2\\
+		\frac{2}{3} + \frac{1}{4} (x - 2)^3, &amp; 2 \le x \lt 3\\
+		1, &amp; x \ge 3
+	\end{cases}\]</p>
+<ol class="sub">
+<li>Sketch the graph of \(F\) and show that \(F\) is the distribution function of a mixed distribution.</li>
+<li>Find the partial probability density function of the discrete part and sketch the graph.</li>
+<li>Find the partial probability density function of the continuous part and sketch the graph.</li>
+<li>Find \(\P(2 \le X \lt 3)\) where \(X\) has this distribution.</li>
+<li>Find the quantile function and sketch the graph.</li>
+<li>Find the five number summary and sketch the boxplot.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Note that \( F \) is piece-wise continuous, increases from 0 to 1, and is right continuous.</li>
+<li>\(g(1) = g(2) = g(3) = \frac{1}{12}\)</li>
+<li>\(h(x) = \begin{cases}
+				\frac{1}{4}, &amp; 0 \lt x \lt 1 \\
+				\frac{1}{2}(x - 1), &amp; 1 \lt x \lt 2 \\
+				\frac{3}{4}(x - 2)^2, &amp; 2 \lt x \lt 3
+			\end{cases}\)
+			</li>
+<li>\(\P(2 \le X \lt 3) = \frac{1}{3}\)</li>
+<li>\(F^{-1}(p) = \begin{cases}
+				4 p, &amp; 0 \lt p \le \frac{1}{4} \\
+				1, &amp; \frac{1}{4} \lt p \le \frac{1}{3} \\
+				1 + \sqrt{4(p - \frac{1}{3})}, &amp; \frac{1}{3} \lt p \le \frac{7}{12} \\
+				2, &amp; \frac{7}{12} \lt p \le \frac{2}{3} \\
+				2 + \sqrt[3]{4 (p - \frac{2}{3})}, &amp; \frac{2}{3} \lt p \le \frac{11}{12} \\
+				3, &amp; \frac{11}{12} \lt p \le 1
+			\end{cases}\)
+			</li>
+<li>\(\left(0, 1, 1 + \sqrt{\frac{2}{3}}, 2 + \sqrt[3]{\frac{1}{3}}, 3\right)\)</li>
+</ol>
+</details>
+</div>
+<h4>The Uniform Distribution</h4>
+<div class="unit" id="uni1">
+<p class="math">Suppose that \(X\) has probability density function \(f(x) = \frac{1}{b - a}\) for \(x \in [a, b]\), where \(a, \, b \in \R\) and \(a \lt b\).</p>
+<ol class="sub">
+<li>Find the distribution function and sketch the graph.</li>
+<li>Find the quantile function and sketch the graph.</li>
+<li>Compute the five-number summary.</li>
+<li>Sketch the graph of the probability density function with the boxplot on the horizontal axis.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(F(x) = \frac{x - a}{b - a}, \quad x \in [a, b]\)</li>
+<li>\(F^{-1}(p) = a + (b - a) p, \quad p \in [0, 1]\)</li>
+<li>\(\left(a, \frac{3 a + b}{4}, \frac{a + b}{2}, \frac{a + 3 b}{4}, b\right)\)</li>
+</ol>
+</details>
+</div>
+<p>The distribution in <a class="ref" href="#uni1">linked result</a> is the <a>uniform distribution</a> on the interval \( [a, b] \). The left endpoint \( a \) is the <dfn>location parameter</dfn> and the length of the interval \( w = b - a \) is the <dfn>scale parameter.</dfn> The uniform distribution models a point chose <q>at random</q> from the interval.</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">quantile app</a>, select the continuous uniform distribution. Vary the location and scale parameters and note the shape of the probability density function and the distribution function.</p>
+</div>
+<h4>The Exponential Distribution</h4>
+<div class="unit" id="exp1">
+<p class="math">Suppose that \(T\) has probability density function \(f(t) = r e^{-r t}\) for \(t \in [0, \infty)\), where \(r \in (0, \infty)\) is a parameter. </p>
+<ol class="sub">
+<li>Find the distribution function and sketch the graph.</li>
+<li>Find the reliability function and sketch the graph.</li>
+<li>Find the failure rate function and sketch the graph.</li>
+<li>Find the quantile function and sketch the graph.</li>
+<li>Compute the five-number summary.</li>
+<li>Sketch the graph of the probability density function with the boxplot on the horizontal axis.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(F(t) = 1 - e^{-r t}, \quad t \in [0, \infty)\)</li>
+<li>\(F^c(t) = e^{-r t}, \quad t \in [0, \infty)\)</li>
+<li>\(h(t) = r, \quad t \in [0, \infty)\)</li>
+<li>\(F^{-1}(p) = -\frac{1}{r} \ln(1 - p), \quad p \in [0, 1)\)</li>
+<li>\(\left(0, \frac{1}{r}[\ln 4 - \ln 3], \frac{1}{r} \ln 2, \frac{1}{r} \ln 4 , \infty\right)\)</li>
+</ol>
+</details>
+</div>
+<p>The distribution in <a class="ref" href="#exp1">linked result</a> is the <a href="book73.html">exponential distribution</a> with rate parameter \(r\). Note that this distribution is characterized by the fact that it has <dfn>constant failure rate</dfn> (and this is the reason for referring to \( r \) as the rate parameter). The reciprocal of the rate parameter is the <dfn>scale parameter</dfn>. The exponential distribution is used to model failure times and other random times under certain conditions, particularly in the context of the <a>Poisson model</a>. </p>
+<div class="unit" id="exp2">
+<p class="app">In the <a class="ancillary">quantile app</a>, select the exponential distribution.  Vary the scale parameter \(b\) and note the shape of the probability density function and the distribution function.</p>
+</div>
+<h4>The Pareto Distribution</h4>
+<div class="unit" id="par1">
+<p class="math">Suppose that \(X\) has probability density function \(f(x) = \frac{a}{x^{a+1}}\) for \(x \in [1, \infty)\) where \(a \in (0, \infty)\) is a parameter.</p>
+<ol class="sub">
+<li>Find the distribution function.</li>
+<li>Find the reliability function.</li>
+<li>Find the failure rate function.</li>
+<li>Find the quantile function.</li>
+<li>Compute the five-number summary.</li>
+<li>In the case \(a = 2\), sketch the graph of the probability density function with the boxplot on the horizontal axis.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(F(x) = 1 - \frac{1}{x^a}, \quad x \in [1, \infty)\)</li>
+<li>\(F^c(x) = \frac{1}{x^a}, \quad x \in [1, \infty)\)</li>
+<li>\(h(x) = \frac{a}{x}, \quad x \in [1, \infty)\)</li>
+<li>\(F^{-1}(p) = (1 - p)^{-1/a}, \quad p \in [0, 1)\)</li>
+<li>\(\left(1, \left(\frac{3}{4}\right)^{-1 / a}, \left(\frac{1}{2}\right)^{-1/a}, \left(\frac{1}{4}\right)^{-1/a}, \infty \right)\)</li>
+</ol>
+</details>
+</div>
+<p>The distribution in <a class="ref" href="#par1">linked result</a> is the <a>Pareto distribution</a> with shape parameter \(a\), named after <a class="ancillary">Vilfredo Pareto</a>. The Pareto distribution is a heavy-tailed distribution that is sometimes used to model income and certain other economic variables. </p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">quantile app</a>, select the Pareto distribution. Keep the default value for the scale parameter, but vary the shape parameter and note the shape of the density function and the distribution function.</p>
+</div>
+<h4>The Cauchy Distribution</h4>
+<div class="unit" id="cau1">
+<p class="math">Suppose that \(X\) has probability density function \( f(x) = \frac{1}{\pi (1 + x^2)} \) for \(x \in \R\).</p>
+<ol class="sub">
+<li>Find the distribution function and sketch the graph.</li>
+<li>Find the quantile function and sketch the graph.</li>
+<li>Compute the five-number summary and the interquartile range.</li>
+<li>Sketch the graph of the probability density function with the boxplot on the horizontal axis.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(F(x) = \frac{1}{2} + \frac{1}{\pi} \arctan x, \quad x \in \R\)</li>
+<li>\(F^{-1}(p) = \tan\left[\pi\left(p - \frac{1}{2}\right)\right], \quad p \in (0, 1)\)</li>
+<li>\((-\infty, -1, 0, 1, \infty)\), \(\text{IQR} = 2\)</li>
+</ol>
+</details>
+</div>
+<p>The distribution in <a class="ref" href="#cau1">linked result</a> is the <a href="book50.html">Cauchy distribution</a>, named after <a class="ancillary">Augustin Cauchy</a>.</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">quantile app</a>, select the Cauchy distribution and keep the default parameter values.  Note the shape of the density function and the distribution function.</p>
+</div>
+<h4>The Weibull Distribution</h4>
+<div class="unit" id="wei1">
+<p class="math">Let \(h(t) = k t^{k - 1}\) for \(t \in (0, \infty)\) where \(k \in (0, \infty)\) is a parameter.</p>
+<ol class="sub">
+<li>Sketch the graph of \(h\) in the cases \(0 \lt k \lt 1\), \(k = 1\), \(1 \lt k \lt 2\), \( k = 2 \), and \( k \gt 2 \).</li>
+<li>Show that \(h\) is a failure rate function.</li>
+<li>Find the reliability function and sketch the graph.</li>
+<li>Find the distribution function and sketch the graph.</li>
+<li>Find the probability density function and sketch the graph.</li>
+<li>Find the quantile function and sketch the graph.</li>
+<li>Compute the five-number summary.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\( h \) is decreasing and concave upward if \( 0 \lt k \lt 1 \); \( h = 1 \) (constant) if \( k = 1 \); \( h \) is increasing and concave downward if \( 1 \lt k \lt 2 \); \( h(t) = t \) (linear) if \( k = 2 \); \( h \) is increasing and concave upward if \( k \gt 2 \);</li>
+<li>\( h(t) \gt 0 \) for \( t \in (0, \infty) \) and \( \int_0^\infty h(t) \, dt = \infty \)</li>
+<li>\(F^c(t) = \exp\left(-t^k\right), \quad t \in [0, \infty)\)</li>
+<li>\(F(t) = 1 - \exp\left(-t^k\right), \quad t \in [0, \infty)\)</li>
+<li>\(f(t) = k t^{k-1} \exp\left(-t^k\right), \quad t \in [0, \infty)\)</li>
+<li>\(F^{-1}(p) = [-\ln(1 - p)]^{1/k}, \quad p \in [0, 1)\)</li>
+<li>\(\left(0, [\ln 4 - \ln 3]^{1/k}, [\ln 2]^{1/k}, [\ln 4]^{1/k}, \infty\right)\)</li>
+</ol>
+</details>
+</div>
+<p>The distribution in <a class="ref" href="#wei1">linked result</a> is the <a>Weibull distributions</a> with shape parameter \(k\), named after <a class="ancillary">Walodi Weibull</a>. Since this family includes increasing, decreasing, and constant failure rates, it is widely used to model the lifetimes of various types of devices.</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">quantile app</a>, select the Weibull distribution. Keep the default scale parameter, but vary the shape parameter and note the shape of the density function and the distribution function.</p>
+</div>
+<h4>Beta Distributions</h4>
+<div class="unit" id="bet1">
+<p class="math">Suppose that \(X\) has probability density function \(f(x) = 12 x^2 (1 - x)\) for \(x \in [0, 1]\).</p>
+<ol class="sub">
+<li>Find the distribution function of \(X\) and sketch the graph.</li>
+<li>Find \( \P\left(\frac{1}{4} \le X \le \frac{1}{2}\right) \).</li>
+<li>Compute the five number summary and the interquartile range. You will have to approximate the quantiles.</li>
+<li>Sketch the graph of the density function with the boxplot on the horizontal axis.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(F(x) = 4 x^3 - 3 x^4, \quad x \in [0, 1]\)</li>
+<li>\(\P\left(\frac{1}{4} \le X \le \frac{1}{2}\right) = \frac{67}{256}\)</li>
+<li>\((0, 0.4563, 0.6413, 0.7570, 1)\), \(\text{IQR} = 0.3007\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="bet2">
+<p class="math">Suppose that \(X\) has probability density function \(f(x) = \frac{1}{\pi \sqrt{x (1 - x)}}\) for \(x \in (0, 1)\).</p>
+<ol class="sub">
+<li>Find the distribution function of \(X\) and sketch the graph.</li>
+<li>Compute \( \P\left(\frac{1}{3} \le X \le \frac{2}{3}\right) \).</li>
+<li>Find the quantile function and sketch the graph.</li>
+<li>Compute the five number summary and the interquartile range.</li>
+<li>Sketch the graph of the probability density function with the boxplot on the horizontal axis.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(F(x) = \frac{2}{\pi} \arcsin\left(\sqrt{x}\right), \quad x \in [0, 1]\)</li>
+<li>\(\P\left(\frac{1}{3} \le X \le \frac{2}{3}\right) = 0.2163\)</li>
+<li>\(F^{-1}(p) = \sin^2\left(\frac{\pi}{2} p\right), \quad 0 \lt p \lt 1\)</li>
+<li>\(\left(0, \frac{1}{2} - \frac{\sqrt{2}}{4}, \frac{1}{2}, \frac{1}{2} + \frac{\sqrt{2}}{4}, 1\right)\), \(\text{IQR} = \frac{\sqrt{2}}{2}\)</li>
+</ol>
+</details>
+</div>
+<p>The distributions in <a class="ref" href="#bet1">linked result</a> and <a class="ref" href="#bet2">linked result</a> are examples of <a href="book35.html">beta distributions</a>.  The particular beta distribution in <a class="ref" href="#bet2">linked result</a> is also known as the <a>arcsine distribution</a>; the distribution function explains the name. </p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">quantile app</a>, select the beta distribution. For each of the following parameter values, note the location and shape of the density function and the distribution function.</p>
+<ol class="sub">
+<li>\(a = 3\), \(b = 2\). This gives the first beta distribution in <a class="ref" href="#bet1">linked result</a>.</li>
+<li>\(a = b = \frac{1}{2}\). This gives the arcsine distribution in <a class="ref" href="#bet2">linked result</a>.</li>
+</ol>
+</div>
+<h4>Logistic Distribution</h4>
+<div class="unit" id="log1">
+<p class="math">Let \(F(x) = \frac{e^x}{1 + e^x}\) for \(x \in \R\).</p>
+<ol class="sub">
+<li>Show that \(F\) is a distribution function for a continuous distribution, and sketch the graph.</li>
+<li>Compute \( \P(-1 \le X \le 1) \) where \(X\) is a random variable with distribution function \(F\).</li>
+<li>Find the quantile function and sketch the graph.</li>
+<li>Compute the five-number summary and the interquartile range.</li>
+<li>Find the probability density function and sketch the graph with the boxplot on the horizontal axis.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Note that \( F \) is continuous, and increases from 0 to 1.</li>
+<li>\(\P(-1 \le X \le 1) = 0.4621\)</li>
+<li>\(F^{-1}(p) = \ln \left(\frac{p}{1 - p}\right), \quad 0 \lt p \lt 1\)</li>
+<li>\((-\infty, -\ln 3, 0, \ln 3, \infty)\)</li>
+<li>\(f(x) = \frac{e^x}{(1 + e^x)^2}, \quad x \in \R\)</li>
+</ol>
+</details>
+</div>
+<p>The distribution in <a class="ref" href="#log1">linked result</a> is a <a>logistic distribution</a> and the quantile function is known as the <dfn>logit function</dfn>.</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">quantile app</a>, select the logistic distribution and keep the default parameter values. Note the shape of the probability density function and the distribution function.</p>
+</div>
+<h4>Extreme Value Distribution</h4>
+<div class="unit" id="ext1">
+<p class="math">Let \(F(x) = e^{-e^{-x}}\) for \(x \in \R\).</p>
+<ol class="sub">
+<li>Show that \(F\) is a distribution function for a continuous distribution, and sketch the graph.</li>
+<li>Compute \(\P(-1 \le X \le 1)\) where \(X\) is a random variable with distribution function \(F\).</li>
+<li>Find the quantile function and sketch the graph.</li>
+<li>Compute the five-number summary.</li>
+<li>Find the probability density function and sketch the graph with the boxplot on the horizontal axis.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Note that \( F \) is continuous, and increases from 0 to 1.</li>
+<li>\(\P(-1 \le X \le 1) = 0.6262\)</li>
+<li>\(F^{-1}(p) = -\ln(-\ln p), \quad 0 \lt p \lt 1\)</li>
+<li>\(\left(-\infty, -\ln(\ln 4), -\ln(\ln 2), -\ln(\ln 4 - \ln 3), \infty\right)\)</li>
+<li>\(f(x) = e^{-e^{-x}} e^{-x}, \quad x \in \R\)</li>
+</ol>
+</details>
+</div>
+<p>The distribution in <a class="ref" href="#ext1">linked result</a> is the type 1 <a>extreme value distribution</a>, also known as the <dfn>Gumbel distribution</dfn> in honor of <a class="ancillary">Emil Gumbel</a>.</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">quantile app</a>, select the extreme value distribution and keep the default parameter values. Note the shape and location of the probability density function and the distribution function.</p>
+</div>
+<h4>The Standard Normal Distribution</h4>
+<p>Recall that the <a href="book24.html">standard normal distribution</a> has probability density function \( \phi \) given by
+\[ \phi(z) = \frac{1}{\sqrt{2 \pi}} e^{-\frac{1}{2} z^2}, \quad z \in \R\]
+This distribution models physical measurements of all sorts subject to small, random errors, and is one of the most important distributions in probability. The distribution function \( \Phi \), of course, can be expressed as
+\[ \Phi(z) = \int_{-\infty}^z \phi(x) \, dx, \quad z \in \R \]
+but \( \Phi \) and the quantile function \( \Phi^{-1} \) cannot be expressed, in closed from, in terms of elementary functions. Because of the importance of the normal distribution \( \Phi \) and \( \Phi^{-1} \) are themselves considered <em>special functions</em>, like \( \sin \), \( \ln \), and many others. Approximate values of these functions can be computed using most mathematical and statistical software packages. Because the distribution is symmetric about 0, \( \Phi(-z) = 1 - \Phi(z) \) for \( z \in \R \), and equivalently, \( \Phi^{-1}(1 - p) = -\Phi^{-1}(p)\). In particular, the median is 0.</p>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">sepcial distribution calculator</a> and choose the normal distribution. Keep the default parameter values and select CDF view. Note the shape and location of the distribution/quantile function. Compute each of the following:</p>
+<ol class="sub">
+<li>The first and third quartiles</li>
+<li>The quantiles of order 0.9 and 0.1</li>
+<li>The quantiles of order 0.95 and 0.05</li>
+</ol>
+</div>
+<h4>Miscellaneous Exercises</h4>
+<div class="unit">
+<p class="math">Suppose that \(X\) has probability density function \(f(x) = -\ln x\) for \(x \in (0, 1)\).</p>
+<ol class="sub">
+<li>Sketch the graph of \(f\).</li>
+<li>Find the distribution function \(F\) and sketch the graph.</li>
+<li>Find \( \P\left(\frac{1}{3} \le X \le \frac{1}{2}\right) \).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub" start="2">
+<li>\(F(x) = x - x \ln x, \quad x \in (0, 1)\)</li>
+<li>\(\P(\frac{1}{3} \le X \le \frac{1}{2}) = \frac{1}{6} + \frac{1}{2} \ln 2 - \frac{1}{3} \ln 3\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that a pair of fair dice are rolled and the sequence of scores \((X_1, X_2)\) is recorded. </p>
+<ol class="sub">
+<li>Find the distribution function of \(Y = X_1 + X_2\), the sum of the scores.</li>
+<li>Find the distribution function of \( V = \max \{X_1, X_2\} \), the maximum score.</li>
+<li>Find the conditional distribution function of \(Y\) given \(V = 5\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The random variables are discrete, so the CDFs are step functions, with jumps at the values of the variables.  The following tables give the values of the CDFs at the values of the random variables.</p>
+<ol class="sub">
+<li>
+<table>
+<tr>
+<th>\(y\)</th>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+<td>10</td>
+<td>11</td>
+<td>12</td>
+</tr>
+<tr>
+<th>\(\P(Y \le y)\)</th>
+<td>\(\frac{1}{36}\)</td>
+<td>\(\frac{3}{36}\)</td>
+<td>\(\frac{6}{36}\)</td>
+<td>\(\frac{10}{36}\)</td>
+<td>\(\frac{15}{36}\)</td>
+<td>\(\frac{21}{36}\)</td>
+<td>\(\frac{26}{36}\)</td>
+<td>\(\frac{30}{36}\)</td>
+<td>\(\frac{33}{36}\)</td>
+<td>\(\frac{35}{36}\)</td>
+<td>1</td>
+</tr>
+</table>
+</li>
+<li>
+<table>
+<tr>
+<th>\(v\)</th>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr>
+<th>\(\P(V \le v)\)</th>
+<td>\(\frac{1}{36}\)</td>
+<td>\(\frac{4}{36}\)</td>
+<td>\(\frac{9}{36}\)</td>
+<td>\(\frac{16}{36}\)</td>
+<td>\(\frac{25}{36}\)</td>
+<td>1</td>
+</tr>
+</table>
+</li>
+<li>
+<table>
+<tr>
+<th>\(y\)</th>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+<td>10</td>
+</tr>
+<tr>
+<th>\(\P(Y \le y \mid V = 5)\)</th>
+<td>\(\frac{2}{9}\)</td>
+<td>\(\frac{4}{9}\)</td>
+<td>\(\frac{6}{9}\)</td>
+<td>\(\frac{8}{9}\)</td>
+<td>1</td>
+</tr>
+</table>
+</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="msc3">
+<p class="math">Suppose that \((X, Y)\) has probability density function \(f(x, y) = x + y\) for \((x, y) \in [0, 1]^2\).</p>
+<ol class="sub">
+<li>Find the distribution function of \(X, Y)\).</li>
+<li>Compute \(\P\left(\frac{1}{4} \le X \le \frac{1}{2}, \frac{1}{3} \le Y \le \frac{2}{3}\right)\).</li>
+<li>Find the distribution function of \(X\).</li>
+<li>Find the distribution function of \(Y\).</li>
+<li>Find the conditional distribution function of \(X\) given \(Y = y\) for \(y \in [0, 1] \).</li>
+<li>Find the conditional distribution function of \(Y\) given \(X = x\) for \(x \in [0, 1]\).</li>
+<li>Are \(X\) and \(Y\) independent?</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(F(x, y) = \frac{1}{2}\left(x y^2 + y x^2\right); \quad (x, y) \in [0, 1]^2\)</li>
+<li>\(\P\left(\frac{1}{4} \le X \le \frac{1}{2}, \frac{1}{3} \le Y \le \frac{2}{3}\right) = \frac{7}{96}\)</li>
+<li>\(G(x) = \frac{1}{2}\left(x + x^2\right), \quad x \in [0, 1]\)</li>
+<li>\(H(y) = \frac{1}{2}\left(y + y^2\right), \quad y \in [0, 1]\)</li>
+<li>\(G(x \mid y) = \frac{x^2 / 2 + x y}{y + 1/2}; \quad (x, y) \in [0, 1]^2\)</li>
+<li>\(H(y \mid x) = \frac{y^2 / 2 + x y}{x + 1/2}; \quad (x, y) \in [0, 1]^2\)</li>
+</ol>
+</details>
+</div>
+<h4 id="sta">Statistical Exercises</h4>
+<div class="unit" id="sta1">
+<p class="stat">For the <a class="ancillary">M&amp;M data</a>, compute the empirical distribution function of the total number of candies. </p>
+<details>
+<summary>Details:</summary>
+<p>Let \(N\) denote the total number of candies. The empirical distribution function of \(N\) is a step function; the following table gives the values of the function at the jump points.</p>
+<table>
+<tr>
+<th>\(n\)</th>
+<td>50</td>
+<td>53</td>
+<td>54</td>
+<td>55</td>
+<td>56</td>
+<td>57</td>
+<td>58</td>
+<td>59</td>
+<td>60</td>
+<td>61</td>
+</tr>
+<tr>
+<th>\(\P(N \le n)\)</th>
+<td>\(\frac{1}{30}\)</td>
+<td>\(\frac{2}{30}\)</td>
+<td>\(\frac{3}{30}\)</td>
+<td>\(\frac{7}{30}\)</td>
+<td>\(\frac{11}{30}\)</td>
+<td>\(\frac{14}{30}\)</td>
+<td>\(\frac{23}{30}\)</td>
+<td>\(\frac{26}{30}\)</td>
+<td>\(\frac{28}{30}\)</td>
+<td>1</td>
+</tr>
+</table>
+</details>
+</div>
+<div class="unit" id="sta2">
+<p class="stat">For the <a class="ancillary">cicada data</a>, let \(BL\) denotes body length and let \(G\) denote gender. Compute the empirical distribution function of the following variables:</p>
+<ol class="sub">
+<li>\(BL\)</li>
+<li>\(BL\) given \(G = 1\) (male)</li>
+<li>\(BL\) given \(G = 0\) (female).</li>
+<li>Do you believe that \(BL\) and \(G\) are independent?</li>
+</ol>
+</div>
+<p>For statistical versions of some of the topics in this subsection, see the chapter on <a>random samples</a>, and in particular, the discussions of the <a href="book143.html">sample mean</a> and <a href="book147.html">order statistics</a>.</p>
+
+
+</div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

@@ -1,0 +1,235 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Volumes of Solids of Revolution / Method of Rings</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://tutorial.math.lamar.edu/Classes/CalcI/VolumeWithRings.aspx" target="_blank" rel="noopener">tutorial.math.lamar.edu · original online ↗</a><br>Volumes of Solids of Revolution / Method of Rings</small><div>
+<div class="sh-all-chip">
+<span class="SH-Link SH-All">Show All Solutions</span>
+
+   | 
+
+  <span class="SH-Link SH-All">Hide All Solutions</span>
+</div>
+<h3>Section 6.3 : Volume With Rings</h3>
+<p>In this section we will start looking at the volume of a solid of revolution.  We should first define just what a solid of revolution is.  To get a solid of revolution we start out with a function, \(y = f\left( x \right)\), on an interval \(\left[ {a,b} \right]\).</p>
+<div class="center-div"><img alt="This is the graph of some unknown function on the domain a&lt;x&lt;b.  It is completely in the 1st quadrant and looks like a parabola that opens upwards.  The left end of the graph is lower than right end of the graph." src="fig/b453d69f3ddea124.webp"/></div>
+<p>We then rotate this curve about a given axis to get the surface of the solid of revolution.  For purposes of this discussion let’s rotate the curve about the \(x\)-axis, although it could be any vertical or horizontal axis.  Doing this for the curve above gives the following three dimensional region.</p>
+<div class="center-div"><img alt="This is the graph of the solid we get from rotating the graph from above about the x-axis.  It looks like an odd vase laying on its side.  It has a wide “mouth” on the right side with a narrower “mouth” on the left side and an even narrow middle that corresponds to the vertex of the parabola from the graph." src="fig/75fed85bb4c18212.webp"/></div>
+<p>What we want to do over the course of the next two sections is to determine the volume of this object.</p>
+<p>In the <a>Area and Volume Formulas</a> section of the Extras chapter we derived the following formulas for the volume of this solid.</p>
+<h4>Volume Formulas for Solids of Revolution</h4>
+<div class="fact">
+
+    \[V = \int_{{\,a}}^{{\,b}}{{A\left( x \right)\,dx}}\hspace{0.75in}V = \int_{{\,c}}^{{\,d}}{{A\left( y \right)\,dy}}\]
+
+  </div>
+<p>where, \(A\left( x \right)\) and \(A\left( y \right)\) are the cross-sectional area functions of the solid.  There are many ways to get the cross-sectional area and we’ll see two (or three depending on how you look at it) over the next two sections.  Whether we will use \(A\left( x \right)\) or \(A\left( y \right)\) will depend upon the method and the axis of rotation used for each problem.</p>
+<p>One of the easier methods for getting the cross-sectional area is to cut the object perpendicular to the axis of rotation.  Doing this the cross section will be either a solid disk if the object is solid (as our above example is) or a ring if we’ve hollowed out a portion of the solid (we will see this eventually).</p>
+<p>In the case that we get a solid disk the area is,</p>
+
+    
+
+        \[A = \pi {\left( {{\mbox{radius}}} \right)^2}\]
+
+    <p>where the radius will depend upon the function and the axis of rotation.</p>
+<p>In the case that we get a ring the area is,</p>
+<h4>Area of a Ring</h4>
+<div class="fact">
+
+    \[A = \pi \left( {{{\left( \begin{array}{c}{\mbox{outer}}\\ {\mbox{radius}}\end{array} \right)}^2} - {{\left( \begin{array}{c}{\mbox{inner}}\\ {\mbox{radius}}\end{array} \right)}^2}} \right)\]
+
+  </div>
+<p>where again both of the radii will depend on the functions given and the axis of rotation.  Note as well that in the case of a solid disk we can think of the inner radius as zero and we’ll arrive at the correct formula for a solid disk and so this is a much more general formula to use.</p>
+<p>Also, in both cases, whether the area is a function of \(x\) or a function of \(y\) will depend upon the axis of rotation as we will see.</p>
+<p>This method is often called the <strong>method of disks</strong> or the <strong>method of rings</strong>.</p>
+<p>Let’s do an example.</p>
+<a class="anchor" href="6.215.html"></a>
+<div class="example">
+<span class="example-title">Example 1</span> Determine the volume of the solid obtained by rotating the region bounded by \(y = {x^2} - 4x + 5\), \(x = 1\), \(x = 4\), and the \(x\)-axis about the \(x\)-axis.
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>The first thing to do is get a sketch of the bounding region and the solid obtained by rotating the region about the \(x\)-axis.  We don’t need a picture perfect sketch of the curves we just need something that will allow us to get a feel for what the bounded region looks like so we can get a quick sketch of the solid.  With that in mind we can note that the first equation is just a parabola with vertex \(\left( {2,1} \right)\) (you do remember how to get the <a>vertex</a> of a parabola right?) and opens upward and so we don’t really need to put a lot of time into sketching it.</p>
+<p>Here are both of these sketches.</p>
+<div class="center-div"><img alt="This is the graph of $y={{x}^{2}}-4x+5$ on the domain 1&lt;x&lt;4.  It is completely in the 1st quadrant and it’s vertex is at (2,1)." src="fig/679e63516b7ca56a.webp"/>
+<span class="width-100"></span>
+<img alt="This is the graph of the solid we get from rotating the graph from above about the x-axis.  It looks like an odd vase laying on its side.  It has a wide “mouth” on the right side with a narrower “mouth” on the left side and an even narrow middle that corresponds to the vertex of the parabola from the graph." src="fig/abc273739dcb796f.webp"/></div>
+<p>Okay, to get a cross section we cut the solid at any \(x\).  Below are a couple of sketches showing a typical cross section.  The sketch on the right shows a cut away of the object with a typical cross section without the caps.  The sketch on the left shows just the curve we’re rotating as well as its mirror image along the bottom of the solid.</p>
+<div class="center-div"><img alt="In this graph we cut away the front half of the solid from the previous image and put in a typical disk cross section that is centered on the x-axis.  The disk will be described in more detail in the next image" src="fig/05d8b6012905f5fe.webp"/>
+<span class="width-100"></span>
+<img alt="For this image we do away with the solid completely and put in just the bounding curve from the first image in this example and it’s mirrored image around the x-axis.  The top and bottom of a typical disk cross section, centered on the x-axis, then touches both of these curves.  The radius of the curve is then the distance from the x-axis to the original bounding curve." src="fig/393536bd85a56e5d.webp"/></div>
+<p>In this case the radius is simply the distance from the \(x\)-axis to the curve and this is nothing more than the function value at that particular \(x\) as shown above.  The cross-sectional area is then,</p>
+
+          
+
+            \[A\left( x \right) = \pi {\left( {{x^2} - 4x + 5} \right)^2} = \pi \left( {{x^4} - 8{x^3} + 26{x^2} - 40x + 25} \right)\]
+
+          
+
+          <p>Next, we need to determine the limits of integration.  Working from left to right the first cross section will occur at \(x = 1\) and the last cross section will occur at \(x = 4\).  These are the limits of integration.</p>
+<p>The volume of this solid is then,</p>
+
+          
+
+            \[\begin{align*}V &amp;= \int_{{\,a}}^{{\,b}}{{A\left( x \right)\,dx}}\\ &amp;  = \pi \int_{{\,1}}^{{\,4}}{{{x^4} - 8{x^3} + 26{x^2} - 40x + 25\,dx}}\\ &amp;  = \pi \left. {\left( {\frac{1}{5}{x^5} - 2{x^4} + \frac{{26}}{3}{x^3} - 20{x^2} + 25x} \right)} \right|_1^4\\ &amp;  = \frac{{78\pi }}{5}\end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>In the above example the object was a solid object, but the more interesting objects are those that are not solid so let’s take a look at one of those.</p>
+<a class="anchor" href="6.215.html"></a>
+<div class="example">
+<span class="example-title">Example 2</span> Determine the volume of the solid obtained by rotating the portion of the region bounded by \(y = \sqrt[3]{x}\) and \(\displaystyle y = \frac{x}{4}\) that lies in the first quadrant about the y-axis.
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>First, let’s get a graph of the bounding region and a graph of the object.  Remember that we only want the portion of the bounding region that lies in the first quadrant.  There is a portion of the bounding region that is in the third quadrant as well, but we don't want that for this problem.</p>
+<div class="center-div"><img alt="This is the graphs of $y=\frac{x}{4}$ and $y=\sqrt[3]{x}$ (looks basically like the graph of $\sqrt{x}$) on the domain 0&lt;x&lt;8.  This is the bounded region we are after for this example." src="fig/b202e87bff70bb69.webp"/>
+<span class="width-100"></span>
+<img alt="This is the graph of the solid we get from rotating the graph from above about the y-axis.  It looks basically like a cone.  The inside is hollow and the “walls” of the cone are in the shaped of the bounded region for this example." src="fig/5fd02fef325504d4.webp"/></div>
+<p>There are a couple of things to note with this problem.  First, we are only looking for the volume of the “walls” of this solid, not the complete interior as we did in the last example.</p>
+<p>Next, we will get our cross section by cutting the object perpendicular to the axis of rotation.  The cross section will be a ring (remember we are only looking at the walls) for this example and it will be horizontal at some \(y\).  This means that the inner and outer radius for the ring will be \(x\) values and so we will need to rewrite our functions into the form \(x = f\left( y \right)\).  Here are the functions written in the correct form for this example.</p>
+
+          
+
+            \[\begin{align*}y &amp; = \sqrt[3]{x}\hspace{0.5in}\ \Rightarrow \hspace{0.5in}x = {y^3}\\ y &amp; = \frac{x}{4}\hspace{0.65in} \Rightarrow \hspace{0.5in}x = 4y\end{align*}\]
+
+          
+
+          <p>Here are a couple of sketches of the boundaries of the walls of this object as well as a typical ring.  The sketch on the left includes the back portion of the object to give a little context to the figure on the right.</p>
+<div class="center-div"><img alt="In this graph we cut away the front half of the solid from the previous image and put in a typical ring cross section that is centered on the y-axis.  The ring will be described in more detail in the next image." src="fig/1eb158372fc2e612.webp"/>
+<span class="width-100"></span>
+<img alt="For this image we do away with the solid completely and put in just the bounding curves from the first image in this example and their mirrored image around the y-axis.  The ring is centered on the y-axis.  Its outer radius of the ring is the distance from y-axis to the line (the outer bounded curve) and the inner radius of the ring is the distance from the y-axis to the cube root (the inner bounded curve)." src="fig/fdc17b2eb4f35af9.webp"/></div>
+<p>The inner radius in this case is the distance from the \(y\)-axis to the inner curve while the outer radius is the distance from the \(y\)-axis to the outer curve.  Both of these are then \(x\) distances and so are given by the equations of the curves as shown above.</p>
+<p>The cross-sectional area is then,</p>
+
+          
+
+            \[A\left( y \right) = \pi \left( {{{\left( {4y} \right)}^2} - {{\left( {{y^3}} \right)}^2}} \right) = \pi \left( {16{y^2} - {y^6}} \right)\]
+
+          
+
+          <p>Working from the bottom of the solid to the top we can see that the first cross-section will occur at \(y = 0\) and the last cross-section will occur at \(y = 2\).  These will be the limits of integration.  The volume is then,</p>
+
+          
+
+            \[\begin{align*}V &amp;= \int_{{\,c}}^{{\,d}}{{A\left( y \right)\,dy}}\\ &amp;  = \pi \int_{{\,0}}^{{\,2}}{{16{y^2} - {y^6}\,dy}}\\ &amp;  = \pi \left. {\left( {\frac{{16}}{3}{y^3} - \frac{1}{7}{y^7}} \right)} \right|_0^2\\ &amp;  = \frac{{512\pi }}{{21}}\end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>With these two examples out of the way we can now make a generalization about this method.  If we rotate about a horizontal axis (the \(x\)-axis for example) then the cross-sectional area will be a function of \(x\).  Likewise, if we rotate about a vertical axis (the \(y\)‑axis for example) then the cross-sectional area will be a function of \(y\).</p>
+<p>The remaining two examples in this section will make sure that we don’t get too used to the idea of always rotating about the \(x\) or \(y\)-axis.</p>
+<a class="anchor" href="6.215.html"></a>
+<div class="example">
+<span class="example-title">Example 3</span> Determine the volume of the solid obtained by rotating the region bounded by \(y = {x^2} - 2x\) and \(y = x\) about the line \(y = 4\).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>First let’s get the bounding region and the solid graphed.</p>
+<div class="center-div"><img alt="This is the graphs of $y=x$ and $y={{x}^{2}}-2x$ on the domain 0&lt;x&lt;3.  The vertex of the parabola is at (1,-1) and the parabola opens upwards intersecting the line at the endpoints of the domain.  This is the bounded region we are after for this example." src="fig/05dd28d6fc91d2f2.webp"/>
+<span class="width-100"></span>
+<img alt="This is the graph of the solid we get from rotating the graph from above about the line y=4.  It looks basically like a cone.  The inside is hollow and the “walls” of the cone are in the shaped of the bounded region for this example.   Both ends of this cone are open." src="fig/22c9e32659d361a9.webp"/></div>
+<p>Again, we are going to be looking for the volume of the walls of this object.  Also, since we are rotating about a horizontal axis we know that the cross-sectional area will be a function of \(x\).</p>
+<p>Here are a couple of sketches of the boundaries of the walls of this object as well as a typical ring.  The sketch on the left includes the back portion of the object to give a little context to the figure on the right.</p>
+<div class="center-div"><img alt="In this graph we cut away the front half of the solid from the previous image and put in a typical ring cross section that is centered on the line y=4.  The ring will be described in more detail in the next image." src="fig/749798cba67a7eef.webp"/>
+<span class="width-100"></span>
+<img alt="For this image we do away with the solid completely and put in just the bounding curves from the first image in this example and their mirrored image around the line y=4.  The ring is centered on the line y=4.  Its outer radius of the ring is the distance from line y=4 down to the parabola (the outer bounded curve) and the inner radius of the ring is the distance from the line y=4 to the line (the inner bounded curve)." src="fig/d8ed2d4216925b51.webp"/></div>
+<p>Now, we’re going to have to be careful here in determining the inner and outer radius as they aren’t going to be quite as simple they were in the previous two examples.</p>
+<p>Let’s start with the inner radius as this one is a little clearer.  First, the inner radius is NOT \(x\).  The distance from the \(x\)-axis to the inner edge of the ring is \(x\), but we want the radius and that is the distance from the axis of rotation to the inner edge of the ring.  So, we know that the distance from the axis of rotation to the \(x\)-axis is 4 and the distance from the \(x\)-axis to the inner ring is \(x\).  The inner radius must then be the difference between these two.  Or,</p>
+
+                    
+
+              \[{\mbox{inner radius}} = 4 - x\]
+
+          
+
+          <p>The outer radius works the same way.  The outer radius is,</p>
+
+          
+
+              \[{\mbox{outer radius}} = 4 - \left( {{x^2} - 2x} \right) =  - {x^2} + 2x + 4\]
+
+          
+
+          <p>Note that given the location of the typical ring in the sketch above the formula for the outer radius may not look quite right but it is in fact correct.  As sketched the outer edge of the ring is below the \(x\)-axis and at this point the value of the function will be negative and so when we do the subtraction in the formula for the outer radius we’ll actually be subtracting off a negative number which has the net effect of adding this distance onto 4 and that gives the correct outer radius.  Likewise, if the outer edge is above the \(x\)-axis, the function value will be positive and so we’ll be doing an honest subtraction here and again we’ll get the correct radius in this case.</p>
+<p>The cross-sectional area for this case is,</p>
+
+          
+
+            \[A\left( x \right) = \pi \left( {{{\left( { - {x^2} + 2x + 4} \right)}^2} - {{\left( {4 - x} \right)}^2}} \right) = \pi \left( {{x^4} - 4{x^3} - 5{x^2} + 24x} \right)\]
+
+          
+
+          <p>The first ring will occur at \(x = 0\) and the last ring will occur at \(x = 3\) and so these are our limits of integration.  The volume is then,</p>
+
+          
+
+            \[\begin{align*}V &amp; = \int_{{\,a}}^{{\,b}}{{A\left( x \right)\,dx}}\\ &amp;  = \pi \int_{{\,0}}^{{\,3}}{{{x^4} - 4{x^3} - 5{x^2} + 24x\,dx}}\\ &amp;  = \pi \left. {\left( {\frac{1}{5}{x^5} - {x^4} - \frac{5}{3}{x^3} + 12{x^2}} \right)} \right|_0^3\\ &amp;  = \frac{{153\pi }}{5}\end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.215.html"></a>
+<div class="example">
+<span class="example-title">Example 4</span> Determine the volume of the solid obtained by rotating the region bounded by \(y = 2\sqrt {x - 1} \) and \(y = x - 1\) about the line \(x =  - 1\).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>As with the previous examples, let’s first graph the bounded region and the solid.</p>
+<div class="center-div"><img alt="This is the graphs of $y=x-1$ and $y=2\sqrt{x-1}$ on the domain 1&lt;x&lt;5.  The square root is always larger than the line and only intersects the line at the endpoints of the domain.  This is the bounded region we are after for this example." src="fig/d327ffa8e0ae3520.webp"/>
+<span class="width-100"></span>
+<img alt="This is the graph of the solid we get from rotating the graph from above about the line x=-1.  It looks basically like a cone.  The inside is hollow and the “walls” of the cone are in the shaped of the bounded region for this example.   Both ends of this cone are open." src="fig/ea52fc61b8668466.webp"/></div>
+<p>Now, let’s notice that since we are rotating about a vertical axis and so the cross-sectional area will be a function of \(y\).  This also means that we are going to have to rewrite the functions to also get them in terms of \(y\).</p>
+
+          
+
+            \[\begin{align*}y &amp;= 2\sqrt {x - 1} \hspace{0.5in} \Rightarrow \hspace{0.5in}x = \frac{{{y^2}}}{4} + 1\\ y &amp; = x - 1\hspace{0.75in} \Rightarrow \hspace{0.5in}x = y + 1\end{align*}\]
+
+          
+
+          <p>Here are a couple of sketches of the boundaries of the walls of this object as well as a typical ring.  The sketch on the left includes the back portion of the object to give a little context to the figure on the right.</p>
+<div class="center-div"><img alt="In this graph we cut away the front half of the solid from the previous image and put in a typical ring cross section that is centered on the line x=-1.  The ring will be described in more detail in the next image." src="fig/6cd9525a523ae2cb.webp"/>
+<span class="width-100"></span>
+<img alt="For this image we do away with the solid completely and put in just the bounding curves from the first image in this example and their mirrored image around the line x=-1.  The ring is centered on the line x=-1.  Its outer radius of the ring is the distance from line x=-1 down to the line (the outer bounded curve) and the inner radius of the ring is the distance from the square root x=-1 to the line (the inner bounded curve)." src="fig/aadacd5f6881ea98.webp"/></div>
+<p>The inner and outer radius for this case is both similar and different from the previous example.  This example is similar in the sense that the radii are not just the functions.  In this example the functions are the distances from the \(y\)-axis to the edges of the rings.  The center of the ring however is a distance of 1 from the \(y\)-axis.  This means that the distance from the center to the edges is a distance from the axis of rotation to the \(y\)-axis (a distance of 1) and then from the \(y\)-axis to the edge of the rings.</p>
+<p>So, the radii are then the functions plus 1 and that is what makes this example different from the previous example.  Here we had to add the distance to the function value whereas in the previous example we needed to subtract the function from this distance.  Note that without sketches the radii on these problems can be difficult to get.</p>
+<p>So, in summary, we’ve got the following for the inner and outer radius for this example.</p>
+
+
+
+            \[\begin{align*}{\mbox{outer radius}} &amp; = y + 1 + 1 = y + 2\\ {\mbox{inner radius}} &amp; = \frac{{{y^2}}}{4} + 1 + 1 = \frac{{{y^2}}}{4} + 2\end{align*}\]
+
+          
+
+          <p>The cross-sectional area is then,</p>
+
+          
+
+            \[A\left( y \right) = \pi \left( {{{\left( {y + 2} \right)}^2} - {{\left( {\frac{{{y^2}}}{4} + 2} \right)}^2}} \right) = \pi \left( {4y - \frac{{{y^4}}}{{16}}} \right)\]
+
+          
+
+          <p>The first ring will occur at \(y = 0\) and the final ring will occur at \(y = 4\) and so these will be our limits of integration.</p>
+<p>The volume is,</p>
+
+          
+
+            \[\begin{align*}V &amp; = \int_{{\,c}}^{{\,d}}{{A\left( y \right)\,dy}}\\ &amp;  = \pi \int_{{\,0}}^{{\,4}}{{4y - \frac{{{y^4}}}{{16}}\,dy}}\\ &amp;  = \pi \left. {\left( {2{y^2} - \frac{1}{{80}}{y^5}} \right)} \right|_0^4\\ &amp;  = \frac{{96\pi }}{5}\end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+</div><hr><small>Personal study copy from tutorial.math.lamar.edu. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

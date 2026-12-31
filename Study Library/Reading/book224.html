@@ -1,0 +1,1150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Conditional Distributions</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/dist/Conditional.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>Conditional Distributions</small><div>
+<div class="latex">
+	\(\renewcommand{\P}{\mathbb{P}}\)
+	\(\newcommand{\R}{\mathbb{R}}\)
+	\(\newcommand{\N}{\mathbb{N}}\)
+	\(\newcommand{\ms}{\mathscr}\)
+</div>
+<header>
+
+<h2>6. Conditional Distributions</h2>
+</header>
+<p>In this section, we study how a probability distribution changes when a given random variable has a known, specified value. So this is an essential topic that deals with hou probability measures should be updated in light of new information. As usual, if you are a new student or probability, you may want to skip the technical details.</p>
+<h3>Basic Theory</h3>
+<p>Our starting point is a <a>random experiment</a>, modeled by a <a href="book156.html">probability space</a> \((\Omega, \ms F, \P)\). So to review, \(\Omega\) is the set of outcomes, \(\ms F\) is the \(\sigma\)-algebra of events, and \(\P\) is the probability measure on the sample space \((\Omega, \ms F)\). Suppose also that \((S, \ms S, \mu)\) is another \(\sigma\)-finite measure space (with a measurable diagonal) and that \(X\) is a random variable for the experiment with values in \(S\). That is, \(X\) is a measurable function form \(\Omega\) into \(S\). The purpose of this section is to study the conditional probability measure given \(X  = x\) for \(x \in S\). That is, if \(E\) is an event, we would like to define and study the probability of \(E\) given \(X = x\), denoted \(\P(E \mid X = x)\). If \(X\) has a <a>discrete distribution</a>, the conditioning event has positive probability, so no new concepts are involved, and the simple definition of <a href="book157.html">conditional probability</a> suffices. But in general, the conditioning event may have probability 0, so a fundamentally new approach is needed.</p>
+<h4>The Discrete Case</h4>
+<p>Suppose first \((S, \ms S, \#)\) is a discrete space, so that \(X\) has a discrete distribution. That is, \(S\) is countable, \(\ms S\) is the collection of all subsets of \(S\), and \(\#\) is counting measure on \((S, \ms S)\). The probability density function \(g\) of \(X\) is given by \(g(x) = \P(X = x)\) for \(x \in S\). We will assume that \(g(x) \gt 0\) for \(x \in S\).</p>
+<div class="unit" id="dis1">
+<p class="math">If \(E\) is an event and \(x \in S\) then
+	\[\P(E \mid X = x) = \frac{\P(E, X = x)}{g(x)}\]</p>
+<details>
+<summary>Details:</summary>
+<p>In the diplayed equation above, the comma separating the events in the numerator of the fraction means <em>and</em>, and thus functions just like the intersection symbol. This result follows immediately from the definition of <a href="book157.html">conditional probability</a>:
+		\[ \P(E \mid X = x) = \frac{\P(E, X = x)}{\P(X = x)} = \frac{\P(E, X = x)}{g(x)} \]</p>
+</details>
+</div>
+<p>The next result is a sepcial case of the <a href="book157.html#tot">law of total probability</a>. and will be the key to the definition when \(X\) has a continuous distribution.</p>
+<div class="unit" id="dis2">
+<p class="math">If \(E\) is an event then
+	\[\P(E, X \in A) = \sum_{x \in A} g(x) \P(E \mid X = x), \quad A \in \ms S\]
+	Conversely, this condition uniquely determines \(\P(E \mid X = x)\).</p>
+<details>
+<summary>Details:</summary>
+<p>As noted, the displayed equation is just a special case of the <a href="book157.html#tot">law of total probability</a>. For \(A \subseteq S\), the countable collection of events \( \left\{\{X = x\}: x \in A\right\} \) partitions \( \{X \in A\} \) so
+		\[ \P(E, X \in A) = \sum_{x \in A} \P(E, X = x) = \sum_{x \in A} \P(E \mid X = x) \P(X = x) = \sum_{x \in A} \P(E \mid X = x) g(x) \]
+		Conversely, note that \(x \mapsto g(x) \P(E \mid X = x)\) on \(S\) is the (unique) density function of the measure \(A \mapsto \P(E, X \in A)\) on \(\ms S\).
+		</p>
+</details>
+</div>
+<h4 id="con">The General Case</h4>
+<p>Let's return now to the case of a general measure space \((S, \ms S, \mu)\) and the random variable \(X\) with values in \(S\). Unlike the discrete case, we cannot use simple conditional probability to define \(\P(E \mid X = x)\) for an event \(E\) and \(x \in S\) because the conditioning event may have probability 0. Nonetheless, the concept <em>should</em> make sense. If we actually run the experiment, \(X\) will take on some value \(x\) (even though <em>a priori</em>, this event may occur with probability 0), and surely the information that \(X = x\) should in general alter the probabilities that we assign to other events. A natural approach is to use the last result in the discrete case as the <em>definitions</em> in the general case.</p>
+<div class="unit" id="gen">
+<p class="math">Suppose that \(X\) has probability density function \(g\) and assume that \(g(x) \gt 0\) for \(x \in S\). If \(E\) is an event then \(\P(E \mid X = x)\) is a measurable function of \(x \in S\) that satisfies
+	\[\ \P(E, X \in A) = \int_A g(x) \P(E \mid X = x) \, d\mu(x), \quad A \in \ms S \]
+	This function is unique up to a set of measure 0.</p>
+<details>
+<summary>Details:</summary>
+<p>The assumption that \(X\) has a density function means that the distribution of \(X\) is <a>absolutely continuous</a>, so that \(\mu(A) = 0\) implies \(\P(X \in A) = 0\) for \(A \in \ms S\). Hence for \(E \in \ms F\), the finite measure \(A \mapsto \P(E, X \in A)\) on \((S, \ms S)\) is also absolutely continuous and therefore has a density function \(f_E: S \to [0, \infty]\). That is, \(f_E\) is measurable and 
+		\[\P(E, X \in A) = \int_A f_E(x), \, d\mu(x), \quad A \in S\]
+		So if we define \(\P(E \mid X = x) = f_E(x) / g(x)\) for \(x \in S\) then the condition in the theorem is satisfied. Since \(f_E\) and \(g\) are unique up to a set of measure 0, so is \(x \mapsto \P(E \mid X = x)\).</p>
+</details>
+</div>
+<p>The question of whether \(E \mapsto \P(E \mid x)\) is a probability measure on \((\Omega, \ms F)\) for each \(x \in S\) is tricker than you might expect, precisely because \(x \mapsto \P(E \mid x)\) is only unique up to a set of measure 0 fore cah \(E \in \ms F\). We will return to this question in the section on c<a>conditional expected value</a>.</p>
+<h4>Conditioning and Bayes' Theorem</h4>
+<p>Our discussions above in the general case leads to basic formulas for computing the probability of an event by <dfn>conditioning on</dfn> \(X\). Once again we assume that \(X\) has a positive density function \(g\).</p>
+<div class="unit" id="ltp">
+<p class="math"><strong>The law of total probability.</strong>
+	\[\P(E) = \int_S g(x) \P(E \mid X = x) \, d\mu(x), \quad E \in \ms F\]
+	</p>
+<details>
+<summary>Details:</summary>
+<p>This follows immediately from result in <a class="ref" href="#gen">linked result</a> by letting \(A = S\).</p>
+</details>
+</div>
+<p>Naturally, the law of total probability <a class="ref" href="#ltp">linked result</a> is useful when \(\P(E \mid X = x)\) and \(g(x)\) are known for \(x \in S\). In different terminology, the probability measure \(\P\) is a <dfn>mixture</dfn> of the probability measures \(\P(\cdot \mid X = x)\) over \(x \in S\), with mixing density \(g\). Our next result is, <dfn>Bayes' Theorem</dfn>, named after <a class="ancillary">Thomas Bayes</a>.</p>
+<div class="unit" id="bay">
+<p class="math"><strong>Bayes' Theorem.</strong> Suppose that \(E\) is an event with \(\P(E) \gt 0\). The conditional distribution of \(X\) given \(E\) has probability density function \(x \mapsto g(x \mid E)\) defined by
+	\[g(x \mid E) =  \frac{g(x) \P(E \mid X = x)}{\int_S g(y) \P(E \mid X = y) \, d\mu(y)}, \quad x \in S\]</p>
+<details>
+<summary>Details:</summary>
+<p>The denominator in the definition of \(g(x \mid E)\) is simply \(\P(E)\) by the law of total probability <a class="ref" href="#ltp">linked result</a>. Hence by the defining condition in <a class="ref" href="#gen">linked result</a> for \(x \mapsto \P(E \mid X = x)\),
+		\[ \int_A g(x \mid E) \, d\mu(x) = \frac{1}{\P(E)} \int_A g(x) \P(E \mid X = x) \, d\mu(x) = \frac{\P(X \in A, E)}{\P(E)}, \quad A \in \ms S \]
+		So by definition, \(x \mapsto g(x \mid E)\) is a density function for the conditional distribution of \(X\) given \(E\).</p>
+</details>
+</div>
+<p>In the context of Bayes' theorem, \(g\) is called the <dfn>prior probability density function</dfn> of \(X\) and \(x \mapsto g(x \mid E)\) is the <dfn>posterior probability density function</dfn> of \(X\) given \(E\). Note also that the conditional probability density function of \(X\) given \(E\) is proportional to the function \(x \mapsto g(x) \P(E \mid X = x)\). The integral of this function that occurs in the denominator is simply the normalizing constant \(\P(E)\). As with the law of total probability, Bayes' theorem is useful when \(\P(E \mid X = x)\) and \(g(x)\) are known for \(x \in S\).</p>
+<h4>Conditional Probability Density Functions</h4>
+<p>The definitions and results above apply, of course, if \(E\) is an event defined in terms of another random variable for our experiment. So suppose that \((T, \ms T, \nu)\) is another \(\sigma\)-finite measure space and that \(Y\) is a random variable with values in \(T\). As usual, we view \((X, Y)\) as a random variable with values in \(S \times T\), corresponding to the product measure space \((S \times T, \ms S \otimes \ms T, \mu \otimes \nu)\). We assume that \((X, Y)\) has probability density funtion \(f: S \times T \to [0, \infty)\). Hence from our study of <a href="book223.html">joint distributions</a>, \(X\) and \(Y\) have density functions \(g\) and \(h\) defined by
+\begin{align*}
+	g(x) &amp;= \int_T f(x, y), \, d\nu(y), \quad x \in T\\
+	h(y) &amp;= \int_S f(x, y), \, d\mu(x), \quad y \in S
+\end{align*}
+We assume that \(g\) and \(h\) are positive.</p>
+<div class="unit">
+<p class="math">For \(x \in S\) and \(y \in T\) let \(h(y \mid x) = f(x, y)/ g(x)\). Then for \(x \in S\), the function \( y \mapsto h(y \mid x) \) is a probability density function for the conditional distribution of \(Y\) given \(X = x\). That is,
+	\[\P(Y \in B \mid X = x) = \int_B h(y \mid x) \, d\nu(y), \quad B \in \ms T \]</p>
+<details>
+<summary>Details:</summary>
+<p>Let \(B \in \ms T\). Then
+		\[\int_A g(x) \left(\int_B h(y \mid x) \, d\nu(y)\right) d\mu(x) = \int_{A \times B} f(x, y) \, d(\mu \otimes \nu)(x, y) = \P(X \in A, Y \in B), \quad A \in \ms S \]
+		so the result follows from the defining property of \(\P(Y \in B \mid X = x)\) in <a class="ref" href="#gen">linked result</a>. In the displayed equation, we can write the iterated integral as a double integral by <a>Fubini's theorem</a>.</p>
+</details>
+</div>
+<p>Aside from the proof, it's easy to see directly that \(y \mapsto h(y \mid x)\) is a probability density function on \(T\) for fixed \(x \in S\); the denominator \(g(x)\) is simply the normalizing constant for \(y \mapsto f(x, y)\). Of course, by a symmetric arguement, for fixed \(y \in T\), the function \(x \mapsto g(x \mid y) = f(x, y) / h(y)\) on \(S\) is a probability density for the conditional distribution of \(X\) given \(Y  = y\). If we know the density of one variable and the conditional density of the second variable given the first, we can compute the density of the second variable.</p>
+<div class="unit">
+<p class="math">With the notation above,
+	\[h(y) = \int_S g(x) h(y \mid x) \, d\mu(x), \quad y \in T\]</p>
+<details>
+<summary>Details:</summary>
+<p>This is nothing more than our original computation for the marginal density of \(Y\) in terms of the joint density:
+		\[h(y) = \int_S f(x, y)\, d\mu(x), \quad y \in T\]</p>
+</details>
+</div>
+<p>Restated, the probability density function \(h\) of \(Y\) is a <dfn>mixture</dfn> of the conditional density functions \(h(\cdot \mid x)\) over \(x \in S\), with mixing density function \(g\). The following theorem gives Bayes' theorem for probability density functions. We use the notation established above.</p>
+<div class="unit">
+<p class="math"><strong>Bayes' Theorem</strong>. For \(y \in T\), the conditional probability density function \(x \mapsto g(x \mid y)\) of \(X\) given \(Y = y\) can be computed as
+	\[g(x \mid y) = \frac{g(x) h(y \mid x)}{\int_S g(u) h(y \mid s) d\mu(s)}, \quad x \in S\]</p>
+<details>
+<summary>Details:</summary>
+<p>The numerator is \( f(x, y) \) while the denominator is \(h(y)\).</p>
+</details>
+</div>
+<p>In the context of Bayes' theorem, \(g\) is the <dfn>prior probability density function</dfn> of \(X\) and \(x \mapsto g(x \mid y)\) is the <dfn>posterior probability density function</dfn> of \(X\) given \(Y = y\) for \(y \in T\). Note that the posterior probability density function \(x \mapsto g(x \mid y)\) is proportional to the function \(x \mapsto g(x) h(y \mid x)\). The integral in the denominator is the normalizing constant.</p>
+<h4>Independence</h4>
+<p>Intuitively, \(X\) and \(Y\) should be <a href="book158.html">independent</a> if and only if the conditional distributions are the same as the corresponding unconditional distributions. Once again, we use the notation established above.</p>
+<div class="unit" id="ind1">
+<p class="math">The following conditions are equivalent:</p>
+<ol class="sub">
+<li>\(X\) and \(Y\) are independent.</li>
+<li>\(f(x, y) = g(x) h(y)\) for almsot all \((x, y) \in S \times T\)</li>
+<li>\(h(y \mid x) = h(y)\) for almsot all \((x, y) \in S \times T\)</li>
+<li>\(g(x \mid y) = g(x)\) for almsot all \((x, y) \in S \times T\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The equivalence of (a) and (b) was established in the section on <a href="book223.html">joint distributions</a>. Parts (c) and (d) are equivalent to (b). Recall that in general, probability density functions are only unique up to a set of measure 0. </p>
+</details>
+</div>
+<h3>Examples and Applications</h3>
+<p>In the exercises that follow, look for special models and distributions that we have studied.  A special distribution may be embedded in a larger problem, as a conditional distribution, for example. In particular, a conditional distribution sometimes arises when a parameter of a standard distribution is <dfn>randomized</dfn>.</p>
+<p>A couple of special distributions will occur frequently in the exercises.  First, recall that the <a>discrete uniform distribution</a> on a finite, nonempty set \(S\) has probability density function \(f\) given by \(f(x) = 1 \big/ \#(S)\) for \(x \in S\). This distribution governs an element selected <dfn>at random</dfn> from \(S\).</p>
+<p>Recall also that <a>Bernoulli trials</a> (named for <a class="ancillary">Jacob Bernoulli</a>) are independent trials, each with two possible outcomes generically called <dfn>success</dfn> and <dfn>failure</dfn>.  The probability of success \(p \in [0, 1]\) is the same for each trial, and is the basic parameter of the random process. The number of successes in \(n \in \N_+\) Bernoulli trials has the <a href="book61.html">binomial distribution</a> with parameters \(n\) and \(p\) and has probability density function \(f\) given by \(f(x) = \binom{n}{x} p^x (1 - p)^{n - x}\) for \(x \in \{0, 1, \ldots, n\}\).</p>
+<h4>Coins and Dice</h4>
+<div class="unit" id="coi1">
+<p class="math">Suppose that two standard, fair dice are rolled and the sequence of scores \((X_1, X_2)\) is recorded. Let \(U = \min\{X_1, X_2\}\) and \(V = \max\{X_1, X_2\}\) denote the minimum and maximum scores, respectively. </p>
+<ol class="sub">
+<li>Find the conditional probability density function of \(U\) given \(V = v\) for each \(v \in \{1, 2, 3, 4, 5, 6\}\).</li>
+<li>Find the conditional probability density function of \(V\) given \(U = u\) for each \(u \in \{1, 2, 3, 4, 5, 6\}\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>
+<table>
+<thead>
+<tr>
+<th>\(g(u \mid v)\)</th>
+<td>\(u = 1\)</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(v = 1\)</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>\(\frac{2}{3}\)</td>
+<td>\(\frac{1}{3}\)</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>\(\frac{2}{5}\)</td>
+<td>\(\frac{2}{5}\)</td>
+<td>\(\frac{1}{5}\)</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>\(\frac{2}{7}\)</td>
+<td>\(\frac{2}{7}\)</td>
+<td>\(\frac{2}{7}\)</td>
+<td>\(\frac{1}{7}\)</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>\(\frac{2}{9}\)</td>
+<td>\(\frac{2}{9}\)</td>
+<td>\(\frac{2}{9}\)</td>
+<td>\(\frac{2}{9}\)</td>
+<td>\(\frac{1}{9}\)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>\(\frac{2}{11}\)</td>
+<td>\(\frac{2}{11}\)</td>
+<td>\(\frac{2}{11}\)</td>
+<td>\(\frac{2}{11}\)</td>
+<td>\(\frac{2}{11}\)</td>
+<td>\(\frac{1}{11}\)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<table>
+<thead>
+<tr>
+<th>\(h(v \mid u)\)</th>
+<td>\(u = 1\)</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(v = 1\)</td>
+<td>\(\frac{1}{11}\)</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>\(\frac{2}{11}\)</td>
+<td>\(\frac{1}{9}\)</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>\(\frac{2}{11}\)</td>
+<td>\(\frac{2}{9}\)</td>
+<td>\(\frac{1}{7}\)</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>\(\frac{2}{11}\)</td>
+<td>\(\frac{2}{9}\)</td>
+<td>\(\frac{2}{7}\)</td>
+<td>\(\frac{1}{5}\)</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>\(\frac{2}{11}\)</td>
+<td>\(\frac{2}{9}\)</td>
+<td>\(\frac{2}{7}\)</td>
+<td>\(\frac{2}{5}\)</td>
+<td>\(\frac{1}{3}\)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>\(\frac{2}{11}\)</td>
+<td>\(\frac{2}{9}\)</td>
+<td>\(\frac{2}{7}\)</td>
+<td>\(\frac{2}{5}\)</td>
+<td>\(\frac{2}{3}\)</td>
+<td>\(1\)</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">In the die-coin experiment, a standard, fair die is rolled and then a fair coin is tossed the number of times showing on the die. Let \(N\) denote the die score and \(Y\) the number of heads. </p>
+<ol class="sub">
+<li>Find the joint probability density function of \((N, Y)\).</li>
+<li>Find the probability density function of \(Y\).</li>
+<li>Find the conditional probability density function of \(N\) given \(Y = y\) for each \(y \in \{0, 1, 2, 3, 4, 5, 6\}\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li> and b.
+				<table>
+<thead>
+<tr>
+<th>\(f(n, y)\)</th>
+<td>\(n = 1\)</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<th>\(h(y)\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(y = 0\)</td>
+<td>\(\frac{1}{12}\)</td>
+<td>\(\frac{1}{24}\)</td>
+<td>\(\frac{1}{48}\)</td>
+<td>\(\frac{1}{96}\)</td>
+<td>\(\frac{1}{102}\)</td>
+<td>\(\frac{1}{384}\)</td>
+<td>\(\frac{63}{384}\)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>\(\frac{1}{12}\)</td>
+<td>\(\frac{1}{12}\)</td>
+<td>\(\frac{1}{16}\)</td>
+<td>\(\frac{1}{24}\)</td>
+<td>\(\frac{5}{192}\)</td>
+<td>\(\frac{1}{64}\)</td>
+<td>\(\frac{120}{384}\)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>\(\frac{1}{24}\)</td>
+<td>\(\frac{1}{16}\)</td>
+<td>\(\frac{1}{16}\)</td>
+<td>\(\frac{5}{96}\)</td>
+<td>\(\frac{5}{128}\)</td>
+<td>\(\frac{99}{384}\)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>\(\frac{1}{48}\)</td>
+<td>\(\frac{1}{24}\)</td>
+<td>\(\frac{5}{96}\)</td>
+<td>\(\frac{5}{96}\)</td>
+<td>\(\frac{64}{384}\)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>\(\frac{1}{96}\)</td>
+<td>\(\frac{5}{192}\)</td>
+<td>\(\frac{5}{128}\)</td>
+<td>\(\frac{29}{384}\)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>\(\frac{1}{192}\)</td>
+<td>\(\frac{1}{64}\)</td>
+<td>\(\frac{8}{384}\)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>\(\frac{1}{384}\)</td>
+<td>\(\frac{1}{384}\)</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<th>\(g(n)\)</th>
+<td>\(\frac{1}{6}\)</td>
+<td>\(\frac{1}{6}\)</td>
+<td>\(\frac{1}{6}\)</td>
+<td>\(\frac{1}{6}\)</td>
+<td>\(\frac{1}{6}\)</td>
+<td>\(\frac{1}{6}\)</td>
+<td>1</td>
+</tr>
+</tfoot>
+</table>
+</li>
+<li>
+<table>
+<thead>
+<tr>
+<th>\(g(n \mid y)\)</th>
+<td>\(n = 1\)</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(y = 0\)</td>
+<td>\(\frac{32}{63}\)</td>
+<td>\(\frac{16}{63}\)</td>
+<td>\(\frac{8}{63}\)</td>
+<td>\(\frac{4}{63}\)</td>
+<td>\(\frac{2}{63}\)</td>
+<td>\(\frac{1}{63}\)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>\(\frac{16}{60}\)</td>
+<td>\(\frac{16}{60}\)</td>
+<td>\(\frac{12}{60}\)</td>
+<td>\(\frac{8}{60}\)</td>
+<td>\(\frac{5}{60}\)</td>
+<td>\(\frac{3}{60}\)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>\(\frac{16}{99}\)</td>
+<td>\(\frac{24}{99}\)</td>
+<td>\(\frac{24}{99}\)</td>
+<td>\(\frac{20}{99}\)</td>
+<td>\(\frac{15}{99}\)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>\(\frac{2}{16}\)</td>
+<td>\(\frac{4}{16}\)</td>
+<td>\(\frac{5}{16}\)</td>
+<td>\(\frac{5}{16}\)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>\(\frac{4}{29}\)</td>
+<td>\(\frac{10}{29}\)</td>
+<td>\(\frac{15}{29}\)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>\(\frac{1}{4}\)</td>
+<td>\(\frac{3}{4}\)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">die-coin experiment</a>, select the fair die and coin.</p>
+<ol class="sub">
+<li>Run the simulation of 1000 times and compare the empirical density function of \(Y\) with the true probability density function in the previous exercise</li>
+<li>Run the simulation 1000 times and compute the empirical conditional density function of \(N\) given \(Y = 3\). Compare with the conditional probability density functions in the previous exercise.</li>
+</ol>
+</div>
+<div class="unit" id="die">
+<p class="math">In the coin-die experiment, a fair coin is tossed. If the coin is tails, a standard, fair die is rolled. If the coin is heads, a standard, ace-six flat die is rolled (faces 1 and 6 have probability \(\frac{1}{4}\) each and faces 2, 3, 4, 5 have probability \(\frac{1}{8}\) each). Let \(X\) denote the coin score (0 for tails and 1 for heads) and \(Y\) the die score. </p>
+<ol class="sub">
+<li>Find the joint probability density function of \((X, Y)\).</li>
+<li>Find the probability density function of \(Y\).</li>
+<li>Find the conditional probability density function of \(X\) given \(Y = y\) for each \(y \in \{1, 2, 3, 4, 5, 6\}\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>and b.
+				<table>
+<thead>
+<tr>
+<th>\(f(x, y)\)</th>
+<td>\(y = 1\)</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<th>\(g(x)\)
+						</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>\(x = 0\)</td>
+<td>\(\frac{1}{12}\)</td>
+<td>\(\frac{1}{12}\)</td>
+<td>\(\frac{1}{12}\)</td>
+<td>\(\frac{1}{12}\)</td>
+<td>\(\frac{1}{12}\)</td>
+<td>\(\frac{1}{12}\)</td>
+<td>\(\frac{1}{2}\)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>\(\frac{1}{8}\)</td>
+<td>\(\frac{1}{16}\)</td>
+<td>\(\frac{1}{16}\)</td>
+<td>\(\frac{1}{16}\)</td>
+<td>\(\frac{1}{16}\)</td>
+<td>\(\frac{1}{8}\)</td>
+<td>\(\frac{1}{2}\)</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<th>\(h(y)\)</th>
+<td>\(\frac{5}{24}\)</td>
+<td>\(\frac{7}{24}\)</td>
+<td>\(\frac{7}{48}\)</td>
+<td>\(\frac{7}{48}\)</td>
+<td>\(\frac{7}{48}\)</td>
+<td>\(\frac{5}{24}\)</td>
+<td>1</td>
+</tr>
+</tfoot>
+</table>
+</li>
+<li>
+<table>
+<thead>
+<tr>
+<th>\(g(x \mid y)\)</th>
+<td>\(y = 1\)</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(x = 0\)</td>
+<td>\(\frac{2}{5}\)</td>
+<td>\(\frac{4}{7}\)</td>
+<td>\(\frac{4}{7}\)</td>
+<td>\(\frac{4}{7}\)</td>
+<td>\(\frac{4}{7}\)</td>
+<td>\(\frac{2}{5}\)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>\(\frac{3}{5}\)</td>
+<td>\(\frac{3}{7}\)</td>
+<td>\(\frac{3}{7}\)</td>
+<td>\(\frac{3}{7}\)</td>
+<td>\(\frac{3}{7}\)</td>
+<td>\(\frac{3}{5}\)</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">coin-die experiment</a>, select the settings of the previous exercise.</p>
+<ol class="sub">
+<li>Run the simulation 1000 times and compare the empirical density function of \(Y\) with the true probability density function in the  previous exercise.</li>
+<li>Run the simulation 100 times and compute the empirical conditional probability density function of \(X\) given \(Y = 2\). Compare with the conditional probability density function in the previous exercise.</li>
+</ol>
+</div>
+<div class="unit" id="box">
+<p class="math">Suppose that a box contains 12 coins: 5 are fair, 4 are biased so that heads comes up with probability \(\frac{1}{3}\), and 3 are two-headed. A coin is chosen at random and tossed 2 times. Let \(P\) denote the probability of heads of the selected coin, and \(X\) the number of heads. </p>
+<ol class="sub">
+<li>Find the joint probability density function of \((P, X)\).</li>
+<li>Find the probability density function of \(X\).</li>
+<li>Find the conditional probability density function of \(P\) given \(X = x\) for \(x \in \{0, 1, 2\}\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li> and b.
+				<table>
+<thead>
+<tr>
+<th>\(f(p, x)\)</th>
+<td>\(x = 0\)</td>
+<td>1</td>
+<td>2</td>
+<th>\(g(p)\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(p = \frac{1}{2}\)</td>
+<td>\(\frac{5}{48}\)</td>
+<td>\(\frac{10}{48}\)</td>
+<td>\(\frac{5}{48}\)</td>
+<td>\(\frac{5}{12}\)</td>
+</tr>
+<tr>
+<td>\(\frac{1}{3}\)</td>
+<td>\(\frac{4}{27}\)</td>
+<td>\(\frac{4}{27}\)</td>
+<td>\(\frac{1}{27}\)</td>
+<td>\(\frac{4}{12}\)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>\(\frac{1}{4}\)</td>
+<td>\(\frac{3}{12}\)</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<th>\(h(x)\)</th>
+<td>\(\frac{109}{432}\)</td>
+<td>\(\frac{154}{432}\)</td>
+<td>\(\frac{169}{432}\)</td>
+<td>1</td>
+</tr>
+</tfoot>
+</table>
+</li>
+<li>
+<table>
+<thead>
+<tr>
+<th>\(g(p \mid x)\)</th>
+<td>\(x = 0\)</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(p = \frac{1}{2}\)</td>
+<td>\(\frac{45}{109}\)</td>
+<td>\(\frac{45}{77}\)</td>
+<td>\(\frac{45}{169}\)</td>
+</tr>
+<tr>
+<td>\(\frac{1}{3}\)</td>
+<td>\(\frac{64}{109}\)</td>
+<td>\(\frac{32}{77}\)</td>
+<td>\(\frac{16}{169}\)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>\(\frac{108}{169}\)</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</details>
+</div>
+<p>Compare the die-coin experiment in <a class="ref" href="#die">linked result</a> with the box of coins experiment in <a class="ref" href="#box">linked result</a>. In the first experiment, we toss a coin with a <em>fixed</em> probability of heads a <em>random</em> number of times.  In the second experiment, we effectively toss a coin with a <em>random</em> probability of heads a <em>fixed</em> number of times.</p>
+<div class="unit" id="box2">
+<p class="math">Suppose that \(P\) has probability density function \(g(p) = 6 p (1 - p)\) for \(p \in [0, 1]\). Given \(P = p\), a coin with probability of heads \(p\) is tossed 3 times. Let \(X\) denote the number of heads. </p>
+<ol class="sub">
+<li>Find the joint probability density function of \((P, X)\).</li>
+<li>Find the probability density of function of \(X\).</li>
+<li>Find the conditional probability density of \(P\) given \(X = x\) for \(x \in \{0, 1, 2, 3\}\). Graph these on the same axes.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(f(p, x) = 6 \binom{3}{x} p^{x+1}(1 - p)^{4-x}\) for \(p \in [0, 1]\) and \(x \in \{0, 1, 2, 3, 4\}\)</li>
+<li>\(h(0) = h(3) = \frac{1}{5}\), \(h(1)  = h(2) = \frac{3}{10}\).</li>
+<li>\(g(p \mid 0) = 30 p (1 - p)^4\),  \(g(p \mid 1) = 60 p^2 (1 - p)^3\), \(g(p \mid 2) = 60 p^3 (1 - p)^2\), \(g(p \mid 3) = 30 p^4 (1 - p)\), in each case for \(p \in [0, 1]\).</li>
+</ol>
+</details>
+</div>
+<p>Compare the box of coins experiment in <a class="ref" href="#box">linked result</a> with the experiment in <a class="ref" href="#box2">linked result</a>. In the second experiment, we effectively choose a coin from a box with a continuous infinity of coin types. The prior distribution of \(P\) and each of the posterior distributions of \(P\) in part (c) are members of the family of <a href="book35.html">beta distributions</a>, one of the reasons for the importance of the beta family.</p>
+<div class="unit">
+<p class="app">In the simulation of the <a class="ancillary">beta coin experiment</a>, set \( a = b = 2 \) and \( n = 3 \) to get the experiment studied in the previous exercise. For various <q>true values</q> of \( p \), run the experiment in single step mode a few times and observe the posterior probability density function on each run.</p>
+</div>
+<h4>Simple Mixed Distributions</h4>
+<p>Recall that the <a href="book73.html">exponential distribution</a> with rate parameter \(r \in (0, \infty)\) has probability density function \(f\) given by \(f(t) = r e^{-r t}\) for \(t \in [0, \infty)\).  The exponential distribution is often used to model random times, particularly in the context of the <a>Poisson model</a>. Recall also that for \(a, \, b \in \R\) with \(a \lt b\), the <a>continuous uniform distribution</a> on the interval \([a, b]\) has probability density function \(f\) given by \(f(x) = \frac{1}{b - a}\) for \(x \in [a, b]\). This distribution governs a point selected <dfn>at random</dfn> from the interval.</p>
+<div class="unit">
+<p class="math">Suppose that there are 5 light bulbs in a box, labeled 1 to 5. The lifetime of bulb \(n\) (in months) has the exponential distribution with rate parameter \(n\) for each \(n \in \{1, 2, 3, 4, 5\}). A bulb is selected at random from the box and tested.</p>
+<ol class="sub">
+<li>Find the probability that the selected bulb will last more than one month.</li>
+<li>Given that the bulb lasts more than one month, find the conditional probability density function of the bulb number.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Let \(N\) denote the bulb number and \(T\) the lifetime.</p>
+<ol class="sub">
+<li>\(\P(T \gt 1) = 0.1156\)</li>
+<li>
+<table>
+<tbody>
+<tr>
+<th>\(n\)</th>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<th>\(g(n \mid T \gt 1)\)</th>
+<td>0.6364</td>
+<td>0.2341</td>
+<td>0.0861</td>
+<td>0.0317</td>
+<td>0.0117</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \(X\) is uniformly distributed on \(\{1, 2, 3\}\), and given \(X = x \in \{1, 2, 3\}\), random variable \(Y\) is uniformly distributed on the interval \([0, x]\).</p>
+<ol class="sub">
+<li>Find the joint probability density function of \((X, Y)\).</li>
+<li>Find the probability density function of \(Y\).</li>
+<li>Find the conditional probability density function of \(X\) given \(Y = y\) for \(y \in [0, 3]\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(f(x, y) = \frac{1}{3 x}\) for \(y \in [0, x]\) and \(x \in \{1, 2, 3\}\).</li>
+<li>\(h(y) = \begin{cases} \frac{11}{18}, &amp; 0 \le y \le 1 \\ \frac{5}{18}, &amp; 1 \lt y \le 2 \\ \frac{2}{18}, &amp; 2 \lt y \le 3 \end{cases}\)</li>
+<li>For \(y \in [0, 1]\), \(g(1 \mid y) = \frac{6}{11}\), \(g(2 \mid y) = \frac{3}{11}\), \(g(3 \mid y) = \frac{2}{11}\) <br/>
+			For \(y \in (1, 2]\), \(g(1 \mid y) = 0\), \(g(2 \mid y) = \frac{3}{5}\), \(g(3 \mid y) = \frac{2}{5}\) <br/>
+			For \(y \in (2, 3]\), \(g(1 \mid y) = g(2 \mid y) = 0\), \(g(3 \mid y) = 1\).
+			</li>
+</ol>
+</details>
+</div>
+<h4>The Poisson Distribution</h4>
+<p>Recall that the <a href="book75.html">Poisson distribution</a> with parameter \(a \in (0, \infty)\) has probability density function \(g(n) = e^{-a} \frac{a^n}{n!}\) for \(n \in \N\). This distribution is widely used to model the number of <q>random points</q> in a region of time or space; the parameter \(a\) is proportional to the size of the region. The Poisson distribution is named for <a class="ancillary">Simeon Poisson</a>.</p>
+<div class="unit">
+<p class="math">Suppose that \(N\) is the number of elementary particles emitted by a sample of radioactive material in a specified period of time, and has the Poisson distribution with parameter \(a\). Each particle emitted, independently of the others, is detected by a counter with probability \(p \in (0, 1)\) and missed with probability \(1 - p\).  Let \(Y\) denote the number of particles detected by the counter. </p>
+<ol class="sub">
+<li>For \(n \in \N\), argue that the conditional distribution of \(Y\) given \(N = n\) is binomial with parameters \(n\) and \(p\).</li>
+<li>Find the joint probability density function of \((N, Y)\).</li>
+<li>Find the probability density function of \(Y\).</li>
+<li>For \(y \in \N\), find the conditional probability density function of \(N\) given \(Y = y\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Each particle, independently, is detected (success) with probability \( p \). This is the very definition of Bernoulli trials, so given \( N = n \), the number of detected particles has the binomial distribution with parameters \( n \) and \( p \) </li>
+<li>The probability density function \(f\) of \((N, Y)\) is defined by
+			\[f(n, y) = e^{-a} a^n \frac{p^y}{y!} \frac{(1-p)^{n-y}}{(n-y)!}, \quad n \in \N, \; y \in \{0, 1, \ldots, n\}\]</li>
+<li>The probability density function \(h\) of \(Y\) is defined by
+			\[h(y) = e^{-p a} \frac{(p a)^y}{y!}, \quad y \in \N\]
+			This is the Poisson distribution with parameter \(p a\).</li>
+<li>The conditional probability density function of \(N\) given \(Y = y\) is defined by
+			\[g(n \mid y) = e^{-(1-p)a} \frac{[(1 - p) a]^{n-y}}{(n - y)!}, \quad n \in \{y, y+1, \ldots\}\]
+			This is the Poisson distribution with parameter \((1 - p)a\), shifted to start at \(y\).</li>
+</ol>
+</details>
+</div>
+<p>The fact that \(Y\) also has a Poisson distribution is an interesting and characteristic property of the distribution. This property is explored in more depth in the secion on <a href="book211.html">thinning the Poisson process</a>.</p>
+<h4>Simple Continuous Distributions</h4>
+<div class="unit">
+<p class="math">Suppose that \((X, Y)\) has probability density function \(f\) defined by \(f(x, y) = x + y\) for \((x, y) \in (0, 1)^2\).</p>
+<ol class="sub">
+<li>Find the conditional probability density function of \(X\) given \(Y = y\) for \(y \in (0, 1)\)</li>
+<li>Find the conditional probability density function of \(Y\) given \(X = x\) for \(x \in (0, 1)\)</li>
+<li>Find \(\P\left(\frac{1}{4} \le Y \le \frac{3}{4} \bigm| X = \frac{1}{3}\right)\).</li>
+<li>Are \(X\) and \(Y\) independent?</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>For \(y \in (0, 1)\), \(g(x \mid y) = \frac{x + y}{y + 1/2}\) for \(x \in (0, 1)\)</li>
+<li>For \(x \in (0, 1)\), \(h(y \mid x) = \frac{x + y}{x + 1/2}\) for \(y \in (0, 1)\)</li>
+<li>\(\frac{1}{2}\)</li>
+<li>\(X\) and \(Y\) are dependent.</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \((X, Y)\) has probability density function \(f\) defined by \(f(x, y) = 2 (x + y)\) for \(0 \lt x \lt y \lt 1\).</p>
+<ol class="sub">
+<li>Find the conditional probability density function of \(X\) given \(Y = y\) for \(y \in (0, 1)\).</li>
+<li>Find the conditional probability density function of \(Y\) given \(X = x\) for \(x \in (0, 1)\).</li>
+<li>Find \(\P\left(Y \ge \frac{3}{4} \bigm| X = \frac{1}{2}\right)\).</li>
+<li>Are \(X\) and \(Y\) independent?</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>For \(y \in (0, 1)\), \(g(x \mid y) = \frac{x + y}{3 y^2}\) for \(x \in (0, y)\).</li>
+<li>For \(x \in (0, 1)\), \(h(y \mid x) = \frac{x + y}{(1 + 3 x)(1 - x)}\) for \(y \in (x, 1)\).</li>
+<li>\(\frac{3}{10}\)</li>
+<li>\(X\) and \(Y\) are dependent.</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \((X, Y)\) has probability density function \(f\) defined by \(f(x, y) = 15 x^2 y\) for \(0 \lt x \lt y \lt 1\).</p>
+<ol class="sub">
+<li>Find the conditional probability density function of \(X\) given \(Y = y\) for \(y \in (0, 1)\).</li>
+<li>Find the conditional probability density function of \(Y\) given \(X = x\) for \(x \in (0, 1)\).</li>
+<li>Find \(\P\left(X \le \frac{1}{4} \bigm| Y = \frac{1}{3}\right)\).</li>
+<li>Are \(X\) and \(Y\) independent?</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>For \(y \in (0, 1)\), \(g(x \mid y) = \frac{3 x^2}{y^3}\) for \(x \in (0, y)\).</li>
+<li>For \(x \in (0, 1)\), \(h(y \mid x) = \frac{2 y}{1 - x^2}\) for \(y \in (x, 1)\).</li>
+<li>\(\frac{27}{64}\)</li>
+<li>\(X\) and \(Y\) are dependent.</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \((X, Y)\) has probability density function \(f\) defined by \(f(x, y) = 6 x^2 y\) for \(0 \lt x \lt 1\) and \(0 \lt y \lt 1\).</p>
+<ol class="sub">
+<li>Find the conditional probability density function of \(X\) given \(Y = y\) for \(y \in (0, 1)\).</li>
+<li>Find the conditional probability density function of \(Y\) given \(X = x\) for \(x \in (0, 1)\).</li>
+<li>Are \(X\) and \(Y\) independent?</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>For \(y \in (0, 1)\), \(g(x \mid y) = 3 x^2\) for \(y \in (0, 1)\).</li>
+<li>For \(x \in (0, 1)\), \(h(y \mid x) = 2 y\) for \(y \in (0, 1)\).</li>
+<li>\(X\) and \(Y\) are independent.</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \((X, Y)\) has probability density function \(f\) defined by \(f(x, y) = 2 e^{-x} e^{-y}\) for \(0 \lt x \lt y \lt \infty\).</p>
+<ol class="sub">
+<li>Find the conditional probability density function of \(X\) given \(Y = y\) for \(y \in (0, \infty)\).</li>
+<li>Find the conditional probability density function of \(Y\) given \(X = x\) for \(x \in (0, \infty)\).</li>
+<li>Are \(X\) and \(Y\) independent?</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>For \(y \in (0, \infty)\), \(g(x \mid y) = \frac{e^{-x}}{1 - e^{-y}}\) for \(x \in (0, y)\).</li>
+<li>For \(x \in (0, \infty)\), \(h(y \mid x) = e^{x-y}\) for \(y \in (x, \infty)\).</li>
+<li>\(X\) and \(Y\) are dependent.</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \(X\) is uniformly distributed on the interval \((0, 1)\), and that given \(X = x\), \(Y\) is uniformly distributed on the interval \((0, x)\).</p>
+<ol class="sub">
+<li>Find the joint probability density function of \((X, Y)\).</li>
+<li>Find the probability density function of \(Y\).</li>
+<li>Find the conditional probability density function of \(X\) given \(Y = y\) for \(y \in (0, 1)\).</li>
+<li>Are \(X\) and \(Y\) independent?</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(f(x, y) = \frac{1}{x}\) for \(0 \lt y \lt x \lt 1\)</li>
+<li>\(h(y) = -\ln y\) for \(y \in (0, 1)\)</li>
+<li>For \(y \in (0, 1)\), \(g(x \mid y) = -\frac{1}{x \ln y}\) for \(x \in (y, 1)\).</li>
+<li>\(X\) and \(Y\) are dependent.</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \(X\) has probability density function \(g\) defined by \(g(x) = 3 x^2\) for \(x \in (0, 1)\). The conditional probability density function of \(Y\) given \(X = x\) is \(h(y \mid x) = \frac{3 y^2}{x^3}\) for \(y \in (0, x)\).</p>
+<ol class="sub">
+<li>Find the joint probability density function of \((X, Y)\).</li>
+<li>Find the probability density function of  \(Y\).</li>
+<li>Find the conditional probability density function of \(X\) given \(Y = y\).</li>
+<li>Are \(X\) and \(Y\) independent?</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(f(x, y) = \frac{9 y^2}{x}\) for \(0 \lt y \lt x \lt 1\).</li>
+<li>\(h(y) = -9 y^2 \ln y\) for \(y \in (0, 1)\).</li>
+<li>For \(y \in (0, 1)\), \(g(x \mid y) = - \frac{1}{x \ln y}\) for \(x \in (y, 1)\).</li>
+<li>\(X\) and \(Y\) are dependent.</li>
+</ol>
+</details>
+</div>
+<h4 id="uni">Multivariate Uniform Distributions</h4>
+<p>We continue the discussion of <a href="book223.html#uni">multivariate uniform distributions</a>. Suppose that \(j, \, k \in \N_+\) and that \(X\) takes values in \(\R^j\), \(Y\) takes values in \(\R^k\), and \((X, Y)\) is <dfn>uniformly distributed</dfn> on a set \(R \in \ms R_{j+k}\) with \(0 \lt \lambda_{j + k}(R) \lt \infty \). The joint probability density function \( f \) of \((X, Y)\) is given by \( f(x, y) = 1 \big/ \lambda_{j + k}(R) \) for \( (x, y) \in R \). Recall that uniform distributions <em>always</em> have constant density functions.</p>
+<p>Let \(S \in \ms R_j\) and \(T \in \ms R_k \) be the projections of \(R\) onto \(\R^j\) and \(\R^k\) respectively. Note that \(R \subseteq S \times T\) so \(X\) takes values in \(S\) and \(Y\) takes values in \(T\). For \(x \in S\) let \(T_x \in \ms R_k \) denote the <a>cross sections</a> of \(R\) at \(x\), and for \(y \in T\) let \(S_y \in \ms R_j\) denote the cross section of \(R\) at \(y\). Here are the formal definitions and a picture in the case \(j = k = 1\).
+\begin{align*} 
+	S = \left\{x \in \R^j: (x, y) \in R \text{ for some } y \in \R^k\right\}, &amp; \; T = \left\{y \in \R^k: (x, y) \in R \text{ for some } x \in \R^j\right\}\\
+	T_x  = \{t \in T: (x, t) \in R\}, &amp; \; S_y = \{s \in S: (s, y) \in R\}
+\end{align*}</p>
+<figure>
+<figcaption>The projections \( S \) and \( T \), and the cross sections at \( x \) and \( y \)</figcaption>
+<img alt="Cross-sections at x and y" src="fig/045d203ebd87ecb6.png"/>
+</figure>
+<p>In the last section, we saw that even though \((X, Y)\) is uniformly distributed, the marginal distributions of \(X\) and \(Y\) are not uniform in general. However, as the next result shows, the conditional distributions are always uniform.</p>
+<div class="unit">
+<p class="math">Suppose that \( (X, Y) \) is uniformly distributed on \( R \). Then</p>
+<ol class="sub">
+<li>The conditional distribution of \(Y\) given \(X = x\) is uniformly on \(T_x\) for each \(x \in S\).</li>
+<li>The conditional distribution of \(X\) given \(Y = y\) is uniformly on \(S_y\) for each \(y \in T\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The results are symmetric, so we will prove (a). Recall that \( X \) has probability density function \(g\) given by
+		\[ g(x) = \int_{T_x} f(x, y) \, dy = \int_{T_x} \frac{1}{\lambda_{j+k}(R)} \, dy = \frac{\lambda_k(T_x)}{\lambda_{j+k}(R)}, \quad x \in S \]
+		Hence for \( x \in S \), the conditional probability density function of \( Y \) given \( X = x \) is
+		\[ h(y \mid x) = \frac{f(x, y)}{g(x)} = \frac{1}{\lambda_k(T_x)}, \quad y \in T_x \]
+		and this is the probability density function of the uniform distribution on \( T_x \).</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">Find the conditional density of each variable given a value of the other, and determine if the variables are independent, in each of the following cases: </p>
+<ol class="sub">
+<li>\((X, Y)\) is uniformly distributed on the square \(R = (-6, 6)^2\).</li>
+<li>\((X, Y)\) is uniformly distributed on the triangle \(R = \{(x, y) \in \R^2: -6 \lt y \lt x \lt 6\}\).</li>
+<li>\((X, Y)\) is uniformly distributed on the circle \(R = \{(x, y) \in \R^2: x^2 + y^2 \lt 36\}\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The conditional probability density function of \(X\) given \(Y = y\) is denoted \(x \mapsto g(x \mid y)\). The conditional probability density function of \(Y\) given \(X = x\) is denoted \(y \mapsto h(y \mid x)\). </p>
+<ol class="sub">
+<li>
+<ol>
+<li>For \(y \in (-6, 6)\), \(g(x \mid y) = \frac{1}{12}\) for \(x \in (-6, 6)\).</li>
+<li>For \(x \in (-6, 6)\), \(h(y \mid x) = \frac{1}{12}\) for \(y \in (-6, 6)\).</li>
+<li>\(X\), \(Y\) are independent.</li>
+</ol>
+</li>
+<li>
+<ol>
+<li>For \(y \in (-6, 6)\), \(g(x \mid y) = \frac{1}{6 - y}\) for \(x \in (y, 6)\)</li>
+<li>For \(x \in (-6, 6)\), \(h(y \mid x) = \frac{1}{x + 6}\) for \(y \in (-6, x)\)</li>
+<li>\(X\), \(Y\) are dependent.</li>
+</ol>
+</li>
+<li>
+<ol>
+<li>For \(y \in (-6, 6)\), \(g(x \mid y) = \frac{1}{2 \sqrt{36 - y^2}}\) for \(x \in \left(-\sqrt{36 - y^2}, \sqrt{36 - y^2}\right)\)</li>
+<li>For \(x \in (-6, 6)\), \(g(x \mid y) = \frac{1}{2 \sqrt{36 - x^2}}\) for \(y \in \left(-\sqrt{36 - x^2}, \sqrt{36 - x^2}\right)\)</li>
+<li>\(X\), \(Y\) are dependent.</li>
+</ol>
+</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">bivariate uniform experiment</a>, run the simulation 1000 times in each of the following cases. Watch the points in the scatter plot and the graphs of the marginal distributions.</p>
+<ol class="sub">
+<li>square</li>
+<li>triangle</li>
+<li>circle</li>
+</ol>
+</div>
+<div class="unit">
+<p class="math">Suppose that \((X, Y, Z)\) is uniformly distributed on \(R = \{(x, y, z) \in \R^3: 0 \lt x \lt y \lt z \lt 1\}\).</p>
+<ol class="sub">
+<li>Find the conditional density of each pair of variables given a value of the third variable.</li>
+<li>Find the conditional density of each variable given values of the other two.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The subscripts 1, 2, and 3 correspond to the variables \( X \), \( Y \), and \( Z \), respectively. Note that the conditions on \((x, y, z)\) in each case are those in the definition of the domain \(R\). They are stated differently to emphasize the domain of the conditional probability density function as opposed to the given values, which function as parameters. Note also that each distribution is uniform on the appropriate region.</p>
+<ol class="sub">
+<li>For \(0 \lt z \lt 1\), \(f_{1, 2 \mid 3}(x, y \mid z) = \frac{2}{z^2}\) for \(0 \lt x \lt y \lt z\)</li>
+<li>For \(0 \lt y \lt 1\), \(f_{1, 3 \mid 2}(x, z \mid y) = \frac{1}{y (1 - y)}\) for \(0 \lt x \lt y\) and \(y \lt z \lt 1\)</li>
+<li>For \(0 \lt x \lt 1\), \(f_{2, 3 \mid 1}(y, z \mid x) = \frac{2}{(1 - x)^2}\) for \(x \lt y \lt z \lt 1\)</li>
+<li>For \(0 \lt y \lt z \lt 1\), \(f_{1 \mid 2, 3}(x \mid y, z) = \frac{1}{y}\) for \(0 \lt x \lt y\)</li>
+<li>For \(0 \lt x \lt z \lt 1\), \(f_{2 \mid 1, 3}(y \mid x, z) = \frac{1}{z - x}\) for \(x \lt y \lt z\)</li>
+<li>For \(0 \lt x \lt y \lt 1\), \(f_{3 \mid 1, 2}(z \mid x, y) = \frac{1}{1 - y}\) for \(y \lt z \lt 1\)</li>
+</ol>
+</details>
+</div>
+<h4 id="hyp">The Multivariate Hypergeometric Distribution</h4>
+<p>Recall the previous discussion of the <a href="book223.html">multivariate hypergeometric distribution</a>. As in that discussion, suppose that a population consists of \(m\) objects, and that each object is one of four types.  There are \(a\) objects of type 1, \(b\) objects of type 2, and \(c\) objects of type 3, and \(m - a - b - c\) objects of type 0. We sample \(n\) objects from the population at random, and without replacement. The parameters \(a\), \(b\), \(c\), and \(n\) are nonnegative integers with \(a + b + c \le m\) and \(n \le m\). Denote the number of type 1, 2, and 3 objects in the sample by \(X\), \(Y\), and \(Z\), respectively.  Hence, the number of type 0 objects in the sample is \(n - X - Y - Z\). In the following exercises, \(x, \, y, \, z \in \N\).</p>
+<div class="unit">
+<p class="math">Suppose that \(z \le c\) and \(n - m + c \le z \le n\). Then the conditional distribution of \((X, Y)\) given \(Z = z\) is hypergeometric, and has the probability density function defined by
+	\[ g(x, y \mid z) = \frac{\binom{a}{x} \binom{b}{y} \binom{m - a - b - c}{n - x - y - z}}{\binom{m - c}{n - z}}, \quad x + y \le n - z\]</p>
+<details>
+<summary>Details:</summary>
+<p>This result can be proved analytically but a combinatorial argument is better. The essence of the  argument is that we are  selecting a random sample of size \(n - z\) without replacement from a population of size \(m - c\), with \(a\) objects of type 1, \(b\) objects of type 2, and \(m - a - b\) objects of type 0. The conditions on \(z\) ensure that \(\P(Z = z) \gt 0\), or equivalently, that the new parameters make sense.</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \(y \le b\), \(z \le c\), and \(n - m + b \le y + z \le n\). Then the conditional distribution of \(X\) given \(Y = y\) and \(Z = z\) is hypergeometric, and has the probability density function defined by
+	\[ g(x \mid y, z) = \frac{\binom{a}{x} \binom{m - a - b - c}{n - x - y - z}}{\binom{m - b - c}{n - y - z}}, \quad x \le n - y - z\]</p>
+<details>
+<summary>Details:</summary>
+<p>Again, this result can be proved analytically, but a combinatorial argument is better. The essence of the argument is that we are selecting a random sample of size \(n - y - z\) from a population of size \(m - b - c\), with \(a\) objects of type 1 and \(m - a - b - c\) objects type 0. The conditions on \(y\) and \(z\) ensure that \(\P(Y = y, Z = z) \gt 0\), or equivalently that the new parameters make sense.</p>
+</details>
+</div>
+<p>These results generalize in a completely straightforward way to a population with any number of types.  In brief, if a random vector has a hypergeometric distribution, then the conditional distribution of some of the variables, given values of the other variables, is also hypergeometric. Moreover, it is clearly not necessary to remember the hideous formulas in the previous two theorems. You just need to recognize the problem as sampling without replacement from a multi-type population, and then identify the number of objects of each type and the sample size. The hypergeometric distribution and the multivariate hypergeometric distribution are studied in more detail in the chapter on <a>finite sampling models</a>.</p>
+<div class="unit" id="hyp3">
+<p class="math">In a population of 150 voters, 60 are democrats and 50 are republicans and 40 are independents.  A sample of 15 voters is selected at random, without replacement. Let \(X\) denote the number of democrats in the sample and \(Y\) the number of republicans in the sample. Give the probability density function of each of the following:</p>
+<ol class="sub">
+<li>\((X, Y)\)</li>
+<li>\(X\)</li>
+<li>\(Y\) given \(X = 5\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(f(x, y) = \frac{1}{\binom{150}{15}} \binom{60}{x} \binom{50}{y} \binom{40}{15 - x - y}\) for \(x + y \le 15\)</li>
+<li>\(g(x) = \frac{1}{\binom{150}{15}} \binom{60}{x} \binom{90}{15 - x}\) for \(x \le 15\)</li>
+<li>\(h(y \mid 5) = \frac{1}{\binom{90}{10}} \binom{50}{y} \binom{40}{10 - y}\) for \(y \le 10\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="hyp4">
+<p class="math">Recall that a <dfn>bridge hand</dfn> consists of 13 cards selected at random and without replacement from a standard deck of 52 cards.  Let \(X\), \(Y\), and \(Z\) denote the number of spades, hearts, and diamonds, respectively, in the hand.  Find the probability density function of each of the following: </p>
+<ol class="sub">
+<li>\((X, Y, Z)\)</li>
+<li>\((X, Y)\)</li>
+<li>\(X\)</li>
+<li>\((X, Y)\) given \(Z = 3\)</li>
+<li>\(X\) given \(Y = 3\) and \(Z = 2\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(f(x, y, z) = \frac{1}{\binom{52}{13}} \binom{13}{x} \binom{13}{y} \binom{13}{z} \binom{13}{13 - x - y - z}\) for  \(x + y + z \le 13\).</li>
+<li>\(g(x, y) = \frac{1}{\binom{52}{13}} \binom{13}{x} \binom{13}{y} \binom{26}{13 - x - y}\) for  \(x + y \le 13\)</li>
+<li>\(h(x) = \frac{1}{\binom{52}{13}} \binom{13}{x} \binom{39}{13 - x}\) for \(x \le 13\)</li>
+<li>\(g(x, y \mid 3) = \frac{1}{\binom{39}{10}} \binom{13}{x} \binom{13}{y} \binom{13}{10 - x - y}\) for \(x + y \le 10\)</li>
+<li>\(h(x \mid 3, 2) = \frac{1}{\binom{26}{8}} \binom{13}{x} \binom{13}{8 - x}\) for \(x \le 8\)</li>
+</ol>
+</details>
+</div>
+<h4>Multinomial Trials</h4>
+<p>Recall the previous discussion of <a href="book223.html">multinomial trials</a>. As in that discussion, suppose that we have a sequence of \(n\) independent trials, each with 4 possible outcomes.  On each trial, outcome 1 occurs with probability \(p\), outcome 2 with probability \(q\), outcome 3 with probability \(r\), and outcome 0 with probability \(1 - p - q - r\). The parameters \(p, \, q, \, r \in (0, 1)\), with \(p + q + r \lt 1\), and \(n \in \N_+\). Denote the number of times that outcome 1, outcome 2, and outcome 3 occurs in the \(n\) trials by \(X\), \(Y\), and \(Z\) respectively. Of course, the number of times that outcome 0 occurs is \(n - X - Y - Z\). In the following exercises, \(x, \, y, \, z \in \N\).</p>
+<div class="unit">
+<p class="math">For \(z \le n\), the conditional distribution of \((X, Y)\) given \(Z = z\) is also multinomial, and has the probability density function. </p>
+	\[ g(x, y \mid z) = \binom{n - z}{x, \, y} \left(\frac{p}{1 - r}\right)^x \left(\frac{q}{1 - r}\right)^y \left(1 - \frac{p}{1 - r} - \frac{q}{1 - r}\right)^{n - x - y - z}, \quad x + y \le n - z\]
+	<details>
+<summary>Details:</summary>
+<p>This result can be proved analytically, but a probability argument is better. First, let \( I \) denote the outcome of a generic trial. Then \( \P(I = 1 \mid I \ne 3) = \P(I = 1) / \P(I \ne 3) = p \big/ (1 - r) \). Similarly, \( \P(I = 2 \mid I \ne 3) = q \big/ (1 - r) \) and \( \P(I = 0 \mid I \ne 3) = (1 - p - q - r) \big/ (1 - r) \). Now, the essence of the  argument is that effectively, we have \(n - z\) independent trials, and on each trial, outcome 1 occurs with probability \(p \big/ (1 - r)\) and outcome 2 with probability \(q \big/ (1 - r)\).</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">For \(y + z \le n\), the conditional distribution of \(X\) given \(Y = y\) and \(Z = z\) is binomial, with the probability density function  </p>
+	\[ h(x \mid y, z) = \binom{n - y - z}{x} \left(\frac{p}{1 - q - r}\right)^x \left(1 - \frac{p}{1 - q - r}\right)^{n - x - y - z},\quad x \le n - y - z\]
+	<details>
+<summary>Details:</summary>
+<p>Again, this result can be proved analytically, but a probability argument is better. As before, let \( I \) denote the outcome of a generic trial.  Then \( \P(I = 1 \mid I \notin \{2, 3\}) = p \big/ (1 - q - r) \) and \( \P(I = 0 \mid I \notin \{2, 3\}) = (1 - p - q - r) \big/ (1 - q - r) \). Thus, the essence of the argument is that effectively, we have \(n - y - z\) independent trials, and on each trial, outcome 1 occurs with probability \(p \big/ (1 - q - r)\).</p>
+</details>
+</div>
+<p>These results generalize in a completely straightforward way to multinomial trials with any number of trial outcomes.  In brief, if a random vector has a multinomial distribution, then the conditional distribution of some of the variables, given values of the other variables, is also  multinomial.  Moreover, it is clearly not necessary to remember the specific formulas in the previous two exercises.  You just need to recognize a problem as one involving independent trials, and then identify the probability of each outcome and the number of trials. The binomial distribution and the multinomial distribution are studied in more detail in the chapter on <a>Bernoulli trials</a>.</p>
+<div class="unit">
+<p class="math">Suppose that peaches from an orchard are classified as <em>small</em>, <em>medium</em>, or <em>large</em>.  Each peach, independently of the others is small with probability \(\frac{3}{10}\), medium with probability \(\frac{1}{2}\), and large with probability \(\frac{1}{5}\). In a sample of 20 peaches from the orchard, let \(X\) denote the number of small peaches and  \(Y\) the number of medium peaches. Give the probability density function of each of the following:</p>
+<ol class="sub">
+<li>\((X, Y)\)</li>
+<li>\(X\)</li>
+<li>\(Y\) given \(X = 5\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(f(x, y) = \binom{20}{x, \, y} \left(\frac{3}{10}\right)^x \left(\frac{1}{2}\right)^y \left(\frac{1}{5}\right)^{20 - x - y}\) for \(x + y \le 20\)</li>
+<li>\(g(x) = \binom{20}{x} \left(\frac{3}{10}\right)^x \left(\frac{7}{10}\right)^{20 - x}\) for \(x \le 20\)</li>
+<li>\(h(y \mid 5) = \binom{15}{y} \left(\frac{5}{7}\right)^y \left(\frac{2}{7}\right)^{15 - y}\) for \(y \le 15\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">For a certain crooked, 4-sided die, face 1 has probability \(\frac{2}{5}\), face 2 has probability \(\frac{3}{10}\), face 3 has probability \(\frac{1}{5}\), and face 4 has probability \(\frac{1}{10}\). Suppose that the die is thrown 50 times. Let \(X\), \(Y\), and \(Z\) denote the number of times that scores 1, 2, and 3 occur, respectively. Find the probability density function of each of the following: </p>
+<ol class="sub">
+<li>\((X, Y, Z)\)</li>
+<li>\((X, Y)\)</li>
+<li>\(X\)</li>
+<li>\((X, Y)\) given \(Z = 5\)</li>
+<li>\(X\) given \(Y = 10\) and \(Z = 5\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(f(x, y, z) = \binom{50}{x, \, y, \, z} \left(\frac{2}{5}\right)^x \left(\frac{3}{10}\right)^y \left(\frac{1}{5}\right)^z \left(\frac{1}{10}\right)^{50 - x - y - z}\) for \(x + y  + z \le 50\)</li>
+<li>\(g(x, y) = \binom{50}{x, \, y} \left(\frac{2}{5}\right)^x \left(\frac{3}{10}\right)^y \left(\frac{3}{10}\right)^{50 - x - y}\) for \(x + y \le 50\)</li>
+<li>\(h(x) = \binom{50}{x} \left(\frac{2}{5}\right)^x \left(\frac{3}{5}\right)^{50 - x}\) for \(x \le 50\)</li>
+<li>\(g(x, y \mid 5) = \binom{45}{x, \, y} \left(\frac{1}{2}\right)^x \left(\frac{3}{8}\right)^y \left(\frac{1}{8}\right)^{45 - x - y}\) for \(x + y \le 45\)</li>
+<li>\(h(x \mid 10, 5) = \binom{35}{x} \left(\frac{4}{5}\right)^x \left(\frac{1}{4}\right)^{10 - x}\) for \(x \le 35\)</li>
+</ol>
+</details>
+</div>
+<h4>Bivariate Normal Distributions</h4>
+<p>The joint distributions in exericse <a class="ref" href="#norm1">linked result</a> and exercise<a class="ref" href="#norm2">linked result</a> below are examples of <a href="book25.html">bivariate normal distributions. The conditional distributions are also <a href="book24.html">normal</a>, an important property of the bivariate normal distribution. In general, normal distributions are widely used to model physical measurements subject to small, random errors. </a></p>
+<div class="unit" id="norm1">
+<p class="math">Suppose that \((X, Y)\) has the bivariate normal distribution with probability density function \(f\) defined by
+	\[f(x, y) = \frac{1}{12 \pi} \exp\left[-\left(\frac{x^2}{8} + \frac{y^2}{18}\right)\right], \quad (x, y) \in \R^2\]</p>
+<ol class="sub">
+<li>Find the conditional probability density function of \(X\) given \(Y = y\) for \(y \in \R\).</li>
+<li>Find the conditional probability density function of \(Y\) given \(X = x\) for \(x \in \R\).</li>
+<li>Are \(X\) and \(Y\) independent?</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>For \(y \in \R\), \(g(x \mid y) = \frac{1}{2 \sqrt{2 \pi}} e^{-x^2 / 8}\) for \(x \in \R\). This is the probability density function of the normal distribution with mean 0 and variance 4.</li>
+<li>For \(x \in \R\), \(h(y \mid x) = \frac{1}{3 \sqrt{2 \pi}} e^{-y^2 / 18}\) for \(y \in \R\). This is the probability density function of the normal distribution with mean 0 and variance 9.</li>
+<li>\(X\) and \(Y\) are independent.</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="norm2">
+<p class="math">Suppose that \((X, Y)\) has the bivariate normal distribution with probability density function \(f\) defined by
+	\[f(x, y) = \frac{1}{\sqrt{3} \pi} \exp\left[-\frac{2}{3} (x^2 - x y + y^2)\right], \quad (x, y) \in \R^2\]</p>
+<ol class="sub">
+<li>Find the conditional probability density function of \(X\) given \(Y = y\) for \(y \in \R\).</li>
+<li>Find the conditional probability density function of \(Y\) given \(X = x\) for \(x \in \R\).</li>
+<li>Are \(X\) and \(Y\) independent?</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>For \(y \in \R\), \(g(x \mid y) = \sqrt{\frac{2}{3 \pi}} e^{-\frac{2}{3} (x - y / 2)^2}\) for  \( x \in \R\). This is the probability density function of the normal distribution with mean \(y/2\) and variance \(3/4\).</li>
+<li>For \(x \in \R\), \(h(y \mid x) = \sqrt{\frac{2}{3 \pi}} e^{-\frac{2}{3} (y - x / 2)^2}\) for \(y \in \R\). This is the probability density function of the normal distribution with mean \(x/2\) and variance \(3/4\).</li>
+<li>\(X\) and  \(Y\) are dependent.</li>
+</ol>
+</details>
+</div>
+
+
+</div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

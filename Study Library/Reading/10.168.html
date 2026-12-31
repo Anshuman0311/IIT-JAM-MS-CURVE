@@ -1,0 +1,233 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>11.2.5 Using the Law of Total Probability with Recursion</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter11/11_2_5_using_the_law_of_total_probability_with_recursion.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>11.2.5 Using the Law of Total Probability with Recursion</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>11.2.5 Using the Law of Total Probability with Recursion</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+A very useful technique in the analysis of Markov chains is using law of total probability. In fact, we have already used this when finding $n$-step transition probabilities. In this section, we will use this technique to find <b>absorption probabilities</b>, <b>mean hitting times</b>, and <b>mean return times</b>. We will introduce this technique by looking at an example. We will then provide the general formulas. You should try to understand the main idea here. This way, you do not need to memorize any formulas. Let's consider the Markov chain shown in Figure 11.12.
+<center>
+<figure>
+<img alt="MC-diagram-Rec" src="fig/92a2bac839a9e009.png" title="MC-diagram-Rec"/>
+<figcaption>Figure 11.12 - A state transition diagram.</figcaption>
+</figure>
+</center>
+
+The state transition matrix of this Markov chain is given by the following matrix.
+\begin{equation}
+\nonumber P = \begin{bmatrix}
+       1 &amp;  0 &amp; 0 &amp; 0  \\[5pt]
+       \frac{1}{3} &amp; 0 &amp; \frac{2}{3}  &amp; 0\\[5pt]
+      0 &amp;  \frac{1}{2} &amp; 0 &amp; \frac{1}{2} \\[5pt]
+      0 &amp; 0 &amp; 0 &amp; 1
+\end{bmatrix}.
+\end{equation}
+
+Before going any further, let's identify the classes in this Markov chain.
+
+<hr/><br/>
+<span class="example">Example </span><br/>
+For the Markov chain given in Figure 11.12, answer the following questions: How many classes are there? For each class, mention if it is recurrent or transient.
+
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+<p>There are three classes: Class $1$ consists of one state, state $0$, which is a recurrent state. Class two consists of two states, states $1$ and $2$, both of which are transient. Finally, class three consists of one state, state $3$, which is a recurrent state.</p>
+<p>Note that states $0$ and $3$ have the following property: once you enter those states, you never leave them. For this reason, we call them <b>absorbing</b> states. For our example here, there are two absorbing states. The process will eventually get absorbed in one of them. The first question that we would like to address deals with finding absorption probabilities.</p>
+</li></ul></details></div><hr/><br/>
+<h3>Absorption Probabilities:</h3>
+
+Consider the Markov chain in Figure 11.12. Let's define $a_i$ as the absorption probability in state $0$ if we start from state $i$. More specifically,
+\begin{align*}
+  a_0&amp;=P(\textrm{absorption in }0 | X_0=0), \\
+  a_1&amp;=P(\textrm{absorption in }0 | X_0=1), \\
+  a_2&amp;=P(\textrm{absorption in }0 | X_0=2), \\
+  a_3&amp;=P(\textrm{absorption in }0 | X_0=3).
+\end{align*}
+By the above definition, we have $a_0=1$ and $a_3=0$. To find the values of $a_1$ and $a_2$, we apply the law of total probability with recursion.
+The main idea is the following: if $X_n=i$, then the next state will be $X_{n+1}=k$ with probability $p_{ik}$. Thus, we can write
+<a></a>
+\begin{align}
+  a_i &amp;=\sum_{k} a_k p_{ik}, \quad \textrm{ for }i=0,1,2,3
+  \hspace{30pt} (11.6)
+\end{align}
+Solving the above equations will give us the values of $a_1$ and $a_2$. More specifically, using Equation 11.6, we obtain
+\begin{align*}
+  a_0 &amp;=a_0, \\
+  a_1 &amp;=\frac{1}{3} a_0+ \frac{2}{3}a_2, \\
+  a_2 &amp;=\frac{1}{2} a_1+ \frac{1}{2}a_3, \\
+  a_3 &amp;=a_3.
+\end{align*}
+We also know $a_0=1$ and $a_3=0$. Solving for $a_1$ and $a_2$, we obtain
+\begin{align*}
+  a_1 &amp;=\frac{1}{2}, \\
+  a_2 &amp;=\frac{1}{4}. \\
+\end{align*}
+
+Let's now define $b_i$ as the absorption probability in state $3$ if we start from state $i$. Since $a_i+b_i=1$, we conclude
+\begin{align*}
+  b_0=0, \quad  b_1=\frac{1}{2}, \quad b_2= \frac{3}{4}, \quad b_3=1.
+\end{align*}
+Nevertheless, for practice, let's find the $b_i$'s directly.
+
+<hr/><br/>
+<span class="example">Example </span><br/>
+Consider the Markov chain in Figure 11.12. Let's define $b_i$ as the absorption probability in state $3$ if we start from state $i$. Use the above procedure to obtain $b_i$ for $i=0,1,2,3$.
+
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+From the definition of $b_i$ and the Markov chain graph, we have $b_0=0$ and $b_3=1$.  Writing Equation 11.6 for $i=1, 2$, we obtain
+\begin{align*}
+  b_1 &amp;=\frac{1}{3} b_0+ \frac{2}{3}b_2 \\
+  &amp;=\frac{2}{3}b_2,\\
+  b_2 &amp;=\frac{1}{2} b_1+ \frac{1}{2}b_3\\
+  &amp;=\frac{1}{2} b_1+ \frac{1}{2}.
+\end{align*}
+Solving the above equations, we obtain
+\begin{align*}
+  b_1 &amp;=\frac{1}{2}, \\
+  b_2 &amp;=\frac{3}{4}. \\
+\end{align*}
+</li></ul></details></div><hr/><br/>
+<div class="cbox">
+<center><u>Absorption Probabilities</u></center><br/>
+Consider a finite Markov chain $\{X_n, n=0,1,2,\cdots\}$ with state space $S=\{0,1,2,\cdots, r\}$. Suppose that all states are either absorbing or transient. Let $l\in S$ be an absorbing state. Define
+\begin{align*}
+  a_i&amp;=P(\textrm{absorption in }l | X_0=i), \quad \textrm{ for all }i \in S.
+\end{align*}
+By the above definition, we have $a_l=1$, and $a_j=0$ if $j$ is any other absorbing state. To find the unknown values of $a_i$'s, we can use the following equations
+\begin{align*}
+  a_i &amp;=\sum_{k} a_k p_{ik}, \quad \textrm{ for }i\in S.
+\end{align*}
+</div>
+<p>In general, a finite Markov chain might have several transient as well as several recurrent classes. As $n$ increases, the chain will get absorbed in one of the recurrent classes and it will stay there forever. We can use the above procedure to find the probability that the chain will get absorbed in each of the recurrent classes. In particular, we can replace each recurrent class with one absorbing state. Then, the resulting chain consists of only transient and absorbing states. We can then follow the above procedure to find absorption probabilities. An example of this procedure is provided in the Solved Problems Section (See <a href="10.170.html#problem11_2">Problem 2</a> in <a href="10.170.html">Section 11.2.7</a>).</p>
+<h3>Mean Hitting Times:</h3>
+<p>We now would like to study the expected time until the process hits a certain set of states for the first time. Again, consider the Markov chain in Figure 11.12. Let's define $t_i$ as the number of steps needed until the chain hits state $0$ or state $3$, given that $X_0=i$. In other words, $t_i$ is the expected time (number of steps) until the chain is absorbed in $0$ or $3$, given that $X_0=i$. By this definition, we have $t_0=t_3=0$.</p>
+
+To find $t_1$ and $t_2$, we use the law of total probability with recursion as before. For example, if $X_0=1$, then after one step, we have $X_1=0$ or $X_1=2$. Thus, we can write
+\begin{align*}
+  t_1 &amp;=1+\frac{1}{3} t_0+ \frac{2}{3}t_2\\
+  &amp;=1+\frac{2}{3}t_2.
+\end{align*}
+Similarly, we can write
+\begin{align*}
+  t_2 &amp;=1+\frac{1}{2} t_1+ \frac{1}{2}t_3\\
+  &amp;=1+\frac{1}{2} t_1.
+\end{align*}
+Solving the above equations, we obtain
+\begin{align*}
+  t_1 =\frac{5}{2},  \quad t_2=\frac{9}{4}.
+\end{align*}
+
+Generally, let $A \subset S$ be a set of states. The above procedure can be used to find the expected time until the chain first hits one of the states in the set $A$.
+
+
+<div class="cbox">
+<center><u>Mean Hitting Times</u></center><br/>
+Consider a finite Markov chain $\{X_n, n=0,1,2,\cdots\}$ with state space $S=\{0,1,2,\cdots, r\}$. Let $A \subset S$ be a set of states. Let $T$ be the first time the chain visits a state in $A$.  For all $i \in S$, define
+\begin{align*}
+  t_i&amp;=E[T |X_0=i].
+\end{align*}
+By the above definition, we have $t_j=0$, for all $j \in A$. To find the unknown values of $t_i$'s, we can use the following equations
+\begin{align*}
+  t_i &amp;=1+\sum_{k} t_k p_{ik}, \quad \textrm{ for }i\in S-A.
+\end{align*}
+</div>
+<h3>Mean Return Times:</h3>
+Another interesting random variable is the <i>first return time</i>. In particular, assuming the chain is in state $l$, we consider the expected time (number of steps) needed until the chain returns to state $l$. For example, consider a Markov chain for which $X_0=2$. If the chain gets the values
+\begin{align*}
+  X_0=2, \; X_1=1, \; X_2=4, \; X_3=3, \; X_4=2, \; X_5=3, \; X_6=2, \; X_7=3, \; \cdots,
+\end{align*}
+then the first return to state $2$ occurs at time $n=4$. Thus, the first return time to state $2$ is equal to $4$ for this example. Here, we are interested in the expected value of the first return time. In particular, assuming $X_0=l$, let's define $r_l$ as the expected number of steps needed until the chain returns to state $l$. To make the definition more precise, let's define
+\begin{align*}
+  R_l =\min \{n \geq 1: X_n=l \}.
+\end{align*}
+Then,
+\begin{align*}
+  r_l=E[R_l|X_0=l].
+\end{align*}
+Note that by definition, $R_l \geq 1$, so we conclude $r_l \geq 1$. In fact, $r_l=1$ if and only if $l$ is an absorbing state (i.e., $p_{ll}=1$).
+
+As before, we can apply the law of total probability to obtain $r_l$. Again, let's define $t_k$ as the expected time until the chain hits state $l$ for the first time, given that $X_0=k$. We have already seen how to find $t_k$'s (mean hitting times). Using the law of total probability, we can write
+\begin{align*}
+  r_l=1+\sum_{k} p_{lk}t_k.
+\end{align*}
+Let's look at an example to see how we can find the mean return time.
+
+<hr/><br/>
+<a></a>
+<span class="example">Example </span><br/>
+Consider the Markov chain shown in Figure 11.13. Let $t_k$ be the expected number of steps until the chain hits state $1$ for the first time, given that $X_0=k$. Clearly, $t_1=0$. Also, let $r_1$ be the mean return time to state $1$.
+ <ol>
+<li> Find $t_2$ and $t_3$.</li>
+<li>Find $r_1$.</li>
+</ol>
+<center>
+<figure>
+<img alt="MC-diagram-ret" src="fig/a331c422912bd2a4.png" title="MC-diagram-ret"/>
+<figcaption>Figure 11.13 - A state transition diagram.</figcaption>
+</figure>
+</center>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+<ol>
+<li>To find $t_2$ and $t_3$, we use the law of total probability with recursion as before. For example, if $X_0=2$, then after one step, we have $X_1=2$ or $X_1=3$. Thus, we can write
+  \begin{align*}
+  t_2 &amp;=1+\frac{1}{3} t_2+ \frac{2}{3}t_3.
+  \end{align*}
+  Similarly, we can write
+  \begin{align*}
+  t_3 &amp;=1+\frac{1}{2} t_1+ \frac{1}{2}t_2\\
+  &amp;=1+\frac{1}{2} t_2.
+  \end{align*}
+  Solving the above equations, we obtain
+  \begin{align*}
+  t_2 =5,  \quad t_3=\frac{7}{2}.
+  \end{align*}
+  </li>
+<li>To find $r_1$, we note that if $X_0=1$, then $X_1=1$ or $X_1=2$. We can write
+
+  \begin{align*}
+  r_1 &amp;=1+\frac{1}{2} \cdot t_1 + \frac{1}{2} t_2\\
+  &amp;=1+\frac{1}{2} \cdot 0 + \frac{1}{2} \cdot 5\\
+  &amp;=\frac{7}{2}.
+  \end{align*}
+  </li>
+</ol>
+</li></ul></details></div><hr/><br/>
+
+Here, we summarize the formulas for finding the mean return times. As we mentioned before, there is no need to memorize these formulas once you understand how they are derived.
+
+<div class="cbox">
+<center><u>Mean Return Times</u></center><br/>
+Consider a finite irreducible Markov chain $\{X_n, n=0,1,2,\cdots\}$ with state space $S=\{0,1,2,\cdots, r\}$. Let $l \in S$ be a state. Let $r_l$ be the <b>mean return time</b> to state $l$. Then
+\begin{align*}
+  r_l &amp;=1+\sum_{k} t_k p_{lk},
+\end{align*}
+where $t_k$ is the expected time until the chain hits state $l$ given $X_0=k$. Specifically,
+\begin{align*}
+  t_l&amp;=0,\\
+  t_k&amp;=1+\sum_{j} t_j p_{kj}, \quad \textrm{ for } k\neq l.
+\end{align*}
+</div>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.167.html" id="previous">previous</a></div>
+<div class="right"><a href="10.169.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

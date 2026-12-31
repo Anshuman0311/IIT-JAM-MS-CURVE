@@ -1,0 +1,293 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Runs test</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35d.htm" target="_blank" rel="noopener">www.itl.nist.gov · original online ↗</a><br>Runs test</small><div>
+
+<map>
+<area alt="Next Page"/>
+<area alt="Previous Page"/>
+<area alt="Home"/>
+<area alt="Tools &amp; Aids"/>
+<area alt="Search Handbook"/>
+<area/>
+</map>
+<br/>
+<table>
+<tr>
+<td colspan="2">
+<font>
+<font>1.</font>
+<font><a>Exploratory Data Analysis</a></font>
+<br/>
+<font>1.3.</font>
+<font><a>EDA Techniques</a></font>
+<br/>
+<font>1.3.5.</font>
+<font><a>Quantitative Techniques</a></font>
+<br/>
+</font>
+<br/>
+<table>
+<tr>
+<td>
+<h2><font>1.3.5.13.</font></h2>
+</td>
+<td>
+<h2>Runs Test for Detecting Non-randomness</h2>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<!-----begin section: purpose -->
+<tr>
+<td>
+<i>Purpose:<br/>
+         Detect Non-Randomness
+      </i>
+</td>
+<td>
+      The runs test 
+      (<a>Bradley, 1968</a>)
+      can be used to decide if a data set is from a random process.
+      <p>
+      A run is defined as a series of increasing values or a series
+      of decreasing values.  The number of increasing, or decreasing,
+      values is the length of the run.  In a random data set, the
+      probability that the (<i>I</i>+1)th value is larger or smaller 
+      than the <i>I</i>th value follows a <a>binomial
+      distribution</a>, which forms the basis of the runs test.
+   </p></td>
+</tr>
+<!-----begin section: definition -->
+<tr>
+<td>
+<i>Typical Analysis and Test Statistics
+      </i>
+</td>
+<td>
+      The first step in the runs test is to count the number of runs 
+      in the data sequence.  There are several ways to define runs
+      in the literature, however, in all cases the formulation must 
+      produce a dichotomous sequence of values.  For example, a 
+      series of 20 coin tosses might produce the following sequence 
+      of heads (H) and tails (T).
+      <ol>
+          H H T T H T H H H H T H H T T T T T H H
+      </ol> 
+      The number of runs for this series is nine.  There are 11 heads and
+      9 tails in the sequence.
+</td></tr>
+<!-----begin section: definition -->
+<tr>
+<td>
+<i>Definition</i>
+</td>
+<td>
+      We will code values above the median as positive and values below
+      the median as negative.  A run is defined as a series of consecutive
+      positive (or negative) values.  The runs test is defined as:
+      <p>
+<table>
+<tr>
+<td>
+            H<sub>0</sub>:
+         </td>
+<td>
+            the sequence was produced in a random manner 
+         </td>
+</tr>
+<tr>
+<td>
+            H<sub>a</sub>:
+         </td>
+<td>
+            the sequence was not produced in a random manner
+         </td>
+</tr>
+<tr>
+<td>
+            Test Statistic:
+         </td>
+<td>
+            The test statistic is 
+            <ul>
+<!--
+               <img src="eqns/eda35d_test_statistic.gif" alt=
+                    "Z = (R - Rbar)/sR">
+               -->
+               \[ Z = \frac{R - \bar{R}}{s_R} \]
+            </ul>
+            where <i>R</i> is the observed number of runs, \(\bar{R}\), is
+            the expected number of runs, and \(s_{R}\) is the standard
+            deviation of the number of runs.  The values of \(\bar{R}\)
+            and \(s_{R}\) are computed as follows:
+            <ul>
+<!--
+               <img src="eqns/eda35d_rbar.gif" alt="Rbar">
+               -->
+               \[ \bar{R} = \frac{2 n_1 n_2}{n_1 + n_2} + 1 \]
+               <p>
+<!--
+               <img src="eqns/eda35d_sigmar.gif" alt="sR">
+               -->
+               \[ s_{R}^2 = \frac{2 n_1 n_2(2 n_1 n_2 - n_1 - n_2)}
+               {(n_1 + n_2)^2 (n_1 + n_2 - 1)} \]
+            </p></ul>
+            with <i>n<sub>1</sub></i> and <i>n<sub>2</sub></i> denoting
+            the number of positive and negative values in the series.
+         </td>
+</tr>
+<tr>
+<td>
+            Significance Level:
+         </td>
+<td>
+<big><i>α</i></big>
+</td>
+</tr>
+<tr>
+<td>
+            Critical Region:
+         </td>
+<td>
+            The runs test rejects the null hypothesis if
+            <ul>
+               |<b><i>Z</i></b>| &gt; 
+               <b><i>Z</i></b><sub>1-<i>α</i>/2</sub>
+</ul>
+            For a large-sample runs test (where <i>n<sub>1</sub></i> &gt; 10
+            and <i>n<sub>2</sub></i> &gt; 10), the test statistic is
+            compared to a <a>standard normal table</a>.
+            That is, at the 5 % significance level, a test statistic with
+            an absolute value greater than 1.96 indicates non-randomness.
+            For a small-sample runs test, there are tables to determine
+            critical values that depend on values of <i>n<sub>1</sub></i>
+            and <i>n<sub>2</sub></i>
+            (<a>Mendenhall,
+            1982</a>).
+         </td>
+</tr>
+</table>
+</p></td>
+</tr>
+<!-----begin section: sample output -->
+<br/>
+<tr>
+<td>
+<i>Runs Test Example<br/>
+</i>
+</td>
+<td>
+   A runs test was performed for 200 measurements of beam deflection
+   contained in the <a>LEW.DAT</a> data set.
+<pre> 
+H<sub>0</sub>:  the sequence was produced in a random manner
+H<sub>a</sub>:  the sequence was not produced in a random manner  
+<p>
+Test statistic:  <i>Z</i> = 2.6938
+Significance level:  <i>α</i> = 0.05
+Critical value (upper tail):  <i>Z</i><sub>1-<i>α</i>/2</sub> = 1.96 
+Critical region: Reject H<sub>0</sub> if |<i>Z</i>| &gt; 1.96 
+</p></pre>
+Since the test statistic is greater than the critical value, we
+conclude that the data are not random at the 0.05 significance level.
+</td>
+</tr>
+<!-- end paragraph -->
+<!-----begin section: questions -->
+<tr>
+<td>
+<i>Question
+      </i>
+</td>
+<td>
+      The runs test can be used to answer the following question:
+      <ul>
+<li>Were these sample data generated from a random
+             process?</li>
+</ul>
+</td>
+</tr>
+<!-----begin section: importance -->
+<tr>
+<td>
+<i>Importance
+      </i>
+</td>
+<td>
+      Randomness is one of the key
+      <a>assumptions</a> in determining
+      if a univariate statistical process is in control.  If
+      the assumptions of constant location and scale, randomness,
+      and fixed distribution are reasonable, then the univariate
+      process can be modeled as:
+      <ul>
+<!--
+         <img src="eqns/conmodel.gif" alt="y(i) = A0 + E(i)">
+         -->
+         \[ Y_{i} = A_0 + E_{i} \]
+      </ul>
+      where <b><i>E<sub>i</sub></i></b> is an error term.
+      <p>
+      If the randomness assumption is not valid, then a
+      different model needs to be used.  This will typically
+      be either a 
+      <a>times series model</a>
+      or a <a>non-linear
+      model</a> (with time as the independent variable).
+   </p></td>
+</tr>
+<!-----begin section: related techniques -->
+<tr>
+<td>
+<i>Related Techniques</i>
+</td>
+<td>
+<a>Autocorrelation</a><br/>
+<a>Run Sequence Plot</a><br/>
+<a>Lag Plot</a><br/>
+</td>
+</tr>
+<!-----begin section: case study -->
+<tr>
+<td>
+<i>Case Study</i>
+</td>
+<td>
+<a>Heat flow meter</a> data
+   </td>
+</tr>
+<!-- begin paragraph -->
+<tr>
+<td>
+<!-- Add marginal notes below -->
+<i>
+Software
+</i>
+</td>
+<td>
+<!-- Add main text below -->
+Most general purpose statistical software programs support a runs test.
+Both <a>Dataplot code</a> and 
+<a>R code</a> can be used to generate the
+analyses in this section.  These scripts use the
+<a>LEW.DAT</a> data file.
+</td>
+</tr>
+<!-- end paragraph -->
+<!-----end jjf----->
+</table>
+
+<map>
+<area/>
+<area/>
+<area alt="Home"/>
+<area alt="Tools &amp; Aids"/>
+<area alt="Search Handbook"/>
+<area alt="Previous Page"/>
+<area alt="Next Page"/>
+<area/>
+</map>
+</div><hr><small>Personal study copy from www.itl.nist.gov. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>The Multinomial Distribution</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/bernoulli/Multinomial.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>The Multinomial Distribution</small><div>
+<div class="latex">
+	\(\newcommand{\P}{\mathbb{P}}\)
+	\(\newcommand{\E}{\mathbb{E}}\) 
+	\(\newcommand{\R}{\mathbb{R}}\) 
+	\(\newcommand{\N}{\mathbb{N}}\)
+	\(\newcommand{\bs}{\boldsymbol}\)
+	\(\newcommand{\var}{\text{var}}\) 
+	\(\newcommand{\cov}{\text{cov}}\) 
+	\(\newcommand{\cor}{\text{cor}}\) 
+</div>
+<header>
+
+<h2>5. The Multinomial Distribution</h2>
+</header>
+<h3 id="the">Basic Theory</h3>
+<h4 id="mut">Multinomial trials</h4>
+<div class="unit">
+<p class="dfn">A <dfn>multinomial trials process</dfn> is a sequence of <a href="book158.html">independent</a>, identically distributed <a href="book155.html">random variables</a> \(\bs{X} =(X_1, X_2, \ldots)\) each wtih \(k\) possible values. For simplicity, we will denote the set of outcomes by \(\{1, 2, \ldots, k\}\), and we will denote the common <a>probability density function</a> of the trial variables by
+	\[ p_i = \P(X_j = i), \quad i \in \{1, 2, \ldots, k\} \]</p>
+</div>
+<p>Thus, the multinomial trials process is a simple generalization of the <a>Bernoulli trials process</a> (which corresponds to \(k = 2\)). Of course \(p_i \gt 0\) for each \(i\) and \(\sum_{i=1}^k p_i = 1\). In statistical terms, the sequence \(\bs{X}\) is formed by <a href="book142.html">sampling</a> from the distribution.</p>
+<p>As with our discussion of the <a href="book61.html">binomial distribution</a>, we are interested in the random variables that count the number of times each outcome occurred.</p>
+<div class="unit">
+<p class="dfn">Let
+	\[ Y_i = \#\left\{j \in \{1, 2, \ldots, n\}: X_j = i\right\} = \sum_{j=1}^n \bs{1}(X_j = i), \quad i \in \{1, 2, \ldots, k\} \]</p>
+</div>
+<p>Of course, these random variables also depend on the parameter \(n\) (the number of trials), but this parameter is fixed in our discussion so we suppress it to keep the notation simple. Note that \(\sum_{i=1}^k Y_i = n\) so if we know the values of \(k - 1\) of the counting variables, we can find the value of the remaining variable.</p>
+<p>Basic arguments using independence and combinatorics can be used to derive the joint, marginal, and conditional densities of the counting variables. In particular, recall the definition of the <a>multinomial coefficient</a>: for nonnegative integers \((j_1, j_2, \ldots, j_n)\) with \(\sum_{i=1}^k j_i = n\),
+\[ \binom{n}{j_1, j_2, \dots, j_k} = \frac{n!}{j_1! j_2! \cdots j_k!} \]</p>
+<h4 id="jnt">Distributions</h4>
+<div class="unit" id="jnt1">
+<p class="math">For nonnegative integers \((j_1, j_2, \ldots, j_k)\) with \(\sum_{i=1}^k j_i = n\),
+	\[ \P(Y_1 = j_1, Y_2, = j_2 \ldots, Y_k = j_k) = \binom{n}{j_1, j_2, \ldots, j_k} p_1^{j_1} p_2^{j_2} \cdots p_k^{j_k} \]</p>
+<details>
+<summary>Details:</summary>
+<p>By independence, any sequence of trials in which outcome \(i\) occurs exactly \(j_i\) times for \(i \in \{1, 2, \ldots, k\}\) has probability \(p_1^{j_1} p_2^{j_2} \cdots p_k^{j_k}\). The number of such sequences is the multinomial coefficient \(\binom{n}{j_1, j_2, \ldots, j_k}\). Thus, the result follows from the additive property of probability.</p>
+</details>
+</div>
+<p>The distribution of \(\bs{Y} = (Y_1, Y_2, \ldots, Y_k)\) is called the <dfn>multinomial distribution</dfn> with parameters \(n\) and \(\bs{p} = (p_1, p_2, \ldots, p_k)\). We also say that \( (Y_1, Y_2, \ldots, Y_{k-1}) \) has this distribution (recall that the values of \(k - 1\) of the counting variables determine the value of the remaining variable). Usually, it is clear from context which meaning of the term <em>multinomial distribution</em> is intended. Again, the ordinary <a href="book61.html">binomial distribution</a> corresponds to \(k = 2\).</p>
+<div class="unit" id="mar1">
+<p class="math">For each \(i \in \{1, 2, \ldots, k\}\), \(Y_i\) has the binomial distribution with parameters \(n\) and \(p_i\):
+	\[ \P(Y_i = j) = \binom{n}{j} p_i^j (1 - p_i)^{n-j}, \quad j \in \{0, 1, \ldots, n\} \]</p>
+<details>
+<summary>Details:</summary>
+<p>There is a simple probabilistic proof. If we think of each trial as resulting in outcome \(i\) or not, then clearly we have a sequence of \(n\) Bernoulli trials with success parameter \(p_i\). Random variable \(Y_i\) is the number of successes in the \(n\) trials.  The result could also be obtained by summing the joint probability density function in <a class="ref" href="#jnt1">linked result</a> 1 over all of the other variables, but this would be much harder.</p>
+</details>
+</div>
+<p>The multinomial distribution is preserved when the counting variables are combined.</p>
+<div class="unit" id="grp1">
+<p class="math">Suppose that \((A_1, A_2, \ldots, A_m)\) is a <a>partition</a> of the index set \(\{1, 2, \ldots, k\}\) into nonempty subsets. For \(j \in \{1, 2, \ldots, m\}\) let
+	\[ Z_j = \sum_{i \in A_j} Y_i, \quad q_j = \sum_{i \in A_j} p_i \]
+	Then \(\bs{Z} = (Z_1, Z_2, \ldots, Z_m)\) has the multinomial distribution with parameters \(n\) and \(\bs{q} = (q_1, q_2, \ldots, q_m)\).</p>
+<details>
+<summary>Details:</summary>
+<p>Again, there is a simple probabilistic proof. Each trial, independently of the others, results in an outome in \(A_j\) with probability \(q_j\).  For each \(j\), \(Z_j\) counts the number of trails which result in an outcome in \(A_j\).  This result could also be derived from the joint probability density function in <a class="ref" href="#jnt1">linked result</a> , but again, this would be a much harder proof. </p>
+</details>
+</div>
+<p>The multinomial distribution is also preserved when some of the counting variables are observed.</p>
+<div class="unit" id="cnd1">
+<p class="math">Suppose that \((A, B)\) is a partition of the index set \(\{1, 2, \ldots, k\}\) into nonempty subsets. Suppose that \((j_i : i \in B)\) is a sequence of nonnegative integers, indexed by \(B\) such that \(j = \sum_{i \in B} j_i \le n\). Let \(p = \sum_{i \in A} p_i\). Then the conditional distribution of \((Y_i: i \in A)\) given \((Y_i = j_i: i \in B)\) is multinomial with parameters \(n - j\) and \((p_i / p: i \in A)\).</p>
+<details>
+<summary>Details:</summary>
+<p>Again, there is a simple probabilistic argument and a harder analytic argument. If we know \(Y_i = j_i\) for \(i \in B\), then there are \(n - j\) trials remaining, each of which, independently of the others, must result in an outcome in \(A\). The conditional probability of a trial resulting in \(i \in A\) is \(p_i / p\).</p>
+</details>
+</div>
+<p>Combinations of the basic results involving grouping in <a class="ref" href="#grp1">linked result</a> and conditioning in <a class="ref" href="#cnd1">linked result</a> can be used to compute any marginal or conditional distributions.</p>
+<h4 id="mom">Moments</h4>
+<p>We will compute the <a href="book86.html">mean</a> and <a>variance</a> of each counting variable, and the <a>covariance</a> and correlation of each pair of variables.</p>
+<div class="unit" id="mom1">
+<p class="math">For \(i \in \{1, 2, \ldots, k\}\), the mean and variance of \(Y_i\) are</p>
+<ol class="sub">
+<li>\(\E(Y_i) = n p_i\)</li>
+<li>\(\var(Y_i) = n p_i (1 - p_i)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Recall that \(Y_i\) has the binomial distribution with parameters \(n\) and \(p_i\).</p>
+</details>
+</div>
+<div class="unit" id="mom2">
+<p class="math">For distinct \(i, \; j \in \{1, 2, \ldots, k\}\),</p>
+<ol class="sub">
+<li>\(\cov(Y_i, Y_j) = - n p_i p_j\)</li>
+<li>\(\cor(Y_i, Y_j) = -\sqrt{p_i p_j \big/ \left[(1 - p_i)(1 - p_j)\right]}\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>From the bi-linearity of the covariance operator, we have
+		\[ \cov(Y_i, Y_j) = \sum_{s=1}^n \sum_{t=1}^n \cov[\bs{1}(X_s = i), \bs{1}(X_t = j)] \]
+		If \(s = t\), the covariance of the indicator variables is \(-p_i p_j\). If \(s \ne t\) the covariance is 0 by independence. Part (b) can be obtained from part (a) using the definition of correlation and the variances of \(Y_i\) and \(Y_j\) given in <a class="ref" href="#mom1">linked result</a>.</p>
+</details>
+</div>
+<p>From <a class="ref" href="#mom2">linked result</a>, note that the number of times outcome \(i\) occurs and the number of times outcome \(j\) occurs are negatively correlated, but the correlation does not depend on \(n\).</p>
+<div class="unit" id="mom3">
+<p class="math">If \(k = 2\), then the number of times outcome 1 occurs and the number of times outcome 2 occurs are perfectly correlated.</p>
+<details>
+<summary>Details:</summary>
+<p>This follows immediately from <a class="ref" href="#mom2">linked result</a> since we must have \(i = 1\) and \(j = 2\), and \(p_2 = 1 - p_1\). Of course we can also argue this directly since \(Y_2 = n - Y_1\).</p>
+</details>
+</div>
+<h3 id="exe">Examples and Applications</h3>
+<div class="unit" id="exe1">
+<p class="app">In the <a class="ancillary">dice experiment</a>, select the number of aces. For each die distribution, start with a single die and add dice one at a time, noting the shape of the probability density function and the size and location of the mean/standard deviation bar. When you get to 10 dice, run the simulation 1000 times and compare the relative frequency function to the probability density function, and the empirical moments to the distribution moments.</p>
+</div>
+<div class="unit" id="exe2">
+<p class="math">Suppose that we throw 10 standard, fair dice. Find the probability of each of the following events: </p>
+<ol class="sub">
+<li>Scores 1 and 6 occur once each and the other scores occur twice each.</li>
+<li>Scores 2 and 4 occur 3 times each.</li>
+<li>There are 4 even scores and 6 odd scores.</li>
+<li>Scores 1 and 3 occur twice each given that score 2 occurs once and score 5 three times.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>0.00375</li>
+<li>0.0178</li>
+<li>0.205</li>
+<li>0.0879</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="exe3">
+<p class="math">Suppose that we roll 4 ace-six flat dice (faces 1 and 6 have probability \(\frac{1}{4}\) each; faces 2, 3, 4, and 5 have probability \(\frac{1}{8}\) each). Find the joint probability density function of the number of times each score occurs. </p>
+<details>
+<summary>Details:</summary>
+<p>\(f(u, v, w, x, y, z) = \binom{4}{u, v, w, x, y, z} \left(\frac{1}{4}\right)^{u+z} \left(\frac{1}{8}\right)^{v + w + x + y}\) for nonnegative integers \(u, \, v, \, w, \, x, \, y, \, z\) that sum to 4</p>
+</details>
+</div>
+<div class="unit" id="exe4">
+<p class="app">In the <a class="ancillary">dice experiment</a>, select 4 ace-six flats. Run the experiment 500 times and compute the joint relative frequency function of the number times each score occurs. Compare the relative frequency function to the true probability density function.</p>
+</div>
+<div class="unit" id="exe5">
+<p class="math">Suppose that we roll 20 ace-six flat dice. Find the covariance and correlation of the number of 1's and the number of 2's. </p>
+<details>
+<summary>Details:</summary>
+<p>covariance: \(-0.625\); correlation: \(-0.0386\)</p>
+</details>
+</div>
+<div class="unit" id="exe6">
+<p class="app">In the <a class="ancillary">dice experiment</a>, select 20 ace-six flat dice. Run the experiment 500 times, updating after each run. Compute the empirical covariance and correlation of the number of 1's and the number of 2's. Compare the results with the theoretical results in <a class="ref" href="#exe5">linked result</a>.</p>
+</div>
+
+
+</div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

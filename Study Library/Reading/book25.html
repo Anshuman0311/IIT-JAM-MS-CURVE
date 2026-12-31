@@ -1,0 +1,469 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>The Multivariate Normal Distribution</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/special/MultiNormal.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>The Multivariate Normal Distribution</small><div>
+<div class="latex">
+	\(\newcommand{\R}{\mathbb{R}}\)
+	\(\newcommand{\N}{\mathbb{N}}\)
+	\(\newcommand{\E}{\mathbb{E}}\)
+	\(\newcommand{\P}{\mathbb{P}}\)
+	\(\newcommand{\var}{\text{var}}\)
+	\(\newcommand{\sd}{\text{sd}}\)
+	\(\newcommand{\cov}{\text{cov}}\)
+	\(\newcommand{\cor}{\text{cor}}\)
+	\(\newcommand{\vc}{\text{vc}}\)
+	\(\newcommand{\bs}{\boldsymbol}\)
+</div>
+<header>
+
+<h2>The Multivariate Normal Distribution</h2>
+</header>
+<p>The multivariate normal distribution is among the most important of all multivariate distributions, particularly in statistical inference and the study of Gaussian processes such as <a>Brownian motion</a>. The distribution arises naturally from linear transformations of independent normal variables. In this section, we consider the bivariate normal distribution first, because explicit results can be given and because graphical interpretations are possible. Then, with the aid of matrix notation, we discuss the general multivariate distribution.</p>
+<h3 id="biv">The Bivariate Normal Distribution</h3>
+<h4>The Standard Distribution</h4>
+<p>Recall that the probability density function \( \phi \) of the <a href="book24.html">standard normal distribution</a> is given by
+\[ \phi(z) = \frac{1}{\sqrt{2 \pi}} e^{-z^2/2}, \quad z \in \R\]
+The corresponding distribution function is denoted \( \Phi \) and is considered a special function in mathematics:
+\[ \Phi(z) = \int_{-\infty}^z \phi(x) \, dx = \int_{-\infty}^z \frac{1}{\sqrt{2 \pi}} e^{-x^2/2} \, dx, \quad z \in \R \]
+Finally, the moment generating function \( m \) is given by
+\[ m(t) = \E\left(e^{t Z}\right) =  \exp\left[\frac{1}{2} \var(t Z)\right] = e^{t^2/2}, \quad t \in \R \]</p>
+<div class="unit">
+<p class="dfn">Suppose that \( Z \) and \( W \) are independent random variables, each with the standard normal distribution.  The distribution of \( (Z, W) \) is known as the <dfn>standard bivariate normal distribution</dfn>.</p>
+</div>
+<p>The basic properties of the standard bivariate normal distribution follow easily from independence and properties of the (univariate) normal distribution. Recall first that the graph of a function \( f: \R^2 \to \R \) is a surface. For \( c \in \R \), the set of points \( \left\{(x, y) \in \R^2: f(x, y) = c\right\} \) is the <dfn>level curve</dfn> of \( f \) at level \( c \). The graph of \( f \) can be understood by means of the level curves. </p>
+<div class="unit" id="pdf0">
+<p class="math">The probability density function \( \phi_2 \) of the standard bivariate normal distribution is given by
+	\[ \phi_2(z, w) = \frac{1}{2 \pi} e^{-\frac{1}{2}\left(z^2 + w^2\right)}, \quad  (z, w) \in \R^2 \]
+	<ol class="sub">
+<li>The level curves of \( \phi_2 \) are circles centered at the origin.</li>
+<li>The mode of the distribution is  \( (0, 0) \).</li>
+<li>\( \phi_2 \) is concave downward on \( \left\{(z, w) \in \R^2: z^2 + w^2 \lt 1\right\} \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>By independence, \( \phi_2(z, w) = \phi(z) \phi(w) \) for \( (z, w) \in \R^2 \). Parts (a) and (b) are clear. For part (c), the second derivative matrix of \( \phi_2 \) is
+		\[ \left[\begin{matrix} \phi_2(z, w)\left(z^2 - 1\right) &amp; \phi_2(z, w) z w \\ \phi_2(z, w) z w &amp; \phi_2(z, w)\left(w^2 - 1\right) \end{matrix}\right]\]
+		with determinant \( \phi_2^2(z, w) \left(1 - z^2 - w^2\right) \). The determinant is positive and the diagonal entries negative on the circular region \( \left\{(z, w) \in \R^2: z^2 + w^2 \lt 1\right\} \), so the matrix is negative definite on this region.</p>
+</details>
+</p></div>
+<p>Clearly \( \phi \) has a number of symmetry properties as well: \( \phi_2(z, w) \) is symmetric in \( z \) about 0 so that \(\phi_2(-z, w) = \phi_2(z, w)\); \( \phi_2(z, w) \) is symmetric in \( w \) about 0 so that \( \phi_2(z, -w) = \phi_2(z, w) \); \( \phi_2(z, w) \) is symmetric in \( (z, w) \) so that \( \phi_2(z, w) = \phi_2(w, z) \). In short, \( \phi_2 \) has the classical <q>bell shape</q> that we associate with normal distributions.</p>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">bivariate normal experiment</a>, keep the default settings to get the standard bivariate normal distribution. Run the experiment 1000 times. Observe the cloud of points in the scatterplot, and compare the empirical density functions to the probability density functions.</p>
+</div>
+<div class="unit" id="mgf0">
+<p class="math">Suppose that \( (Z, W) \) has the standard bivariate normal distribution. The <a href="book91.html#mgf">moment generating function</a> \( m_2 \) of \( (Z, W) \) is given by 
+	\[ m_2(s, t) = \E\left[\exp(s Z + t W)\right] = \exp\left[\frac{1}{2} \var(s Z + t W)\right] = \exp\left[\frac{1}{2}\left(s^2 + t^2\right)\right], \quad  (s, t) \in \R^2 \]</p>
+<details>
+<summary>Details:</summary>
+<p>By independence, \( m_2(s, t) = m(s) m(t) \) for \( (s, t) \in \R^2 \) where \( m \) is the standard normal MGF.</p>
+</details>
+</div>
+<h4>The General Distribution</h4>
+<p>The general bivariate normal distribution can be constructed by means of an affine transformation on a standard bivariate normal vector. The distribution has 5 parameters. As we will see, two are location parameters, two are scale parameters, and one is a correlation parameter.</p>
+<div class="unit" id="dfn1">
+<p class="dfn">Suppose that \( (Z, W) \) has the standard bivariate normal distribution. Let \(\mu, \, \nu \in \R\); \(\sigma, \, \tau \in (0, \infty)\);  and \(\rho \in (-1, 1)\), and let \(X\) and \(Y\) be new random variables defined by
+	\begin{align}
+		X &amp; = \mu + \sigma \, Z \\
+		Y &amp; = \nu + \tau \rho Z + \tau \sqrt{1 - \rho^2} W 
+	\end{align}
+	The <a href="book223.html">joint distribution</a> of \((X, Y)\) is called the <dfn>bivariate normal distribution</dfn> with parameters \((\mu, \nu, \sigma, \tau, \rho)\).</p>
+</div>
+<p>We can use the <a href="book226.html">change of variables formula</a> to find the joint probability density function.</p>
+<div class="unit" id="pdf1">
+<p class="math">Suppose that \( (X, Y) \) has the bivariate normal distribution with the parameters \( (\mu, \nu, \sigma, \tau, \rho) \) as specified above. The joint probability density function \( f \) of \((X, Y)\) is given by
+	\[ f(x, y) = \frac{1}{2 \pi \sigma \tau \sqrt{1 - \rho^2}} \exp \left\{ -\frac{1}{2 (1 - \rho^2)} \left[ \frac{(x - \mu)^2}{\sigma^2} - 2 \rho \frac{(x - \mu)(y - \nu)}{\sigma \tau} + \frac{(y - \nu)^2}{\tau^2} \right] \right\}, \quad (x, y) \in \R^2 \]</p>
+<ol class="sub">
+<li>The level curves of \( f \) are ellipses centered at \((\mu, \nu)\).</li>
+<li>The mode of the distribution is \( (\mu, \nu) \).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Consider the transformation that defines \((x, y)\) from \((z, w)\) in definition <a class="ref" href="#dfn1">linked result</a>. The inverse transformation is given by
+		\begin{align}
+			z &amp; = \frac{x - \mu}{\sigma} \\
+			w &amp; = -\rho \frac{x - \mu}{\sigma \, \sqrt{1 - \rho^2}} + \frac{y - \nu}{\tau \, \sqrt{1 - \rho^2}}
+		\end{align}
+		The Jacobian of the inverse transformation is
+		\[ \frac{\partial(z, w)}{\partial(x, y)} = \frac{1}{\sigma \tau \sqrt{1 - \rho^2}} \]
+		Note that the Jacobian is a constant, because the transformation is affine. The result now follows from the independence of \(Z\) and \(W\), and the change of variables formula</p>
+<ol class="sub">
+<li>Note that \( f \) has the form \( f(x, y) = a \exp\left[- b g(x, y)\right] \) where \( a \) and \( b \) are positive constants and 
+			\[ g(x, y) = \frac{(x - \mu)^2}{\sigma^2} - 2 \rho \frac{(x - \mu)(y - \nu)}{\sigma \tau} + \frac{(y - \nu)^2}{\tau^2}, \quad (x, y) \in \R^2 \]
+			The graph of \( g \) is a paraboloid opening upward. The level curves of \( f \) are the same as the level curves of \( g \) (but at different levels of course).</li>
+<li>The maximum of \( f \) occurs at the minimum of \( g \), at the point \( (\mu, \nu) \).</li>
+</ol>
+</details>
+</div>
+<p>The following theorem gives fundamental properties of the bivariate normal distribution.</p>
+<div class="unit" id="prp1">
+<p class="math">Suppose that \((X, Y)\) has the bivariate normal distribution with parameters \((\mu, \nu, \sigma, \tau, \rho)\) as specified above. Then</p>
+<ol class="sub">
+<li>\(X\) is normally distributed with mean \(\mu\) and standard deviation \(\sigma\).</li>
+<li>\(Y\) is normally distributed with mean \(\nu\) and standard deviation \(\tau\).</li>
+<li>\(\cor(X, Y) = \rho\).</li>
+<li>\( X \) and \( Y \) are independent if and only if \( \rho = 0 \).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>These result can be proved from the probability density function, but it's easier and more helpful to use the transformation definition. So, assume that \( (X, Y) \) is defined in terms of the standard bivariate normal pair \( (Z, W) \) as in definition <a class="ref" href="#dfn1">linked result</a>.</p>
+<ol class="sub">
+<li>\( X = \mu + \sigma Z \) so \( X \) has the normal distribution with mean \( \mu \) and standard deviation \( \sigma \). This is a basic property of the <a href="book24.html">normal distribution</a>, and indeed is the way that the general normal variable is constructed from a standard normal variable.</li>
+<li>Since \( Z \) and \( W \) are independent and each has the standard normal distribution, \( Y = \nu +  \tau \rho Z + \tau \sqrt{1 - \rho^2} W  \) is normally distributed by another basic property. Because \( Z \) and \( W \) have mean 0, it follows from the linear property of <a href="book86.html">expected value</a>) that \( \E(Y) = \nu \). Similarly, since \( Z \) and \( W \) have variance 1, it follows from basic properties of <a>variance</a> that \( \var(Y) = \tau^2 \rho^2 + \tau^2 (1 - \rho^2) = \tau^2\).</li>
+<li>Using the bi-linear property of <a>covariance</a> and independence we have \( \cov(X, Y) = \rho \tau \sigma \, \cov(Z, Z) = \rho \tau \sigma \), and hence from (a) and (b), \( \cor(X, Y) = \rho \).</li>
+<li>As a general property, recall that if \( X \) and \( Y \) are independent then \( \cor(X, Y) = 0 \). Conversely, if \( \rho = 0 \) then \( X = \mu + \sigma Z \) and \( Y = \nu + \tau W \). Since \( Z \) and \( W \) are independent, so are \( X \) and \( Y \).</li>
+</ol>
+</details>
+</div>
+<p>So two random variables with a joint normal distribution are independent if and only if they are uncorrelated.</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">bivariate normal experiment</a>, change the standard deviations of \(X\) and \(Y\) with the scrollbars. Watch the change in the shape of the probability density functions. Now change the correlation with the scrollbar and note that the probability density functions do <em>not</em> change. For various values of the parameters, run the experiment 1000 times. Observe the cloud of points in the scatterplot, and compare the empirical density functions to the probability density functions.</p>
+</div>
+<p>In the case of perfect correlation (\( \rho = 1 \) or \( \rho = -1 \)), the distribution of \( (X, Y) \) is also said to be bivariate normal, but <dfn>degenerate</dfn>. In this case, we know from our study of <a>covariance and correlation</a> that \( (X, Y) \) takes values on the regression line \( \left\{(x, y) \in \R^2: y = \nu + \rho \frac{\tau}{\sigma} (x - \mu)\right\} \), and hence does not have a probability density function (with respect to Lebesgue measure on \( \R^2 \)). Degenerate normal distributions will be discussed in more detail below.</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">bivariate normal experiment</a>, run the experiment 1000 times with the values of \( \rho \) given below and selected values of \( \sigma \) and \( \tau \). Observe the cloud of points in the scatterplot and compare the empirical density functions to the probability density functions.</p>
+<ol class="sub">
+<li>\( \rho \in \{0, 0.3, 0.5, 0.7, 1\} \)</li>
+<li>\( \rho \in \{-0.3, -0.5, -0.7, -1\} \)</li>
+</ol>
+</div>
+<p>The conditional distributions are also normal.</p>
+<div class="unit">
+<p class="math">Suppose that \( (X, Y) \) has the bivariate normal distribution with parameters \( (\mu, \nu, \sigma, \tau, \rho) \) as specified above.</p>
+<ol class="sub">
+<li>For \( x \in \R \), the conditional distribution of \(Y\) given \(X = x\) is normal with mean \( \E(Y \mid X = x) = \nu + \rho \frac{\tau}{\sigma} (x - \mu) \) and variance \(\var(Y \mid X = x) = \tau^2 \left(1 - \rho^2\right)\).
+		</li>
+<li>For \( y \in \R \), the conditional distribution of \(X\) given \(Y = y\) is normal with mean \( \E(X \mid Y = y) = \mu + \rho \frac{\sigma}{\tau} (y - \nu) \) and variance \(\var(X \mid Y = y) = \sigma^2 \left(1 - \rho^2\right)\).
+		</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>We give two proofs. The first uses density functions. By symmetry, we need only prove (a). The conditional PDF of \( Y \) given \( X = x \) is \( y \mapsto f(x, y) \big/ g(x) \) where \( f \) is the joint PDF in <a class="ref" href="#pdf1">linked result</a>, and where \( g \) is the PDF of \( X \), namely the normal PDF with mean \( \mu \) and standard deviation \( \sigma \). The result then follows after some algebra.</p>
+<p>The second proof uses random variables. Again, we only need to prove (a). We can assume that \( (X, Y) \) is defined in terms of a standard normal pair \( (Z, W) \) as in definition <a class="ref" href="#dfn1">linked result</a>. Hence
+		\[ Y = \nu + \rho \tau \frac{X - \mu}{\sigma} + \tau \sqrt{1 - \rho^2} W \]
+		Since that \(X\) and \(W\) are independent, the conditional distribution of \( Y \) given \( X = x \) is the distribution of \( \nu + \rho \tau \frac{x - \mu}{\sigma} + \tau \sqrt{1 - \rho^2} W \). The latter distribution is normal, with mean and variance specified in the theorem.</p>
+</details>
+</div>
+<p>Note that the conditional variances do not depend on the value of the given variable.</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">bivariate normal experiment</a>, set the standard deviation of \(X\) to 1.5, the standard deviation of \(Y\) to 0.5, and the correlation to 0.7.</p>
+<ol class="sub">
+<li>Run the experiment 100 times.</li>
+<li>For each run, compute \(\E(Y \mid X = x)\) the predicted value of \(Y\) for the given the value of \(X\).</li>
+<li>Over all 100 runs, compute the square root of the average of the squared errors between the predicted value of \(Y\) and the true value of \(Y\).</li>
+</ol>
+</div>
+<p>You may be perplexed by the lack of symmetry in how \( (X, Y) \) is defined in terms of \( (Z, W) \) in the original definition <a class="ref" href="#dfn1">linked result</a>. Note however that the distribution is completely determined by the 5 parameters. If we define \( X^\prime = \mu + \sigma \rho Z + \sigma \sqrt{1 - \rho^2} W \) and \( Y^\prime = \nu + \tau Z \) then \( (X^\prime, Y^\prime) \) has the same distribution as \( (X, Y) \), namely the bivariate normal distribution with parameters \( (\mu, \nu, \sigma, \tau, \rho) \) (although, of course \( (X^\prime, Y^\prime) \) and \( (X, Y) \) are different random vectors).  There are other ways to define the same distribution as an affine transformation of \( (Z, W) \)—the situation will be clarified in the next subsection.</p>
+<div class="unit" id="mgf1">
+<p class="math">Suppose that \( (X, Y) \) has the bivariate normal distribution with parameters \( (\mu, \nu, \sigma, \tau, \rho) \). Then \( (X, Y) \) has moment generating function \( M \) given by
+	\[ M(s, t) = \E\left[\exp\left(sX + tY\right)\right] = \exp\left[\E(s X + t Y) + \frac{1}{2} \var(s X + t Y)\right] = \exp\left[\mu s + \nu t + \frac{1}{2} \left( \sigma^2 s^2 + 2 \rho \sigma \tau s t +  \tau^2 t^2\right) \right], \quad (s, t) \in \R^2 \]</p>
+<details>
+<summary>Details:</summary>
+<p>Using the representation of \( (X, Y) \) in terms of the standard bivariate normal vector \( (Z, W) \) in definition <a class="ref" href="#dfn1">linked result</a> and collecting terms gives
+		\[ M(s, t) = \E\left(\exp\left[(\mu s + \nu t) + (\sigma s + \rho \tau t) Z + \tau \sqrt{1 - \rho^2} t W\right] \right)\]
+		Hence from independence we have 
+		\[ M(s, t) = \exp(\mu s + \nu t) m(\sigma s + \rho \tau t) m\left(\tau \sqrt{1 - \rho^2} t\right)  \]
+		where \( m \) is the standard normal MGF. Substituting and simplifying gives the result.</p>
+</details>
+</div>
+<p>We showed in <a class="ref" href="#prp1">linked result</a> that if \( (X, Y) \) has a bivariate normal distribution then the marginal distributions of \( X \) and \( Y \) are also normal. The converse is not true.</p>
+<div class="unit">
+<p class="math">Suppose that \( (X, Y) \) has probability density function \( f \) given by
+	\[ f(x, y) = \frac{1}{2 \pi} e^{-(x^2 + y^2)/2} \left[1 + x y e^{-(x^2 + y^2 - 2)} / 2\right], \quad (x, y) \in \R^2 \]</p>
+<ol class="sub">
+<li>\( X \) and \( Y \) each have standard normal distributions.</li>
+<li>\( (X, Y) \) does not have a bivariate normal distribution.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Note that \( f(x, y) = \phi_2(x, y) [1 + u(x) u(y)] \) for \( (x, y) \in \R^2 \), where \( \phi_2 \) is the bivariate standard normal PDF <a class="ref" href="#pdf0">linked result</a> and where \( u \) is given by \( u(t) = t e^{-(t^2 - 1) / 2} \) for \( t \in \R \). From simple calculus, \( u \) is symmetric about 0, has a local maximum at \( t = 1 \), and \( u(t) \to 0 \) as \( t \to \infty \). In particular, \( |u(t)| \le 1 \) for \( t \in \R \) and hence \( f(x, y) \ge 0 \) for \( (x, y) \in \R^2 \). Next, a helpful trick is that we can write integrals of \( f \) as expected values of functions of a standard normal pair \( (Z, W) \). In particular,
+		\[ \int_{\R^2} f(x, y) d(x, y) = \E[1 + u(Z) u(W)] = 1 + \E[u(Z)] \E[u(W)] = 1 \]
+		since \( \E[u(Z)] = \E[u(W)] = 0 \) by the symmetry of the standard normal distribution and the symmetry of \( u \) about 0. Hence \( f \) is a valid PDF on \( \R^2 \). Suppose now that \( (X, Y) \) has PDF \( f \).</p>
+<ol class="sub">
+<li>The PDF of \( X \) at \( x \in \R \) is
+			\[\int_\R f(x, y) dy = \int_\R \phi_2(x, y) dy + u(x) \E[u(W)] = \phi(x)\]
+			where as usual, \( \phi \) is the standard normal PDF on \( \R \). By symmetry, \( Y \) also has the standard normal distribution.
+			</li>
+<li>\( f \) does not have the form of a bivariate normal PDF in <a class="ref" href="#pdf1">linked result</a> and hence \( (X, Y) \) does not have a bivariate normal distribution.</li>
+</ol>
+</details>
+</div>
+<h4>Transformations</h4>
+<p>Like its univariate counterpart, the family of bivariate normal distributions is preserved under two types of transformations on the underlying random vector: affine transformations and sums of independent vectors.  We start with a preliminary result on affine transformations that should help clarify the original definition <a class="ref" href="#dfn1">linked result</a>. Throughout this discussion, we assume that the parameter vector \( (\mu, \nu, \sigma, \tau, \rho) \) satisfies the usual conditions: \( \mu, \, \nu \in \R \), and \( \sigma, \, \tau \in (0, \infty) \), and \( \rho \in (-1, 1) \).</p>
+<div class="unit">
+<p class="math">Suppose that \( (Z, W) \) has the standard bivariate normal distribution. Let \( X = a_1 + b_1 Z + c_1 W \) and \( Y = a_2 + b_2 Z + c_2 W \) where the coefficients are in \( \R \) and \( b_1 c_2 - c_1 b_2 \ne 0 \). Then \( (X, Y) \) has a bivariate normal distribution with parameters given by</p>
+<ol class="sub">
+<li>\( \E(X) = a_1 \)</li>
+<li>\( \E(Y) = a_2 \)</li>
+<li>\( \var(X) = b_1^2 + c_1^2 \)</li>
+<li>\( \var(Y) = b_2^2 + c_2^2 \)</li>
+<li>\( \cov(X, Y) = b_1 b_2 + c_1 c_2 \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>A direct proof using the change of variables formula is possible, but our goal is to show that \( (X, Y) \) can be written in the form given above in definition <a class="ref" href="#dfn1">linked result</a>. First, parts (a)–(e) follow from basic properties of expected value, variance, and covariance. So, in the notation used in the definition, we have \( \mu = a_1 \), \( \nu = a_2 \), \( \sigma = \sqrt{b_1^2 + c_1^2} \), \( \tau = \sqrt{b_2^2 + c_2^2} \), and 
+		\[ \rho = \frac{b_1 b_2 + c_1 c_2}{\sqrt{b_1^2 + c_1^2} \sqrt{b_2^2 + c_2^2}} \]
+		(Note from the assumption on the coefficients that \( b_1^2 + c_1^2 \gt 0 \) and \( b_2^2 + c_2^2 \gt 0 \)). Simple algebra shows that
+		\[ \sqrt{1 - \rho^2} = \frac{b_1 c_2 - c_1 b_2}{\sqrt{b_1^2 + c_1^2} \sqrt{b_2^2 + c_2^2}} \]
+		Next we define
+		\begin{align}
+			U &amp; = \frac{b_1 Z + c_1 W}{\sqrt{b_1^2 + c_1^2}} \\
+			V &amp; = \frac{c_1 Z - b_1 W}{\sqrt{b_1^2 + c_1^2}}
+		\end{align}
+		The transformation that defines \( (u, v) \) from \( (z, w) \) is its own inverse, and has Jacobian 1. Hence it follows that \( (U, V) \) has the same joint distribution as \( (Z, W) \), namely the standard bivariate normal distribution.  Simple algebra shows that
+		\begin{align}
+			X &amp; = a_1 + \sqrt{b_1^2 + c_1^2} U = \mu + \sigma U \\
+			Y &amp; = a_2 + \frac{b_1 b_2 + c_1 c_2}{\sqrt{b_1^2 + c_1^2}} U + \frac{c_1 b_2 - b_1 c_2}{\sqrt{b_1^2 + c_1^2}} V = \nu + \tau \rho U + \tau \sqrt{1 - \rho^2} V
+		\end{align}
+		This is the form given in definition <a class="ref" href="#dfn1">linked result</a>, so it follows that \( (X, Y) \) has a bivariate normal distribution.</p>
+</details>
+</div>
+<p>Now it is easy to show more generally that the bivariate normal distribution is closed with respect to affine transformations.</p>
+<div class="unit">
+<p class="math">Suppose that \( (X, Y) \) has the bivariate normal distribution with parameters \( (\mu, \nu, \sigma, \tau, \rho) \). Define \(U = a_1 + b_1 X + c_1 Y\) and \(V = a_2  + b_2 X + c_2 Y\), where the coefficients are in \(\R\) and \(b_1 c_2 - c_1 b_2 \ne 0\). Then \((U, V)\) has a bivariate normal distribution with parameters as follows:</p>
+<ol class="sub">
+<li>\(\E(U) = a_1 + b_1 \mu + c_1 \nu\)</li>
+<li>\(\E(V) = a_2 + b_2 \mu + c_2 \nu\)</li>
+<li>\(\var(U) = b_1^2 \sigma^2 + c_1^2 \tau^2 + 2 b_1 c_1 \rho \sigma \tau\)</li>
+<li>\(\var(V) = b_2^2 \sigma^2 + c_2^2 \tau^2 + 2 b_2 c_2 \rho \sigma \tau\)</li>
+<li>\(\cov(U, V) = b_1 b_2 \sigma^2 + c_1 c_2 \tau^2 + (b_1 c_2  + b_2 c_1) \rho \sigma \tau \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>From our original construction <a class="ref" href="#dfn1">linked result</a>, we can write \( X = \mu + \sigma Z \) and \( Y = \nu + \tau \rho Z + \tau \sqrt{1 - \rho^2} W \) where \( (Z, W) \) has the standard bivariate normal distribution.  Then by simple substitution, \( U = A_1 + B_1 Z + C_1 W \) and \( V = A_2 + B_2 Z + C_2 W \) where \(A_i = a_i + b_i \mu + c_i\nu \), \(B_i = b_i \sigma + c_i \tau \rho \), \(C_i = c_i \tau \sqrt{1 - \rho^2} \) for \( i \in \{1, 2\} \). By simple algebra,
+		\[ B_1 C_2 - C_1 B_2 = \sigma \tau \sqrt{1 - \rho^2}(b_1 c_2 - c_1 b_2) \ne 0 \]
+		Hence \( (U, V) \) has a bivariate normal distribution from the previous theorem. Parts (a)–(e) follow from basic properties of expected value, variance, and covariance.</p>
+</details>
+</div>
+<p>The bivariate normal distribution is preserved with respect to sums of independent variables.</p>
+<div class="unit">
+<p class="math">Suppose that \( (X_i, Y_i) \) has the bivariate normal distribution with parameters \( (\mu_i, \nu_i, \sigma_i, \tau_i, \rho_i) \) for \( i \in \{1, 2\} \), and that \( (X_1, Y_1) \) and \( (X_2, Y_2) \) are independent. Then \( (X_1 + X_2, Y_1 + Y_2) \) has the bivariate normal distribution with parameters given by</p>
+<ol class="sub">
+<li>\( \E(X_1 + X_2) = \mu_1 + \mu_2 \)</li>
+<li>\( \E(Y_1 + Y_2) = \nu_1 + \nu_2 \)</li>
+<li>\( \var(X_1 + X_2) = \sigma_1^2 + \sigma_2^2 \)</li>
+<li>\( \var(Y_1 + Y_2) = \tau_1^2 + \tau_2^2 \)</li>
+<li>\( \cov(X_1 + X_2, Y_1 + Y_2) \) = \( \rho_1 \sigma_1 \tau_1 + \rho_2 \sigma_2 \tau_2 \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Let \( M_i \) denote the MGF of \( (X_i, Y_i) \) for \( i \in \{1, 2\} \) and let \( M \) denote the MGF of \( (X_1 + X_2, Y_1 + Y_2) \). By independence, \( M(s, t) = M_1(s, t) M_2(s, t) \) for \( (s, t) \in \R^2 \). Using the bivariate normal MGF <a class="ref" href="#mgf1">linked result</a>, and basic properties of the exponential function,
+		\[ M(s, t) = \exp\left(\E\left[s(X_1 + X_2) + t(Y_1 + Y_2)\right] + \frac{1}{2} \var\left[s(X_1 + X_2) + t(Y_1 + Y_2)\right]\right), \quad (s, t) \in \R^2 \]
+		Of course from basic properties of expected value, variance, and covariance, 
+		\begin{align}
+			\E\left[s(X_1 + X_2) + t(Y_1 + Y_2)\right] &amp; = s(\mu_1 + \mu_2) + t(\nu_1 + \nu_2) \\
+			\var\left[s(X_1 + X_2) + t(Y_1 + Y_2)\right] &amp; = s(\sigma_1^2 + \sigma_2^2) + t(\tau_1^2 + \tau_2^2) + 2 s t (\rho_1 \sigma_1 \tau_1 + \rho_2 \sigma_2 \tau_2)
+		\end{align}
+		Substituting gives the result.</p>
+</details>
+</div>
+<p>The following result is important in the simulation of normal variables.</p>
+<div class="unit">
+<p class="math">Suppose that \( (Z, W) \) has the standard bivariate normal distribution. Define the polar coordinates \((R, \Theta)\) of \((Z, W)\) by the equations \(Z = R \, \cos \Theta\), \(W = R \, \sin \Theta\) where \(R \ge 0\) and \(0 \le \Theta \lt 2 \, \pi\). Then</p>
+<ol class="sub">
+<li>\(R\) has probability density function \( g \) given by \(g(r) = r \, e^{-\frac{1}{2} r^2}\) for \(r \in [0, \infty)\).</li>
+<li>\(\Theta\) is uniformly distributed on \([0, 2 \pi)\).</li>
+<li>\(R\) and \(\Theta\) are independent.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The Jacobian of the polar coordinate transformation that gives \( (z, w) \) from \( (r, \theta) \) is \( r \), as we all remember from calculus.  Hence by the change of variables theorem, the PDF \( g \) of \( (R, \Theta) \) in terms of the from standard normal PDF <a class="ref" href="#pdf0">linked result</a> \( \phi_2 \) is given by 
+		\[ g(r, \theta) = \phi_2(r \cos \theta, r \sin \theta) r = \frac{1}{2 \pi} r e^{-r^2 /2}, \quad (r, \theta) \in [0, \infty) \times [0, 2 \pi) \]
+		The result then follows from the factorization theorem for independent random variables.</p>
+</details>
+</div>
+<p>The distribution of \(R\) is known as the <dfn>standard Rayleigh distribution</dfn>, named for <a class="ancillary">William Strutt, Lord Rayleigh</a>.  The <a>Rayleigh distribution</a> studied in more detail in a separate section.</p>
+<p>Since the <a href="book225.html#qnt">quantile function</a> \( \Phi^{-1} \) of the normal distribution cannot be given in a simple, closed form, we cannot use the usual <a href="book226.html#sim">random quantile method</a> of simulating a normal random variable. However, the quantile method works quite well to simulate a Rayleigh variable, and of course simulating uniform variables is trivial. Hence we have a way of simulating a standard bivariate normal vector with a pair of random numbers (which, you will recall are independent random variables, each with the <a>standard uniform distribution</a>, that is, the uniform distribution on \( [0, 1) \)).</p>
+<div class="unit">
+<p class="math">Suppose that \( U \) and \( V \) are independent random variables, each with the standard uniform distribution. Let \( R = \sqrt{-2 \ln U} \) and \( \Theta = 2 \pi V \). Define \( Z = R \cos \Theta \) and \( W = R \sin \Theta \). Then \( (Z, W) \) has the standard bivariate normal distribution.</p>
+<details>
+<summary>Details:</summary>
+<p>The Rayleigh distribution function \( F \) is given by \( F(r) = 1 - e^{-r^2 / 2} \) for \( r \in [0, \infty) \) and hence the quantile function is given by \( F^{-1}(p) = \sqrt{-2 \ln(1 - p)} \) for \( p \in [0, 1) \). Hence if \( U \) has the standard uniform distribution, then \( \sqrt{-2 \ln (1 - U)} \) has the Rayleigh distribution. But \( 1 - U \) also has the standard uniform distribution so \( R = \sqrt{-2 \ln U } \) also has the Rayleigh distribution. If \( V \) has the standard uniform distribution then of course \( 2 \pi V \) is uniformly distributed on \( [0, 2 \pi) \). If \( U \) and \( V \) are independent, then so are \( R \) and \( \Theta \). By the previous theorem, if \( Z = R \cos \Theta  \) and \( W = R \sin \Theta \), then \( (Z, W) \) has the standard bivariate normal distribution.</p>
+</details>
+</div>
+<p>Of course, if we can simulate \( (Z, W) \) with a standard bivariate normal distribution, then we can simulate \( (X, Y) \) with the general bivariate normal distribution, with parameter \( (\mu, \nu, \sigma, \tau, \rho) \) by definition <a class="ref" href="#dfn1">linked result</a>, namely \( X = \mu + \sigma Z \), \( Y = \nu + \tau \rho Z + \tau \sqrt{1 - \rho^2} W \).</p>
+<h3 id="mlt"> The General Multivariate Normal Distribution</h3>
+<p>The general multivariate normal distribution is a natural generalization of the bivariate normal distribution studied above. The exposition is very compact and elegant using <a>expected value and covariance matrices</a>, and would be horribly complex without these tools. Thus, this section requires some prerequisite knowledge of linear algebra. In particular, recall that \(\boldsymbol{A}^T\) denotes the transpose of a matrix \(\boldsymbol{A}\) and that we identify a vector in \(\R^n\) with the corresponding \(n \times 1\) column vector.</p>
+<h4>The Standard Distribution</h4>
+<div class="unit" id="dfn2">
+<p class="dfn">Suppose that \(\bs Z = (Z_1, Z_2, \ldots, Z_n)\) is a vector of <a href="book158.html">independent</a> random variables, each with the <a href="book24.html">standard normal distribution</a>. Then \(\bs Z\) is said to have the \(n\)-dimensional <dfn>standard normal distribution</dfn>.</p>
+<ol class="sub">
+<li>\(\E(\bs Z) = \bs{0}\) (the zero vector in \(\R^n\)).</li>
+<li>\(\vc(\bs Z) = I\) (the \(n \times n\) identity matrix).</li>
+</ol>
+</div>
+<div class="unit" id="pdf2">
+<p class="math">\(\bs Z\) has probability density function \( \phi_n \) given by
+	\[ \phi_n(\bs z) = \frac{1}{(2 \pi)^{n/2}} \exp \left( -\frac{1}{2} \bs z \cdot \bs z \right) = \frac{1}{(2 \pi)^{n/2}} \exp\left(-\frac{1}{2} \sum_{i=1}^n z_i^2\right), \quad \bs z = (z_1, z_2, \ldots, z_n) \in \R^n \]
+	where as usual, \( \phi \) is the standard normal PDF.</p>
+<details>
+<summary>Details:</summary>
+<p>By independence, \( \phi_n(\bs z) = \phi(z_1) \phi(z_2) \cdots \phi(z_n) \).</p>
+</details>
+</div>
+<div class="unit" id="mgf2">
+<p class="math">\(\bs Z\) has moment generating function \( m_n \) given by
+	\[ m_n(\bs t) = \E\left[\exp(\bs t \cdot \bs Z)\right] = \exp\left[\frac{1}{2} \var(\bs t \cdot \bs Z)\right] = \exp \left( \frac{1}{2} \bs t \cdot \bs t \right) = \exp\left(\frac{1}{2} \sum_{i=1}^n t_i^2\right), \quad \bs t = (t_1, t_2, \ldots, t_n) \in \R^n \]
+	<details>
+<summary>Details:</summary>
+<p>By independence, \( \E\left[\exp(\bs t \cdot \bs Z)\right] = m(t_1) m(t_2) \cdots m(t_n) \) where \( m \) is the standard normal MGF.</p>
+</details>
+</p></div>
+<h4>The General Distribution</h4>
+<div class="unit" id="dfn3">
+<p class="dfn">Suppose that \(\bs Z\) has the \(n\)-dimensional standard normal distribution. Suppose also that \(\bs \mu \in \R^n\) and that \(\bs A \in \R^{n \times n}\) is invertible. The random vector \(\bs X = \bs \mu + \bs A \bs Z\) has an <dfn>\(n\)-dimensional normal distribution</dfn>.</p>
+<ol class="sub">
+<li>\(\E(\bs X) = \bs \mu\).</li>
+<li>\(\vc(\bs X) = \bs A \, \bs A^T\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>From the linear property of expected value, \( \E(\bs X) = \bs \mu + \bs A \E(\bs Z) = \bs \mu \).</li>
+<li>From basic properties of the variance-covariance matrix, \( \vc(\bs X) = \bs A \bs A^T \vc(\bs Z) = \bs A \bs A^T \).</li>
+</ol>
+</details>
+</div>
+<p>In the context of this result, recall that the variance-covariance matrix \(\vc(\bs X) = \bs A \bs A^T\) is symmetric and positive definite (and hence also invertible). We will now see that the multivariate normal distribution is completely determined by the expected value vector \( \bs \mu \) and the variance-covariance matrix \( \bs V \), and hence these give the basic parameters of the distribution.</p>
+<div class="unit" id="pdf3">
+<p class="math">Suppose that \(\bs X\) has an \( n \)-dimensional normal distribution with expected value vector \( \bs \mu \) and variance-covariance matrix \(\bs V \). The probability density function \( f \) of \( \bs X \) is given by</p>
+	\[ f(\bs x) = \frac{1}{(2 \pi)^{n/2} \sqrt{\det(\bs V)}} \exp \left[ -\frac{1}{2} (\bs x - \bs \mu) \cdot \bs V^{-1} (\bs x - \bs \mu) \right], \quad \bs x \in \R^n \]
+	<details>
+<summary>Details:</summary>
+<p>From definition <a class="ref" href="#dfn3">linked result</a> can assume that \( \bs X = \bs \mu + \bs A \bs Z \) where \( \bs A  \in \R^{n \times n}\) is invertible and \( \bs Z \) has the \( n \)-dimensional standard normal distribution, so that \( \bs V = \bs A \bs A^T \). The inverse of the transformation \( \bs x = \bs \mu + \bs A \bs z \) is \( \bs z = \bs A^{-1}(\bs x - \bs \mu) \) and hence the Jacobian of the inverse transformation is \( \det\left(\bs A^{-1}\right) = 1 \big/ \det(\bs A) \). Using the <a href="book226.html">multivariate change of variables theorem</a>, 
+		\[ f(\bs x) =  \frac{1}{\left|\det(\bs A)\right|} \phi_n\left[\bs A^{-1}(\bs x - \bs \mu)\right] = \frac{1}{(2 \pi)^{n/2} \left|\det(\bs A)\right|} \exp\left[-\frac{1}{2} \bs A^{-1}(\bs x - \bs \mu) \cdot \bs A^{-1}(\bs x - \bs \mu)\right], \quad \bs x \in \R^n \]
+		But \( \det(\bs V) = \det\left(\bs A \bs A^T\right) = \det(\bs A) \det\left(\bs A^T\right) = \left[\det(\bs A)\right]^2 \)
+		and hence \( \left|\det(\bs A)\right| = \sqrt{\det(\bs V)} \). Also,
+		\begin{align}
+			\bs A^{-1}(\bs x - \bs \mu) \cdot \bs A^{-1}(\bs x - \bs \mu) &amp; = \left[\bs A^{-1}(\bs x - \bs \mu)\right]^T \bs A^{-1}(\bs x - \bs \mu) = (\bs x - \bs \mu)^T \left(\bs A^{-1}\right)^T \bs A^{-1} (\bs x - \bs \mu) \\ &amp; = (\bs x - \bs \mu)^T \left(\bs A^T\right)^{-1} \bs A^{-1} (\bs x - \bs \mu) = (\bs x - \bs \mu)^T \left(\bs A \bs A^T\right)^{-1} (\bs x - \bs \mu)\\ 
+			&amp; = (\bs x - \bs \mu)^T \bs V^{-1} (\bs x - \bs \mu) = (\bs x - \bs \mu) \cdot \bs V^{-1} (\bs x - \bs \mu)
+		\end{align}
+		</p>
+</details>
+</div>
+<div class="unit" id="mgf3">
+<p class="math">Suppose again that \(\bs X\) has an \( n \)-dimensional normal distribution with expected value vector \( \bs \mu \) and variance-covariance matrix \(\bs V \). The moment generating function \( M \) of \( \bs X \) is given by
+	\[ M(\bs t) = \E\left[\exp(\bs t \cdot \bs X)\right] = \exp\left[\E(\bs t \cdot \bs X) + \frac{1}{2} \var(\bs t \cdot \bs X)\right] = \exp \left( \bs t \cdot \bs \mu + \frac{1}{2} \bs t \cdot \bs V \bs t \right), \quad \bs t \in \R^n \]</p>
+<details>
+<summary>Details:</summary>
+<p>Once again we start with definition <a class="ref" href="#dfn3">linked result</a> and assume that \( \bs X = \bs \mu + \bs A \bs X \) where \( \bs A \in \R^{n \times n} \) is invertible. we have \(\E\left[\exp(\bs t \cdot \bs X\right] = \exp(\bs t \cdot \bs \mu) \E\left[\exp(\bs t \cdot \bs A \bs Z)\right] \). But \( \bs t \cdot \bs A \bs Z = \left(\bs A^T \bs t\right) \cdot \bs Z \) so using the MGF of \( \bs Z \) in <a class="ref" href="#mgf2">linked result</a> we have
+		\[ \E\left[\exp(\bs t \cdot \bs A \bs Z)\right] = \exp\left[\frac{1}{2} \left(\bs A^T \bs t\right) \cdot \left(\bs A^T \bs t\right)\right] = \exp\left[\frac{1}{2} \bs t^T \bs A \bs A^T \bs t\right] = \exp\left[\frac{1}{2} \bs t \cdot \bs V \bs t\right] \]</p>
+</details>
+</div>
+<p>Of course, the moment generating function completely determines the distribution. Thus, if a random vector \( \bs X \) in \( \R^n \) has a moment generating function of the form given above, for some \( \bs \mu \in \R^n \) and symmetric, positive definite \( \bs V \in \R^{n \times n} \), then \( \bs X \) has the \( n \)-dimensional normal distribution with mean \( \bs \mu \) and variance-covariance matrix \( \bs V \). </p>
+<p>Note again that in the representation \( \bs X = \bs \mu + \bs A \bs Z \), the distribution of \( \bs X \) is uniquely determined by the expected value vector \( \bs \mu \) and the variance-covariance matrix \(\bs V = \bs A \bs A^T\), but not by \( \bs \mu \) and \( \bs A \). In general, for a given positive definite matrix \(\bs V\), there are many invertible matrices \(\bs A\) such that \( \bs V = \bs A \bs A^T\) (the matrix \( \bs A \) is a bit like a square root of \( \bs V \)). A theorem in matrix theory states that there is a unique lower triangular matrix \(\bs L\) with this property. The representation \( \bs X = \bs \mu + \bs L \bs Z \) is known as the <dfn>canonical representation</dfn> of \( \bs X \).</p>
+<div class="unit" id="low">
+<p class="math">If \( \bs X = (X, Y) \) has bivariate normal distribution with parameters \( (\mu, \nu, \sigma, \tau, \rho) \), then the lower triangular matrix \( \bs L \) such that \( \bs L \bs L^T = \vc(\bs X) \) is
+	\[ \bs L = \left[\begin{matrix} \sigma &amp; 0 \\ \tau \rho &amp; \tau \sqrt{1 - \rho^2} \end{matrix} \right] \]</p>
+<details>
+<summary>Details:</summary>
+<p>Note that
+		\[ \bs L \bs L^T = \left[\begin{matrix} \sigma^2 &amp; \sigma \tau \rho \\ \sigma \tau \rho &amp; \tau^2 \end{matrix}\right] = \vc(X, Y) \]</p>
+</details>
+</div>
+<p>Note that the matrix \( \bs L \) in <a class="ref" href="#low">linked result</a> gives the canonical representation of \( (X, Y) \) in terms of the standard normal vector \( (Z, W) \) in the original definition <a class="ref" href="#dfn1">linked result</a>, namely \( X = \mu + \sigma Z \), \( Y = \nu + \tau \rho Z + \tau \sqrt{1 - \rho^2} W \).</p>
+<p>If the matrix \( \bs A \in \R^{n \times n} \) in definition <a class="ref" href="#dfn3">linked result</a> is not invertible, then the variance-covariance matrix \( \bs V = \bs A \bs A^T\) is symmetric, but only positive semi-definite.  The random vector \( \bs X = \bs \mu + \bs A \bs Z \) takes values in a lower dimensional affine subspace of \( \R^n \) that has measure 0 relative to \( n \)-dimensional Lebesgue measure \( \lambda^n \). Thus, \( \bs X \) does not have a probability density function relative to \( \lambda^n \), and so the distribution is degenerate. However, the formula for the moment generating function <a class="ref" href="#mgf3">linked result</a> still holds. Degenerate normal distributions are discussed in more detail below <a class="ref" href="#gen">linked result</a>.</p>
+<h4>Transformations</h4>
+<p>The multivariate normal distribution is invariant under two basic types of transformations on the underlying random vectors: affine transformations (with linearly independent rows), and concatenation of independent vectors. As simple corollaries of these two results, the normal distribution is also invariant with respect to subsequences of the random vector, re-orderings of the terms in the random vector, and sums of independent random vectors. The main tool that we will use is the moment generating function. We start with the first main result on affine transformations.</p>
+<div class="unit" id="trn1">
+<p class="math">Suppose that \(\bs X\) has the \(n\)-dimensional normal distribution with mean vector \(\bs \mu\) and variance-covariance matrix \(\bs V\). Suppose also that \(\bs{a} \in \R^m\) and that \(\bs A \in \R^{m \times n}\) has linearly independent rows (thus, \(m \le n\)). Then \(\bs{Y} = \bs{a} + \bs A \bs X\) has an \(m\)-dimensional normal distribution, with</p>
+<ol class="sub">
+<li>\(\E(\bs{Y}) = \bs{a} + \bs A \bs \mu\)</li>
+<li>\(\vc(\bs{Y}) = \bs A \bs V \bs A^T\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>For \( \bs t \in \R^m \), \( \E\left[\exp(\bs t \cdot \bs{Y})\right] = \exp(\bs t \cdot \bs{a}) \E\left[\bs t \cdot \bs A \bs X\right] \). but \( \bs t \cdot \bs A \bs X = \left(\bs A^T \bs t\right) \cdot \bs X \), so using the MGF of \( \bs X \) in <a class="ref" href="#mgf3">linked result</a> we have
+		\[ \E\left[\exp(\bs t \cdot \bs A \bs X)\right] = \exp\left[\left(\bs A^T \bs t\right) \cdot \bs \mu + \frac{1}{2}\left(\bs A^T \bs t\right) \cdot \bs V \left(\bs A^T \bs t\right)\right] \]
+		But \( \left(\bs A^T \bs t\right) \cdot \bs \mu = \bs t \cdot \bs A \bs \mu \) and \(\left(\bs A^T \bs t\right) \cdot \bs V \left(\bs A^T \bs t\right) = \bs t \cdot \left(\bs A \bs V \bs A^T\right) \bs t\), so letting \( \bs{b} = \bs{a} + \bs A \bs \mu \) and \( \bs{U} =  \bs A \bs V \bs A^T\) and putting the pieces together, we have \( \E\left[\exp( \bs t \cdot \bs{Y})\right] = \exp\left[ \bs{b} \cdot \bs t + \frac{1}{2} \bs t \cdot \bs{U} \bs t \right] \).</p>
+</details>
+</div>
+<p>A clearly important special case is \( m = n \), which generalizes definition <a class="ref" href="#dfn3">linked result</a>. Thus, if \( \bs{a} \in \R^n \) and \( \bs A  \in \R^{n \times n}\) is invertible, then \( \bs{Y} = \bs{a} + \bs A \bs X\) has an \( n \)-dimensional normal distribution. Here are some other corollaries:</p>
+<div class="unit" id="trn2">
+<p class="math">Suppose that \(\bs X = (X_1, X_2, \ldots, X_n)\) has an \(n\)-dimensional normal distribution. If \( \{i_1, i_2, \ldots, i_m\} \) is a set of distinct indices, then \( \bs{Y} = \left(X_{i_1}, X_{i_2}, \ldots, X_{i_m}\right) \) has an \( m \)-dimensional normal distribution.</p>
+<details>
+<summary>Details:</summary>
+<p>Let \( A \in \R^{m \times n}\) be the matrix defined by the condition that for \( j \in \{1, 2, \ldots, m\} \), row \( j \) has 1 in position \( i_j \) and has 0 in all other positions. Then \( \bs A \) has linearly independent rows (since the \( i_j \) are distinct in \( j \)) and \( \bs{Y} = \bs A \bs X \). Thus the result follows from <a class="ref" href="#trn1">linked result</a>.</p>
+</details>
+</div>
+<p>In the context of <a class="ref" href="#trn2">linked result</a>, if \( \bs X \) has mean vector \( \bs \mu \) and variance-covariance matrix \( \bs V \), then \( \bs{Y} \) has mean vector \( \bs A \bs \mu \) and variance-covariance matrix \( \bs A \bs V \bs A^T \), where \( \bs A \) is the 0-1 matrix defined in the proof. As simple corollaries, note that if \( \bs X = (X_1, X_2, \ldots, X_n) \) has an \( n \)-dimensional normal distribution, then any permutation of the coordinates of \( \bs X \) also has an \( n \)-dimensional normal distribution, and \( (X_1, X_2, \ldots, X_m) \) has an \( m \)-dimensional normal distribution for any \( m \le n \). Here is a slight extension of the last statement.</p>
+<div class="unit">
+<p class="math">Suppose that \(\bs X\) is a random vector in \(\R^m\), \(\bs{Y}\) is a random vector in \(\R^n\), and that \((\bs X, \bs{Y})\) has an \((m + n)\)-dimensional normal distribution. Then</p>
+<ol class="sub">
+<li>\( \bs X \) has an \( m \)-dimensional normal distribution.</li>
+<li>\( \bs{Y} \) has an \( n \)-dimensional normal distribution.</li>
+<li>\(\bs X\) and \(\bs{Y}\) are independent if and only if \(\cov(\bs X, \bs{Y}) = \bs{0}\) (the \(m \times n\) zero matrix).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>As we already noted, parts (a) and (b) are a simple consequence of <a class="ref" href="#trn2">linked result</a>. Thus, we just need to verify (c). In block form, note that
+		\[ \vc(\bs X, \bs{Y}) = \left[\begin{matrix} \vc(\bs X) &amp; \cov(\bs X, \bs{Y}) \\ \cov(\bs{Y}, \bs X) &amp; \vc(\bs{Y})\end{matrix} \right] \]
+		Now let \( M \) denote the moment generating function of \( (\bs X, \bs{Y}) \), \( M_1 \) the MGF of \( \bs X \), and \( M_2 \) the MGF of \( \bs{Y} \). From the form of the MGF in <a class="ref" href="#mgf3">linked result</a>, note that \( M(\bs{s}, \bs t) = M_1(\bs{s}) M_2(\bs t) \) for all \( \bs{s} \in \R^m \), \( \bs t \in \R^n \) if and only if \( \cov(\bs X, \bs{Y}) = \bs{0} \), the \( m \times n \) zero matrix.</p>
+</details>
+</div>
+<p>Next is the converse to part (c) of the previous result: concatenating independent normally distributed vectors produces another normally distributed vector.</p>
+<div class="unit">
+<p class="math">Suppose that \( \bs X \) has the \( m \)-dimensional normal distribution with mean vector \( \bs \mu \) and variance-covariance matrix \( \bs{U} \), \( \bs{Y} \) has the \( n \)-dimensional normal distribution with mean vector \( \bs{\nu} \) and variance-covariance matrix \( \bs V \), and that \( \bs X \) and \( \bs{Y} \) are independent. Then \( \bs Z = (\bs X, \bs{Y})\) has the \(m + n\)-dimensional normal distribution with </p>
+<ol class="sub">
+<li>\( \E(\bs X, \bs{Y}) = (\bs \mu, \bs{\nu}) \)</li>
+<li>\( \vc(\bs X, \bs{Y}) = \left[\begin{matrix} \vc(\bs X) &amp; \bs{0} \\ \bs{0}^T &amp; \vc(\bs{Y})\end{matrix}\right]\) where \( \bs{0} \) is the \( m \times n \) zero matrix.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>For \( \bs t \in \R^{m + n} \), write \( \bs t \) in block form as \( \bs t = (\bs{r}, \bs{s}) \) where \( \bs{r} \in \R^m \) and \(\bs{s} \in \R^n\).  By independence, the MGF of \( (\bs X, \bs{Y}) \) is
+		\[ \E\left(\exp\left[\bs t \cdot (\bs X, \bs{Y})\right]\right) = \E\left[\bs{r} \cdot \bs X + \bs{s} \cdot \bs{Y}\right] = \E\left[\exp(\bs{r} \cdot \bs X)\right] \E\left[\exp(\bs{s} \cdot \bs{Y})\right]\]
+		Using the formula for the normal MGF in <a class="ref" href="#mgf3">linked result</a> we have
+		\[ \E\left(\exp\left[\bs t \cdot (\bs X, \bs{Y})\right]\right) = \exp \left( \bs{r} \cdot \bs \mu + \frac{1}{2} \bs{r} \cdot \bs{U} \, \bs{r} \right) \exp \left( \bs{s} \cdot \bs{\nu} + \frac{1}{2} \bs{s} \cdot \bs V \, \bs{s} \right) = \exp\left[(\bs{r} \cdot \bs \mu + \bs{s} \cdot \bs{\nu}) + \frac{1}{2} (\bs{r} \cdot \bs{U} \bs{r} + \bs{s} \cdot \bs V \bs{s})\right] \]
+		But \( \bs{r} \cdot \bs \mu + \bs{s} \cdot \bs{\nu} = \bs t \cdot (\bs \mu, \bs{\nu}) \) and
+		\( \bs{r} \cdot \bs{U} \bs{r} + \bs{s} \cdot \bs V \bs{s} = \bs t \cdot \left[\begin{matrix} \vc(\bs X) &amp; \bs{0} \\ \bs{0}^T &amp; \vc(\bs{Y})\end{matrix}\right] \bs t \) so the proof is complet</p>
+</details>
+</div>
+<p>Just as in the univariate case, the normal family of distributions is closed with respect to sums of independent variables.  The proof follows easily from the previous result.</p>
+<div class="unit">
+<p class="math">Suppose that \( \bs X \) has the \( n \)-dimensional normal distribution with mean vector \( \bs \mu \) and variance-covariance matrix \( \bs{U} \), \( \bs{Y} \) has the \( n \)-dimensional normal distribution with mean vector \( \bs{\nu} \) and variance-covariance matrix \( \bs V \), and that \( \bs X \) and \( \bs{Y} \) are independent. Then \( \bs X + \bs{Y}\) has the \( n \)-dimensional normal distribution with </p>
+<ol class="sub">
+<li>\( \E(\bs X + \bs{Y}) = \bs \mu + \bs{\nu}\)</li>
+<li>\( \vc(\bs X + \bs{Y}) = \bs{U} + \bs V \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>From the previous result \( (\bs X, \bs{Y}) \) has a \( 2 n \)-dimensional normal distribution. Moreover, \( \bs X + \bs{Y} = \bs A(\bs X, \bs{Y}) \) where \( \bs A \) is the \( n \times 2 n \) matrix defined by the condition that for \( i \in \{1, 2, \ldots, n\} \), row \( i \) has 1 in positions \( i \) and \( n + i \) and \( 0 \) in all other positions. The matrix \( A \) has linearly independent rows and thus the result follows from <a class="ref" href="#trn1">linked result</a>. Parts (a) and (b) are standard results for sums of independent random vectors.</p>
+</details>
+</div>
+<p>We close with a trivial corollary to the general result on affine transformation in <a class="ref" href="#trn1">linked result</a>, but this corollary points the way to a further generalization of the multivariate normal distribution that includes the degenerate distributions.</p>
+<div class="unit">
+<p class="math">Suppose that \(\bs X\) has an \(n\)-dimensional normal distribution with mean vector \(\bs \mu\) and variance-covariance matrix \(\bs V\), and that \(\bs{a} \in \R^n\) with \( \bs{a} \ne \bs{0} \). Then \(Y = \bs{a} \cdot  \bs X \) has a (univariate) normal distribution with</p>
+<ol class="sub">
+<li>\(\E(Y) = \bs{a} \cdot \bs \mu\)</li>
+<li>\(\var(Y) = \bs{a} \cdot \bs V \bs{a}\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Note again that \( \bs{a} \cdot \bs X = \bs{a}^T \bs X\). Since \( \bs{a} \ne \bs{0} \), the single row of \( \bs{a}^T \) is linearly independent and hence the result follows from <a class="ref" href="#trn1">linked result</a>.</p>
+</details>
+</div>
+<h3 id="gen">A Further Generalization</h3>
+<p>The last result can be used to give a simple, elegant definition of the multivariate normal distribution that includes the degenerate distributions as well as the ones we have considered so far.  First we will adopt our general definition of the univariate normal distribution that includes constant random variables.</p>
+<div class="unit" id="dfn4">
+<p class="dfn">A random variable \( \bs X \) that takes values in \( \R^n \) has an \( n \)-dimensional normal distribution if and only if \( \bs{a} \cdot \bs X \) has a univariate normal distribution for every \( \bs{a} \in \R^n \).</p>
+</div>
+<p>Although an \( n \)-dimensional normal distribution may not have a probability density function with respect to \( n \)-dimensional Lebesgue measure \( \lambda^n \), the form of the moment generating function is unchanged.</p>
+<div class="unit">
+<p class="math">Suppose that \( \bs X \) has mean vector \( \bs \mu \) and variance-covariance matrix \( \bs V \), and that \( \bs X \) has an \( n \)-dimensional normal distribution. The moment generating function of \(\bs X\) is given by
+	\[ \E\left[\exp(\bs t \cdot \bs X)\right] = \exp\left[\E(\bs t \cdot \bs X) + \frac{1}{2} \var(\bs t \cdot \bs X)\right] = \exp \left( \bs t \cdot \bs \mu + \frac{1}{2} \bs t \cdot \bs V \, \bs t \right), \quad \bs t \in \R^n \]</p>
+<details>
+<summary>Details:</summary>
+<p>If \( \bs t \in \R^n \), then by definition, \( \bs t \cdot \bs X \) has a univariate normal distribution. Thus \( \E\left[\exp(\bs t \cdot \bs X)\right] \) is simply the moment generating function of \( \bs t \cdot \bs X \), evaluated at the argument 1.  The results then follow from the univariate MGF.</p>
+</details>
+</div>
+<p>Our new general definition really is a generalization.</p>
+<div class="unit">
+<p class="math">Suppose that \( \bs X \) has an \( n \)-dimensional normal distribution in the sense of the general definition <a class="ref" href="#dfn4">linked result</a>, and that the distribution of \( \bs X \) has a probability density function on \( \R^n \) with respect to Lebesgue measure \( \lambda^n \). Then \( \bs X \) has an \( n \)-dimensional normal distribution in the sense of our original definition <a class="ref" href="#dfn3">linked result</a>.</p>
+<details>
+<summary>Details:</summary>
+<p>This follows from our previous results, since both the MGF and the PDF completely determine the distribution of \( \bs X \).</p>
+</details>
+</div>
+
+
+</div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

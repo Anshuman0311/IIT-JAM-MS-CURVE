@@ -1,0 +1,289 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Cauchy Distribution</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/special/Cauchy.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>Cauchy Distribution</small><div>
+<div class="latex">
+	\( \newcommand{\R}{\mathbb{R}} \)
+	\( \newcommand{\N}{\mathbb{N}} \)
+	\( \newcommand{\Z}{\mathbb{Z}} \)
+	\( \newcommand{ \E}{\mathbb{E}} \)
+	\( \newcommand{\P}{\mathbb{P}} \)
+	\( \newcommand{\var}{\text{var}} \)
+	\( \newcommand{\sd}{\text{sd}} \)
+	\( \newcommand{\bs}{\boldsymbol} \)
+	\( \newcommand{\sgn}{\text{sgn}} \)
+	\( \newcommand{\skw}{\text{skew}} \)
+	\( \newcommand{\kur}{\text{kurt}} \)
+</div>
+<header>
+
+<h2>The Cauchy Distribution</h2>
+</header>
+<p>The <dfn>Cauchy distribution</dfn>, named of course for the ubiquitous <a class="ancillary">Augustin Cauchy</a>, is interesting for a couple of reasons. First, it is a simple family of distributions for which the expected value (and other moments) do not exist. Second, the family is closed under the formation of sums of independent variables, and hence is an <a>infinitely divisible</a> family of distributions.</p>
+<h3>The Standard Cauchy Distribution</h3>
+<h4>Distribution Functions</h4>
+<div class="unit" id="pdf">
+<p class="dfn">The <dfn>standard Cauchy distribution</dfn> is a <a>continuous distribution</a> on \( \R \) with probability density function \( g \) given by
+	\[ g(x) = \frac{1}{\pi \left(1 + x^2\right)}, \quad x \in \R \]</p>
+<ol class="sub">
+<li>\( g \) is symmetric about \( x = 0 \)</li>
+<li>\(g\) increases and then decreases, with mode \( x = 0 \).</li>
+<li>\(g\) is concave upward, then downward, and then upward again, with inflection points at \(x = \pm \frac{1}{\sqrt{3}}\).</li>
+<li>\( g(x) \to 0 \) as \( x \to \infty \) and as \( x \to -\infty \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Note that
+		\[ \int_{-\infty}^\infty \frac{1}{1 + x^2} \, dx = \arctan x \biggm|_{-\infty}^\infty = \frac{\pi}{2} - \left(-\frac{\pi}{2}\right) = \pi \]
+		and hence \( g \) is a PDF. Parts (a)–(d) follow from basic calculus.</p>
+</details>
+</div>
+<p>Thus, the graph of \(g\) has a simple, symmetric, unimodal shape that is qualitatively (but certainly not quantitatively) like the <a href="book24.html">standard normal</a> probability density function. The probability density function \(g\) is obtained by normalizing the function
+\[ x \mapsto \frac{1}{1 + x^2}, \quad x \in \R \]
+The graph of this function is known as the <dfn>witch of Agnesi</dfn>, named for the Italian mathematician <a class="ancillary">Maria Agnesi</a>.</p>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">special distribution simulator</a> and select the Cauchy distribtion. Keep the default parameter values for the standard Cauchy distribution, and note the shape and location of the probability density function. Run the simulation 1000 times and compare the empirical density function to the probability density function.</p>
+</div>
+<div class="unit" id="cdf">
+<p class="math">The standard Cauchy <a href="book225.html">distribution function</a> \( G \) given by \( G(x) = \frac{1}{2} + \frac{1}{\pi} \arctan x\) for \(x \in \R \)</p>
+<details>
+<summary>Details:</summary>
+<p>For \(x \in \R\),
+		\[ G(x) = \int_{-\infty}^x g(t) \, dt = \frac{1}{\pi} \arctan t \biggm|_{-\infty}^x =  \frac{1}{\pi} \arctan x + \frac{1}{2}\]</p>
+</details>
+</div>
+<div class="unit" id="qnt">
+<p class="math">The standard Cauchy quantile function \(G^{-1}\) is given by \( G^{-1}(p) = \tan\left[\pi\left(p - \frac{1}{2}\right)\right]\) for \(p \in (0, 1) \). In particular,</p>
+<ol class="sub">
+<li>The first quartile is \(G^{-1}\left(\frac{1}{4}\right) = -1\)</li>
+<li>The median is \(G^{-1}\left(\frac{1}{2}\right) = 0\)</li>
+<li>The third quartile is \(G^{-1}\left(\frac{3}{4}\right) = 1\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>As usual, \(G^{-1}\) is computed from the CDF \(G\) in <a class="ref" href="#cdf">linked result</a> by solving \(G(x) = p\) for \(x\) in terms of \(p\).</p>
+</details>
+</div>
+<p>Of course, the fact that the median is 0 also follows from the symmetry of the distribution, as does the fact that \(G^{-1}(1 - p) = -G^{-1}(p)\) for \(p \in (0, 1)\).</p>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">quantile app</a> and select the Cauchy distribution. Keep the default parameter values and note the shape of the distribution and probability density functions. Compute the quantiles of order 0.1 and 0.9.</p>
+</div>
+<h4>Moments</h4>
+<p>Suppose that random variable \(X\) has the standard Cauchy distribution. As we noted in the introduction, part of the fame of this distribution comes from the fact that the <a href="book86.html">expected value</a> does not exist.</p>
+<div class="unit" id="mom">
+<p class="math">\(\E(X)\) does not exist.</p>
+<details>
+<summary>Details:</summary>
+<p>By definition, \(\E(X) = \int_{-\infty}^\infty x g(x) \, dx\). For the improper integral to exist, even as an extended real number, at least one of the integrals \(\int_{-\infty}^a x g(x) \, dx\) and \(\int_a^\infty x g(x) \, dx\) must be finite, for some (and hence every) \(a \in \R\). But by a simple substitution,
+		\[ \int_a^\infty x g(x) \, dx  = \int_a^\infty x \frac{1}{\pi (1 + x^2)} \, dx = \frac{1}{2 \pi} \ln(1 + x^2) \biggm|_a^\infty = \infty \]
+		and similarly, \(\int_{-\infty}^a x g(x) \, dx = -\infty\).</p>
+</details>
+</div>
+<p>By symmetry, if the expected value <em>did</em> exist, it would have to be 0, just like the median and the mode, but alas the mean does not exist.  Moreover, this is not just an artifact of how mathematicians define improper integrals, but has real consequences. Recall that if we think of the probability distribution as a mass distribution, then the mean is center of mass, the balance point where the moment (in the sense of physics) to the right is balanced by the moment to the left. But as the details of <a class="ref" href="#mom">linked result</a> show, the moments to the right and to the left at any point \(a \in \R\) are infinite. In this sense, 0 is no more important than any other \(a \in \R\). Finally, if you are not convinced by the argument from physics, the next exercise may convince you that the <a href="book143.html">law of large numbers</a> fails as well.</p>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">special distribution simulator</a> and select the Cauchy distribution. Keep the default parameter values, which give the standard Cauchy distribution. Run the simulation 1000 times and note the behavior of the sample mean.</p>
+</div>
+<p>Earlier we noted some superficial similarities between the standard Cauchy distribution and the standard normal distribution (unimodal, symmetric about 0). But clearly there are huge quantitative differences.  The Cauchy distribution is a <dfn>heavy tailed</dfn> distribution because the probability density function \(g(x)\) decreases at a <em>polynomial rate</em> as \(x \to \infty\) and \(x \to -\infty\), as opposed to an <em>exponential rate</em>.  This is yet another way to understand why the expected value does not exist.</p>
+<p>In terms of the higher moments, \(\E\left(X^n\right)\) does not exist if \(n\) is odd, and is \(\infty\) if \(n\) is even. It follows that the <a href="book91.html#mgf">moment generating function</a> \(m(t) = \E\left(e^{t X}\right)\) cannot be finite in an interval about 0. In fact, \(m(t) = \infty\) for every \(t \ne 0\), so this generating function is of no use to us. But <em>every</em> distribution on \(\R\) has a <a href="book91.html#chf">characteristic function</a>, and for the Cauchy distribution, this generating function will be quite useful.</p>
+<div class="unit" id="chf">
+<p class="math">\(X\) has characteristic function \(\chi_0\) given by \( \chi_0(t) = \exp\left(-\left|t\right|\right)\) for \(t \in \R \).
+	<details>
+<summary>Details:</summary>
+<p>By definition,
+		\[ \chi_0(t) = \E(e^{i t X}) = \int_{-\infty}^\infty e^{i t x} \frac{1}{\pi (1 + x^2)} \, dx \]
+		We will compute this integral by evaluating a related contour integral in the complex plane using, appropriately enough, <dfn>Cauchy's integral formula</dfn> (named for <a class="ancillary">you know who</a>).</p>
+<p>Suppose first that \(t \ge 0\). For \(r \gt 1\), let \(\Gamma_r\) denote the curve in the complex plane consisting of the line segment \(L_r\) on the \(x\)-axis from \(-r\) to \(r\) and the upper half circle \(C_r\) of radius \(r\) centered at the origin. We give \(\Gamma_r\) the usual counter-clockwise orientation. On the one hand we have
+		\[ \int_{\Gamma_r} \frac{e^{i t z}}{\pi (1 + z^2)} dz = \int_{L_r} \frac{e^{i t z}}{\pi (1 + z^2)} dz + \int_{C_r} \frac{e^{i t z}}{\pi (1 + z^2)} dz\]
+		On \(L_r\), \(z = x\) and \(dz = dx\) so
+		\[ \int_{L_r} \frac{e^{i t z}}{\pi (1 + z^2)} dz  = \int_{-r}^r \frac{e^{i t x}}{\pi (1 + x^2)} dx \]
+		On \(C_r\), let \(z = x + i y\). Then \(e^{i t z} = e^{-t y + i t x} = e^{-t y} [\cos(t x) + i \sin(t x)]\). Since \(y \ge 0\) on \(C_r\) and \(t \ge 0\), we have \(|e^{i t z} | \le 1\). Also, \(\left|\frac{1}{1 + z^2}\right| \le \frac{1}{r^2 - 1}\) on \(C_r\). It follows that
+		\[ \left|\int_{C_r} \frac{e^{i t z}}{\pi (1 + z^2)} dz \right| \le \frac{1}{\pi (r^2 - 1)} \pi r = \frac{r}{r^2 - 1} \to 0 \text{ as } r \to \infty \]
+		On the other hand, \(e^{i t z} / [\pi (1 + z^2)]\) has one singularity inside \(\Gamma_r\), at \(i\). The residue is
+		\[ \lim_{z \to i} (z - i) \frac{e^{i t z}}{\pi (1 + z^2)} = \lim_{z \to i} \frac{e^{i t z}}{\pi(z + i)} = \frac{e^{-t}}{2 \pi i} \]
+		Hence by Cauchy's integral formula,
+		\[ \int_{\Gamma_r} \frac{e^{i t z}}{\pi (1 + z^2} dz = 2 \pi i \frac{e^{-t}}{2 \pi i} = e^{-t} \].
+		Putting the pieces together we have
+		\[ e^{-t} = \int_{-r}^r \frac{e^{i t x}}{\pi (1 + x^2)} dx + \int_{C_r} \frac{e^{i t z}}{\pi (1 + z^2)} dz \]
+		Letting \(r \to \infty\) gives
+		\[ \int_{-\infty}^\infty \frac{e^{i t x }}{\pi (1 + x^2)} dx = e^{-t} \]
+		For \(t \lt 0\), we can use the substitution \(u = - x\) and our previous result to get
+		\[ \int_{-\infty}^\infty \frac{e^{i t x}}{\pi (1 + x^2)} dx = \int_{-\infty}^\infty \frac{e^{i (-t) u}}{\pi (1 + u^2)} du = e^{t} \]</p>
+</details>
+</p></div>
+<h4>Related Distributions</h4>
+<p>The standard Cauchy distribution a member of the <a href="book28.html">Student \(t\)</a> family of distributions.</p>
+<div class="unit" id="stu">
+<p class="math">The standard Cauchy distribution is the Student \( t \) distribution with one degree of freedom.</p>
+<details>
+<summary>Details:</summary>
+<p>The Student \( t \) distribution with one degree of freedom has PDF \( g \) given by 
+		\[ g(t) = \frac{\Gamma(1)}{\sqrt{\pi} \Gamma(1/2)} \left(1 + t^2\right)^{-1} = \frac{1}{\pi (1 + t^2)}, \quad t \in \R \]
+		which is the standard Cauchy PDF.</p>
+</details>
+</div>
+<p>The standard Cauchy distribution also arises naturally as the ratio of independent <a href="book24.html">standard normal variables</a>.</p>
+<div class="unit" id="nor">
+<p class="math">Suppose that \(Z\) and \(W\) are independent random variables, each with the standard normal distribution. Then \(X = Z / W\) has the standard Cauchy distribution.</p>
+<details>
+<summary>Details:</summary>
+<p>By definition, \(W^2\) has the <a href="book27.html">chi-square</a> distribution with 1 degree of freedom, and is independent of \(Z\). Hence, also by definition, \(X = Z / \sqrt{W^2} = Z / W\) has the Student \(t\) distribution with 1 degree of freedom, so the result follows from <a class="ref" href="#stu">linked result</a>.</p>
+</details>
+</div>
+<div class="unit" id="rcp">
+<p class="math">If \(X\) has the standard Cauchy distribution, then so does \(Y = 1 / X\)</p>
+<details>
+<summary>Details:</summary>
+<p>This is a corollary of <a class="ref" href="#nor">linked result</a>. Suppose that \(Z\) and \(W\) are independent variables, each with the standard normal distribution. Then \(X = Z / W\) has the standard Cauchy distribution. But then \(1/X = W/Z\) also has the standard Cauchy distribution.</p>
+</details>
+</div>
+<p>The standard Cauchy distribution has the usual connections to the <a>standard uniform distribution</a> via the distribution function in <a class="ref" href="#cdf">linked result</a> and the quantile function in <a class="ref" href="#qnt">linked result</a>.</p>
+<div class="unit">
+<p class="math">The standard Cauchy distribution and  the standard uniform distribution are related as follows:</p>
+<ol class="sub">
+<li>If \(U\) has the standard uniform distribution then \( X = G^{-1}(U) =  \tan\left[\pi \left(U - \frac{1}{2}\right)\right] \) has the standard Cauchy distribution.</li>
+<li>If \( X \) has the standard Cauchy distribution then \( U = G(X) = \frac{1}{2} + \frac{1}{\pi} \arctan(X) \) has the standard uniform distribution.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Recall that if \( U \) has the standard uniform distribution, then \( G^{-1}(U) \) has distribution function \( G \). Conversely, if \( X \) has distribution function \( G \), then since \( G \) is strictly increasing, \( G(X) \) has the standard uniform distribution.</p>
+</details>
+</div>
+<p>Since the quantile function has a simple, closed form (at least in terms of a standard special function), it's easy to simulate the standard Cauchy distribution using the <a href="book226.html#sim">random quantile method</a>.</p>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">random quantile experiment</a> and select the Cauchy distribution. Keep the default parameter values and note again the shape and location of the distribution and probability density functions. For selected values of the parameters, run the simulation 1000 times and compare the empirical density function to the probability density function. Note the behavior of the empirical mean and standard deviation.</p>
+</div>
+<p>For the Cauchy distribution, the random quantile method has a nice physical interpretation. Suppose that a light source is 1 unit away from position 0 of an infinite, straight wall. We shine the light at the wall at an angle \( \Theta \) (to the perpendicular) that is uniformly distributed on the interval \( \left(-\frac{\pi}{2}, \frac{\pi}{2}\right) \). Then the position \( X =  \tan \Theta \) of the light beam on the wall has the standard Cauchy distribution. Note that this follows since \( \Theta \) has the same distribution as \( \pi \left(U - \frac{1}{2}\right) \) where \( U \) has the standard uniform distribution.</p>
+<div class="unit" id="light1">
+<p class="app">Open the <a class="ancillary">Cauchy app</a> and keep the default parameter values.</p>
+<ol class="sub">
+<li>Run the experiment in single-step mode a few times, to make sure that you understand the experiment.</li>
+<li>For selected values of the parameters, run the simulation 1000 times and compare the empirical density function to the probability density function. Note the behavior of the empirical mean and standard deviation.</li>
+</ol>
+</div>
+<h3>The General Cauchy Distribution</h3>
+<p>Like so many other <q>standard</q> distributions, the Cauchy distribution is generalized by adding location and scale parameters. Most of the results in this subsection follow immediately from results for the standard Cauchy distribution above and general results for <a>location scale families</a>.</p>
+<div class="unit" id="dfn">
+<p class="dfn">Suppose that \(Z\) has the standard Cauchy distribution and that \(a \in \R\) and \(b \in (0, \infty)\). Then \(X = a + b Z\) has the <dfn>Cauchy distribution</dfn> with <dfn>location parameter</dfn> \(a\) and <dfn>scale parameter</dfn> \(b\).</p>
+</div>
+<h4>Distribution Functions</h4>
+<p>Suppose that \(X\) has the Cauchy distribution with location parameter \(a \in \R\) and scale parameter \(b \in (0, \infty)\).</p>
+<div class="unit">
+<p class="math">\(X\) has probability density function \(f\) given by
+	\[ f(x) = \frac{b}{\pi [b^2 + (x - a)^2]}, \quad x \in \R\]</p>
+<ol class="sub">
+<li>\( f \) is symmetric about \( x = a \).</li>
+<li>\( f \) increases and then decreases, with mode \( x = a \).</li>
+<li>\( f \) is concave upward, then downward, then upward again, with inflection points at \( x = a \pm \frac{1}{\sqrt{3}} b \).</li>
+<li>\( f(x) \to 0 \) as \( x \to \infty \) and as \( x \to -\infty \).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Recall that
+		\[ f(x) = \frac{1}{b} g\left(\frac{x - a}{b}\right) \]
+		where \( g \) is the standard Cauchy PDF in <a class="ref" href="#pdf">linked result</a>.</p>
+</details>
+</div>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">special distribution simulator</a> and select the Cauchy distribution. Vary the parameters and note the location and shape of the probability density function. For selected values of the parameters, run the simulation 1000 times and compare the empirical density function to the probability density function.</p>
+</div>
+<div class="unit" id="cdf2">
+<p class="math">\(X\) has distribution function \(F\) given by
+	\[ F(x) = \frac{1}{2} + \frac{1}{\pi} \arctan\left(\frac{x - a}{b} \right), \quad x \in \R \]</p>
+<details>
+<summary>Details:</summary>
+<p>Recall that
+		\[ F(x) = G\left(\frac{x - a}{b}\right) \]
+		where \( G \) is the standard Cauchy CDF in <a class="ref" href="#cdf">linked result</a>.</p>
+</details>
+</div>
+<div class="unit" id="qnt2">
+<p class="math">\(X\) has quantile function \(F^{-1}\) given by
+	\[ F^{-1}(p) = a + b \tan\left[\pi \left(p - \frac{1}{2}\right)\right], \quad p \in (0, 1) \]
+	In particular,</p>
+<ol class="sub">
+<li>The first quartile is \(F^{-1}\left(\frac{1}{4}\right) = a - b\).</li>
+<li>The median is \(F^{-1}\left(\frac{1}{2}\right) = a\).</li>
+<li>The third quartile is \(F^{-1}\left(\frac{3}{4}\right) = a + b\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Recall that \(F^{-1}(p) = a + b G^{-1}(p)\) where \( G^{-1} \) is the standard Cauchy quantile function in <a class="ref" href="#qnt">linked result</a>.</p>
+</details>
+</div>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">quantile app</a> and select the Cauchy distribution. Vary the parameters and note the shape and location of the distribution and probability density functions. For selected values of the parameters, compute the quantiles of order 0.1 and 0.9.</p>
+</div>
+<h4>Moments</h4>
+<p>Suppose again that \(X\) has the Cauchy distribution with location parameter \(a \in \R\) and scale parameter \(b \in (0, \infty)\). Since the mean and other moments of the standard Cauchy distribution do not exist, they don't exist for the general Cauchy distribution either.</p>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">special distribution simulator</a> and select the Cauchy distribution. For selected values of the parameters, run the simulation 1000 times and note the behavior of the sample mean.</p>
+</div>
+<p>But of course the characteristic function of the Cauchy distribution exists and is easy to obtain from the characteristic function of the standard distribution.</p>
+<div class="unit" id="chf2">
+<p class="math">\(X\) has characteristic function \(\chi\) given by \( \chi(t) = \exp\left(a i t - b \left|t\right|\right)\) for \(t \in \R \).
+	<details>
+<summary>Details:</summary>
+<p>Recall that  \(\chi(t) = e^{i t a} \chi_0( b t)\) where \( \chi_0 \) is the standard Cauchy characteristic function in <a class="ref" href="#chf">linked result</a>.</p>
+</details>
+</p></div>
+<h4>Related Distributions</h4>
+<p>Like all location-scale families, the general Cauchy distribution is closed under location-scale transformations.</p>
+<div class="unit" id="lcs">
+<p class="math">Suppose that \(X\) has the Cauchy distribution with location parameter \(a \in \R\) and scale parameter \(b \in (0, \infty)\), and that \(c \in \R\) and \(d \in (0, \infty)\). Then \(Y = c + d X\) has the Cauchy distribution with location parameter \(c + d a\) and scale parameter \(b d\).</p>
+<details>
+<summary>Details:</summary>
+<p>Once again, we give the standard proof. By definition <a class="ref" href="#dfn">linked result</a> we can take \(X = a + b Z\) where \(Z\) has the standard Cauchy distribution. But then \(Y = c + d X = (c + a d) + (b d) Z\).
+	</p></details>
+</div>
+<p>Much more interesting is the fact that the Cauchy family is closed under sums of independent variables. In fact, this is the main reason that the generalization to a location-scale family is justified.</p>
+<div class="unit">
+<p class="math">Suppose that \(X_i\) has the Cauchy distribution with location parameter \(a_i \in \R\) and scale parameter \(b_i \in (0, \infty)\) for \(i \in \{1, 2\}\), and that \(X_1\) and \(X_2\) are independent.  Then \(Y = X_1 + X_2\) has the Cauchy distribution with location parameter \(a_1 + a_2\) and scale parameter \(b_1 + b_2\).</p>
+<details>
+<summary>Details:</summary>
+<p>This follows easily from the characteristic function in <a class="ref" href="#chf2">linked result</a>.  Let \(\chi_i\) denote the characteristic function of \(X_i\) for \(i = 1, 2\) and \(\chi\) the charactersitic function of \(Y\). Then
+		\[ \chi(t) = \chi_1(t) \chi_2(t) = \exp\left(a_1 i t - b_1 \left|t\right|\right) \exp\left(a_2 i t - b_2 \left|t\right|\right) = \exp\left[\left(a_1 + a_2\right) i t - \left(b_1 + b_2\right) \left|t\right|\right] \]</p>
+</details>
+</div>
+<p>As a corollary, the Cauchy distribution is <a>stable</a>, with index \( \alpha = 1 \):</p>
+<div class="unit" id="stb">
+<p class="math">If \( \bs{X} = (X_1, X_2, \ldots, X_n) \) is a sequence of independent variables, each with the Cauchy distribution with location parameter \( a \in \R \) and scale parameter \( b \in (0, \infty) \), then \( X_1 + X_2 + \cdots + X_n \) has the Cauchy distribution with location parameter \( n a \) and scale parameter \( n b \).</p>
+</div>
+<p>Another corollary is the strange property that the <a href="book143.html">sample mean</a> of a <a href="book142.html">random sample</a> from a Cauchy distribution has that same Cauchy distribution. No wonder the expected value does not exist!</p>
+<div class="unit">
+<p class="math">Suppose that \(\bs{X} = (X_1, X_2, \ldots, X_n)\) is a sequence of independent random variables, each with the Cauchy distribution with location parameter \(a \in \R\) and scale parameter \(b \in (0, \infty)\). (That is, \(\bs{X}\) is a random sample of size \( n \) from the Cauchy distribution.) Then the sample mean \(M = \frac{1}{n} \sum_{i=1}^n X_i\) also has the Cauchy distribution with location parameter \(a\) and scale parameter \(b\).</p>
+<details>
+<summary>Details:</summary>
+<p>From the stability result <a class="ref" href="#stb">linked result</a>, \(Y = \sum_{i=1}^n X_i\) has the Cauchy distribution with location parameter \(n a\) and scale parameter \(n b\). But then by <a class="ref" href="#lcs">linked result</a>,  \(M = Y / n\) has the Cauchy distribution with location parameter \(a\) and scale parameter \(b\).</p>
+</details>
+</div>
+<p>The next result shows explicitly that the Cauchy distribution is <a>infinitely divisible</a>. But of course, infinite divisibility is also a consequence of stability.</p>
+<div class="unit">
+<p class="math">Suppose that \( a \in \R \) and \( b \in (0, \infty) \). For every \(n \in \N_+\) the Cauchy distribution with location parameter \(a\) and scale parameter \(b\) is the distribution of the sum of \(n\) independent variables, each of which has the Cauchy distribution with location parameters \(a / n\) and scale parameter \(b / n\).</p>
+</div>
+<p>Our next result is a very slight generalization of the reciprocal result in <a class="ref" href="#rcp">linked result</a> above for the standard Cauchy distribution.</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) has the Cauchy distribution with location parameter \(0\) and scale parameter \(b \in (0, \infty)\). Then \(Y = 1 / X\) has the Cauchy distribution with location parameter \(0\) and scale parameter \(1 / b\).</p>
+<details>
+<summary>Details:</summary>
+<p>\(X\) has the same distribution as \(b Z\) where \(Z\) has the standard Cauchy distribution. Hence \(\frac{1}{X}\) has the same distribution as \(\frac{1}{b} \frac{1}{Z}\). But by <a class="ref" href="#rcp">linked result</a>, \(\frac{1}{Z}\) also has the standard Cauchy distribution, so \(\frac{1}{b} \frac{1}{Z}\) has the Cauchy distribution with location parameter \(0\) and scale parameter \(1 / b\).</p>
+</details>
+</div>
+<p>As with its standard cousin, the general Cauchy distribution has simple connections with the standard uniform distribution via the distribution function in <a class="ref" href="#cdf2">linked result</a> and quantile function in <a class="ref" href="#qnt2">linked result</a>, and in particular, can be simulated via the <a href="book226.html#sim">random quantile method</a>.</p>
+<div class="unit">
+<p class="math">Suppose that \( a \in \R \) and \( b \in (0, \infty) \).</p>
+<ol class="sub">
+<li>If \( U \) has the standard uniform distribution, then \( X = F^{-1}(U) = a + b \tan\left[\pi \left(U - \frac{1}{2}\right)\right] \) has the Cauchy distribution with location parameter \( a \) and scale parameter \( g \)</li>
+<li>If \( X \) has the Cauchy distribution with location parameter \( a \) and scale parameter \( b \), then \( U = F(X) = \frac{1}{2} + \frac{1}{\pi} \arctan\left(\frac{X - a}{b} \right) \) has the standard uniform distribution.</li>
+</ol>
+</div>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">random quantile experiment</a> and select the Cauchy distribution. Vary the parameters and note again the shape and location of the distribution and probability density functions. For selected values of the parameters, run the simulation 1000 times and compare the empirical density function to the probability density function. Note the behavior of the empirical mean and standard deviation.</p>
+</div>
+<p>As before, the random quantile method has a nice physical interpretation. Suppose that a light source is \( b \) units away from position \( a \) of an infinite, straight wall. We shine the light at the wall at an angle \( \Theta \) (to the perpendicular) that is uniformly distributed on the interval \( \left(-\frac{\pi}{2}, \frac{\pi}{2}\right) \). Then the position \( X = a + b \tan \Theta \) of the light beam on the wall has the Cauchy distribution with location parameter \( a \) and scale parameter \( b \).</p>
+<div class="unit" id="light2">
+<p class="app">Open the <a class="ancillary">Cauchy distribution app</a>. For selected values of the parameters, run the simulation 1000 times and compare the empirical density function to the probability density function. Note the behavior of the empirical mean and standard deviation.</p>
+</div>
+
+
+</div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

@@ -1,0 +1,258 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>8.4.1 Introduction</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter8/8_4_1_intro.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>8.4.1 Introduction</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>8.4.1 Introduction</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+
+
+
+Often, we need to test whether a hypothesis is true or false. For example, a pharmaceutical company might be interested in knowing if a new drug is effective in treating a disease. Here, there are two hypotheses. The first one is that the drug is not effective, while the second hypothesis is that the drug is effective. We call these hypotheses $H_0$ and $H_1$ respectively. As another example,  consider a radar system that uses radio waves to detect aircraft. The system receives a signal and, based on the received signal, it needs to decide whether an aircraft is present or not. Here, there are again two opposing hypotheses:
+
+<br/><br/>
+<p>
+
+  $\quad$ $H_0$: No aircraft is present. <br/><br/>
+
+  $\quad$ $H_1$: An aircraft is present.
+
+</p>
+
+The hypothesis $H_0$ is called the <i>null hypothesis</i> and the hypothesis $H_1$ is called the 
+
+<i>alternative hypothesis</i>. The null hypothesis, $H_0$, is usually referred to as the default hypothesis,
+
+ i.e., the hypothesis that is initially assumed to be true. The alternative hypothesis, $H_1$, is the 
+
+ statement contradictory to $H_0$. Based on the observed data, we need to decide either to accept $H_0$, 
+
+ or to reject it, in which case we say we accept $H_1$. These are problems of <i>hypothesis testing</i>. 
+
+ In this section, we will discuss how to approach such problems from a classical (frequentist) point of view. 
+
+ We will start with an example, and then provide a general framework to approach hypothesis testing problems. 
+
+ When looking at the example, we will introduce some terminology that is commonly used in hypothesis testing.
+
+ Do not worry much about the terminology when reading this example as we will provide more precise definitions later on.
+
+
+
+<hr/><br/>
+<a></a>
+<span class="example">Example </span><br/>
+
+You have a coin and you would like to check whether it is fair or not. More specifically, let $\theta$ be the probability of heads, $\theta=P(H)$. You have two hypotheses:
+
+<br/><br/>
+<p>
+
+  $\quad$ $H_0$ (the null hypothesis): The coin is fair, i.e. $\theta=\theta_0=\frac{1}{2}$. <br/><br/>
+
+  $\quad$ $H_1$ (the alternative hypothesis): The coin is not fair, i.e., $\theta \neq \frac{1}{2}$.
+
+</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li> 
+
+We need to design a test to either accept $H_0$ or $H_1$. To check whether the coin is fair or not, we perform the following experiment. We toss the coin $100$ times and record the number of heads. Let $X$ be the number of heads that we observe, so
+
+\begin{align}%\label{}
+
+  X \sim Binomial(100,\theta).
+
+\end{align}
+
+Now, if $H_0$ is true, then $\theta=\theta_0=\frac{1}{2}$, so we expect the number of heads to be close to $50$. Thus, intuitively we can say that if we observe close to $50$ heads we should accept $H_0$, otherwise we should reject it. More specifically, we suggest the following criteria: If $|X-50|$ is less than or equal to some threshold, we accept $H_0$.  On the other hand, if $|X-50|$ is larger than the threshold we reject $H_0$ and accept $H_1$. Let's call that threshold $t$.
+
+<br/><br/>
+<p>
+
+  $\quad$ If $|X-50|\leq t$, accept $H_0$.<br/><br/>
+
+  $\quad$ If $|X-50|&gt;t$, accept $H_1$.
+
+</p>
+
+But how do we choose the threshold $t$? To choose $t$ properly, we need to state some requirements for our test. An important factor here is probability of error. One way to make an error is when we reject $H_0$ while in fact it is true. We call this <i>type I error</i>. More specifically, this is the event that $|X-50|&gt;t$ when $H_0$ is true. Thus,
+
+\begin{align}%\label{}
+
+  P(\textrm{type I error})=P(|X-50|&gt;t \; | \; H_0).
+
+\end{align}
+
+We read this as the probability that $|X-50|&gt;t$ <u>when</u> $H_0$ is true. (Note that, here, $P(|X-50|&gt;t \; | \; H_0)$ is not a conditional probability, since in classical statistics we do not treat $H_0$ and $H_1$ as random events. Another common notation is  $P(|X-50|&gt;t   \textrm{ when } H_0 \textrm{ is true})$.) To be able to decide what $t$ needs to be, we can choose a desired value for $P\big(\textrm{type I error}\big)$. For example, we might want to have a test for which
+
+\begin{align}%\label{eq:hyp-al}
+
+  P(\textrm{type I error}) \leq \alpha=0.05
+
+\end{align}
+
+Here, $\alpha$ is called <i>the level of significance</i>. We can choose
+
+
+
+\begin{equation}
+
+  P(|X-50|&gt;t \; | \; H_0)=\alpha=0.05
+
+  \hspace{20pt} (8.2)
+
+\end{equation}
+
+
+
+to satisfy the desired level of significance. Since we know the distribution of $X$ under $H_0$, i.e., $X | H_0 \sim  Binomial(100,\theta=\frac{1}{2})$, we should be able to choose $t$ such that Equation 8.2 holds. Note that by the central limit theorem (CLT), for large values of $n$, we can approximate a $Binomial(n,\theta)$ distribution by a normal distribution. More specifically, we can say that for large values of $n$, if  $X \sim Binomial(n,\theta_0=\frac{1}{2})$, then
+
+\begin{align}
+
+  Y=\frac{X-n\theta_0}{\sqrt{n\theta_0(1-\theta_0)}}=\frac{X-50}{5}
+
+\end{align}
+
+is (approximately) a standard normal random variable, $N(0,1)$. Thus, to be able to use the CLT, instead of looking at $X$ directly, we can look at $Y$. Note that
+
+\begin{align}%\label{}
+
+  P(\textrm{type I error})=P(|X-50|&gt;t | H_0) &amp;=P\left(\left |\frac{X-50}{5}\right |&gt; \frac{t}{5} \;  \bigg{|} \; H_0\right)\\
+
+ &amp;= P\left(|Y|&gt;\frac{t}{5} \;  \big{|}  \; H_0\right).
+
+\end{align}
+
+For simplicity, let's put $c=\frac{t}{5}$, so we can summarize our test as follows:
+
+<br/><br/>
+<p>
+
+  $\quad$ If $|Y|\leq c$, accept $H_0$.<br/><br/>
+
+  $\quad$ If $|Y|&gt;c$, accept $H_1$.
+
+</p>
+
+where $Y=\frac{X-50}{5}$. Now, we need to decide what $c$ should be. We need to have
+
+\begin{align}%\label{}
+
+  \alpha &amp;= P\left(|Y|&gt; c\right)\\
+
+ &amp;= 1- P\left(-c \leq Y \leq c\right)\\
+
+ &amp;\approx 2-2\Phi\left(c\right) \quad \big(\textrm{using $\Phi(x)=1-\Phi(-x)$}\big).
+
+\end{align}
+
+Thus, we need to have
+
+\begin{align}%\label{}
+
+  2-2\Phi(c)=0.05
+
+\end{align}
+
+So we obtain
+
+\begin{align}%\label{}
+
+  c= \Phi^{-1}(0.975)=1.96
+
+\end{align}
+
+Thus, we conclude the following test
+
+<br/><br/>
+<p>
+
+  $\quad$  If $|Y|\leq 1.96$, accept $H_0$.<br/><br/>
+
+  $\quad$  If $|Y|&gt;1.96$, accept $H_1$.
+
+</p>
+
+The set $A=[-1.96, 1.96]$ is called the <i>acceptance region</i>, because it includes the points that result in accepting $H_0$. The set $R=(-\infty,-1.96) \cup (1.96, \infty)$ is called the <i>rejection region</i> because it includes the points that correspond to rejecting $H_0$. Figure 8.9 summarizes these concepts.
+
+
+
+<center>
+<figure>
+<img alt="alpha-color" src="fig/afc866905bde3217.png" title="alpha-color"/>
+<figcaption>Figure 8.9 - Acceptance rejection, rejection region, and type I error for Example 8.22</figcaption>
+</figure>
+</center>
+
+
+
+
+
+
+
+Note that since $Y=\frac{X-50}{5}$, we can equivalently state the test as
+
+<br/><br/>
+<p>
+
+  $\quad$ If $|X-50|\leq 9.8$, accept $H_0$.<br/><br/>
+
+  $\quad$ If $|X-50|&gt;9.8$, accept $H_1$.
+
+</p>
+
+Or equivalently,
+
+<br/><br/>
+<p>
+
+  $\quad$ If the observed number of heads is in $\{41,42, \cdots, 59 \}$, accept $H_0$.<br/><br/>
+
+  $\quad$ If the observed number of heads is in $\{0,1, \cdots, 40\} \cup \{60,61, \cdots, 100\}$, reject $H_0$ (accept $H_1$).
+
+</p>
+
+In summary, if the observed number of heads is more than $9$ counts away from $50$, we reject $H_0$.
+
+
+
+</li></ul></details></div><hr/><br/>
+
+
+
+Before ending our discussion on this example, we would like to mention another point.
+
+Suppose that we toss the coin $100$ times and observe $55$ heads. 
+
+Based on the above discussion we should accept $H_0$. However, it is often recommended to say "we failed to reject $H_0$" instead of saying "we are accepting $H_0$." The reason is that we have not really proved that $H_0$ is true. In fact, all we know is that the result of our experiment was not statistically contradictory to $H_0$. Nevertheless, we will not worry about this terminology in this book.
+
+
+
+
+
+
+
+			<div class="thinblock">
+<div class="left"><a>← </a><a href="10.118.html" id="previous">previous</a></div>
+<div class="right"><a href="10.120.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

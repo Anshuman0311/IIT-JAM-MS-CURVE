@@ -1,0 +1,411 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Relative Minimums and Maximums</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://tutorial.math.lamar.edu/Classes/CalcIII/RelativeExtrema.aspx" target="_blank" rel="noopener">tutorial.math.lamar.edu · original online ↗</a><br>Relative Minimums and Maximums</small><div>
+<div class="sh-all-chip">
+<span class="SH-Link SH-All">Show All Solutions</span>
+
+   | 
+
+  <span class="SH-Link SH-All">Hide All Solutions</span>
+</div>
+<h3>Section 14.3 : Relative Minimums and Maximums</h3>
+<p>In this section we are going to extend one of the more important ideas from Calculus I into functions of two variables.  We are going to start looking at trying to find minimums and maximums of functions.  This in fact will be the topic of the following two sections as well.</p>
+<p>In this section we are going to be looking at identifying relative minimums and relative maximums.  Recall as well that we will often use the word extrema to refer to both minimums and maximums.</p>
+<p>The definition of relative extrema for functions of two variables is identical to that for functions of one variable we just need to remember now that we are working with functions of two variables.  So, for the sake of completeness here is the definition of relative minimums and relative maximums for functions of two variables.</p>
+<h4>Definitions</h4>
+<div class="definition">
+<ol class="general-list">
+<li>A function \(f\left( {x,y} \right)\) has a <strong>relative minimum</strong> at the point \(\left( {a,b} \right)\) if \(f\left( {x,y} \right) \ge f\left( {a,b} \right)\) for all points\(\left( {x,y} \right)\) in some region around \(\left( {a,b} \right)\).<br/><br/></li>
+<li>A function \(f\left( {x,y} \right)\) has a <strong>relative maximum</strong> at the point \(\left( {a,b} \right)\) if \(f\left( {x,y} \right) \le f\left( {a,b} \right)\) for all points\(\left( {x,y} \right)\) in some region around \(\left( {a,b} \right)\).</li>
+</ol>
+</div>
+<p>Note that this definition does not say that a relative minimum is the smallest value that the function will ever take.  It only says that in some region around the point \(\left( {a,b} \right)\) the function will always be larger than \(f\left( {a,b} \right)\).  Outside of that region it is completely possible for the function to be smaller.  Likewise, a relative maximum only says that around \(\left( {a,b} \right)\) the function will always be smaller than \(f\left( {a,b} \right)\).  Again, outside of the region it is completely possible that the function will be larger.</p>
+<p>Next, we need to extend the idea of <strong>critical points</strong> up to functions of two variables.  Recall that a critical point of the function \(f\left( x \right)\) was a number \(x = c\) so that either \(f'\left( c \right) = 0\) or \(f'\left( c \right)\) doesn’t exist.  We have a similar definition for critical points of functions of two variables.</p>
+<h4>Definition of a Critical Point</h4>
+<div class="definition">
+<p>The point \(\left( {a,b} \right)\) is a <strong>critical point</strong> (or a <strong>stationary point</strong>) of \(f\left( {x,y} \right)\) provided one of the following is true,</p>
+<ol class="general-list">
+<li>\(\nabla f\left( {a,b} \right) = \vec 0\)<strong> </strong>(this is equivalent to saying that \({f_x}\left( {a,b} \right) = 0\) and \({f_y}\left( {a,b} \right) = 0\)), <br/><br/></li>
+<li>\({f_x}\left( {a,b} \right)\) and/or \({f_y}\left( {a,b} \right)\) doesn’t exist.<strong></strong></li>
+</ol>
+</div>
+<p>To see the equivalence in the first part let’s start off with \(\nabla f = \vec 0\) and put in the definition of each part.</p>
+
+    
+
+      \[\begin{align*}\nabla f\left( {a,b} \right) &amp; = \vec 0\\ \left\langle {{f_x}\left( {a,b} \right),{f_y}\left( {a,b} \right)} \right\rangle &amp;  = \left\langle {0,0} \right\rangle \end{align*}\]
+
+    <p>The only way that these two vectors can be equal is to have  \({f_x}\left( {a,b} \right) = 0\) and \({f_y}\left( {a,b} \right) = 0\). In fact, we will use this definition of the critical point more than the gradient definition since it will be easier to find the critical points if we start with the partial derivative definition.</p>
+<p>Note as well that BOTH of the first order partial derivatives must be zero at \(\left( {a,b} \right)\).  If only one of the first order partial derivatives are zero at the point then the point will NOT be a critical point.</p>
+<p>We now have the following fact that, at least partially, relates critical points to relative extrema.</p>
+<h4>Relative Extrema Are Critical Points</h4>
+<div class="fact">
+<p>If the point \(\left( {a,b} \right)\) is a relative extrema of the function \(f\left( {x,y} \right)\) and the first order derivatives of \(f\left( {x,y} \right)\) exist at \(\left( {a,b} \right)\) then \(\left( {a,b} \right)\) is also a critical point of \(f\left( {x,y} \right)\) and in fact we’ll have \(\nabla f\left( {a,b} \right) = \vec 0\).
+
+  </p></div>
+<h4>Proof that Relative Extrema Are Critical Points</h4>
+<div class="proof">
+<p>This is a really simple proof that relies on the single variable version that we <a>saw</a> in Calculus I version, often called Fermat’s Theorem.</p>
+<p>Let’s start off by defining \(g\left( x \right) = f\left( {x,b} \right)\) and suppose that \(f\left( {x,y} \right)\) has a relative extrema at \(\left( {a,b} \right)\).  However, this also means that \(g\left( x \right)\) also has a relative extrema (of the same kind as \(f\left( {x,y} \right)\)) at \(x = a\).  By Fermat’s Theorem we then know that \(g'\left( a \right) = 0\).  But we also know that \(g'\left( a \right) = {f_x}\left( {a,b} \right)\) and so we have that \({f_x}\left( {a,b} \right) = 0\).</p>
+<p>If we now define \(h\left( y \right) = f\left( {a,y} \right)\) and going through exactly the same process as above we will see that \({f_y}\left( {a,b} \right) = 0\).</p>
+<p>So, putting all this together means that \(\nabla f\left( {a,b} \right) = \vec 0\) and so \(f\left( {x,y} \right)\) has a critical point at \(\left( {a,b} \right)\).</p>
+</div>
+<p>Note that this does NOT say that all critical points are relative extrema.  It only says that relative extrema will be critical points of the function.  To see this let’s consider the function</p>
+
+    
+
+        \[f\left( {x,y} \right) = xy\]
+
+    
+
+    <p>The two first order partial derivatives are,</p>
+
+    
+
+      \[{f_x}\left( {x,y} \right) = y\hspace{0.75in}{f_y}\left( {x,y} \right) = x\]
+
+    
+
+    <p>The only point that will make both of these derivatives zero at the same time is \(\left( {0,0} \right)\) and so \(\left( {0,0} \right)\) is a critical point for the function.  Here is a graph of the function.</p>
+<div class="center-div"><img alt="This is a graph with the standard 3D coordinate system.  The positive z-axis is straight up, the positive x-axis moves off to the right and slightly downward and positive y-axis move off the right and slightly upward.  Moving into the quadrants where both x and y are positive and x and y are negative the graph flairs upwards and moving into the quadrants where and x and y have opposite signs the graph flairs downwards." src="fig/96f65f90db20fcb2.webp"/></div>
+<p>Note that the axes are not in the standard orientation here so that we can see more clearly what is happening at the origin, <em>i.e.</em> at \(\left( {0,0} \right)\).  If we start at the origin and move into either of the quadrants where both \(x\) and \(y\) are the same sign the function increases.  However, if we start at the origin and move into either of the quadrants where \(x\) and \(y\) have the opposite sign then the function decreases.  In other words, no matter what region you take about the origin there will be points larger than \(f\left( {0,0} \right) = 0\) and points smaller than \(f\left( {0,0} \right) = 0\).  Therefore, there is no way that \(\left( {0,0} \right)\) can be a relative extrema.</p>
+<p>Critical points that exhibit this kind of behavior are called <strong>saddle points</strong>.</p>
+<p>While we have to be careful to not misinterpret the results of this fact it is very useful in helping us to identify relative extrema.  Because of this fact we know that if we have all the critical points of a function then we also have every possible relative extrema for the function.  The fact tells us that all relative extrema must be critical points so we know that if the function does have relative extrema then they must be in the collection of all the critical points.  Remember however, that it will be completely possible that at least one of the critical points won’t be a relative extrema.</p>
+<p>So, once we have all the critical points in hand all we will need to do is test these points to see if they are relative extrema or not.  To determine if a critical point is a relative extrema (and in fact to determine if it is a minimum or a maximum) we can use the following fact.</p>
+<h4>The Second Derivative Test for a Two Variable Function</h4>
+<div class="fact">
+<p>Suppose that \(\left( {a,b} \right)\) is a critical point of \(f\left( {x,y} \right)\) and that the second order partial derivatives are continuous in some region that contains \(\left( {a,b} \right)\).  Next define,</p>
+
+          
+
+            \[D = D\left( {a,b} \right) = {f_{x\,x}}\left( {a,b} \right){f_{y\,y}}\left( {a,b} \right) - {\left[ {{f_{x\,y}}\left( {a,b} \right)} \right]^2}\]
+
+          
+
+          <p>We then have the following classifications of the critical point.</p>
+<ol class="general-list">
+<li>If \(D &gt; 0\) and \({f_{x\,x}}\left( {a,b} \right) &gt; 0\) then there is a relative minimum at \(\left( {a,b} \right)\).</li>
+<li>If \(D &gt; 0\) and \({f_{x\,x}}\left( {a,b} \right) &lt; 0\) then there is a relative maximum at \(\left( {a,b} \right)\).</li>
+<li>If \(D &lt; 0\) then the point \(\left( {a,b} \right)\) is a saddle point.</li>
+<li>If \(D = 0\) then the point \(\left( {a,b} \right)\) may be a relative minimum, relative maximum or a saddle point.  Other techniques would need to be used to classify the critical point.</li>
+</ol>
+</div>
+<p>Note that if \(D &gt; 0\) then both \({f_{\,x\,x}}\left( {a,b} \right)\) and \({f_{\,y\,y}}\left( {a,b} \right)\) will have the same sign and so in the first two cases above we could just as easily replace \({f_{\,x\,x}}\left( {a,b} \right)\) with \({f_{\,y\,y}}\left( {a,b} \right)\).  Also note that we aren’t going to be seeing any cases in this class where \(D = 0\) as these can often be quite difficult to classify.  We will be able to classify all the critical points that we find.</p>
+<p>Let’s see a couple of examples.</p>
+<a class="anchor" href="6.321.html"></a>
+<div class="example">
+<span class="example-title">Example 1</span> Find and classify all the critical points of \(f\left( {x,y} \right) = 4 + {x^3} + {y^3} - 3xy\).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>We first need all the first order (to find the critical points) and second order (to classify the critical points) partial derivatives so let’s get those.</p>
+
+
+
+            \[\begin{array}{c}{f_x} = 3{x^2} - 3y\hspace{0.5in}{f_y} = 3{y^2} - 3x\\ {f_{x\,x}} = 6x\hspace{0.5in}{f_{y\,y}} = 6y\hspace{0.5in}{f_{x\,y}} =  - 3\end{array}\]
+
+          
+
+          <p>Let’s first find the critical points.  Critical points will be solutions to the system of equations,</p>
+
+          
+
+              \[\begin{align*}{f_x} &amp; = 3{x^2} - 3y = 0\\ {f_y} &amp; = 3{y^2} - 3x = 0\end{align*}\]
+
+          
+
+          <p>This is a non-linear system of equations and these can, on occasion, be difficult to solve.  However, in this case it’s not too bad.  We can solve the first equation for \(y\) as follows,</p>
+
+          
+
+            \[3{x^2} - 3y = 0\hspace{0.25in} \Rightarrow \hspace{0.25in}y = {x^2}\]
+
+          
+
+          <p>Plugging this into the second equation gives,</p>
+
+          
+
+              \[3{\left( {{x^2}} \right)^2} - 3x = 3x\left( {{x^3} - 1} \right) = 0\]
+
+          
+
+          <p>From this we can see that we must have \(x = 0\) or \(x = 1\).  Now use the fact that \(y = {x^2}\) to get the critical points.</p>
+
+          
+
+            \[\begin{align*}x = 0: &amp; \hspace{0.25in}y = {0^2} = 0\hspace{0.1in} &amp; \Rightarrow &amp; \hspace{0.5in}\left( {0,0} \right)\\ x = 1: &amp; \hspace{0.25in}y = {1^2} = 1\hspace{0.1in} &amp; \Rightarrow &amp; \hspace{0.5in}\left( {1,1} \right)\end{align*}\]
+
+          
+
+          <p>So, we get two critical points.  All we need to do now is classify them.  To do this we will need \(D\).  Here is the general formula for \(D\).</p>
+
+          
+
+            \[\begin{align*}D\left( {x,y} \right) &amp; = {f_{x\,x}}\left( {x,y} \right){f_{y\,y}}\left( {x,y} \right) - {\left[ {{f_{x\,y}}\left( {x,y} \right)} \right]^2}\\ &amp;  = \left( {6x} \right)\left( {6y} \right) - {\left( { - 3} \right)^2}\\ &amp;  = 36xy - 9\end{align*}\]
+
+          
+
+          <p>To classify the critical points all that we need to do is plug in the critical points and use the fact above to classify them.</p>
+
+          
+
+          \(\left( {0,0} \right)\) : 
+
+          
+
+              \[D = D\left( {0,0} \right) =  - 9 &lt; 0\]
+
+          
+
+          <p>So, for \(\left( {0,0} \right)\) \(D\) is negative and so this must be a saddle point.</p>
+
+          
+
+          \(\left( {1,1} \right)\) :
+
+          
+
+            \[D = D\left( {1,1} \right) = 36 - 9 = 27 &gt; 0\hspace{0.5in}{f_{x\,x}}\left( {1,1} \right) = 6 &gt; 0\]
+
+          
+
+          <p>For \(\left( {1,1} \right)\) \(D\) is positive and \({f_{x\,x}}\) is positive and so we must have a relative minimum.</p>
+<p>For the sake of completeness here is a graph of this function.</p>
+<div class="center-div"><img alt="This is a graph with the standard 3D coordinate system.  The positive z-axis is straight up, the positive x-axis moves off to the right and slightly downward and positive y-axis move off the right and slightly upward.  Most of this graph is a vertical plane that is at an approximately 45 degree angle with the x-axis.  On the right side of this plane a vaguely cup shaped object protrudes into a valley that occurs over (1,1) in the xy-plane." src="fig/024890754a52fe51.webp"/>
+<span class="width-50"></span>
+<img alt="This is a boxed 3D coordinate system.  The z-axis is right vertical edge of the box, the x-axis is the top back edge of the box and the y-axis is the bottom left edge of the box.  Most of this graph is a vertical plane that is at an approximately 45 degree angle with the x-axis.  On the right side of this plane a vaguely cup shaped object protrudes into a valley that occurs over (1,1) in the xy-plane." src="fig/7a92fa9dd490c1b0.webp"/></div>
+<p>Notice that in order to get a better visual we used a somewhat nonstandard orientation.  We can see that there is a relative minimum at \(\left( {1,1} \right)\) and (hopefully) it’s clear that at \(\left( {0,0} \right)\) we do get a saddle point.</p>
+</div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.321.html"></a>
+<div class="example">
+<span class="example-title">Example 2</span> Find and classify all the critical points for \(f\left( {x,y} \right) = 3{x^2}y + {y^3} - 3{x^2} - 3{y^2} + 2\)
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>As with the first example we will first need to get all the first and second order derivatives.</p>
+
+          
+
+            \[\begin{array}{c}{f_x} = 6xy - 6x\hspace{0.5in}{f_y} = 3{x^2} + 3{y^2} - 6y\\ {f_{x\,x}} = 6y - 6\hspace{0.5in}{f_{y\,y}} = 6y - 6\hspace{0.75in}{f_{x\,y}} = 6x\end{array}\]
+
+          
+
+          <p>We’ll first need the critical points.  The equations that we’ll need to solve this time are,</p>
+
+          
+
+              \[\begin{align*}6xy - 6x &amp; = 0\\ 3{x^2} + 3{y^2} - 6y &amp; = 0\end{align*}\]
+
+          
+
+          <p>These equations are a little trickier to solve than the first set, but once you see what to do they really aren’t terribly bad.</p>
+<p>First, let’s notice that we can factor out a 6\(x\) from the first equation to get,</p>
+
+          
+
+              \[6x\left( {y - 1} \right) = 0\]
+
+          <p>So, we can see that the first equation will be zero if \(x = 0\) or \(y = 1\).  Be careful to not just cancel the \(x\) from both sides.  If we had done that we would have missed \(x = 0\).</p>
+<p>To find the critical points we can plug these (individually) into the second equation and solve for the remaining variable.</p>
+
+          
+
+          \(x = 0\) :
+
+          
+
+            \[3{y^2} - 6y = 3y\left( {y - 2} \right) = 0\hspace{0.25in} \Rightarrow \hspace{0.25in}y = 0,\,\,y = 2\]
+
+          
+
+        \(y = 1\) :
+
+          
+
+            \[3{x^2} - 3 = 3\left( {{x^2} - 1} \right) = 0\hspace{0.5in} \Rightarrow \hspace{0.25in}x =  - 1,\,\,x = 1\]
+
+          
+
+          <p>So, if \(x = 0\) we have the following critical points,</p>
+
+          
+
+              \[\left( {0,0} \right)\hspace{0.25in}\left( {0,2} \right)\]
+
+          <p>and if \(y = 1\) the critical points are,</p>
+
+          
+
+              \[\left( {1,1} \right)\hspace{0.25in}\left( { - 1,1} \right)\]
+
+          
+
+          <p>Now all we need to do is classify the critical points.  To do this we’ll need the general formula for \(D\).</p>
+
+          
+
+            \[D\left( {x,y} \right) = \left( {6y - 6} \right)\left( {6y - 6} \right) - {\left( {6x} \right)^2} = {\left( {6y - 6} \right)^2} - 36{x^2}\]
+
+          
+
+          \(\left( {0,0} \right)\) :
+
+          
+
+            \[D = D\left( {0,0} \right) = 36 &gt; 0\hspace{0.5in}{f_{x\,x}}\left( {0,0} \right) =  - 6 &lt; 0\]
+
+          
+
+        \(\left( {0,2} \right)\) :
+
+          
+
+            \[D = D\left( {0,2} \right) = 36 &gt; 0\hspace{0.5in}{f_{x\,x}}\left( {0,2} \right) = 6 &gt; 0\]
+
+          
+
+        \(\left( {1,1} \right)\) :
+
+          
+
+              \[D = D\left( {1,1} \right) =  - 36 &lt; 0\]
+
+          
+
+        \(\left( { - 1,1} \right)\) :
+
+          
+
+              \[D = D\left( { - 1,1} \right) =  - 36 &lt; 0\]
+
+          
+
+          <p>So, it looks like we have the following classification of each of these critical points.</p>
+
+          
+
+            \[\begin{align*} &amp; \left( {0,0} \right) &amp;  &amp; :\hspace{0.5in}{\mbox{Relative Maximum}}\\ &amp; \left( {0,2} \right) &amp;  &amp; : \hspace{0.5in} {\mbox{Relative Minimum}}\\ &amp; \left( {1,1} \right) &amp; &amp; :\hspace{0.5in}{\mbox{Saddle Point}}\\ &amp; \left( { - 1,1} \right) &amp; &amp; :\hspace{0.5in}{\mbox{Saddle Point}}\end{align*}\]
+
+          
+
+          <p>Here is a graph of the surface for the sake of completeness.</p>
+<div class="center-div"><img alt="This is a graph with the standard 3D coordinate system.  The positive z-axis is straight up, the positive x-axis moves off to the left and slightly downward and positive y-axis move off the right and slightly downward.  This object looks almost like two cup shaped objects that have been glued together.  On the right side is a cup shaped object that opens upwards with a valley at (0,2) in the xy-plane.  On the left side is a cup shaped object that opens downwards with a peak at (0,0) in the xy-plane.  The peak of this cup shaped object is higher than the valley of the first cup shaped object." src="fig/2f20c701ebc594de.webp"/>
+<span class="width-50"></span>
+<img alt="This is a boxed 3D coordinate system.  The z-axis is left vertical edge of the box, the x-axis is the top left edge of the box and the y-axis is the bottom front edge of the box.  This object looks almost like two cup shaped objects that have been glued together.  On the right side is a cup shaped object that opens upwards with a valley at (0,2) in the xy-plane.  On the left side is a cup shaped object that opens downwards with a peak at (0,0) in the xy-plane.  The peak of this cup shaped object is higher than the valley of the first cup shaped object." src="fig/236f90d43c8e49e6.webp"/></div>
+</div>
+</details>
+</div>
+</div>
+<p>Let’s do one more example that is a little different from the first two.</p>
+<a class="anchor" href="6.321.html"></a>
+<div class="example">
+<span class="example-title">Example 3</span> Determine the point on the plane \(4x - 2y + z = 1\) that is closest to the point \(\left( { - 2, - 1,5} \right)\).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Note that we are NOT asking for the critical points of the plane.  In order to do this example we are going to need to first come up with the equation that we are going to have to work with.</p>
+<p>First, let’s suppose that \(\left( {x,y,z} \right)\) is any point on the plane.  The distance between this point and the point in question, \(\left( { - 2, - 1,5} \right)\), is given by the formula,</p>
+
+          
+
+            \[d = \sqrt {{{\left( {x + 2} \right)}^2} + {{\left( {y + 1} \right)}^2} + {{\left( {z - 5} \right)}^2}} \]
+
+          
+
+          <p>What we are then asked to find is the minimum value of this equation.  The point \(\left( {x,y,z} \right)\) that gives the minimum value of this equation will be the point on the plane that is closest to \(\left( { - 2, - 1,5} \right)\).</p>
+<p>There are a couple of issues with this equation.  First, it is a function of \(x\), \(y\) and \(z\) and we can only deal with functions of \(x\) and \(y\) at this point.  However, this is easy to fix.  We can solve the equation of the plane to see that,</p>
+
+          
+
+              \[z = 1 - 4x + 2y\]
+
+          
+
+          <p>Plugging this into the distance formula gives,</p>
+
+          
+
+            \[\begin{align*}d &amp; = \sqrt {{{\left( {x + 2} \right)}^2} + {{\left( {y + 1} \right)}^2} + {{\left( {1 - 4x + 2y - 5} \right)}^2}} \\ &amp;  = \sqrt {{{\left( {x + 2} \right)}^2} + {{\left( {y + 1} \right)}^2} + {{\left( { - 4 - 4x + 2y} \right)}^2}} \end{align*}\]
+
+          
+
+          <p>Now, the next issue is that there is a square root in this formula and we know that we’re going to be differentiating this eventually.  So, in order to make our life a little easier let’s notice that finding the minimum value of \(d\) will be equivalent to finding the minimum value of \({d^2}\).</p>
+<p>So, let’s instead find the minimum value of</p>
+
+          
+
+            \[f\left( {x,y} \right) = {d^2} = {\left( {x + 2} \right)^2} + {\left( {y + 1} \right)^2} + {\left( { - 4 - 4x + 2y} \right)^2}\]
+
+          
+
+          <p>Now, we need to be a little careful here.  We are being asked to find the closest point on the plane to \(\left( { - 2, - 1,5} \right)\) and that is not really the same thing as what we’ve been doing in this section.  In this section we’ve been finding and classifying critical points as relative minimums or maximums and what we are really asking is to find the smallest value the function will take, or the absolute minimum.  Hopefully, it does make sense from a physical standpoint that there will be a closest point on the plane to \(\left( { - 2, - 1,5} \right)\).  This point should also be a relative minimum in addition to being an absolute minimum.</p>
+<p>So, let’s go through the process from the first and second example and see what we get as far as relative minimums go.  If we only get a single relative minimum then we will be done since that point will also need to be the absolute minimum of the function and hence the point on the plane that is closest to \(\left( { - 2, - 1,5} \right)\).</p>
+<p>We’ll need the derivatives first.</p>
+
+          
+
+            \[\begin{align*}{f_x} &amp; = 2\left( {x + 2} \right) + 2\left( { - 4} \right)\left( { - 4 - 4x + 2y} \right) = 36 + 34x - 16y\\ {f_y} &amp; = 2\left( {y + 1} \right) + 2\left( 2 \right)\left( { - 4 - 4x + 2y} \right) =  - 14 - 16x + 10y\\ {f_{x\,x}} &amp; = 34\\ {f_{y\,y}} &amp; = 10\\  {f_{x\,y}} &amp; =  - 16\end{align*}\]
+
+          
+
+          <p>Now, before we get into finding the critical point let’s compute \(D\) quickly.</p>
+
+          
+
+              \[D = 34\left( {10} \right) - {\left( { - 16} \right)^2} = 84 &gt; 0\]
+
+          
+
+          <p>So, in this case \(D\) will always be positive and also notice that \({f_{x\,x}} = 34 &gt; 0\) is always positive and so any critical points that we get will be guaranteed to be relative minimums.</p>
+<p>Now let’s find the critical point(s).  This will mean solving the system.</p>
+
+          
+
+              \[\begin{align*}36 + 34x - 16y &amp; = 0\\ - 14 - 16x + 10y &amp; = 0\end{align*}\]
+
+          
+
+          <p>To do this we can solve the first equation for \(x\).</p>
+
+          
+
+              \[x = \frac{1}{{34}}\left( {16y - 36} \right) = \frac{1}{{17}}\left( {8y - 18} \right)\]
+
+          
+
+          <p>Now, plug this into the second equation and solve for \(y\).</p>
+
+          
+
+            \[ - 14 - \frac{{16}}{{17}}\left( {8y - 18} \right) + 10y = 0\hspace{0.5in} \Rightarrow \hspace{0.5in}y =  - \frac{{25}}{{21}}\]
+
+          
+
+          <p>Back substituting this into the equation for \(x\) gives \(x =  - \frac{{34}}{{21}}\).</p>
+<p>So, it looks like we get a single critical point : \(\left( { - \frac{{34}}{{21}}, - \frac{{25}}{{21}}} \right)\).  Also, since we know this will be a relative minimum and it is the only critical point we know that this is also the \(x\) and \(y\) coordinates of the point on the plane that we’re after.  We can find the \(z\) coordinate by plugging into the equation of the plane as follows,</p>
+<p></p>
+
+          
+
+            \[z = 1 - 4\left( { - \frac{{34}}{{21}}} \right) + 2\left( { - \frac{{25}}{{21}}} \right) = \frac{{107}}{{21}}\]
+
+          
+
+          <p>So, the point on the plane that is closest to \(\left( { - 2, - 1,5} \right)\) is \(\left( { - \frac{{34}}{{21}}, - \frac{{25}}{{21}},\frac{{107}}{{21}}} \right)\).</p>
+</div>
+</details>
+</div>
+</div>
+</div><hr><small>Personal study copy from tutorial.math.lamar.edu. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

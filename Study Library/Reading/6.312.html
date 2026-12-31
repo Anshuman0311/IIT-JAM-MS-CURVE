@@ -1,0 +1,385 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Partial Derivatives</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://tutorial.math.lamar.edu/Classes/CalcIII/PartialDerivatives.aspx" target="_blank" rel="noopener">tutorial.math.lamar.edu · original online ↗</a><br>Partial Derivatives</small><div>
+<div class="sh-all-chip">
+<span class="SH-Link SH-All">Show All Solutions</span>
+
+   | 
+
+  <span class="SH-Link SH-All">Hide All Solutions</span>
+</div>
+<h3>Section 13.2 : Partial Derivatives</h3>
+<p>Now that we have the brief discussion on limits out of the way we can proceed into taking derivatives of functions of more than one variable.  Before we actually start taking derivatives of functions of more than one variable let’s recall an important interpretation of derivatives of functions of one variable.</p>
+<p>Recall that given a function of one variable, \(f\left( x \right)\), the derivative, \(f'\left( x \right)\), represents the rate of change of the function as \(x\) changes.  This is an important interpretation of derivatives and we are not going to want to lose it with functions of more than one variable.  The problem with functions of more than one variable is that there is more than one variable.  In other words, what do we do if we only want one of the variables to change, or if we want more than one of them to change?  In fact, if we’re going to allow more than one of the variables to change there are then going to be an infinite amount of ways for them to change. 
+
+      For instance, one variable could be changing faster than the other variable(s) in the function.  Notice as well that it will be completely possible for the function to be changing differently depending on how we allow one or more of the variables to change.</p>
+<p>We will need to develop ways, and notations, for dealing with all of these cases.  In this section we are going to concentrate exclusively on only changing one of the variables at a time, while the remaining variable(s) are held fixed.  We will deal with allowing multiple variables to change in a later <a>section</a>.</p>
+<p>Because we are going to only allow one of the variables to change taking the derivative will now become a fairly simple process.  Let’s start off this discussion with a fairly simple function.</p>
+<p>Let’s start with the function \(f\left( {x,y} \right) = 2{x^2}{y^3}\) and let’s determine the rate at which the function is changing at a point, \(\left( {a,b} \right)\), if we hold \(y\) fixed and allow \(x\) to vary and if we hold \(x\) fixed and allow \(y\) to vary.</p>
+<p>We’ll start by looking at the case of holding \(y\) fixed and allowing \(x\) to vary.  Since we are interested in the rate of change of the function at \(\left( {a,b} \right)\) and are holding \(y\) fixed this means that we are going to always have \(y = b\) (if we didn’t have this then eventually \(y\) would have to change in order to get to the point…).  Doing this will give us a function involving only \(x\)’s and we can define a new function as follows,</p>
+
+
+
+        \[g\left( x \right) = f\left( {x,b} \right) = 2{x^2}{b^3}\]
+
+    
+
+    <p>Now, this is a function of a single variable and at this point all that we are asking is to determine the rate of change of \(g\left( x \right)\) at \(x = a\).  In other words, we want to compute \(g'\left( a \right)\) and since this is a function of a single variable we already know how to do that.  Here is the rate of change of the function at \(\left( {a,b} \right)\) if we hold \(y\) fixed and allow \(x\) to vary.</p>
+
+    
+
+        \[g'\left( a \right) = 4a{b^3}\]
+
+    
+
+    <p>We will call \(g'\left( a \right)\) the <strong>partial derivative</strong> of \(f\left( {x,y} \right)\) with respect to \(x\) at \(\left( {a,b} \right)\) and we will denote it in the following way,</p>
+
+    
+
+        \[{f_x}\left( {a,b} \right) = 4a{b^3}\]
+
+    
+
+    <p>Now, let’s do it the other way.  We will now hold \(x\) fixed and allow \(y\) to vary.  We can do this in a similar way.  Since we are holding \(x\) fixed it must be fixed at \(x = a\) and so we can define a new function of \(y\) and then differentiate this as we’ve always done with functions of one variable.</p>
+<p>Here is the work for this,</p>
+
+    
+
+      \[h\left( y \right) = f\left( {a,y} \right) = 2{a^2}{y^3}\hspace{0.25in} \Rightarrow \hspace{0.5in}h'\left( b \right) = 6{a^2}{b^2}\]
+
+    
+
+    <p>In this case we call \(h'\left( b \right)\) the <strong>partial derivative</strong> of \(f\left( {x,y} \right)\) with respect to \(y\) at \(\left( {a,b} \right)\) and we denote it as follows,</p>
+
+    
+
+        \[{f_y}\left( {a,b} \right) = 6{a^2}{b^2}\]
+
+    
+
+    <p>Note that these two partial derivatives are sometimes called the <strong>first order partial derivatives</strong>.  Just as with functions of one variable we can have derivatives of all orders.  We will be looking at higher order derivatives in a later <a>section</a>.</p>
+<p>Note that the notation for partial derivatives is different than that for derivatives of functions of a single variable.  With functions of a single variable we could denote the derivative with a single prime.  However, with partial derivatives we will always need to remember the variable that we are differentiating with respect to and so we will subscript the variable that we differentiated with respect to.  We will shortly be seeing some alternate notation for partial derivatives as well.</p>
+<p>Note as well that we usually don’t use the \(\left( {a,b} \right)\) notation for partial derivatives as that implies we are working with a specific point which we usually are not doing.  The more standard notation is to just continue to use \(\left( {x,y} \right)\).  So, the partial derivatives from above will more commonly be written as,</p>
+
+    
+
+        \[{f_x}\left( {x,y} \right) = 4x{y^3}\hspace{0.5in}{\mbox{and}}\hspace{0.5in}{f_y}\left( {x,y} \right) = 6{x^2}{y^2}\]
+
+    
+
+    <p>Now, as this quick example has shown taking derivatives of functions of more than one variable is done in pretty much the same manner as taking derivatives of a single variable.  To compute \({f_x}\left( {x,y} \right)\) all we need to do is treat all the \(y\)’s as constants (or numbers) and then differentiate the \(x\)’s as we’ve always done.  Likewise, to compute \({f_y}\left( {x,y} \right)\) we will treat all the \(x\)’s as constants and then differentiate the \(y\)’s as we are used to doing.</p>
+<p>Before we work any examples let’s get the formal definition of the partial derivative out of the way as well as some alternate notation.</p>
+<p>Since we can think of the two partial derivatives above as derivatives of single variable functions it shouldn’t be too surprising that the definition of each is very similar to the definition of the derivative for single variable functions.  Here are the formal definitions of the two partial derivatives we looked at above.</p>
+
+
+
+      \[{f_x}\left( {x,y} \right) = \mathop {\lim }\limits_{h \to 0} \frac{{f\left( {x + h,y} \right) - f\left( {x,y} \right)}}{h}\hspace{0.5in}{f_y}\left( {x,y} \right) = \mathop {\lim }\limits_{h \to 0} \frac{{f\left( {x,y + h} \right) - f\left( {x,y} \right)}}{h}\]
+
+    
+
+    <p>If you <a>recall</a> the Calculus I definition of the limit these should look familiar as they are very close to the Calculus I definition with a (possibly) obvious change.</p>
+<p>Now let’s take a quick look at some of the possible alternate notations for partial derivatives.  Given the function \(z = f\left( {x,y} \right)\) the following are all equivalent notations,</p>
+
+    
+
+      \[\begin{align*}{f_x}\left( {x,y} \right) &amp; = {f_x} = \frac{{\partial f}}{{\partial x}} = \frac{\partial }{{\partial x}}\left( {f\left( {x,y} \right)} \right) = {z_x} = \frac{{\partial z}}{{\partial x}} = {D_x}f\\ {f_y}\left( {x,y} \right) &amp; = {f_y} = \frac{{\partial f}}{{\partial y}} = \frac{\partial }{{\partial y}}\left( {f\left( {x,y} \right)} \right) = {z_y} = \frac{{\partial z}}{{\partial y}} = {D_y}f\end{align*}\]
+
+    
+
+    <p>For the fractional notation for the partial derivative notice the difference between the partial derivative and the ordinary derivative from single variable calculus.</p>
+
+    
+
+      \[\begin{align*} &amp; f\left( x \right)\hspace{0.25in} &amp; \Rightarrow &amp; \hspace{0.25in}&amp; f'\left( x \right) &amp; = \frac{{df}}{{dx}}\\ &amp; f\left( {x,y} \right)\hspace{0.25in} &amp; \Rightarrow &amp; \hspace{0.25in} &amp; {f_x}\left( {x,y} \right) &amp; = \frac{{\partial f}}{{\partial x}}\,\,\,\&amp; \,\,\,{f_y}\left( {x,y} \right) = \frac{{\partial f}}{{\partial y}}\end{align*}\]
+
+    
+
+    <p>Okay, now let’s work some examples.  When working these examples always keep in mind that we need to pay very close attention to which variable we are differentiating with respect to.  This is important because we are going to treat all other variables as constants and then proceed with the derivative as if it was a function of a single variable.  If you can remember this you’ll find that doing partial derivatives are not much more difficult that doing derivatives of functions of a single variable as we did in Calculus I.</p>
+<a class="anchor" href="6.312.html"></a>
+<div class="example">
+<span class="example-title">Example 1</span> Find all of the first order partial derivatives for the following functions.
+
+    <ol class="example_parts_list">
+<li>\(f\left( {x,y} \right) = {x^4} + 6\sqrt y  - 10\)</li>
+<li>\(w = {x^2}y - 10{y^2}{z^3} + 43x - 7\tan \left( {4y} \right)\)</li>
+<li>\(\displaystyle h\left( {s,t} \right) = {t^7}\ln \left( {{s^2}} \right) + \frac{9}{{{t^3}}} - \sqrt[7]{{{s^4}}}\)</li>
+<li>\(\displaystyle f\left( {x,y} \right) = \cos \left( {\frac{4}{x}} \right){{\bf{e}}^{{x^2}y - 5{y^3}}}\)</li>
+</ol>
+<span class="SH-Link SH-All">Show All Solutions</span> <span class="SH-Link SH-All">Hide All Solutions</span>
+<div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">a</span> \(f\left( {x,y} \right) = {x^4} + 6\sqrt y  - 10\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Let’s first take the derivative with respect to \(x\) and remember that as we do so all the \(y\)’s will be treated as constants.  The partial derivative with respect to \(x\) is,</p>
+
+          
+
+            \[{f_x}\left( {x,y} \right) = 4{x^3}\]
+
+          
+
+          <p>Notice that the second and the third term differentiate to zero in this case.  It should be clear why the third term differentiated to zero.  It’s a constant and we know that constants always differentiate to zero.  This is also the reason that the second term differentiated to zero.  Remember that since we are differentiating with respect to \(x\) here we are going to treat all \(y\)’s as constants.  That means that terms that only involve \(y\)’s will be treated as constants and hence will differentiate to zero.</p>
+<p>Now, let’s take the derivative with respect to \(y\).  In this case we treat all \(x\)’s as constants and so the first term involves only \(x\)’s and so will differentiate to zero, just as the third term will.  Here is the partial derivative with respect to \(y\).</p>
+
+          
+
+              \[{f_y}\left( {x,y} \right) = \frac{3}{{\sqrt y }}\]
+
+      </div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">b</span> \(w = {x^2}y - 10{y^2}{z^3} + 43x - 7\tan \left( {4y} \right)\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>With this function we’ve got three first order derivatives to compute.  Let’s do the partial derivative with respect to \(x\) first.  Since we are differentiating with respect to \(x\) we will treat all \(y\)’s and all \(z\)’s as constants.  This means that the second and fourth terms will differentiate to zero since they only involve \(y\)’s and \(z\)’s.</p>
+<p>This first term contains both \(x\)’s and \(y\)’s and so when we differentiate with respect to \(x\) the \(y\) will be thought of as a multiplicative constant and so the first term will be differentiated just as the third term will be differentiated.</p>
+<p>Here is the partial derivative with respect to \(x\).</p>
+
+          
+
+              \[\frac{{\partial w}}{{\partial x}} = 2xy + 43\]
+
+          
+
+          <p>Let’s now differentiate with respect to \(y\).  In this case all \(x\)’s and \(z\)’s will be treated as constants.  This means the third term will differentiate to zero since it contains only \(x\)’s while the \(x\)’s in the first term and the \(z\)’s in the second term will be treated as multiplicative constants.  Here is the derivative with respect to \(y\).</p>
+
+          
+
+              \[\frac{{\partial w}}{{\partial y}} = {x^2} - 20y{z^3} - 28{\sec ^2}\left( {4y} \right)\]
+
+          
+
+          <p>Finally, let’s get the derivative with respect to \(z\).  Since only one of the terms involve \(z\)’s this will be the only non-zero term in the derivative.  Also, the \(y\)’s in that term will be treated as multiplicative constants.  Here is the derivative with respect to \(z\).</p>
+
+          
+
+              \[\frac{{\partial w}}{{\partial z}} =  - 30{y^2}{z^2}\]
+
+      </div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem soln-list-subitem-padding-20">c</span> \(\displaystyle h\left( {s,t} \right) = {t^7}\ln \left( {{s^2}} \right) + \frac{9}{{{t^3}}} - \sqrt[7]{{{s^4}}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>With this one we’ll not put in the detail of the first two.  Before taking the derivative let’s rewrite the function a little to help us with the differentiation process.</p>
+
+          
+
+            \[h\left( {s,t} \right) = {t^7}\ln \left( {{s^2}} \right) + 9{t^{ - 3}} - {s^{\frac{4}{7}}}\]
+
+          
+
+          <p>Now, the fact that we’re using \(s\) and \(t\) here instead of the “standard” \(x\) and \(y\) shouldn’t be a problem.  It will work the same way.  Here are the two derivatives for this function.</p>
+
+          
+
+              \[\begin{align*}{h_s}\left( {s,t} \right) &amp; = \frac{{\partial h}}{{\partial s}} = {t^7}\left( {\frac{{2s}}{{{s^2}}}} \right) - \frac{4}{7}{s^{ - \frac{3}{7}}} = \frac{{2{t^7}}}{s} - \frac{4}{7}{s^{ - \frac{3}{7}}}\\ {h_t}\left( {s,t} \right) &amp; = \frac{{\partial h}}{{\partial t}} = 7{t^6}\ln \left( {{s^2}} \right) - 27{t^{ - 4}}\end{align*}\]
+
+          
+
+          <p>Remember how to differentiate natural logarithms.</p>
+
+          
+
+            \[\frac{d}{{dx}}\left( {\ln g\left( x \right)} \right) = \frac{{g'\left( x \right)}}{{g\left( x \right)}}\]
+
+      </div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">d</span> \(\displaystyle f\left( {x,y} \right) = \cos \left( {\frac{4}{x}} \right){{\bf{e}}^{{x^2}y - 5{y^3}}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Now, we can’t forget the product rule with derivatives.  The product rule will work the same way here as it does with functions of one variable.  We will just need to be careful to remember which variable we are differentiating with respect to.</p>
+<p>Let’s start out by differentiating with respect to \(x\).  In this case both the cosine and the exponential contain \(x\)’s and so we’ve really got a product of two functions involving \(x\)’s and so we’ll need to product rule this up.  Here is the derivative with respect to \(x\).</p>
+
+          
+
+            \[\begin{align*}{f_x}\left( {x,y} \right) &amp; =  - \sin \left( {\frac{4}{x}} \right)\left( { - \frac{4}{{{x^2}}}} \right){{\bf{e}}^{{x^2}y - 5{y^3}}} + \cos \left( {\frac{4}{x}} \right){{\bf{e}}^{{x^2}y - 5{y^3}}}\left( {2xy} \right)\\ &amp;  = \frac{4}{{{x^2}}}\sin \left( {\frac{4}{x}} \right){{\bf{e}}^{{x^2}y - 5{y^3}}} + 2xy\cos \left( {\frac{4}{x}} \right){{\bf{e}}^{{x^2}y - 5{y^3}}}\end{align*}\]
+
+          
+
+          <p>Do not forget the <a href="6.183.html">chain rule</a> for functions of one variable.  We will be looking at the chain rule for some more complicated expressions for multivariable functions in a later section.  However, at this point we’re treating all the \(y\)’s as constants and so the chain rule will continue to work as it did back in Calculus I.</p>
+<p>Also, don’t forget how to differentiate exponential functions,</p>
+
+          
+
+            \[\frac{d}{{dx}}\left( {{{\bf{e}}^{f\left( x \right)}}} \right) = f'\left( x \right){{\bf{e}}^{f\left( x \right)}}\]
+
+          
+
+          <p>Now, let’s differentiate with respect to \(y\).  In this case we don’t have a product rule to worry about since the only place that the \(y\) shows up is in the exponential.  Therefore, since \(x\)’s are considered to be constants for this derivative, the cosine in the front will also be thought of as a multiplicative constant.  Here is the derivative with respect to \(y\).</p>
+
+          
+
+              \[{f_y}\left( {x,y} \right) = \left( {{x^2} - 15{y^2}} \right)\cos \left( {\frac{4}{x}} \right){{\bf{e}}^{{x^2}y - 5{y^3}}}\]
+
+      </div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.312.html"></a>
+<div class="example">
+<span class="example-title">Example 2</span> Find all of the first order partial derivatives for the following functions.
+
+    <ol class="example_parts_list">
+<li>\(\displaystyle z = \frac{{9u}}{{{u^2} + 5v}}\)</li>
+<li>\(\displaystyle g\left( {x,y,z} \right) = \frac{{x\sin \left( y \right)}}{{{z^2}}}\)</li>
+<li>\(z = \sqrt {{x^2} + \ln \left( {5x - 3{y^2}} \right)} \)</li>
+</ol>
+<span class="SH-Link SH-All">Show All Solutions</span> <span class="SH-Link SH-All">Hide All Solutions</span>
+<div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">a</span> \(\displaystyle z = \frac{{9u}}{{{u^2} + 5v}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>We also can’t forget about the quotient rule.  Since there isn’t too much to this one, we will simply give the derivatives.</p>
+
+          
+
+            \[\begin{align*}{z_u} &amp; = \frac{{9\left( {{u^2} + 5v} \right) - 9u\left( {2u} \right)}}{{{{\left( {{u^2} + 5v} \right)}^2}}} = \frac{{ - 9{u^2} + 45v}}{{{{\left( {{u^2} + 5v} \right)}^2}}}\\{z_v} &amp; = \frac{{\left( 0 \right)\left( {{u^2} + 5v} \right) - 9u\left( 5 \right)}}{{{{\left( {{u^2} + 5v} \right)}^2}}} = \frac{{ - 45u}}{{{{\left( {{u^2} + 5v} \right)}^2}}}\end{align*}\]
+
+          
+
+          <p>In the case of the derivative with respect to \(v\) recall that \(u\)’s are constant and so when we differentiate the numerator we will get zero!</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">b</span> \(\displaystyle g\left( {x,y,z} \right) = \frac{{x\sin \left( y \right)}}{{{z^2}}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Now, we do need to be careful however to not use the quotient rule when it doesn’t need to be used.  In this case we do have a quotient, however, since the \(x\)’s and \(y\)’s only appear in the numerator and the \(z\)’s only appear in the denominator this really isn’t a quotient rule problem.</p>
+<p>Let’s do the derivatives with respect to \(x\) and \(y\) first.  In both these cases the \(z\)’s are constants and so the denominator in this is a constant and so we don’t really need to worry too much about it.  Here are the derivatives for these two cases.</p>
+
+          
+
+              \[{g_x}\left( {x,y,z} \right) = \frac{{\sin \left( y \right)}}{{{z^2}}}\hspace{0.5in}{g_y}\left( {x,y,z} \right) = \frac{{x\cos \left( y \right)}}{{{z^2}}}\]
+
+          
+
+          <p>Now, in the case of differentiation with respect to \(z\) we can avoid the quotient rule with a quick rewrite of the function.  Here is the rewrite as well as the derivative with respect to \(z\).</p>
+
+          
+
+            \[\begin{align*}g\left( {x,y,z} \right) &amp; = x\sin \left( y \right){z^{ - 2}}\\ {g_z}\left( {x,y,z} \right) &amp; =  - 2x\sin \left( y \right){z^{ - 3}} =  - \frac{{2x\sin \left( y \right)}}{{{z^3}}}\end{align*}\]
+
+          
+
+          <p>We went ahead and put the derivative back into the “original” form just so we could say that we did.  In practice you probably don’t really need to do that.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">c</span> \(z = \sqrt {{x^2} + \ln \left( {5x - 3{y^2}} \right)} \) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>In this last part we are just going to do a somewhat messy chain rule problem.  However, if you had a good background in <a href="6.183.html">Calculus I chain rule</a> this shouldn’t be all that difficult of a problem.  Here are the two derivatives,</p>
+
+          
+
+            \[\begin{align*}{z_x} &amp; = \frac{1}{2}{\left( {{x^2} + \ln \left( {5x - 3{y^2}} \right)} \right)^{ - \frac{1}{2}}}\frac{\partial }{{\partial x}}\left( {{x^2} + \ln \left( {5x - 3{y^2}} \right)} \right)\\ &amp;  = \frac{1}{2}{\left( {{x^2} + \ln \left( {5x - 3{y^2}} \right)} \right)^{ - \frac{1}{2}}}\left( {2x + \frac{5}{{5x - 3{y^2}}}} \right)\\ &amp;  = \left( {x + \frac{5}{{2\left( {5x - 3{y^2}} \right)}}} \right){\left( {{x^2} + \ln \left( {5x - 3{y^2}} \right)} \right)^{ - \frac{1}{2}}}\end{align*}\]
+
+          
+
+            \[\begin{align*}{z_y} &amp; = \frac{1}{2}{\left( {{x^2} + \ln \left( {5x - 3{y^2}} \right)} \right)^{ - \frac{1}{2}}}\frac{\partial }{{\partial y}}\left( {{x^2} + \ln \left( {5x - 3{y^2}} \right)} \right)\\ &amp;  = \frac{1}{2}{\left( {{x^2} + \ln \left( {5x - 3{y^2}} \right)} \right)^{ - \frac{1}{2}}}\left( {\frac{{ - 6y}}{{5x - 3{y^2}}}} \right)\\ &amp;  =  - \frac{{3y}}{{5x - 3{y^2}}}{\left( {{x^2} + \ln \left( {5x - 3{y^2}} \right)} \right)^{ - \frac{1}{2}}}\end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>So, there are some examples of partial derivatives.  Hopefully you will agree that as long as we can remember to treat the other variables as constants these work in exactly the same manner that derivatives of functions of one variable do.  So, if you can do Calculus I derivatives you shouldn’t have too much difficulty in doing basic partial derivatives.</p>
+<p>There is one final topic that we need to take a quick look at in this section, implicit differentiation.  Before getting into implicit differentiation for multiple variable functions let’s first remember how implicit differentiation works for functions of one variable.</p>
+<a class="anchor" href="6.312.html"></a>
+<div class="example">
+<span class="example-title">Example 3</span> Find \(\displaystyle \frac{{dy}}{{dx}}\) for \(3{y^4} + {x^7} = 5x\).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Remember that the key to this is to always think of \(y\) as a function of \(x\), or \(y = y\left( x \right)\) and so whenever we differentiate a term involving \(y\)’s with respect to \(x\) we will really need to use the chain rule which will mean that we will add on a \(\frac{{dy}}{{dx}}\) to that term.</p>
+<p>The first step is to differentiate both sides with respect to \(x\).</p>
+
+          
+
+              \[12{y^3}\frac{{dy}}{{dx}} + 7{x^6} = 5\]
+
+          
+
+          <p>The final step is to solve for \(\frac{{dy}}{{dx}}\).</p>
+
+          
+
+              \[\frac{{dy}}{{dx}} = \frac{{5 - 7{x^6}}}{{12{y^3}}}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>Now, we did this problem because implicit differentiation works in exactly the same manner with functions of multiple variables.  If we have a function in terms of three variables \(x\), \(y\), and \(z\) we will assume that \(z\) is in fact a function of \(x\) and \(y\).  In other words, \(z = z\left( {x,y} \right)\).  Then whenever we differentiate \(z\)’s with respect to \(x\) we will use the chain rule and add on a \(\frac{{\partial z}}{{\partial x}}\).  Likewise, whenever we differentiate \(z\)’s with respect to \(y\) we will add on a \(\frac{{\partial z}}{{\partial y}}\).</p>
+<p>Let’s take a quick look at a couple of implicit differentiation problems.</p>
+<a class="anchor" href="6.312.html"></a>
+<div class="example">
+<span class="example-title">Example 4</span> Find \(\displaystyle \frac{{\partial z}}{{\partial x}}\) and \(\displaystyle \frac{{\partial z}}{{\partial y}}\) for each of the following functions.
+
+    <ol class="example_parts_list">
+<li>\({x^3}{z^2} - 5x{y^5}z = {x^2} + {y^3}\)</li>
+<li>\({x^2}\sin \left( {2y - 5z} \right) = 1 + y\cos \left( {6zx} \right)\)</li>
+</ol>
+<span class="SH-Link SH-All">Show All Solutions</span> <span class="SH-Link SH-All">Hide All Solutions</span>
+<div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">a</span> \({x^3}{z^2} - 5x{y^5}z = {x^2} + {y^3}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Let’s start with finding \(\frac{{\partial z}}{{\partial x}}\).  We first will differentiate both sides with respect to \(x\) and remember to add on a \(\frac{{\partial z}}{{\partial x}}\) whenever we differentiate a \(z\) from the chain rule.</p>
+
+          
+
+            \[3{x^2}{z^2} + 2{x^3}z\frac{{\partial z}}{{\partial x}} - 5{y^5}z - 5x{y^5}\frac{{\partial z}}{{\partial x}} = 2x\]
+
+          <p>Remember that since we are assuming \(z = z\left( {x,y} \right)\) then any product of \(x\)’s and \(z\)’s will be a product and so will need the product rule!</p>
+<p>Now, solve for \(\frac{{\partial z}}{{\partial x}}\).</p>
+
+          
+
+            \[\begin{align*}\left( {2{x^3}z - 5x{y^5}} \right)\frac{{\partial z}}{{\partial x}} &amp; = 2x - 3{x^2}{z^2} + 5{y^5}z\\ \frac{{\partial z}}{{\partial x}} &amp; = \frac{{2x - 3{x^2}{z^2} + 5{y^5}z}}{{2{x^3}z - 5x{y^5}}}\end{align*}\]
+
+          
+
+          <p>Now we’ll do the same thing for \(\frac{{\partial z}}{{\partial y}}\) except this time we’ll need to remember to add on a \(\frac{{\partial z}}{{\partial y}}\) whenever we differentiate a \(z\) from the chain rule.</p>
+
+          
+
+            \[\begin{align*}2{x^3}z\frac{{\partial z}}{{\partial y}} - 25x{y^4}z - 5x{y^5}\frac{{\partial z}}{{\partial y}} &amp; = 3{y^2}\\ \left( {2{x^3}z - 5x{y^5}} \right)\frac{{\partial z}}{{\partial y}} &amp; = 3{y^2} + 25x{y^4}z\\ \frac{{\partial z}}{{\partial y}} &amp; = \frac{{3{y^2} + 25x{y^4}z}}{{2{x^3}z - 5x{y^5}}}\end{align*}\]
+
+      </div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">b</span> \({x^2}\sin \left( {2y - 5z} \right) = 1 + y\cos \left( {6zx} \right)\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>We’ll do the same thing for this function as we did in the previous part.  First let’s find \(\frac{{\partial z}}{{\partial x}}\).</p>
+
+          
+
+            \[2x\sin \left( {2y - 5z} \right) + {x^2}\cos \left( {2y - 5z} \right)\left( { - 5\frac{{\partial z}}{{\partial x}}} \right) =  - y\sin \left( {6zx} \right)\left( {6z + 6x\frac{{\partial z}}{{\partial x}}} \right)\]
+
+          <p>Don’t forget to do the chain rule on each of the trig functions and when we are differentiating the inside function on the cosine we will need to also use the product rule.  Now let’s solve for \(\frac{{\partial z}}{{\partial x}}\).</p>
+
+          
+
+            \[\begin{align*}2x\sin \left( {2y - 5z} \right) - 5\frac{{\partial z}}{{\partial x}}{x^2}\cos \left( {2y - 5z} \right) &amp; =  - 6zy\sin \left( {6zx} \right) - 6yx\sin \left( {6zx} \right)\frac{{\partial z}}{{\partial x}}\\ 2x\sin \left( {2y - 5z} \right) + 6zy\sin \left( {6zx} \right) &amp; = \left( {5{x^2}\cos \left( {2y - 5z} \right) - 6yx\sin \left( {6zx} \right)} \right)\frac{{\partial z}}{{\partial x}}\\ \frac{{\partial z}}{{\partial x}} &amp; = \frac{{2x\sin \left( {2y - 5z} \right) + 6zy\sin \left( {6zx} \right)}}{{5{x^2}\cos \left( {2y - 5z} \right) - 6yx\sin \left( {6zx} \right)}}\end{align*}\]
+
+          
+
+          <p>Now let’s take care of \(\frac{{\partial z}}{{\partial y}}\).  This one will be slightly easier than the first one.</p>
+
+          
+
+            \[\begin{align*}{x^2}\cos \left( {2y - 5z} \right)\left( {2 - 5\frac{{\partial z}}{{\partial y}}} \right) &amp; = \cos \left( {6zx} \right) - y\sin \left( {6zx} \right)\left( {6x\frac{{\partial z}}{{\partial y}}} \right)\\ 2{x^2}\cos \left( {2y - 5z} \right) - 5{x^2}\cos \left( {2y - 5z} \right)\frac{{\partial z}}{{\partial y}} &amp; = \cos \left( {6zx} \right) - 6xy\sin \left( {6zx} \right)\frac{{\partial z}}{{\partial y}}\\ \left( {6xy\sin \left( {6zx} \right) - 5{x^2}\cos \left( {2y - 5z} \right)} \right)\frac{{\partial z}}{{\partial y}} &amp; = \cos \left( {6zx} \right) - 2{x^2}\cos \left( {2y - 5z} \right)\\ \frac{{\partial z}}{{\partial y}} &amp; = \frac{{\cos \left( {6zx} \right) - 2{x^2}\cos \left( {2y - 5z} \right)}}{{6xy\sin \left( {6zx} \right) - 5{x^2}\cos \left( {2y - 5z} \right)}}\end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>There’s quite a bit of work to these.  We will see an easier way to do implicit differentiation in a later <a>section</a>.</p>
+</div><hr><small>Personal study copy from tutorial.math.lamar.edu. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

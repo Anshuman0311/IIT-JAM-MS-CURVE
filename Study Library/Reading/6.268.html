@@ -1,0 +1,362 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Ratio Test</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://tutorial.math.lamar.edu/Classes/CalcII/RatioTest.aspx" target="_blank" rel="noopener">tutorial.math.lamar.edu · original online ↗</a><br>Ratio Test</small><div>
+<div class="sh-all-chip">
+<span class="SH-Link SH-All">Show All Solutions</span>
+
+   | 
+
+  <span class="SH-Link SH-All">Hide All Solutions</span>
+</div>
+<h3>Section 10.10 : Ratio Test</h3>
+<p>In this section we are going to take a look at a test that we can use to see if a series is absolutely convergent or not.  Recall that if a series is absolutely convergent then we will also know that it’s convergent and so we will often use it to simply determine the convergence of a series.</p>
+<p>Before proceeding with the test let’s do a quick reminder of factorials.  This test will be particularly useful for series that contain factorials (and we will see some in the applications) so let’s make sure we can deal with them before we run into them in an example.</p>
+<p>If \(n\) is an integer such that \(n \ge 0\) then \(n\) factorial is defined as,</p>
+
+
+
+      \[\begin{align*}n! &amp; = n\left( {n - 1} \right)\left( {n - 2} \right) \cdots \left( 3 \right)\left( 2 \right)\left( 1 \right) &amp; \hspace{0.15in} &amp; {\mbox{if }}n \ge 1\\ 0! &amp; = 1 &amp; \hspace{0.15in} &amp; {\mbox{by definition}}\end{align*}\]
+
+    
+
+    <p>Let’s compute a couple real quick.</p>
+
+    
+
+      \[\begin{align*}&amp; 1!  = 1\\ &amp; 2! = 2\left( 1 \right) = 2\\ &amp; 3! = 3\left( 2 \right)\left( 1 \right) = 6\\ &amp; 4! = 4\left( 3 \right)\left( 2 \right)\left( 1 \right) = 24\\ &amp; 5! = 5\left( 4 \right)\left( 3 \right)\left( 2 \right)\left( 1 \right) = 120\end{align*}\]
+
+    
+
+    <p>In the last computation above, notice that we could rewrite the factorial in a couple of different ways.  For instance,</p>
+
+    
+
+      \[\begin{align*}5! &amp; = 5\underbrace {\left( 4 \right)\left( 3 \right)\left( 2 \right)\left( 1 \right)}_{4!} = 5 \cdot 4!\\ 5! &amp; = 5\left( 4 \right)\underbrace {\left( 3 \right)\left( 2 \right)\left( 1 \right)}_{3!} = 5\left( 4 \right) \cdot 3!\end{align*}\]
+
+    
+
+    <p>In general, we can always “strip out” terms from a factorial as follows.</p>
+
+    
+
+      \[\begin{align*}n! &amp; = n\left( {n - 1} \right)\left( {n - 2} \right) \cdots \left( {n - k} \right)\left( {n - \left( {k + 1} \right)} \right) \cdots \left( 3 \right)\left( 2 \right)\left( 1 \right)\\ &amp;  = n\left( {n - 1} \right)\left( {n - 2} \right) \cdots \left( {n - k} \right) \cdot \left( {n - \left( {k + 1} \right)} \right)!\\ &amp;  = n\left( {n - 1} \right)\left( {n - 2} \right) \cdots \left( {n - k} \right) \cdot \left( {n - k - 1} \right)!\end{align*}\]
+
+    
+
+    <p>We will need to do this on occasion so don’t forget about it.</p>
+<p>Also, when dealing with factorials we need to be very careful with parenthesis.  For instance, \(\left( {2n} \right)! \ne 2\,\,n!\) as we can see if we write each of the following factorials out.</p>
+
+
+
+      \[\begin{align*}\left( {2n} \right)! &amp; = \left( {2n} \right)\left( {2n - 1} \right)\left( {2n - 2} \right) \cdots \left( 3 \right)\left( 2 \right)\left( 1 \right)\\  2\,\,n! &amp; = 2\left[ {\left( n \right)\left( {n - 1} \right)\left( {n - 2} \right) \cdots \left( 3 \right)\left( 2 \right)\left( 1 \right)} \right]\end{align*}\]
+
+    
+
+    <p>Again, we will run across factorials with parenthesis so don’t drop them.  This is often one of the more common mistakes that students make when they first run across factorials.</p>
+<p>Okay, we are now ready for the test.</p>
+<a class="anchor" href="6.268.html"></a>
+<h4>Ratio Test</h4>
+<div class="fact">
+<p>Suppose we have the series \(\displaystyle \sum {{a_n}} \).  Define,</p>
+
+          
+
+            \[L = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{{a_{n + 1}}}}{{{a_n}}}} \right|\]
+
+          <p>Then,</p>
+<ol class="general-list">
+<li>if \(L &lt; 1\) the series is absolutely convergent (and hence convergent). <br/><br/></li>
+<li>if \(L &gt; 1\) the series is divergent.<br/><br/></li>
+<li>if \(L = 1\) the series may be divergent, conditionally convergent, or absolutely convergent.</li>
+</ol>
+</div>
+<p>A <a href="#Series_Ratio_Proof">proof</a> of this test is at the end of the section.</p>
+<p>Notice that in the case of \(L = 1\) the ratio test is pretty much worthless and we would need to resort to a different test to determine the convergence of the series.</p>
+<p>Also, the absolute value bars in the definition of \(L\) are absolutely required.  If they are not there it will be impossible for us to get the correct answer.</p>
+<p>Let’s take a look at some examples.</p>
+<a class="anchor" href="6.268.html"></a>
+<div class="example">
+<span class="example-title">Example 1</span> Determine if the following series is convergent or divergent.
+
+          
+
+            \[\sum\limits_{n = 1}^\infty  {\frac{{{{\left( { - 10} \right)}^n}}}{{{4^{2n + 1}}\left( {n + 1} \right)}}} \]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>With this first example let’s be a little careful and make sure that we have everything down correctly.  Here are the series terms \({a_n}\).</p>
+
+          
+
+              \[{a_n} = \frac{{{{\left( { - 10} \right)}^n}}}{{{4^{2n + 1}}\left( {n + 1} \right)}}\]
+
+          
+
+          <p>Recall that to compute \({a_{n + 1}}\) all that we need to do is substitute <em>n+1</em> for all the \(n\)’s in \({a_n}\).</p>
+
+          
+
+            \[{a_{n + 1}} = \frac{{{{\left( { - 10} \right)}^{n + 1}}}}{{{4^{2\left( {n + 1} \right) + 1}}\left( {\left( {n + 1} \right) + 1} \right)}} = \frac{{{{\left( { - 10} \right)}^{n + 1}}}}{{{4^{2n + 3}}\left( {n + 2} \right)}}\]
+
+          
+
+          <p>Now, to define \(L\) we will use,</p>
+
+          
+
+            \[L = \mathop {\lim }\limits_{n \to \infty } \left| {{a_{n + 1}} \cdot \frac{1}{{{a_n}}}} \right|\]
+
+          <p>since this will be a little easier when dealing with fractions as we’ve got here.  So,</p>
+
+          
+
+            \[\begin{align*}L &amp; = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{{{\left( { - 10} \right)}^{n + 1}}}}{{{4^{2n + 3}}\left( {n + 2} \right)}}\,\,\frac{{{4^{2n + 1}}\left( {n + 1} \right)}}{{{{\left( { - 10} \right)}^n}}}} \right|\\ &amp;  = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{ - 10\left( {n + 1} \right)}}{{{4^2}\left( {n + 2} \right)}}} \right|\\ &amp;  = \frac{{10}}{{16}}\mathop {\lim }\limits_{n \to \infty } \frac{{n + 1}}{{n + 2}}\\ &amp;  = \frac{{10}}{{16}} &lt; 1\end{align*}\]
+
+          
+
+          <p>So, \(L &lt; 1\) and so by the Ratio Test the series converges absolutely and hence will converge.</p>
+</div>
+</details>
+</div>
+</div>
+<p>As seen in the previous example there is usually a lot of canceling that will happen in these.  Make sure that you do this canceling.  If you don’t do this kind of canceling it can make the limit fairly difficult.</p>
+<a class="anchor" href="6.268.html"></a>
+<div class="example">
+<span class="example-title">Example 2</span> Determine if the following series is convergent or divergent.
+
+          
+
+              \[\sum\limits_{n = 0}^\infty  {\frac{{n!}}{{{5^n}}}} \]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Now that we’ve worked one in detail we won’t go into quite the detail with the rest of these.  Here is the limit.</p>
+
+          
+
+            \[L = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{\left( {n + 1} \right)!}}{{{5^{n + 1}}}}\,\frac{{{5^n}}}{{n!}}} \right| = \mathop {\lim }\limits_{n \to \infty } \frac{{\left( {n + 1} \right)!}}{{5\,\,n!}}\]
+
+          
+
+          <p>In order to do this limit we will need to eliminate the factorials.  We simply can’t do the limit with the factorials in it.  To eliminate the factorials we will recall from our discussion on factorials above that we can always “strip out” terms from a factorial.  If we do that with the numerator (in this case because it’s the larger of the two) we get,</p>
+
+          
+
+            \[L = \mathop {\lim }\limits_{n \to \infty } \frac{{\left( {n + 1} \right)\,\,n!}}{{5\,\,n!}}\]
+
+          <p>at which point we can cancel the \(n\)! for the numerator an denominator to get,</p>
+
+          
+
+            \[L = \mathop {\lim }\limits_{n \to \infty } \frac{{\left( {n + 1} \right)}}{5} = \infty  &gt; 1\]
+
+          
+
+          <p>So, by the Ratio Test this series diverges.</p>
+</div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.268.html"></a>
+<div class="example">
+<span class="example-title">Example 3</span> Determine if the following series is convergent or divergent.
+
+          
+
+              \[\sum\limits_{n = 2}^\infty  {\frac{{{n^2}}}{{\left( {2n - 1} \right)!}}} \]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>In this case be careful in dealing with the factorials.</p>
+
+          
+
+              \[\begin{align*}L &amp; = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{{{\left( {n + 1} \right)}^2}}}{{\left( {2\left( {n + 1} \right) - 1} \right)!}}\,\frac{{\left( {2n - 1} \right)!}}{{{n^2}}}} \right|\\ &amp;  = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{{{\left( {n + 1} \right)}^2}}}{{\left( {2n + 1} \right)!}}\,\frac{{\left( {2n - 1} \right)!}}{{{n^2}}}} \right|\\ &amp;  = \mathop {\lim }\limits_{n \to \infty } \frac{{{{\left( {n + 1} \right)}^2}}}{{\left( {2n + 1} \right)\left( {2n} \right)\left( {2n - 1} \right)!}}\,\frac{{\left( {2n - 1} \right)!}}{{{n^2}}}\\ &amp;  = \mathop {\lim }\limits_{n \to \infty } \frac{{{{\left( {n + 1} \right)}^2}}}{{\left( {2n + 1} \right)\left( {2n} \right)\left( {{n^2}} \right)}}\\ &amp;  = 0 &lt; 
+
+            1\end{align*}\]
+
+          
+
+          <p>So, by the Ratio Test this series converges absolutely and so converges.</p>
+</div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.268.html"></a>
+<div class="example">
+<span class="example-title">Example 4</span> Determine if the following series is convergent or divergent.
+
+          
+
+            \[\sum\limits_{n = 1}^\infty  {\frac{{{9^n}}}{{{{\left( { - 2} \right)}^{n + 1}}\,n}}} \]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Do not mistake this for a <a>geometric series</a>.  The \(n\) in the denominator means that this isn’t a geometric series.  So, let’s compute the limit.</p>
+
+          
+
+            \[\begin{align*}L &amp; = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{{9^{n + 1}}}}{{{{\left( { - 2} \right)}^{n + 2}}\,\left( {n + 1} \right)}}\,\,\frac{{{{\left( { - 2} \right)}^{n + 1}}\,\,n}}{{{9^n}}}} \right|\\ &amp;  = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{9\,n}}{{\left( { - 2} \right)\,\left( {n + 1} \right)}}} \right|\\ &amp;  = \frac{9}{2}\mathop {\lim }\limits_{n \to \infty } \frac{n}{{n + 1}}\\ &amp;  = \frac{9}{2} &gt; 1\end{align*}\]
+
+          
+
+          <p>Therefore, by the Ratio Test this series is divergent.</p>
+</div>
+</details>
+</div>
+</div>
+<p>In the previous example the absolute value bars were required to get the correct answer.  If we hadn’t used them we would have gotten \(L =  - \frac{9}{2} &lt; 1\) which would have implied a convergent series!</p>
+<p>Now, let’s take a look at a couple of examples to see what happens when we get\(L = 1\).  Recall that the ratio test will not tell us anything about the convergence of these series.  In both of these examples we will first verify that we get \(L = 1\) and then use other tests to determine the convergence.<strong></strong></p>
+<a class="anchor" href="6.268.html"></a>
+<div class="example">
+<span class="example-title">Example 5</span> Determine if the following series is convergent or divergent.
+
+          
+
+              \[\sum\limits_{n = 0}^\infty  {\frac{{{{\left( { - 1} \right)}^n}}}{{{n^2} + 1}}} \]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Let’s first get \(L\).</p>
+
+          
+
+            \[L = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{{{\left( { - 1} \right)}^{n + 1}}}}{{{{\left( {n + 1} \right)}^2} + 1}}\,\,\frac{{{n^2} + 1}}{{{{\left( { - 1} \right)}^n}}}} \right| = \mathop {\lim }\limits_{n \to \infty } \frac{{{n^2} + 1}}{{{{\left( {n + 1} \right)}^2} + 1}} = 1\]
+
+          
+
+          <p>So, as implied earlier we get \(L = 1\) which means the ratio test is no good for determining the convergence of this series.  We will need to resort to another test for this series.  This series is an alternating series and so let’s check the two conditions from that test.</p>
+
+          
+
+            \[\mathop {\lim }\limits_{n \to \infty } {b_n} = \mathop {\lim }\limits_{n \to \infty } \frac{1}{{{n^2} + 1}} = 0\]
+
+          
+
+            \[{b_n} = \frac{1}{{{n^2} + 1}} &gt; \frac{1}{{{{\left( {n + 1} \right)}^2} + 1}} = {b_{n + 1}}\]
+
+          
+
+          <p>The two conditions are met and so by the Alternating Series Test this series is convergent.  We’ll leave it to you to verify this series is also absolutely convergent.</p>
+</div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.268.html"></a>
+<div class="example">
+<span class="example-title">Example 6</span> Determine if the following series is convergent or divergent.
+
+          
+
+              \[\sum\limits_{n = 0}^\infty  {\frac{{n + 2}}{{2n + 7}}} \]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Here’s the limit.</p>
+
+          
+
+            \[L = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{n + 3}}{{2\left( {n + 1} \right) + 7}}\,\,\frac{{2n + 7}}{{n + 2}}} \right| = \mathop {\lim }\limits_{n \to \infty } \frac{{\left( {n + 3} \right)\left( {2n + 7} \right)}}{{\left( {2n + 9} \right)\left( {n + 2} \right)}} = 1\]
+
+          
+
+          <p>Again, the ratio test tells us nothing here.  We can however, quickly use the divergence test on this.  In fact that probably should have been our first choice on this one anyway.</p>
+
+          
+
+              \[\mathop {\lim }\limits_{n \to \infty } \frac{{n + 2}}{{2n + 7}} = \frac{1}{2} \ne 0\]
+
+          
+
+          <p>By the Divergence Test this series is divergent.</p>
+</div>
+</details>
+</div>
+</div>
+<p>So, as we saw in the previous two examples if we get \(L = 1\) from the ratio test the series can be either convergent or divergent.</p>
+<p>There is one more thing that we should note about the ratio test before we move onto the next section.  The last series was a polynomial divided by a polynomial and we saw that we got \(L = 1\) from the ratio test.  This will always happen with rational expressions involving only polynomials or polynomials under radicals.  So, in the future it isn’t even worth it to try the ratio test on these kinds of problems since we now know that we will get \(L = 1\).</p>
+<p>Also, in the second to last example we saw an example of an alternating series in which the positive term was a rational expression involving polynomials and again we will always get \(L = 1\) in these cases.</p>
+<p>Let’s close the section out with a proof of the Ratio Test.</p>
+<a class="anchor" href="6.268.html"></a>
+<h4>Proof of Ratio Test </h4>
+<div class="proof">
+<p>First note that we can assume without loss of generality that the series will start at \(n = 1\) as we’ve done for all our series test proofs.</p>
+<p>Let’s start off the proof here by assuming that \(L &lt; 1\) and we’ll need to show that \(\sum {{a_n}} \) is absolutely convergent.  To do this let’s first note that because \(L &lt; 1\) there is some number \(r\) such that \(L &lt; r &lt; 1\).</p>
+<p>Now, recall that,</p>
+
+          
+
+            \[L = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{{a_{n + 1}}}}{{{a_n}}}} \right|\]
+
+          <p>and because we also have chosen \(r\) such that \(L &lt; r\) there is some \(N\) such that if \(n \ge N\) we will have,</p>
+
+          \[\left| {\frac{{{a_{n + 1}}}}{{{a_n}}}} \right| &lt; r\hspace{0.5in} \Rightarrow \hspace{0.5in}\left| {{a_{n + 1}}} \right| &lt; r\left| {{a_n}} \right|\]
+
+          
+
+          <p>Next, consider the following,</p>
+
+          \[\begin{align*}\left| {{a_{N + 1}}} \right| &amp; &lt; r\left| {{a_N}} \right|\\ \left| {{a_{N + 2}}} \right| &amp; &lt; r\left| {{a_{N + 1}}} \right| &lt; {r^2}\left| {{a_N}} \right|\\ \left| {{a_{N + 3}}} \right| &amp; &lt; r\left| {{a_{N + 2}}} \right| &lt; {r^3}\left| {{a_N}} \right|\\ &amp; \hspace{0.5in} \vdots \\ \left| {{a_{N + k}}} \right| &amp; &lt; r\left| {{a_{N + k - 1}}} \right| &lt; {r^k}\left| {{a_N}} \right|\end{align*}\]
+
+          
+
+          <p>So, for \(k = 1,2,3, \ldots \) we have \(\left| {{a_{N + k}}} \right| &lt; {r^k}\left| {{a_N}} \right|\).  Just why is this important?  Well we can now look at the following series.</p>
+
+          \[\sum\limits_{k = 0}^\infty  {\left| {{a_N}} \right|{r^k}} \]
+
+          
+
+          <p>This is a geometric series and because \(0 &lt; r &lt; 1\) we in fact know that it is a convergent series.  Also because \(\left| {{a_{N + k}}} \right| &lt; {r^k}\left| {{a_N}} \right|\) by the Comparison test the series</p>
+
+          \[\sum\limits_{n = N + 1}^\infty  {\left| {{a_n}} \right|}  = \sum\limits_{k = 1}^\infty  {\left| {{a_{N + k}}} \right|} \]
+
+          <p>is convergent.  However since,</p>
+
+          
+
+            \[\sum\limits_{n = 1}^\infty  {\left| {{a_n}} \right|}  = \sum\limits_{n = 1}^N {\left| {{a_n}} \right|}  + \sum\limits_{n = N + 1}^\infty  {\left| {{a_n}} \right|} \]
+
+          <p>we know that \(\sum\limits_{n = 1}^\infty  {\left| {{a_n}} \right|} \) is also convergent since the first term on the right is a finite sum of finite terms and hence finite.  Therefore \(\sum\limits_{n = 1}^\infty  {{a_n}} \) is absolutely convergent.</p>
+<p>Next, we need to assume that \(L &gt; 1\) and we’ll need to show that \(\sum {{a_n}} \) is divergent.  Recalling that,</p>
+
+          \[L = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{{a_{n + 1}}}}{{{a_n}}}} \right|\]
+
+          <p>and because \(L &gt; 1\) we know that there must be some \(N\) such that if \(n \ge N\) we will have,</p>
+
+          \[\left| {\frac{{{a_{n + 1}}}}{{{a_n}}}} \right| &gt; 1\hspace{0.5in} \Rightarrow \hspace{0.5in}\left| {{a_{n + 1}}} \right| &gt; \left| {{a_n}} \right|\]
+
+          
+
+          <p>However, if \(\left| {{a_{n + 1}}} \right| &gt; \left| {{a_n}} \right|\) for all \(n \ge N\) then we know that,</p>
+
+          \[\mathop {\lim }\limits_{n \to \infty } \left| {{a_n}} \right| \ne 0\]
+
+          <p>because the terms are getting larger and guaranteed to not be negative.  This in turn means that,</p>
+
+          \[\mathop {\lim }\limits_{n \to \infty } {a_n} \ne 0\]
+
+          
+
+          <p>Therefore, by the Divergence Test \(\sum {{a_n}} \) is divergent.</p>
+<p>Finally, we need to assume that \(L = 1\) and show that we could get a series that has any of the three possibilities.  To do this we just need a series for each case.  We’ll leave the details of checking to you but all three of the following series have \(L = 1\) and each one exhibits one of the possibilities.</p>
+
+
+
+          \[\begin{align*}&amp; \sum\limits_{n = 1}^\infty  {\frac{1}{{{n^2}}}} &amp; \hspace{0.5in}&amp;{\mbox{absolutely convergent}}\\ &amp; \sum\limits_{n = 1}^\infty  {\frac{{{{\left( { - 1} \right)}^n}}}{n}} &amp; \hspace{0.5in}&amp;{\mbox{conditionally convergent}}\\ &amp; \sum\limits_{n = 1}^\infty  {\frac{1}{n}} &amp; \hspace{0.5in}&amp;{\mbox{divergent}}\end{align*}\]
+
+  </div>
+</div><hr><small>Personal study copy from tutorial.math.lamar.edu. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

@@ -1,0 +1,390 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Double Integrals over General Regions</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://tutorial.math.lamar.edu/Classes/CalcIII/DIGeneralRegion.aspx" target="_blank" rel="noopener">tutorial.math.lamar.edu · original online ↗</a><br>Double Integrals over General Regions</small><div>
+<div class="sh-all-chip">
+<span class="SH-Link SH-All">Show All Solutions</span>
+
+   | 
+
+  <span class="SH-Link SH-All">Hide All Solutions</span>
+</div>
+<h3>Section 15.3 : Double Integrals over General Regions</h3>
+<p>In the previous section we looked at double integrals over rectangular regions.  The problem with this is that most of the regions are not rectangular so we need to now look at the following double integral,</p>
+
+    
+
+        \[\iint\limits_{D}{{f\left( {x,y} \right)\,dA}}\]
+
+    <p>where \(D\) is any region.</p>
+<p>There are two types of regions that we need to look at.  Here is a sketch of both of them.</p>
+<div class="center-div"><img alt="This is the 2D graph of two unknown functions on the domain a&lt;x&lt;b that are in the 1st quadrant.  The graph of $y=g_{2}(x)$ is always over the graph of $y=g_{1}(x)$.  The two graphs come to a point at x=b.  This is done only to show that it is possible for the graph graphs to touch as long as the graph of $g_{2}(x)$ always remains above the graph of $g_{1}(x)$ everywhere else.  The area between the two functions has been shaded in." src="fig/0609082cb322f064.webp"/>
+<span class="width-50"></span>
+<img alt="This is the 2D graph of two unknown functions on the domain $c&lt;y&lt;d$ that are in the 1st quadrant.  The graph of $x=h_{2}(y)$ is always to the right of the graph of $x=h_{1}(y)$.  The area between the two functions has been shaded in." src="fig/3cce0d6235a1fe63.webp"/></div>
+<p>We will often use <em>set builder notation</em> to describe these regions.  Here is the definition for the region in Case 1</p>
+
+    
+
+      \[D = \left\{ {\left( {x,y} \right)|a \le x \le b,\,\,{g_1}\left( x \right) \le y \le {g_2}\left( x \right)} \right\}\]
+
+    <p>and here is the definition for the region in Case 2.</p>
+
+    
+
+      \[D = \left\{ {\left( {x,y} \right)|{h_1}\left( y \right) \le x \le {h_2}\left( y \right),\,c \le y \le d} \right\}\]
+
+    
+
+    <p>This notation is really just a fancy way of saying we are going to use all the points, \(\left( {x,y} \right)\), in which both of the coordinates satisfy the two given inequalities.</p>
+<p>The double integral for both of these cases are defined in terms of iterated integrals as follows.</p>
+<p>In Case 1 where \(D = \left\{ {\left( {x,y} \right)|a \le x \le b,\,\,{g_1}\left( x \right) \le y \le {g_2}\left( x \right)} \right\}\) the integral is defined to be,</p>
+
+    
+
+      \[\iint\limits_{D}{{f\left( {x,y} \right)\,dA}} = \int_{{\,a}}^{{\,b}}{{\int_{{{g_{\,1}}\left( x \right)}}^{{{g_{\,2}}\left( x \right)}}{{f\left( {x,y} \right)\,dy}}\,dx}}\]
+
+    
+
+    <p>In Case 2 where \(D = \left\{ {\left( {x,y} \right)|{h_1}\left( y \right) \le x \le {h_2}\left( y \right),\,c \le y \le d} \right\}\) the integral is defined to be,</p>
+
+    
+
+      \[\iint\limits_{D}{{f\left( {x,y} \right)\,dA}} = \int_{{\,c}}^{{\,d}}{{\int_{{h{\,_1}\left( y \right)}}^{{{h_{\,2}}\left( y \right)}}{{f\left( {x,y} \right)\,dx}}\,dy}}\]
+
+    
+
+    <p>Here are some properties of the double integral that we should go over before we actually do some examples.  Note that all three of these properties are really just extensions of properties of single integrals that have been extended to double integrals.</p>
+<h4>Properties of the Double Integral</h4>
+<div class="fact">
+<ol class="general-list">
+<li>\(\displaystyle \iint\limits_{D}{{f\left( {x,y} \right) + g\left( {x,y} \right)\,dA}} = \iint\limits_{D}{{f\left( {x,y} \right)\,dA}} + \iint\limits_{D}{{g\left( {x,y} \right)\,dA}}\)<br/><br/></li>
+<li>\(\displaystyle \iint\limits_{D}{{cf\left( {x,y} \right)\,dA}} = c\iint\limits_{D}{{f\left( {x,y} \right)\,dA}}\), where \(c\) is any constant.<br/><br/></li>
+<li>If the region \(D\) can be split into two separate regions \({D_1}\) and \({D_2}\) then the integral can be written as
+
+          
+
+            \[\iint\limits_{D}{{f\left( {x,y} \right)\,dA}} = \iint\limits_{{{D_1}}}{{f\left( {x,y} \right)\,dA}} + \iint\limits_{{{D_2}}}{{f\left( {x,y} \right)\,dA}}\]
+
+      </li>
+</ol>
+</div>
+<p>Let’s take a look at some examples of double integrals over general regions.</p>
+<a href="6.327.html"></a>
+<div class="example">
+<span class="example-title">Example 1</span> Evaluate each of the following integrals over the given region \(D\).
+
+    <ol class="example_parts_list">
+<li>\(\displaystyle \iint\limits_{D}{{{{\bf{e}}^{\frac{x}{y}}}\,dA}}\),  \(D = \left\{ {\left( {x,y} \right)|1 \le y \le 2,\,\,y \le x \le {y^3}} \right\}\)</li>
+<li>\(\displaystyle \iint\limits_{D}{{4xy - {y^3}\,dA}}\),  \(D\) is the region bounded by \(y = \sqrt x \) and \(y = {x^3}\).</li>
+<li>\(\displaystyle \iint\limits_{D}{{6{x^2} - 40y\,dA}}\),  \(D\) is the triangle with vertices \(\left( {0,3} \right)\), \(\left( {1,1} \right)\), and \(\left( {5,3} \right)\).</li>
+</ol>
+<span class="SH-Link SH-All">Show All Solutions</span> <span class="SH-Link SH-All">Hide All Solutions</span>
+<div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem soln-list-subitem-padding-20">a</span> \(\displaystyle \iint\limits_{D}{{{{\bf{e}}^{\frac{x}{y}}}\,dA}}\),  \(D = \left\{ {\left( {x,y} \right)|1 \le y \le 2,\,\,y \le x \le {y^3}} \right\}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Okay, this first one is set up to just use the formula above so let’s do that.</p>
+
+          
+
+              \[\begin{align*}\iint\limits_{D}{{{{\bf{e}}^{\frac{x}{y}}}\,dA}} &amp; = \int_{{\,1}}^{{\,2}}{{\int_{{\,y}}^{{{y^3}}}{{{{\bf{e}}^{\frac{x}{y}}}\,dx}}\,dy}} = \int_{{\,1}}^{{\,2}}{{\left. {y\,{{\bf{e}}^{\frac{x}{y}}}} \right|_y^{{y^3}}\,dy}}\\ &amp;  = \int_{{\,1}}^{{\,2}}{{y\,{{\bf{e}}^{{y^2}}} - y{{\bf{e}}^1}\,dy}}\\ &amp;  = \left. {\left( {\frac{1}{2}{{\bf{e}}^{{y^2}}} - \frac{1}{2}{y^2}{{\bf{e}}^1}} \right)} \right|_1^2 = \frac{1}{2}{{\bf{e}}^4} - 2{{\bf{e}}^1}\end{align*}\]
+
+      </div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem soln-list-subitem-padding-20">b</span> \(\displaystyle \iint\limits_{D}{{4xy - {y^3}\,dA}}\),  \(D\) is the region bounded by \(y = \sqrt x \) and \(y = {x^3}\). <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>In this case we need to determine the two inequalities for \(x\) and \(y\) that we need to do the integral.  The best way to do this is the graph the two curves.  Here is a sketch.</p>
+<div class="center-div"><img alt="This is the 2D graph on the domain 0&lt;x&lt;1 of $y=\sqrt{x}$ and $y=x^{3}$.  In this domain the graph of  $y=\sqrt{x}$ is always larger than the graph of $y=x^{3}$.  The area between the two functions has been shaded in." src="fig/5b630fc4c0f2fa1d.webp"/></div>
+<p>So, from the sketch we can see that that two inequalities are,</p>
+
+          
+
+              \[0 \le x \le 1\hspace{0.25in}{x^3} \le y \le \sqrt x \]
+
+          
+
+          <p>We can now do the integral,</p>
+
+          
+
+            \[\begin{align*}\iint\limits_{D}{{4xy - {y^3}\,dA}} &amp; = \int_{{\,0}}^{{\,1}}{{\int_{{\,{x^3}}}^{{\,\sqrt x }}{{4xy - {y^3}\,dy}}\,dx}}\\ &amp;  = \int_{{\,0}}^{{\,1}}{{\left. {\left( {2x{y^2} - \frac{1}{4}{y^4}} \right)} \right|_{{x^3}}^{\sqrt x }\,dx}}\\ &amp;  = \int_{{\,0}}^{{\,1}}{{\frac{7}{4}{x^2} - 2{x^7} + \frac{1}{4}{x^{12}}\,dx}}\\ &amp;  = \left. {\left( {\frac{7}{{12}}{x^3} - \frac{1}{4}{x^8} + \frac{1}{{52}}{x^{13}}} \right)} \right|_0^1 = \frac{{55}}{{156}}\end{align*}\]
+
+      </div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">c</span> \(\displaystyle \iint\limits_{D}{{6{x^2} - 40y\,dA}}\),  \(D\) is the triangle with vertices \(\left( {0,3} \right)\), \(\left( {1,1} \right)\), and \(\left( {5,3} \right)\). <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>We got even less information about the region this time.  Let’s start this off by sketching the triangle.</p>
+<div class="center-div"><img alt="This is the 2D graph of a triangle with vertices (0,3), (5,3) and (1,1).  The equation of the top end of the triangle is y=3.  The equation of the left edge is $y=-2x+3$ and the equation of the right edge is $y=\frac{1}{2}x+\frac{1}{2}$.  The triangle has been shaded in." src="fig/e8ca28f33c2aedfb.webp"/></div>
+<p>Since we have two points on each edge it is easy to get the equations for each edge and so we’ll leave it to you to verify the equations.</p>
+<p>Now, there are two ways to describe this region.  If we use functions of \(x\), as shown in the image we will have to break the region up into two different pieces since the lower function is different depending upon the value of \(x\).  In this case the region would be given by \(D = {D_1} \cup {D_2}\) where,</p>
+
+          
+
+            \[\begin{align*}{D_1} &amp; = \left\{ {\left( {x,y} \right)|0 \le x \le 1,\,\,\, - 2x + 3 \le y \le 3} \right\}\\ {D_2} &amp; = \left\{ {\left( {x,y} \right)|1 \le x \le 5,\,\,\,\frac{1}{2}x + \frac{1}{2} \le y \le 3} \right\}\end{align*}\]
+
+          
+
+          <p>Note the \( \cup \) is the “union” symbol and just means that \(D\) is the region we get by combing the two regions.  If we do this then we’ll need to do two separate integrals, one for each of the regions.</p>
+<p>To avoid this we could turn things around and solve the two equations for \(x\) to get,</p>
+
+          
+
+              \[\begin{align*}y &amp; =  - 2x + 3\hspace{0.5in} \Rightarrow \hspace{0.5in}x =  - \frac{1}{2}y + \frac{3}{2}\\ y &amp; = \frac{1}{2}x + \frac{1}{2}\hspace{0.5in} \Rightarrow \hspace{0.5in}x = 2y - 1\end{align*}\]
+
+          
+
+          <p>If we do this we can notice that the same function is always on the right and the same function is always on the left and so the region is,</p>
+
+          
+
+            \[D = \left\{ {\left( {x,y} \right)|\,\, - \frac{1}{2}y + \frac{3}{2} \le x \le 2y - 1,\,\,\,1 \le y \le 3} \right\}\]
+
+          
+
+          <p>Writing the region in this form means doing a single integral instead of the two integrals we’d have to do otherwise.</p>
+<p>Either way should give the same answer and so we can get an example in the notes of splitting a region up let’s do both integrals.</p>
+<p><em>Solution 1</em></p>
+
+          
+
+            \[\begin{align*}\iint\limits_{D}{{6{x^2} - 40y\,dA}} &amp; = \iint\limits_{{{D_1}}}{{6{x^2} - 40y\,dA}} + \iint\limits_{{{D_2}}}{{6{x^2} - 40y\,dA}}\\ &amp;  = \int_{{\,0}}^{{\,1}}{{\int_{{\, - 2x + 3}}^{{\,3}}{{6{x^2} - 40y\,dy}}\,dx}} + \int_{{\,1}}^{{\,5}}{{\int_{{\,\frac{1}{2}x + \frac{1}{2}}}^{{\,3}}{{6{x^2} - 40y\,dy}}\,dx}}\\ &amp;  = \int_{{\,0}}^{{\,1}}{{\left. {\left( {6{x^2}y - 20{y^2}} \right)} \right|_{ - 2x + 3}^3\,dx}} + \int_{{\,1}}^{{\,5}}{{\left. {\left( {6{x^2}y - 20{y^2}} \right)} \right|_{\frac{1}{2}x + \frac{1}{2}}^3\,dx}}\\ &amp;  = \int_{{\,0}}^{{\,1}}{{12{x^3} - 180 + 20{{\left( {3 - 2x} \right)}^2}\,dx}} + \int_{{\,1}}^{{\,5}}{{ - 3{x^3} + 15{x^2} - 180 + 20{{\left( {\frac{1}{2}x + \frac{1}{2}} \right)}^2}\,dx}}\\ &amp;  = \left. {\left( {3{x^4} - 180x - \frac{{10}}{3}{{\left( 
+
+            {3 - 2x} \right)}^3}} \right)} \right|_0^1 + \left. {\left( { - \frac{3}{4}{x^4} + 5{x^3} - 180x + \frac{{40}}{3}{{\left( {\frac{1}{2}x + \frac{1}{2}} \right)}^3}} \right)} \right|_1^5\\ &amp;  =  - \frac{{935}}{3}\end{align*}\]
+
+          
+
+          <p>That was a lot of work.  Notice however, that after we did the first substitution that we didn’t multiply everything out.  The two quadratic terms can be easily integrated with a basic Calc I substitution and so we didn’t bother to multiply them out.  We’ll do that on occasion to make some of these integrals a little easier.</p>
+<p><em>Solution 2</em><br/>This solution will be a lot less work since we are only going to do a single integral.</p>
+
+          
+
+            \[\begin{align*}\iint\limits_{D}{{6{x^2} - 40y\,dA}} &amp;= \int_{1}^{3}{{\int_{{ - \frac{1}{2}y + \frac{3}{2}}}^{{2y - 1}}{{6{x^2} - 40y\,dx}}\,dy}}\\ &amp;  = \int_{1}^{3}{{\left. {\left( {2{x^3} - 40xy} \right)} \right|_{ - \frac{1}{2}y + \frac{3}{2}}^{2y - 1}\,dy}}\\ &amp;  = \int_{1}^{3}{{100y - 100{y^2} + 2{{\left( {2y - 1} \right)}^3} - 2{{\left( { - \frac{1}{2}y + \frac{3}{2}} \right)}^3}\,dy}}\\ &amp;  = \left. {\left( {50{y^2} - \frac{{100}}{3}{y^3} + \frac{1}{4}{{\left( {2y - 1} \right)}^4} + {{\left( { - \frac{1}{2}y + \frac{3}{2}} \right)}^4}} \right)} \right|_1^3\\ &amp;  =  - \frac{{935}}{3}\end{align*}\]
+
+          
+
+          <p>So, the numbers were a little messier, but other than that there was much less work for the same result.  Also notice that again we didn’t cube out the two terms as they are easier to deal with using a Calc I substitution.</p>
+</div>
+</details>
+</div>
+</div>
+<p>As the last part of the previous example has shown us we can integrate these integrals in either order (<em>i.e.</em> \(x\) followed by \(y\) or \(y\) followed by \(x\)), although often one order will be easier than the other.  In fact, there will be times when it will not even be possible to do the integral in one order while it will be possible to do the integral in the other order.</p>
+<p>Also, do not forget about Calculus I substitutions.  Students often just get in a hurry and multiply everything out after doing the integral evaluation and end up missing a really simple Calculus I substitution that avoids the hassle of multiplying everything out.  Calculus I substitutions don’t always show up, but when they do they almost always simplify the work for the rest of the problem.</p>
+<p>Let’s see a couple of examples of these kinds of integrals.</p>
+<a href="6.327.html"></a>
+<div class="example">
+<span class="example-title">Example 2</span> Evaluate the following integrals by first reversing the order of integration.
+
+    <ol class="example_parts_list">
+<li>\(\displaystyle \int_{{\,0}}^{{\,3}}{{\int_{{\,{x^2}}}^{{\,9}}{{{x^3}{{\bf{e}}^{{y^3}}}\,dy}}\,dx}}\)</li>
+<li>\(\displaystyle \int_{{\,0}}^{{\,8}}{{\int_{{\,\sqrt[3]{y}}}^{{\,2}}{{\sqrt {{x^4} + 1} \,dx}}\,dy}}\)</li>
+</ol>
+<span class="SH-Link SH-All">Show All Solutions</span> <span class="SH-Link SH-All">Hide All Solutions</span>
+<div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">a</span> \(\displaystyle \int_{{\,0}}^{{\,3}}{{\int_{{\,{x^2}}}^{{\,9}}{{{x^3}{{\bf{e}}^{{y^3}}}\,dy}}\,dx}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>First, notice that if we try to integrate with respect to \(y\) we can’t do the integral because we would need a \({y^2}\) in front of the exponential in order to do the \(y\) integration.  We are going to hope that if we reverse the order of integration we will get an integral that we can do.</p>
+<p>Now, when we say that we’re going to reverse the order of integration this means that we want to integrate with respect to \(x\) first and then \(y\).  Note as well that we can’t just interchange the integrals, keeping the original limits, and be done with it.  This would not fix our original problem and in order to integrate with respect to \(x\) we can’t have \(x\)’s in the limits of the integrals.  Even if we ignored that the answer would not be a constant as it should be.</p>
+<p>So, let’s see how we reverse the order of integration.  The best way to reverse the order of integration is to first sketch the region given by the original limits of integration.  From the integral we see that the inequalities that define this region are,</p>
+
+          
+
+              \[\begin{array}{c}0 \le x \le 3\\ {x^2} \le y \le 9\end{array}\]
+
+          
+
+          <p>These inequalities tell us that we want the region with \(y = {x^2}\) on the lower boundary and \(y = 9\) on the upper boundary that lies between \(x = 0\) and \(x = 3\).  Here is a sketch of that region.</p>
+<div class="center-div"><img alt="This is the 2D graph on the domain 0&lt;x&lt;9 of y=9 and $y=x^{2}$.  In this domain the graph of y=9 is always larger than the graph of $y=x^{2}$.  It is also noted that the lower curve could also be written as $x=\sqrt{y}$.  The area between the two functions has been shaded in." src="fig/a21685389fcfc14c.webp"/></div>
+<p>Since we want to integrate with respect to \(x\) first we will need to determine limits of \(x\) (probably in terms of \(y\)) and then get the limits on the \(y\)’s.  Here they are for this region.</p>
+
+
+
+              \[\begin{array}{c}0 \le x \le \sqrt y \\ 0 \le y \le 9\end{array}\]
+
+          
+
+          <p>Any horizontal line drawn in this region will start at \(x = 0\) and end at \(x = \sqrt y \) and so these are the limits on the \(x\)’s and the range of \(y\)’s for the regions is 0 to 9.</p>
+<p>The integral, with the order reversed, is now,</p>
+
+          
+
+            \[\int_{{\,0}}^{{\,3}}{{\int_{{\,{x^2}}}^{{\,9}}{{{x^3}{{\bf{e}}^{{y^3}}}\,dy}}\,dx}} = \int_{{\,0}}^{{\,9}}{{\int_{{\,0}}^{{\,\sqrt y }}{{{x^3}{{\bf{e}}^{{y^3}}}\,dx}}\,dy}}\]
+
+          <p>and notice that we can do the first integration with this order.  We’ll also hope that this will give us a second integral that we can do.  Here is the work for this integral.</p>
+
+          
+
+            \[\begin{align*}\int_{{\,0}}^{{\,3}}{{\int_{{\,{x^2}}}^{{\,9}}{{{x^3}{{\bf{e}}^{{y^3}}}\,dy}}\,dx}} &amp; = \int_{{\,0}}^{{\,9}}{{\int_{{\,0}}^{{\,\sqrt y }}{{{x^3}{{\bf{e}}^{{y^3}}}\,dx}}\,dy}}\\ &amp;  = \int_{{\,0}}^{{\,9}}{{\left. {\frac{1}{4}{x^4}{{\bf{e}}^{{y^3}}}} \right|_0^{\sqrt y }\,dy}}\\ &amp;  = \int_{{\,0}}^{{\,9}}{{\frac{1}{4}{y^2}{{\bf{e}}^{{y^3}}}\,dy}}\\ &amp;  = \left. {\frac{1}{{12}}{{\bf{e}}^{{y^3}}}} \right|_0^9\\ &amp;  = \frac{1}{{12}}\left( {{{\bf{e}}^{729}} - 1} \right)\end{align*}\]
+
+          
+
+          <p>So, as we hoped, we were able to do the integral once we interchanged the order of integration.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">b</span> \(\displaystyle \int_{{\,0}}^{{\,8}}{{\int_{{\,\sqrt[3]{y}}}^{{\,2}}{{\sqrt {{x^4} + 1} \,dx}}\,dy}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>As with the first integral we cannot do this integral by integrating with respect to \(x\) first so we’ll hope that by reversing the order of integration we will get something that we can integrate.  Here are the limits for the variables that we get from this integral.</p>
+
+          
+
+              \[\begin{array}{c}\sqrt[3]{y} \le x \le 2\\  0 \le y \le 8\end{array}\]
+
+          <p>and here is a sketch of this region.</p>
+<div class="center-div"><img alt="This is the 2D graph on the domain 0&lt;x&lt;2 of $y=x^{3}$.  The right edge is marked as the line x=2.  It is also noted that the curve could also be written as $x=\sqrt[3]{y}$.  The area between the function and the x-axis has been shaded in." src="fig/9d9623bd9387737f.webp"/></div>
+<p>So, if we reverse the order of integration we get the following limits.</p>
+
+
+
+              \[\begin{array}{c}0 \le x \le 2\\ 0 \le y \le {x^3}\end{array}\]
+
+          <p>The integral is then,</p>
+
+          
+
+            \[\begin{align*}\int_{{\,0}}^{{\,8}}{{\int_{{\,\sqrt[3]{y}}}^{{\,2}}{{\sqrt {{x^4} + 1} \,dx}}\,dy}} &amp; = \int_{{\,0}}^{{\,2}}{{\int_{{\,0}}^{{\,{x^3}}}{{\sqrt {{x^4} + 1} \,dy}}\,dx}}\\ &amp;  = \int_{{\,0}}^{{\,2}}{{\left. {y\sqrt {{x^4} + 1} } \right|_0^{{x^3}}\,dx}}\\ &amp;  = \int_{{\,0}}^{{\,2}}{{{x^3}\sqrt {{x^4} + 1} \,dx}} = \frac{1}{6}\left( {{{17}^{\frac{3}{2}}} - 1} \right)\end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>The final topic of this section is two geometric interpretations of a double integral.  The first interpretation is an extension of the idea that we used to develop the idea of a double integral in the first <a>section</a> of this chapter.  We did this by looking at the volume of the solid that was below the surface of the function \(z = f\left( {x,y} \right)\) and over the rectangle \(R\) in the \(xy\)-plane.  This idea can be extended to more general regions.</p>
+<p>The volume of the solid that lies below the surface given by \(z = f\left( {x,y} \right)\) and above the region \(D\) in the \(xy\)-plane is given by,</p>
+
+    
+
+        \[V = \iint\limits_{D}{{f\left( {x,y} \right)\,dA}}\]
+
+    <a href="6.327.html"></a>
+<div class="example">
+<span class="example-title">Example 3</span> Find the volume of the solid that lies below the surface given by \(z = 16xy + 200\) and lies above the region in the \(xy\)-plane bounded by \(y = {x^2}\) and \(y = 8 - {x^2}\).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Here is the graph of the surface and we’ve tried to show the region in the \(xy\)-plane below the surface.</p>
+<div class="center-div"><img alt="This is a graph with the standard 3D coordinate system.  The positive z-axis is straight up, the positive x-axis moves off to the left and slightly downward and positive y-axis moves off the right and slightly downward.    This is the graph of a surface that appears to be almost a disk that has been slightly twisted.  The left edge appears to be mostly flat (i.e. parallel to the xy-plane) and the right edge appears to have been twisted in such a way that the front edge raises up and the back end lowers down.  Below the surface in the xy-plane is a graph of the two functions $y=x^{2}$ and $y=8-x^{2}$ on the range -2&lt;x&lt;2 and the area between them is shaded." src="fig/2b87803cd4f4d524.webp"/>
+<span class="width-50"></span>
+<img alt="This is a boxed 3D coordinate system.  The z-axis is left vertical edge of the box, the x-axis is the bottom left edge of the box and the y-axis is the bottom front edge of the box.  This is the graph of a surface that appears to be almost a disk that has been slightly twisted.  The left edge appears to be mostly flat (i.e. parallel to the xy-plane) and the right edge appears to have been twisted in such a way that the front edge raises up and the back end lowers down.  Below the surface in the xy-plane is a graph of the two functions $y=x^{2}$ and $y=8-x^{2}$ on the range -2&lt;x&lt;2 and the area between them is shaded." src="fig/0d1fcc2c5225f7fb.webp"/></div>
+<p>Here is a sketch of the region in the \(xy\)-plane by itself.</p>
+<div class="center-div"><img alt="This is the 2D graph on the domain -2&lt;x&lt;2 of $y=x^{2}$ and $y=8-x^{2}$.  In this domain the graph of $y=8-x^{2}$ is always larger than the graph of $y=x^{2}$.  The area between the two functions has been shaded in." src="fig/89c4d065f66a89bb.webp"/></div>
+<p>By setting the two bounding equations equal we can see that they will intersect at \(x = 2\) and \(x =  - 2\).  So, the inequalities that will define the region \(D\) in the \(xy\)-plane are,</p>
+
+          
+
+              \[\begin{array}{c} - 2 \le x \le 2\\ {x^2} \le y \le 8 - {x^2}\end{array}\]
+
+          
+
+          <p>The volume is then given by,</p>
+
+          
+
+              \[\begin{align*}V &amp;= \iint\limits_{D}{{16xy + 200\,dA}}\\ &amp;  = \int_{{ - 2}}^{{\,2}}{{\int_{{{x^2}}}^{{8 - {x^2}}}{{16xy + 200\,dy}}\,dx}}\\ &amp;  = \int_{{ - 2}}^{{\,2}}{{\left. {\left( {8x{y^2} + 200y} \right)} \right|_{{x^2}}^{8 - {x^2}}\,dx}}\\ &amp;  = \int_{{ - 2}}^{{\,2}}{{ - 128{x^3} - 400{x^2} + 512x + 1600\,dx}}\\ &amp;  = \left. {\left( { - 32{x^4} - \frac{{400}}{3}{x^3} + 256{x^2} + 1600x} \right)} \right|_{ - 2}^2 = \frac{{12800}}{3}\end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<a href="6.327.html"></a>
+<div class="example">
+<span class="example-title">Example 4</span> Find the volume of the solid enclosed by the planes \(4x + 2y + z = 10\), \(y = 3x\), \(z = 0\), \(x = 0\).
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>This example is a little different from the previous one.  Here the region \(D\) is not explicitly given so we’re going to have to find it.  First, notice that the last two planes are really telling us that we won’t go past the \(xy\)-plane and the \(yz\)-plane when we reach them.</p>
+<p>The first plane, \(4x + 2y + z = 10\), is the top of the volume and so we are really looking for the volume under,</p>
+
+          
+
+            \[z = 10 - 4x - 2y\]
+
+          <p>and above the region \(D\) in the \(xy\)-plane.  The second plane, \(y = 3x\) (yes that is a plane), gives one of the sides of the volume as shown below.</p>
+<div class="center-div"><img alt="This is a graph with the standard 3D coordinate system.  The positive z-axis is straight up, the positive x-axis comes almost directly forward and slightly to the left and positive y-axis moves off nearly horizontal and slightly downward.  This the graph of two triangular planes in the 1st octant that form a solid.  The top triangle has vertices (0,0,10), (0,5,0) and (1,3,0) and it is noted that its equation is 4x+2y+z=10.  The front triangle has vertices (0,0,0), (0,0,10) and (1,3,0) and it is noted that its equation is y=3x.  The back and bottom triangle that completely form the solid are not shown do to the orientation of the solid." src="fig/7f134af7b3a4ad44.webp"/></div>
+<div class="center-div"><img alt="This is a boxed 3D coordinate system.  The z-axis is right vertical edge of the box, the x-axis is the top left edge of the box and the y-axis is the bottom front edge of the box.  This the graph of two triangular planes in the 1st octant that form a solid.  The top triangle has vertices (0,0,10), (0,5,0) and (1,3,0) and it is noted that its equation is 4x+2y+z=10.  The front triangle has vertices (0,0,0), (0,0,10) and (1,3,0) and it is noted that its equation is y=3x.  The back and bottom triangle that completely form the solid are not shown do to the orientation of the solid." src="fig/c9a7e74ef25b955f.webp"/></div>
+<p>The region \(D\) will be the region in the \(xy\)-plane (<em>i.e.</em> \(z = 0\)) that is bounded by \(y = 3x\), \(x = 0\), and the line where \(z + 4x + 2y = 10\) intersects the \(xy\)-plane.  We can determine where \(z + 4x + 2y = 10\) intersects the \(xy\)-plane by plugging \(z = 0\) into it.</p>
+
+
+
+            \[0 + 4x + 2y = 10\hspace{0.25in} \Rightarrow \hspace{0.25in}2x + y = 5\hspace{0.25in} \Rightarrow \hspace{0.25in}y =  - 2x + 5\]
+
+          
+
+          <p>So, here is a sketch the region \(D\).</p>
+<div class="center-div"><img alt="This is the 2D graph on the domain 0&lt;x&lt;1 of a triangle with vertices (0,0), (1,3) and (0,5).  The top edge of the triangle has equation y=-2x+5 and the bottom edge has equation y=3x.  The left edge of the triangle is just the y-axis.  The triangle has been shaded in." src="fig/41325ea2747e4758.webp"/></div>
+<p>The region \(D\) is really where this solid will sit on the \(xy\)-plane and here are the inequalities that define the region.</p>
+
+          
+
+              \[\begin{array}{c}0 \le x \le 1\\ 3x \le y \le  - 2x + 5\end{array}\]
+
+          <p>Here is the volume of this solid.</p>
+
+          
+
+            \[\begin{align*}V &amp; = \iint\limits_{D}{{10 - 4x - 2y\,dA}}\\ &amp;  = \int_{0}^{{\,1}}{{\int_{{3x}}^{{ - 2x + 5}}{{10 - 4x - 2y\,dy}}\,dx}}\\ &amp;  = \int_{0}^{{\,1}}{{\left. {\left( {10y - 4xy - {y^2}} \right)} \right|_{3x}^{ - 2x + 5}\,dx}}\\ &amp;  = \int_{0}^{{\,1}}{{25{x^2} - 50x + 25\,dx}}\\ &amp;  = \left. {\left( {\frac{{25}}{3}{x^3} - 25{x^2} + 25x} \right)} \right|_0^1 = \frac{{25}}{3}\end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>Note that more generally,</p>
+
+
+
+        \[V = \iint\limits_{D}{{f\left( {x,y} \right)\,dA}}\]
+
+    
+
+    <p>gives the net volume between the graph of \(z = f\left( {x,y} \right)\) and the region \(D\) in the \(xy\)-plane.  Regions that are below the \(xy\)-plane have a negative volume and regions that are above the \(xy\)-plane have a positive volume.</p>
+<p>We saw a similar idea in Calculus I where,</p>
+
+
+
+        \[A = \int_{a}^{b}{{f\left( x \right)\,dx}}\]
+
+    
+
+    <p>gives the net area between the curve given by \(y = f\left( x \right)\) and the \(x\)-axis on the interval \(\left[ {a,b} \right]\).</p>
+<p>The second geometric interpretation of a double integral is the following.</p>
+<h4>Area of a Region as a Double Integral</h4>
+<div class="fact">
+
+    \[{\mbox{Area of }}D = \iint\limits_{D}{{dA}}\]
+
+  </div>
+<p>This is easy to see why this is true in general.  Let’s suppose that we want to find the area of the region shown below.</p>
+<div class="center-div"><img alt="This is the 2D graph of two unknown functions on the domain a&lt;x&lt;b that are in the 1st quadrant.  The graph of $y=g_{2}(x)$ is always over the graph of $y=g_{1}(x)$.  The two graphs come to a point at x=b.  This is done only to show that it is possible for the graph graphs to touch as long as the graph of $g_{2}(x)$ always remains above the graph of $g_{1}(x)$ everywhere else.
+
+
+
+The area between the two functions has been shaded in.
+
+" src="fig/0729ca4a201b5a6d.webp"/></div>
+<p>From Calculus I we know that this area can be found by the integral,</p>
+
+    
+
+        \[A = \int_{{\,a}}^{{\,b}}{{{g_2}\left( x \right) - {g_1}\left( x \right)\,dx}}\]
+
+    
+
+    <p>Or in terms of a double integral we have,</p>
+
+    
+
+      \[\begin{align*}{\mbox{Area of }}D &amp; = \iint\limits_{D}{{dA}}\\ &amp;  = \int_{{\,a}}^{{\,b}}{{\int_{{\,{g_1}\left( x \right)}}^{{\,{g_2}\left( x \right)}}{{dy}}\,dx}}\\ &amp;  = \int_{{\,a}}^{{\,b}}{{\left. y \right|_{{g_1}\left( x \right)}^{{g_2}\left( x \right)}\,dx}} = \int_{{\,a}}^{{\,b}}{{{g_2}\left( x \right) - {g_1}\left( x \right)\,dx}}\end{align*}\]
+
+    
+
+    <p>This is exactly the same formula we had in Calculus I.</p>
+</div><hr><small>Personal study copy from tutorial.math.lamar.edu. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

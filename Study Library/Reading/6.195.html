@@ -1,0 +1,285 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>The Mean Value Theorem</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://tutorial.math.lamar.edu/Classes/CalcI/MeanValueTheorem.aspx" target="_blank" rel="noopener">tutorial.math.lamar.edu · original online ↗</a><br>The Mean Value Theorem</small><div>
+<div class="sh-all-chip">
+<span class="SH-Link SH-All">Show All Solutions</span>
+
+   | 
+
+  <span class="SH-Link SH-All">Hide All Solutions</span>
+</div>
+<h3>Section 4.7 : The Mean Value Theorem</h3>
+<p>In this section we want to take a look at the Mean Value Theorem.  In most traditional textbooks this section comes before the sections containing the First and Second Derivative Tests because many of the proofs in those sections need the Mean Value Theorem.  However, we feel that from a logical point of view it’s better to put the Shape of a Graph sections right after the absolute extrema section.  So, if you’ve been following the proofs from the previous two sections you’ve probably already read through this section.</p>
+<p>Before we get to the Mean Value Theorem we need to cover the following theorem.</p>
+<a class="anchor" href="6.195.html"></a>
+<h4>Rolle’s Theorem</h4>
+<div class="fact">
+<p>Suppose \(f\left( x \right)\) is a function that satisfies all of the following.</p>
+<ol class="general-list">
+<li>\(f\left( x \right)\) is continuous on the closed interval \(\left[ {a,b} \right]\).<br/><br/></li>
+<li>\(f\left( x \right)\) is differentiable on the open interval \(\left( {a,b} \right)\).<br/><br/></li>
+<li>\(f\left( a \right) = f\left( b \right)\)</li>
+</ol>
+<p>Then there is a number \(c\) such that \(a &lt; c &lt; b\) and \(f'\left( c \right) = 0\).  Or, in other words \(f\left( x \right)\) has a critical point in \(\left( {a,b} \right)\).</p>
+</div>
+<p>To see the proof of Rolle’s Theorem see the <a>Proofs From Derivative Applications</a> section of the Extras chapter.</p>
+<p>Let’s take a look at a quick example that uses Rolle’s Theorem.</p>
+<a class="anchor" href="6.195.html"></a>
+<div class="example">
+<span class="example-title">Example 1</span> Show that \(f\left( x \right) = 4{x^5} + {x^3} + 7x - 2\) has exactly one real root.
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>From basic Algebra principles we know that since \(f\left( x \right)\) is a 5<sup>th</sup> degree polynomial it will have five roots.  What we’re being asked to prove here is that only one of those 5 is a real number and the other 4 must be complex roots.</p>
+<p>First, we should show that it does have at least one real root.  To do this note that \(f\left( 0 \right) =  - 2\) and that \(f\left( 1 \right) = 10\) and so we can see that \(f\left( 0 \right) &lt; 0 &lt; f\left( 1 \right)\).  Now, because \(f\left( x \right)\) is a polynomial we know that it is continuous everywhere and so by the <a>Intermediate Value Theorem</a> there is a number \(c\) such that \(0 &lt; c &lt; 1\) and \(f\left( c \right) = 0\).  In other words \(f\left( x \right)\) has at least one real root.</p>
+<p>We now need to show that this is in fact the only real root.  To do this we’ll use an argument that is called contradiction proof.  What we’ll do is assume that \(f\left( x \right)\) has at least two real roots.  This means that we can find real numbers \(a\) and \(b\) (there might be more, but all we need for this particular argument is two) such that \(f\left( a \right) = f\left( b \right) = 0\).  But if we do this then we know from Rolle’s Theorem that there must then be another number \(c\) such that \(f'\left( c \right) = 0\).</p>
+<p>This is a problem however.  The derivative of this function is,</p>
+
+        \[f'\left( x \right) = 20{x^4} + 3{x^2} + 7\]
+
+
+
+          <p>Because the exponents on the first two terms are even we know that the first two terms will always be greater than or equal to zero and we are then going to add a positive number onto that and so we can see that the smallest the derivative will ever be is 7 and this contradicts the statement above that says we MUST have a number \(c\) such that \(f'\left( c \right) = 0\).</p>
+<p>We reached these contradictory statements by assuming that \(f\left( x \right)\) has at least two roots.  Since this assumption leads to a contradiction the assumption must be false and so we can only have a single real root.</p>
+</div>
+</details>
+</div>
+</div>
+<p>The reason for covering Rolle’s Theorem is that it is needed in the proof of the Mean Value Theorem.  To see the proof see the <a>Proofs From Derivative Applications</a> section of the Extras chapter.  Here is the theorem.</p>
+<a class="anchor" href="6.195.html"></a>
+<h4>Mean Value Theorem</h4>
+<div class="fact">
+<p>Suppose \(f\left( x \right)\) is a function that satisfies both of the following.</p>
+<ol class="general-list">
+<li>\(f\left( x \right)\) is continuous on the closed interval \(\left[ {a,b} \right]\).<br/><br/></li>
+<li>\(f\left( x \right)\) is differentiable on the open interval \(\left( {a,b} \right)\).</li>
+</ol>
+<p>Then there is a number \(c\) such that <em>a &lt; c &lt; b</em> and</p>
+
+
+
+    \[f'\left( c \right) = \frac{{f\left( b \right) - f\left( a \right)}}{{b - a}}\]
+
+
+
+          <p>Or,</p>
+
+
+
+    \[f\left( b \right) - f\left( a \right) = f'\left( c \right)\left( {b - a} \right)\]
+
+  </div>
+<p>Note that the Mean Value Theorem doesn’t tell us what \(c\) is.  It only tells us that there is at least one number \(c\) that will satisfy the conclusion of the theorem.</p>
+<p>Also note that if it weren’t for the fact that we needed Rolle’s Theorem to prove this we could think of Rolle’s Theorem as a special case of the Mean Value Theorem.  To see that just assume that \(f\left( a \right) = f\left( b \right)\) and then the result of the Mean Value Theorem gives the result of Rolle’s Theorem.</p>
+<p>Before we take a look at a couple of examples let’s think about a geometric interpretation of the Mean Value Theorem.  First define \(A = \left( {a,f\left( a \right)} \right)\) and \(B = \left( {b,f\left( b \right)} \right)\) and then we know from the Mean Value theorem that there is a \(c\) such that \(a &lt; c &lt; b\) and that</p>
+
+    
+
+        \[f'\left( c \right) = \frac{{f\left( b \right) - f\left( a \right)}}{{b - a}}\]
+
+
+
+    <p>Now, if we draw in the secant line connecting \(A\) and \(B\) then we can know that the slope of the secant line is,</p>
+
+    
+
+        \[\frac{{f\left( b \right) - f\left( a \right)}}{{b - a}}\]
+
+
+
+    <p>Likewise, if we draw in the tangent line to \(f\left( x \right)\) at \(x = c\) we know that its slope is \(f'\left( c \right)\).</p>
+<p>What the Mean Value Theorem tells us is that these two slopes must be equal or in other words the secant line connecting \(A\) and \(B\) and the tangent line at \(x = c\) must be parallel.  We can see this in the following sketch.</p>
+<div class="center-div"><img alt="This is a graph of a graph that is a parabola on the domain a&lt;x&lt;b with a vertex (coordinates not given) in the 1st quadrant and opens downward.  Included in the graph is a secant line that connects the ends points of the graph, (a, f(a)) and (b,f(b)).  Also included in the graph is a sketch of a tangent line to the graph at x=c, a point near the vertex, that is parallel to the secant line." src="fig/47806050c5b49a3e.webp"/></div>
+<p>Let’s now take a look at a couple of examples using the Mean Value Theorem.</p>
+<a class="anchor" href="6.195.html"></a>
+<div class="example">
+<span class="example-title">Example 2</span> Determine all the numbers \(c\) which satisfy the conclusions of the Mean Value Theorem for the following function.
+
+            \[f\left( x \right) = {x^3} + 2{x^2} - x\hspace{0.25in}{\rm{on}}\hspace{0.25in}\left[ { - 1,2} \right]\]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>There isn’t really a whole lot to this problem other than to notice that since \(f\left( x \right)\) is a polynomial it is both continuous and differentiable (<em>i.e.</em> the derivative exists) on the interval given.</p>
+<p>First let’s find the derivative.</p>
+
+              \[f'\left( x \right) = 3{x^2} + 4x - 1\]
+
+
+
+          <p>Now, to find the numbers that satisfy the conclusions of the Mean Value Theorem all we need to do is plug this into the formula given by the Mean Value Theorem.</p>
+
+            \[\begin{align*}f'\left( c \right) &amp; = \frac{{f\left( 2 \right) - f\left( { - 1} \right)}}{{2 - \left( { - 1} \right)}}\\ 3{c^2} + 4c - 1 &amp; = \frac{{14 - 2}}{3} = \frac{{12}}{3} = 4\end{align*}\]
+
+
+
+          <p>Now, this is just a quadratic equation,</p>
+
+
+
+              \[\begin{align*}3{c^2} + 4c - 1 &amp; = 4\\ 3{c^2} + 4c - 5 &amp; = 0\end{align*}\]
+
+
+
+          <p>Using the quadratic formula on this we get,</p>
+
+
+
+            \[c = \frac{{ - 4 \pm \sqrt {16 - 4\left( 3 \right)\left( { - 5} \right)} }}{6} = \frac{{ - 4 \pm \sqrt {76} }}{6}\]
+
+
+
+          <p>So, solving gives two values of \(c\).</p>
+
+
+
+            \[c = \frac{{ - 4 + \sqrt {76} }}{6} = 0.7863\hspace{0.25in}\hspace{0.25in}c = \frac{{ - 4 - \sqrt {76} }}{6} =  - 2.1196\]
+
+
+
+          <p>Notice that only one of these is actually in the interval given in the problem.  That means that we will exclude the second one (since it isn’t in the interval).  The number that we’re after in this problem is,</p>
+
+              \[c = 0.7863\]
+
+
+
+          <p>Be careful to not assume that only one of the numbers will work.  It is possible for both of them to work.</p>
+</div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.195.html"></a>
+<div class="example">
+<span class="example-title">Example 3</span> Suppose that we know that \(f\left( x \right)\) is continuous and differentiable on \(\left[ {6,15} \right]\).  Let’s also suppose that we know that \(f\left( 6 \right) =  - 2\) and that we know that \(f'\left( x \right) \le 10\).  What is the largest possible value for \(f\left( {15} \right)\)?
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Let’s start with the conclusion of the Mean Value Theorem.</p>
+
+              \[f\left( {15} \right) - f\left( 6 \right) = f'\left( c \right)\left( {15 - 6} \right)\]
+
+
+
+          <p>Plugging in for the known quantities and rewriting this a little gives,</p>
+
+            \[f\left( {15} \right) = f\left( 6 \right) + f'\left( c \right)\left( {15 - 6} \right) =  - 2 + 9f'\left( c \right)\]
+
+
+
+          <p>Now we know that \(f'\left( x \right) \le 10\) so in particular we know that \(f'\left( c \right) \le 10\).  This gives us the following,</p>
+
+            \[\begin{align*}f\left( {15} \right) &amp; =  - 2 + 9f'\left( c \right)\\ &amp;  \le  - 2 + \left( 9 \right)10\\ &amp;  = 88\end{align*}\]
+
+
+
+          <p>All we did was replace \(f'\left( c \right)\) with its largest possible value.</p>
+<p>This means that the largest possible value for \(f\left( {15} \right)\) is 88.</p>
+</div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.195.html"></a>
+<div class="example">
+<span class="example-title">Example 4</span> Suppose that we know that \(f\left( x \right)\) is continuous and differentiable everywhere.  Let’s also suppose that we know that \(f\left( x \right)\) has two roots.  Show that \(f'\left( x \right)\) must have at least one root.
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>It is important to note here that all we can say is that \(f'\left( x \right)\) will have at least one root.  We can’t say that it will have exactly one root.  So don’t confuse this problem with the first one we worked.</p>
+<p>This is actually a fairly simple thing to prove.  Since we know that \(f\left( x \right)\) has two roots let’s suppose that they are \(a\) and \(b\).  Now, by assumption we know that \(f\left( x \right)\) is continuous and differentiable everywhere and so in particular it is continuous on \(\left[ {a,b} \right]\) and differentiable on \(\left( {a,b} \right)\).</p>
+<p>Therefore, by the Mean Value Theorem there is a number \(c\) that is between \(a\) and \(b\) (this isn’t needed for this problem, but it’s true so it should be pointed out) and that,</p>
+
+          
+
+        \[f'\left( c \right) = \frac{{f\left( b \right) - f\left( a \right)}}{{b - a}}\]
+
+
+
+          <p>But we now need to recall that \(a\) and \(b\) are roots of \(f\left( x \right)\) and so this is,</p>
+
+          
+
+        \[f'\left( c \right) = \frac{{0 - 0}}{{b - a}} = 0\]
+
+
+
+          <p>Or, \(f'\left( x \right)\) has a root at \(x = c\).</p>
+<p>Again, it is important to note that we don’t have a value of \(c\).  We have only shown that it exists.  We also haven’t said anything about \(c\) being the only root.  It is completely possible for \(f'\left( x \right)\) to have more than one root.</p>
+</div>
+</details>
+</div>
+</div>
+<p>It is completely possible to generalize the previous example significantly.  For instance if we know that \(f\left( x \right)\) is continuous and differentiable everywhere and has three roots we can then show that not only will \(f'\left( x \right)\) have at least two roots but that \(f''\left( x \right)\) will have at least one root.  We’ll leave it to you to verify this, but the ideas involved are identical to those in the previous example.</p>
+<p>We’ll close this section out with a couple of nice facts that can be proved using the Mean Value Theorem.  Note that in both of these facts we are assuming the functions are continuous and differentiable on the interval \(\left[ {a,b} \right]\).</p>
+<h4>Fact 1</h4>
+<div class="fact">
+<p>If \(f'\left( x \right) = 0\) for all \(x\) in an interval \(\left( {a,b} \right)\) then \(f\left( x \right)\) is constant on \(\left( {a,b} \right)\).</p>
+</div>
+<p>This fact is very easy to prove so let’s do that here.</p>
+<p>First, notice that because we are assuming the derivative exists on \(\left( a,b \right)\)  we know that \(f\left( x \right)\) is differentiable on \(\left( a,b \right)\).  In addition, we <a>know</a> that if a function is differentiable on an interval then it is also continuous on that interval and so \(f\left( x \right)\) will also be continuous on \(\left( a,b \right)\).</p>
+<p>Now, take any two \(x\)’s in the interval \(\left( {a,b} \right)\), say \({x_1}\) and \({x_2}\).  Then since \(f\left( x \right)\) is continuous and differentiable on \(\left( {a,b} \right)\) it must also be continuous and differentiable on \(\left[ {{x_1},{x_2}} \right]\).  This means that we can apply the Mean Value Theorem for these two values of \(x\).  Doing this gives,</p>
+
+    
+
+      \[f\left( {{x_2}} \right) - f\left( {{x_1}} \right) = f'\left( c \right)\left( {{x_2} - {x_1}} \right)\]
+
+
+
+    <p>where \({x_1} &lt; c &lt; {x_2}\).  But by assumption \(f'\left( x \right) = 0\) for all \(x\) in an interval \(\left( {a,b} \right)\) and so in particular we must have,</p>
+
+    
+
+        \[f'\left( c \right) = 0\]
+
+
+
+    <p>Putting this into the equation above gives,</p>
+
+    
+
+      \[f\left( {{x_2}} \right) - f\left( {{x_1}} \right) = 0\hspace{0.25in}\hspace{0.25in} \Rightarrow \hspace{0.25in}\hspace{0.25in}f\left( {{x_2}} \right) = f\left( {{x_1}} \right)\]
+
+
+
+    <p>Now, since \({x_1}\) and \({x_2}\) were any two values of \(x\) in the interval \(\left( {a,b} \right)\) we can see that we must have \(f\left( {{x_2}} \right) = f\left( {{x_1}} \right)\) for all \({x_1}\) and \({x_2}\) in the interval and this is exactly what it means for a function to be constant on the interval and so we’ve proven the fact.</p>
+<a class="anchor" href="6.195.html"></a>
+<h4>Fact 2</h4>
+<div class="fact">
+<p>If \(f'\left( x \right) = g'\left( x \right)\) for all \(x\) in an interval \(\left( {a,b} \right)\) then in this interval we have  \(f\left( x \right) = g\left( x \right) + c\) where \(c\) is some constant.</p>
+</div>
+<p>This fact is a direct result of the previous fact and is also easy to prove.</p>
+<p>If we first define,</p>
+
+    
+
+        \[h\left( x \right) = f\left( x \right) - g\left( x \right)\]
+
+
+
+    <p>Then since both \(f\left( x \right)\) and \(g\left( x \right)\) are continuous and differentiable in the interval \(\left( {a,b} \right)\) then so must be \(h\left( x \right)\).  Therefore, the derivative of \(h\left( x \right)\) is,</p>
+
+    
+
+        \[h'\left( x \right) = f'\left( x \right) - g'\left( x \right)\]
+
+
+
+    <p>However, by assumption \(f'\left( x \right) = g'\left( x \right)\) for all \(x\) in an interval \(\left( {a,b} \right)\) and so we must have that \(h'\left( x \right) = 0\) for all \(x\) in an interval \(\left( {a,b} \right)\).  So, by Fact 1 \(h\left( x \right)\) must be constant on the interval.</p>
+<p>This means that we have,</p>
+
+    
+
+      \[\begin{align*}h\left( x \right) &amp; = c\\ f\left( x \right) - g\left( x \right) &amp; = c\\ f\left( x \right) &amp; = g\left( x \right) + c\end{align*}\]
+
+
+
+    <p>which is what we were trying to show.</p>
+</div><hr><small>Personal study copy from tutorial.math.lamar.edu. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

@@ -1,0 +1,170 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>8.1.1 Random Sampling</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter8/8_1_1_random_sampling.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>8.1.1 Random Sampling</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>8.1.1 Random Sampling</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+<p>When collecting data, we often make several observations on a random variable. For example, suppose that our goal is to investigate the height distribution of people in a well defined population (i.e., adults between 25 and 50 in a certain country). To do this, we define random variables $X_1$, $X_2$, $X_3$, $...$, $X_n$ as follows: We choose a random sample of size $n$ with replacement from the population and let $X_i$ be the height of the $i$th chosen person. More specifically,</p>
+<ol>
+<li> We chose a person uniformly at random from the population and let $X_1$ be the height of that person. Here, every person in the population has the same chance of being chosen.</li>
+<li>  To determine the value of $X_2$, again we choose a person uniformly (and independently from the first person) at random and let $X_2$ be the height of that person. Again, every person in the population has the same chance of being chosen.</li>
+<li>In general, $X_i$ is the height of the $i$th person that is chosen uniformly and independently from the population.</li>
+</ol><br/>
+<p>You might ask why do we do the sampling with replacement? In practice, we often do the sampling without replacement, that is, we do not allow one person to be chosen twice. However, if the population is large, then the probability of choosing one person twice is extremely low, and it can be shown that the results obtained from sampling with replacement are very close to the results obtained using sampling without replacement. The big advantage of sampling with replacement (the above procedure) is that $X_i$'s will be independent and this makes the analysis much simpler.</p>
+<p>Now for example, if we would like to estimate the average height in the population, we may define an estimator as</p>
+\begin{align}%\label{}
+ \hat{\Theta}=\frac{X_1+X_2+\cdots+X_n}{n}.
+\end{align}
+
+<p>The random variables $X_1$, $X_2$, $X_3$, $...$, $X_n$ defined above are independent and identically distributed (i.i.d.) and we refer to them collectively as a (simple) random sample.</p>
+<div class="cbox">
+<p>The collection of random variables $X_1$, $X_2$, $X_3$, $...$, $X_n$  is said to be a <b>random sample</b> of size $n$ if they are independent and identically distributed (i.i.d.), i.e.,</p>
+<ol>
+<li> $X_1$, $X_2$, $X_3$, $...$, $X_n$  are independent random variables, and</li>
+<li> they have the same distribution, i.e,  $$F_{X_1}(x)=F_{X_2}(x)=...=F_{X_n}(x), \qquad \textrm{ for all }x \in \mathbb{R}.$$</li>
+</ol>
+</div>
+<p>In the above example, the random variable $\hat{\Theta}=\frac{X_1+X_2+\cdots+X_n}{n}$ is called a <b>point estimator</b> for the average height in the population. After performing the above experiment, we will obtain $\hat{\Theta}=\hat{\theta}$. Here, $\hat{\theta}$ is called an <b>estimate</b> of the average height in the population. In general, a point estimator is a function of the random sample $\hat{\Theta}=h(X_1,X_2,\cdots,X_n)$ that is used to estimate an unknown quantity.</p>
+<p>It is worth noting that there are different methods for sampling from a population. 
+We refer to the above sampling method as <em>simple random sampling</em>. In general, "sampling is concerned with the selection of a subset of individuals from within a statistical population to estimate characteristics of the whole population" <a>[18]</a>. Nevertheless, for the material that we cover in this book simple random sampling is sufficient. Unless otherwise stated, when we refer to random samples, we assume they are simple random samples.</p>
+<p><b>Some Properties of Random Samples:</b></p>
+Since we will be working with random samples, we would like to review some properties of random samples in this section. 
+Here, we assume that $X_1$, $X_2$, $X_3$, $...$, $X_n$ are a random sample. Specifically, we assume
+<ol>
+<li> the $X_i$'s are independent;</li>
+<li> $F_{X_{\large{1}}}(x)=F_{X_{\large{2}}}(x)=...=F_{X_{\large{n}}}(x)=F_X(x)$;</li>
+<li> $EX_i=EX=\mu&lt;\infty$;</li>
+<li> $0 &lt; \mathrm{Var}(X_i)=\mathrm{Var}(X)=\sigma^2&lt;\infty$.</li>
+</ol>
+<p><b>Sample Mean:</b></p>
+The sample mean is defined as
+\begin{align}%\label{}
+ \overline{X}=\frac{X_1+X_2+...+X_n}{n}.
+\end{align}
+Another common notation for the sample mean is $M_n$. Since $X_i$ are assumed to have the CDF $F_X(x)$, the sample mean is sometimes denoted by $M_n(X)$ to indicate the distribution of $X_i$'s.
+
+
+<div class="cbox">
+<p><b><u>Properties of the sample mean</u></b></p>
+<ol>
+<li> $E\overline{X}=\mu$.</li>
+<li> $\mathrm{Var}(\overline{X})=\frac{\sigma^2}{n}$.</li>
+<li> Weak Law of Large Numbers (WLLN):
+  \begin{align}%\label{}
+    \lim_{n \rightarrow \infty} P(|\overline{X}-\mu| \geq \epsilon)=0.
+  \end{align}</li>
+<li> Central Limit Theorem: The random variable
+  \begin{align}%\label{}
+    Z_n=\frac{\overline{X}-\mu}{\sigma / \sqrt{n}}=\frac{X_1+X_2+...+X_n-n\mu}{\sqrt{n} \sigma}
+  \end{align}
+  converges in distribution to the standard normal random variable as $n$ goes to infinity, that is
+  \begin{align}%\label{}
+    \lim_{n \rightarrow \infty} P(Z_n \leq x)=\Phi(x), \qquad \textrm{ for all }x \in \mathbb{R}
+  \end{align}
+  where $\Phi(x)$ is the standard normal CDF.</li>
+</ol>
+</div>
+<p><b>Order Statistics:</b></p>
+Given a random sample, we might be interested in quantities such as the largest, the smallest, or the middle value in the sample. Thus, we often order the observed data from the smallest to the largest. 
+We call the resulting ordered random variables <i>order statistics</i>.
+
+More specifically, let $X_1$, $X_2$, $X_3$, $...$, $X_n$ be a random sample from a continuous distribution with CDF $F_X(x)$. Let us order $X_i$'s from the smallest to the largest and denote the resulting sequence of random variables as
+\begin{align}
+   X_{(1)}, X_{(2)}, \cdots, X_{(n)}.
+\end{align}
+Thus, we have
+\begin{align}
+   X_{(1)}=\min \big(X_1, X_2, \cdots, X_n \big);
+\end{align}
+and
+\begin{align}
+   X_{(n)}=\max \big(X_1, X_2, \cdots, X_n \big).
+\end{align}
+We call $X_{(1)}, X_{(2)}, \cdots, X_{(n)}$ the <b>order statistics</b> of the random sample $X_1$, $X_2$, $X_3$, $...$, $X_n$. We are often interested in the PDFs or CDFs of the $X_{(i)}$'s. The following theorem provides these functions.
+
+
+<div class="cbox">
+<a></a>
+<center><span class="theorem">Theorem </span></center>
+<p>Let $X_1$, $X_2$, $...$, $X_n$ be a random sample from a continuous distribution with CDF $F_X(x)$ and PDF $f_X(x)$. 
+Let $X_{(1)}, X_{(2)}, \cdots, X_{(n)}$ be the order statistics of $X_1$, $X_2$, $X_3$, $...$, $X_n$. 
+Then the CDF and PDF of $X_{(i)}$ are given by</p>
+\begin{align}%\label{}
+  f_{X_{(i)}}(x)&amp;=\frac{n!}{(i-1)!(n-i)!}f_X(x) \big[ F_X(x)\big]^{i-1} \big[1-F_X(x) \big]^{n-i},  \\
+  F_{X_{(i)}}(x)&amp;=\sum_{k=i}^{n} {n \choose k} \big[ F_X(x)\big]^{k} \big[1-F_X(x) \big]^{n-k}.
+\end{align}
+<p>
+Also, the joint PDF of $X_{(1)}, X_{(2)}, \cdots, X_{(n)}$ is given by
+</p>
+\begin{align}
+ \nonumber f_{X_{(1)},\cdots, X_{(n)}}(x_1,x_2, \cdots, x_n) &amp;=  \\
+ &amp;\hspace{-100pt}\left\{
+  \begin{array}{l l}
+    n!f_X(x_1)f_X(x_2) \cdots f_X(x_n)  &amp;  \quad  \textrm{for }x_1 \leq x_2 \leq x_2 \cdots \leq x_n \\
+      &amp;  \quad   \\
+    0 &amp;  \quad \text{otherwise}
+  \end{array} \right.
+\end{align}
+
+</div>
+
+A method to prove the above theorem is outlined in the End of Chapter Problems section. Let's look at an example.
+
+<a></a>
+<hr/>
+<span class="example">Example </span><br/>
+<p>Let $X_1$, $X_2$, $X_3$, $X_4$ be a random sample from the $Uniform(0,1)$ distribution, and let $X_{(1)}$, $X_{(2)}$, $X_{(3)}$ , $X_{(4)}$. Find the PDFs of $X_{(1)}$, $X_{(2)}$, and $X_{(4)}$.
+</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+ Here, the ranges of the random variables are $[0,1]$, so the PDFs and CDFs are zero outside of $[0,1]$. We have
+\begin{align}%\label{}
+ f_X(x)=1, \qquad \textrm{ for }x \in [0,1],
+\end{align}
+and
+\begin{align}%\label{}
+ F_X(x)=x, \qquad \textrm{ for }x \in [0,1].
+\end{align}
+By <a href="10.107.html#theorem1">Theorem 8.1</a>, we obtain
+\begin{align}%\label{}
+  f_{X_{(1)}}(x)&amp;=\frac{4!}{(1-1)!(4-1)!}f_X(x) \big[ F_X(x)\big]^{1-1} \big[1-F_X(x) \big]^{4-1}  \\
+ &amp;=4 f_X(x) \big[1-F_X(x) \big]^{3}\\
+ &amp;=4 (1-x)^3, \qquad \textrm{ for }x \in [0,1].
+\end{align}
+\begin{align}%\label{}
+  f_{X_{(2)}}(x)&amp;=\frac{4!}{(2-1)!(4-2)!}f_X(x) \big[ F_X(x)\big]^{2-1} \big[1-F_X(x) \big]^{4-2}  \\
+ &amp;=12 f_X(x) F_X(x) \big[1-F_X(x) \big]^{2}\\
+ &amp;=12 x(1-x)^2, \qquad \textrm{ for }x \in [0,1].
+\end{align}
+\begin{align}%\label{}
+  f_{X_{(4)}}(x)&amp;=\frac{4!}{(4-1)!(4-4)!}f_X(x) \big[ F_X(x)\big]^{4-1} \big[1-F_X(x) \big]^{4-4}  \\
+ &amp;=4 f_X(x) \big[F_X(x)\big]^3 \\
+ &amp;=4 x^3, \qquad \textrm{ for }x \in [0,1].
+\end{align}
+</li></ul></details></div><hr/><br/>
+<!-- /Section Content -->
+<div class="thinblock">
+<div class="left"><a>← </a><a id="previous">previous</a></div>
+<div class="right"><a href="10.108.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

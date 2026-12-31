@@ -1,0 +1,909 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Events and Random Variables</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/prob/Events.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>Events and Random Variables</small><div>
+<div class="latex">
+	\(\newcommand{\R}{\mathbb{R}}\) 
+	\(\newcommand{\N}{\mathbb{N}}\)
+	\(\newcommand{\bs}{\boldsymbol}\)
+	\(\newcommand{\ms}{\mathscr}\)
+</div>
+<header>
+
+<h2>2. Events and Random Variables</h2>
+</header>
+<p>The purpose of this section is to study two basic types of objects that form part of the model of a <a>random experiment</a>. Essential prerequisites for this section are <a>set theory</a>, <a>functions</a>, and <a>cardinality</a> (in particular, the distinction between <dfn>countable</dfn> and <dfn>uncountable</dfn> sets). <a>measurable spaces</a> also play a fundamental role, but if you are a new student of probability, just ignore the measure-theoretic terminology and skip the technical details.</p>
+<h3>Sample Spaces</h3>
+<h4>The Set of Outcomes</h4>
+<p>Recall that in a random experiment, the outcome cannot be predicted with certainty, before the experiment is run. On the other hand, we assume that we can identify a fixed set \( S \) that includes all possible outcomes of a random experiment. This set plays the role of the universal set when modeling the experiment. For simple experiments, \( S \) may be precisely the set of possible outcomes. More often, for complex experiments, \( S \) is a mathematically convenient set that includes the possible outcomes and perhaps other elements as well. For example, if the experiment is to throw a standard die and record the score that occurs, we would let \(S = \{1, 2, 3, 4, 5, 6\}\), the set of possible outcomes. On the other hand, if the experiment is to capture a cicada and measure its body weight (in milligrams), we might conveniently take \(S = [0, \infty)\), even though most elements of this set are impossible (we hope!). The problem is that we may not know exactly the outcomes that are possible. Can a light bulb burn without failure for one thousand hours? For one thousand days? For one thousand years? </p>
+<p>Often the outcome of a random experiment consists of one or more real measurements, and so \( S \) consists of all possible measurement <em>sequences</em>, a subset of \(\R^n\) for some \(n \in \N_+\). More generally, suppose that we have \(n\) experiments and that \( S_i \) is the set of outcomes for experiment \( i \in \{1, 2, \ldots, n\} \). Then the Cartesian product \(S_1 \times S_2 \times \cdots \times S_n\) is the natural set of outcomes for the compound experiment that consists of performing the \(n\) experiments in sequence. In particular, if we have a basic experiment with \(S\) as the set of outcomes, then \(S^n\) is the natural set of outcomes for the compound experiment that consists of \(n\) replications of the basic experiment.  Similarly, if we have an infinite sequence of experiments and \( S_i \) is the set of outcomes for experiment \( i \in \N_+ \), then then \(S_1 \times S_2 \times \cdots\) is the natural set of outcomes for the compound experiment that consists of performing the given experiments in sequence. In particular, the set of outcomes for the compound experiment that consists of indefinite replications of a basic experiment is \(S^\infty = S \times S \times \cdots \). This is an essential special case, because (classical) probability theory is based on the idea of replicating a given experiment.</p>
+<h4>Events</h4>
+<div class="unit">
+<p class="dfn">Consider again a random experiment with \( S \) as the set of outcomes. Certain subsets of  \( S \) are referred to as <dfn>events</dfn>. Suppose that \( A \subseteq S \) is a given event, and that the experiment is run, resulting in outcome \( s \in S \).</p>
+<ol class="sub">
+<li>If \( s \in A \) then we say that \( A \) <dfn>occurs</dfn>.</li>
+<li>If \( s \notin A \) then we say that \( A \) <dfn>does not occur</dfn>.</li>
+</ol>
+</div>
+<p>Intuitively, you should think of an event as a meaningful <em>statement</em> about the experiment: every such statement translates into an event, namely the set of outcomes for which the statement is true.</p>
+<div class="unit" id="sig">
+<p class="dfn">Consider an experiment with \(S\) as the set of outcomes. The collection \(\ms S\) of events is required to be a \(\sigma\)-algebra of subsets of \(S\). That is,</p>
+<ol class="sub">
+<li>\(S \in \ms S\)</li>
+<li>If \(A \in \ms S\) then \(A^c \in \ms S\)</li>
+<li>If \(A_i \in \ms S\) for \(i\) in a countable index set \(I\) then \(\bigcup_{i \in I} A_i \in \ms S\).</li>
+</ol>
+<p>The measurable space \((S, \ms S)\) is the <dfn>sample space</dfn> of the experiment.</p>
+</div>
+<p>So \(S\) itself is an event; by definition it <em>always</em> occurs. At the other extreme, the empty set \(\emptyset\) is also an event; by definition it <em>never</em> occurs. When \(S\) is uncountable then sometimes for technical reasons, not every subset of \(S\) can be allowed as an event, but the requirement that the collection of events be a \(\sigma\)-algebra ensures that new sets that are constructed in a reasonable way from given events, using the set operations, are themselves valid events. More importantly, \(\sigma\)-algebras are essential in probability theory as a way to describe the information that we have about an experiment.</p>
+<div class="unit" id="typ">
+<p class="dfn">Most of the sample spaces that occur in elementary probability fall into two general categories.</p>
+<ol class="sub">
+<li>A sample space \((S, \ms S)\) is <dfn>discrete</dfn> if \( S \) is countable and \( \ms S = \mathscr P(S) \) is the collection of all subsets of \( S \).</li>
+<li>For \(n \in \N_+\), the \(n\)-dimensional <dfn>Euclidean space</dfn> is \((\R^n, \ms R^n)\) where \(\ms R^n\) is the \(\sigma\)-algebra of Borel subsets of \(\R^n\). Often a sample space \((S, \ms S)\) is a subspace of a Euclidean space, so that \(S \in \ms R^n\) for some \(n \in \N_+\) and \(\ms S = \{A \in \ms R^n: A \subseteq S\}\).</li>
+</ol>
+</div>
+<p>In (b) of <a class="ref" href="#typ">linked result</a>, the mearuable subsets of \(\R^n\) include all of the sets encountered in calculus and in standard applications of probability theory, and many more besides. Typically \( S \) is a set defined by a finite number of equations or inequalities involving elementary functions.</p>
+<h4>The Language of Events</h4>
+<p>The standard algebra of sets leads to a grammar for discussing random experiments and allows us to construct new events from given events. In the following results, suppose that \( S \) is the set of outcomes of a random experiment, and that \(A\) and \(B\) are events.</p>
+<div class="unit">
+<p class="math">\(A \subseteq B\) if and only if the occurrence of \(A\) <dfn>implies</dfn> the occurrence of \(B\).</p>
+<details>
+<summary>Details:</summary>
+<p>Recall that \( \subseteq \) is the subset relation. So by definition, \( A \subseteq B \) means that \( s \in A \) implies \( s \in B \).</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">\(A \cup B\) is the event that occurs if and only if \(A\) occurs <dfn>or</dfn> \(B\) occurs.</p>
+<details>
+<summary>Details:</summary>
+<p>Recall that \( A \cup B \) is the <dfn>union</dfn> of \( A \) and \( B \), and is an event by <a class="ref" href="#sig">linked result</a>. By defintion, \( s \in A \cup B \) if and only if \( s \in A \) or \( s \in B \).</p>
+</details>
+</div>
+<div class="unit" id="cap">
+<p class="math">\(A \cap B\) is the event that occurs if and only if \(A\) occurs <dfn>and</dfn> \(B\) occurs.</p>
+<details>
+<summary>Details:</summary>
+<p>
+		Recall that \( A \cap B \) is the <dfn>intersection</dfn> of \( A \) and \( B \). By <a>De Morgan's law</a>, \(A \cap B = \left(A^c \cup B^c\right)^c\) and hence by <a class="ref" href="#sig">linked result</a>, \(A \cap B \in \ms S\). By definiton, \( s \in A \cap B \) if and only if \( s \in A \) and \( s \in B \).</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">\(A\) and \(B\) are disjoint if and only if they are <dfn>mutually exclusive</dfn>; they cannot both occur on the same run of the experiment.</p>
+<details>
+<summary>Details:</summary>
+<p>By definition, \( A \) and \( B \) <dfn>disjoint</dfn> means that \( A \cap B = \emptyset \).</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">\(A^c\) is the event that occurs if and only if \(A\) does <dfn>not</dfn> occur.</p>
+<details>
+<summary>Details:</summary>
+<p>Recall that \( A^c \) is the <dfn>complement</dfn> of \( A \) and is an event by <a class="ref" href="#sig">linked result</a>. By definition, \( s \in A^c \) if and only if \( s \notin A \).</p>
+</details>
+</div>
+<div class="unit" id="dif">
+<p class="math">\(A \setminus B\) is the event that occurs if and only if \(A\) occurs <dfn>and</dfn> \(B\) does <dfn>not</dfn> occur.</p>
+<details>
+<summary>Details:</summary>
+<p>Recall that \( A \setminus B = A \cap B^c \) and hence is an event by <a class="ref" href="#cap">linked result</a> and <a class="ref" href="#sig">linked result</a>. By definition, \( s \in A \setminus B \) if and only if \( s \in A \) and \( s \notin B \).</p>
+</details>
+</div>
+<div class="unit" id="sym">
+<p class="math">\((A \cap B^c) \cup (B \cap A^c)\) is the event that occurs if and only if <dfn>one but not both</dfn> of the given events occurs.</p>
+<details>
+<summary>Details:</summary>
+<p>\((A \cap B^c) \cup (B \cap A^c)\) is an event by <a class="ref" href="#dif">linked result</a> and <a class="ref" href="#sig">linked result</a>. The events in the union are disjoint so \(s \in (A \cap B^c) \cup (B \cap A^c)\) if and only if either \( s \in A \) and \( s \notin B \), or \( s \in B \) and \( s \notin A \).</p>
+</details>
+</div>
+<p>Recall that \((A \cap B^c) \cup (B \cap A^c)\) is the <dfn>symmetric difference</dfn> of \(A\) and \(B\), and is sometimes denoted \(A \Delta B\). This event corresponds to <dfn>exclusive or</dfn>, as opposed to the ordinary union \( A \cup B \) which corresponds to <dfn>inclusive or</dfn>.</p>
+<div class="unit">
+<p class="math">\((A \cap B) \cup (A^c \cap B^c)\) is the event that occurs if and only if <dfn>both or neither</dfn> of the given events occurs.</p>
+<details>
+<summary>Details:</summary>
+<p>\((A \cap B) \cup (A^c \cap B^c)\) is the complement of the event in <a class="ref" href="#sym">linked result</a> and so is also an event. Moreover, \(s \in (A \cap B) \cup (A^c \cap B^c)\) if and only if either \( s \in A \) and \( s \in B \), or \( s \notin A \) and \( s \notin B \).</p>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">Venn diagram app</a>, observe the diagram of each of the 16 events that can be constructed from \(A\) and \(B\).</p>
+</div>
+<p>Suppose now that \(\ms A = \{A_i: i \in I\}\) is a collection of events for the random experiment, where \(I\) is a countable index set.</p>
+<div class="unit">
+<p class="math">\( \bigcup \ms A = \bigcup_{i \in I} A_i \) is the event that occurs if and only if <dfn>at least one</dfn> event in the collection occurs.</p>
+<details>
+<summary>Details:</summary>
+<p>\(\bigcup_{i \in I} A_i\) is an event by <a class="ref" href="#sig">linked result</a>. By definition, \( s \in \bigcup_{i \in I} A_i \) if and only if \( s \in A_i \) for some \( i \in I \).</p>
+</details>
+</div>
+<div class="unit" id="cap2">
+<p class="math">\( \bigcap \ms A = \bigcap_{i \in I} A_i \) is the event that occurs if and only if <dfn>every</dfn> event in the collection occurs:</p>
+<details>
+<summary>Details:</summary>
+<p>By <a>De Morgan's law</a>, \(\bigcap_{i \in I} A_i = \left(\bigcup_{i \in I} A_i^c\right)^c\) and hence is an event by <a class="ref" href="#sig">linked result</a>. By definition, \( s \in \bigcap_{i \in I} A_i \) if and only if \( s \in A_i \) for every \( i \in I \).</p>
+</details>
+</div>
+<div class="unit">
+<p class="dfn">\(\ms A\) is a pairwise disjoint collection if and only if the events are <dfn>mutually exclusive</dfn>; at most one of the events could occur on a given run of the experiment.</p>
+<details>
+<summary>Details:</summary>
+<p>By definition, \( A_i \cap A_j = \emptyset \) for distinct \( i, \, j \in I \).</p>
+</details>
+</div>
+<p>Suppose now that \((A_1, A_2, \ldots\)) is an infinite sequence of events.</p>
+<div class="unit">
+<p class="math">\(\bigcap_{n=1}^\infty \bigcup_{i=n}^\infty A_i\) is the event that occurs if and only if <dfn>infinitely many</dfn> of the given events occur. This event is sometimes called the <dfn>limit superior</dfn> of \((A_1, A_2, \ldots)\).</p>
+<details>
+<summary>Details:</summary>
+<p>\(\bigcap_{n=1}^\infty \bigcup_{i=n}^\infty A_i\) is an event by <a class="ref" href="#cap2">linked result</a> and <a class="ref" href="#sig">linked result</a>. Note that \( s \in \bigcap_{n=1}^\infty \bigcup_{i=n}^\infty A_i\) if and only if for every \( n \in \N_+ \) there exists \( i \in \N_+ \) with \( i \ge n \) such that \( s \in A_i \). In turn this means that \( s \in A_i \) for infinitely many \( i \in I \).</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">\(\bigcup_{n=1}^\infty \bigcap_{i=n}^\infty A_i\) is the event that occurs if and only if <dfn>all but finitely many</dfn> of the given events occur. This event is sometimes called the <dfn>limit inferior</dfn> of \((A_1, A_2, \ldots)\).</p>
+<details>
+<summary>Details:</summary>
+<p>As before, \(\bigcup_{n=1}^\infty \bigcap_{i=n}^\infty A_i\) is an event by <a class="ref" href="#cap2">linked result</a> and <a class="ref" href="#sig">linked result</a>. Note that \( s \in \bigcup_{n=1}^\infty \bigcap_{i=n}^\infty A_i\) if and only if there exists \( n \in \N_+ \) such that \( s \in A_i \) for every \( i \in \N_+ \) with \( i \ge n \). In turn, this means that \( s \in A_i \) for all but finitely many \( i \in I \). </p>
+</details>
+</div>
+<p>Limit superiors and inferiors are discussed in more detail in the section on <a>convergence</a>.</p>
+<h3>Random Variables</h3>
+<p>Suppose again that we have a random experiment with sample space \((S, \ms S)\). Intuitively, a <em>random variable</em> is a measurement of interest in the context of the experiment. Simple examples include the number of heads when a coin is tossed several times, the sum of the scores when a pair of dice are thrown, the lifetime of a device subject to random stress, the weight of a person chosen from a population. Many more examples are given in <a class="ref" href="#exa">exercises below</a>. Mathematically, a random variable is a function defined on the set of outcomes.</p>
+<div class="unit">
+<p class="math">Suppose that \((T, \ms T)\) is a measurable space. A measurable function \( X \) from \( S \) into \( T \) is a <dfn>random variable</dfn> with values in \( T \).</p>
+</div>
+<p>So \(\ms T\) is a \(\sigma\)-algebra of subsets of \(T\) and hence satisfies the same set of axioms as in <a class="ref" href="#sig">linked result</a> for the collection of events \(\ms S\). Typically, just like \((S, \ms S)\), the measurable space \((T, \ms T)\) is either discrete or a subspace of a Euclidean space as described in <a class="ref" href="#typ">linked result</a>. Think of \(\ms T\) as the collection of admissible subsets of \(T\). The assumption that \(X\) is measurable ensures that meaningful statements involving \( X \) define events. Probability has its own notation, very different from other branches of mathematics. As a case in point, random variables, even though they are functions, are usually denoted by capital letters near the end of the alphabet. The use of a letter near the end of the alphabet is intended to emphasize the idea that the object is a <em>variable</em> in the context of the experiment. The use of a capital letter is intended to emphasize the fact that it is not an ordinary <em>algebraic</em> variable to which we can assign a specific value, but rather a <em>random</em> variable whose value is indeterminate until we run the experiment. Specifically, when we run the experiment an outcome \(s \in S\) occurs, and random variable \(X\)  takes the value \(X(s) \in T\). </p>
+<figure>
+<figcaption>A random variable as a function defined on the set of outcomes.</figcaption>
+<img alt="Random Variable" src="fig/e6ace05409f4e350.png" title="Random Variable"/>
+</figure>
+<div class="unit">
+<p class="dfn">For \( A \in \ms T \), we use the notation \( \{X \in A\} \) for the inverse image \( \{s \in S: X(s) \in A\} \), rather than \( X^{-1}(A) \).</p>
+</div>
+<p>Again, the notation is more natural since we think of \( X \) as a variable in the experiment. The fact that \(X\) is measurable means precisely that \(\{X \in A\} \in \ms S\) for every \(A \in \ms T\). Think of \( \{X \in A\} \) as a <em>statement</em> about \( X \), which then translates into the event \( \{s \in S: X(s) \in A\} \)</p>
+<figure>
+<figcaption>The event \( \{X \in A\} \) corresponding to \( A \in \ms T \)</figcaption>
+<img alt="An event defined by a random variable" src="fig/bedfebd87052423c.png" title="An event defined by a random variable"/>
+</figure>
+<p>Again, every statement about a random variable \( X \) with values in \( T \) translates into an inverse image of the form \( \{X \in A\} \) for some \( A \in \ms T \). So, for example, if \( x \in T \) (and under the natual assumption that \(\{x\} \in \ms T\)), 
+\[\{X = x\} = \{X \in \{x\}\} = \left\{s \in S: X(s) = x\right\}\]
+If \(X\) is a real-valued random variable and \( a, \, b \in \R \) with \( a \lt b \) then 
+\[\{ a \leq X \leq b\} = \left\{ X \in [a, b]\right\} = \{s \in S: a \leq X(s) \leq b\}\]</p>
+<div class="unit" id="img">
+<p class="math">Suppose that \(X\) is a random variable with values in \(T\), and that \(A, \, B \in \ms T\). Then</p>
+<ol class="sub">
+<li>\(\{X \in A \cup B\} = \{X \in A\} \cup \{X \in B\}\)</li>
+<li>\(\{X \in A \cap B\} = \{X \in A\} \cap \{X \in B\}\)</li>
+<li>\(\{X \in A \setminus B\} = \{X \in A\} \setminus \{X \in B\}\)</li>
+<li>\(A \subseteq B \implies \{X \in A\} \subseteq \{X \in B\}\)</li>
+<li>If \(A\) and \(B\) are disjoint, then so are \(\{X \in A\}\) and \(\{X \in B\}\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>This is a restatement of the fact that <a>inverse images</a> of a function preserve the set operations; only the notation changes (and in fact is simpler).</p>
+<ol class="sub">
+<li>\(s \in \{X \in A \cup B\}\) if and only if \(X(s) \in A \cup B\) if and only if \(X(s) \in A\) or \(X(s) \in B\) if and only if \(s \in \{X \in A\}\) or \(s \in \{X \in B\}\) if and only if \(s \in \{X \in A\} \cup \{X \in B\}\).</li>
+<li>The proof is exactly the same as (a), with <em>and</em> replacing <em>or</em>.</li>
+<li>The proof is also exactly the same as (a), with <em>but not</em> replacing <em>or</em>.</li>
+<li>If \(s \in \{X \in A\}\) then \(X(s) \in A\) so \(X(s) \in B\) and hence \(s \in \{X \in B\}\).</li>
+<li>This follows from part (b).</li>
+</ol>
+</details>
+</div>
+<p>As with a general function, part (a) of <a class="ref" href="#img">linked result</a> holds for the union of a countable collection of sets in \(\ms T\), and the result in part (b) holds for the intersection of a countable collection of sets in \(\ms T\). No new ideas are involved; only the notation is more complicated.</p>
+<p>Often, a random variable takes values in a measurable subset \(T\) of \(\R^k\) for some \(k \in \N_+\), as described in <a class="ref" href="#typ">linked result</a>. We might express such a random variable as \(\bs{X} = (X_1, X_2, \ldots, X_k)\) where \(X_i\) is a real-valued random variable for each \(i \in \{1, 2, \ldots, k\}\). In this case, we usually refer to \(\bs X\) as a <dfn>random vector</dfn>, to emphasize its higher-dimensional character. A random variable can have an even more complicated structure. For example, if the experiment is to select \(n\) objects from a population and record various real measurements for each object, then the outcome of the experiment is a vector of vectors: \(\bs X = (X_1, X_2, \ldots, X_n)\) where \(X_i\) is the vector of measurements for the \(i\)th object. There are other possibilities; a random variable could be an infinite sequence, or could be set-valued. Specific examples are given in the <a href="#exa">computational exercises</a> below. However, the important point is simply that a random variable is a (measurable) function defined on the set of outcomes \(S\).</p>
+<p>The outcome of the experiment itself can be thought of as a random variable. Specifically, let \(T = S\), \(\ms T = \ms S\), and let \(X\) denote the identify function on \(S\) so that \(X(s) = s\) for \(s \in S\). Then  trivially \(X\) is a random variable, and the events that can be defined in terms of \(X\) are simply the original events of the experiment. That is, if \( A \) is an event then \( \{X \in A\} = A \). Conversely, every random variable effectively defines a new random experiment.</p>
+<div class="unit">
+<p class="math">In the general setting above, a random variable \(X\) defines a new random experiment with \( T \) as the new set of outcomes and \(\ms T\) as the new collection of events.</p>
+</div>
+<p>In fact, often a random experiment is modeled by specifying the random variables of interest, in the language of the experiment. Then, a mathematical definition of the random variables specifies the sample space. A function (or transformation) of a random variable defines a new random variable.</p>
+<div class="unit">
+<p class="math">Suppose that \( X \) is a random variable for the experiment with values in \(T\), as above, and that \((U, \ms U)\) is another measurable space. If \( g: T \to U \) is measurable then \( Y = g(X) \) is a random variable with values in \( U \).</p>
+<details>
+<summary>Details:</summary>
+<p>The assumption that \(g\) is measurable ensures that \(Y = g(X)\) is a measurable function from \(S\) into \(U\), and hence is a valid random variable. Specifically, if \(A \in \ms U\) then by definition, \(g^{-1}(A) \in \ms T\) and hence
+		\[\{Y \in A\} = \{g(X) \in A\} = \{X \in g^{-1}(A)\} \in \ms S\]</p>
+</details>
+</div>
+<p>Note that, as functions, \( g(X) = g \circ X \), the composition of \( g \) with \( X \). But again, thinking of \( X \) and \( Y \) as <em>variables</em> in the context of the experiment, the notation \( Y = g(X) \) is much more natural.</p>
+<h4 id="ind">Indicator Variables</h4>
+<div class="unit">
+<p class="dfn">For an event \(A\), the indicator function of \(A\) is called the <dfn>indicator variable</dfn> of \(A\).</p>
+</div>
+<p>The value of this random variables tells us whether or not \(A\) has occurred: \(\bs 1_A = 1\) if \(A\) occurs and \(\bs 1_A = 0\) if \(A\) does not occur. That is, as a function on \( S \), \(\bs 1_A(s) = 1\) if \(s \in A\) and \(\bs 1_A(s) = 0\) if \(s \notin A\).</p>
+<div class="unit">
+<p class="math">If \(X\) is a random variable that takes values 0 and 1, then \(X\) is the indicator variable of the event \(\{X = 1\}\).</p>
+<details>
+<summary>Details:</summary>
+<p>Note that for \( s \in S \), \( X(s) = 1\) if \( s \in \{X = 1\} \) and \( X(s) = 0 \) otherwise. </p>
+</details>
+</div>
+<p>Recall also that the set algebra of events translates into the arithmetic algebra of indicator variables.</p>
+<div class="unit" id="ind3">
+<p class="math">Suppose that \(A\) and \(B\) are events.</p>
+<ol class="sub">
+<li>\(\bs 1_{A \cap B} = \bs 1_A \bs 1_B = \min\left\{\bs 1_A, \bs 1_B\right\}\)</li>
+<li>\(\bs 1_{A \cup B} = 1 - \left(1 - \bs 1_A\right)\left(1 - \bs 1_B\right) = \max\left\{\bs 1_A, \bs 1_B\right\}\)</li>
+<li>\(\bs 1_{B \setminus A} = \bs 1_B \left(1 - \bs 1_A\right)\)</li>
+<li>\(\bs 1_{A^c} = 1 - \bs 1_A\)</li>
+<li>\(A \subseteq B\) if and only if \(\bs 1_A \leq \bs 1_B\)</li>
+</ol>
+</div>
+<p>Part (a) of <a class="ref" href="#ind3">linked result</a> extends to countable intersections, and part (b) extends to countable unions. If the event \( A \) has a complicated description, sometimes we use \( \bs 1 (A) \) for the indicator variable rather that \( \bs 1_A \).</p>
+<h3 id="exa">Examples and Applications</h3>
+<p>Recall that probability theory is often illustrated using simple devices from games of chance:  coins, dice, cards, spinners, urns with balls, and so forth.  Examples based on such devices are pedagogically valuable because of their simplicity and conceptual clarity.  On the other hand, remember that probability is not only about gambling and games of chance.  Rather, try to see problems involving coins, dice, etc. as metaphors for more complex and realistic problems.</p>
+<h4 id="coi">Coins and Dice</h4>
+<div class="unit" id="coi1">
+<p class="dfn">The basic <dfn>coin experiment</dfn> consists of tossing a coin \(n\) times and recording the sequence of scores \((X_1, X_2, \ldots, X_n)\) (where 1 denotes heads and 0 denotes tails).</p>
+</div>
+<p>This experiment is a generic example of \(n\) <a>Bernoulli trials</a>, and named for <a class="ancillary">Jacob Bernoulli</a>.</p>
+<div class="unit">
+<p class="math">Consider the coin experiment with \(n = 4\), and Let \(Y\) denote the number of heads.</p>
+<ol class="sub">
+<li>Give the set of outcomes \(S\) in list form.</li>
+<li>Give the event \(\{Y = k\}\) in list form for each \(k \in \{0, 1, 2, 3, 4\}\).	</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>To simplify the notation, we represent outcomes as <dfn>bit strings</dfn> rather than ordered sequences.</p>
+<ol class="sub">
+<li>\(S = \{1111, 1110, 1101, 1011, 0111, 1100, 1010, 1001, 0110, 0101, 0011, 1000, 0100, 0010, 0001, 0000\}\)</li>
+<li>\begin{align}
+				\{Y = 0\} &amp; = \{0000\} \\
+				\{Y = 1\} &amp; = \{1000, 0100, 0010, 0001\} \\
+				\{Y = 2\} &amp; = \{1100, 1010, 1001, 0110, 0101, 0011\} \\
+				\{Y = 3\} &amp; = \{1110, 1101, 1011, 0111\} \\
+				\{Y = 4\} &amp; = \{1111\}
+				\end{align}
+			</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the simulation of the <a class="ancillary">coin experiment</a>, set \(n = 4\). Run the experiment 100 times and count the number of times that the event \(\{Y = 2\}\) occurs.</p>
+</div>
+<div class="unit">
+<p class="math">Now consider the general coin experiment with the coin tossed \(n\) times, and let \(Y\) denote the number of heads.</p>
+<ol class="sub">
+<li>Give the set of outcomes \(S\) in Cartesian product form, and give the cardinality of \(S\). </li>
+<li>Express \(Y\) as a function on \(S\).</li>
+<li>Find \(\#\{Y = k\}\) (as a subset of \(S\)) for \(k \in \{0, 1, \ldots, n\}\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(S = \{0, 1\}^n\) and \(\#(S) = 2^n\).</li>
+<li>\(Y(x_1, x_2, \ldots, x_n) = x_1 + x_2 + \cdots + x_n\). The set of possible values is \(\{0, 1, \ldots, n\}\)</li>
+<li>\(\#\{Y = k\} = \binom{n}{k}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="die1">
+<p class="dfn">The basic <dfn>dice experiment</dfn> consists of throwing \(n\)
+	distinct \(k\)-sided dice (with faces numbered from 1 to \(k\)) and recording the sequence of scores \((X_1, X_2, \ldots, X_n)\).</p>
+</div>
+<p>This experiment is a generic example of \(n\) <a href="book64.html">multinoomial trials</a>. The special case \(k = 6\) corresponds to <dfn>standard dice</dfn>.</p>
+<div class="unit">
+<p class="math">Consider the dice experiment with \(n = 2\) standard dice. Let \(S\) denote the set of outcomes, \(A\) the event that the first die score is 1, and \(B\) the event that the sum of the scores is 7. Give each of the following events in the form indicated: </p>
+<ol class="sub">
+<li>\(S\) in Cartesian product form</li>
+<li>\(A\) in list form</li>
+<li>\(B\) in list form</li>
+<li>\(A \cup B\) in list form</li>
+<li>\(A \cap B\) in list form</li>
+<li>\(A^c \cap B^c\) in predicate form</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(S = \{1, 2, 3, 4, 5, 6\}^2\)</li>
+<li>\(A = \{(1,1), (1,2), (1,3), (1,4), (1,5), (1,6)\}\)</li>
+<li>\(B = \{(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\}\)</li>
+<li>\(A \cup B = \{(1,1), (1,2), (1,3), (1,4), (1,5), (1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\}\)</li>
+<li>\(A \cap B = \{(1,6)\}\)</li>
+<li>\(A^c \cap B^c = \{(x, y) \in S: x + y \ne 7 \text{ and } x \ne 1\}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the simulation of the <a class="ancillary">dice experiment</a>, set \(n = 2\). Run the experiment 100 times and count the number of times each event in the previous exercise occurs.</p>
+</div>
+<div class="unit">
+<p class="math">Consider the dice experiment with \(n = 2\) standard dice, and let \( S \) denote the set of outcomes, \(Y\) the sum of the scores, \(U\) the minimum score, and \(V\) the maximum score.</p>
+<ol class="sub">
+<li>Express \(Y\) as a function on \( S \) and give the set of possible values in list form.</li>
+<li>Express \(U\) as a function on \( S \) and give the set of possible values in list form.</li>
+<li>Express \(V\) as a function on the \( S \) and give the set of possible values in list form.</li>
+<li>Give the set of possible values of \((U, V)\) in predicate from</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Note that \( S = \{1, 2, 3, 4, 5, 6\}^2 \). The following functions are defined on \( S \).</p>
+<ol class="sub">
+<li>\(Y(x_1, x_2) = x_1 + x_2\). The set of values is \(\{2, 3, \ldots, 12\}\)</li>
+<li>\(U(x_1, x_2) = \min\{x_1, x_2\}\). The set of values is \(\{1, 2, \ldots, 6\}\)</li>
+<li>\(V(x_1, x_2) = \max\{x_1, x_2\}\). The set of values is \(\{1, 2, \ldots, 6\}\)</li>
+<li>\(\left\{(u, v) \in S: u \le v\right\}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Consider again the dice experiment with \(n = 2\) standard dice, and let \( S \) denote the set of outcomes, \(Y\) the sum of the scores, \(U\) the minimum score, and \(V\) the maximum score. Give each of the following as subsets of \( S \), in list form.</p>
+<ol class="sub">
+<li>\(\{X_1 \lt 3, X_2 \gt 4\}\)</li>
+<li>\(\{Y = 7\}\)</li>
+<li>\(\{U = 2\}\)</li>
+<li>\(\{V = 4\}\)</li>
+<li>\(\{U = V\}\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\{(1,5), (2,5), (1,6), (2,6)\}\)</li>
+<li>\(\{(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\}\)</li>
+<li>\(\{(2,2), (2,3), (3,2), (2,4), (4,2), (2,5), (5,2), (2,6), (6,2)\}\)</li>
+<li>\(\{(4,1), (1,4), (2,4), (4,2), (4,3), (3,4), (4,4)\}\)</li>
+<li>\(\{(1,1), (2,2), (3,3), (4,4), (5,5), (6,6)\}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">dice experiment</a>, set \(n = 2\). Run the experiment 100 times. Count the number of times each event in the previous exercise occurred.</p>
+</div>
+<div class="unit">
+<p class="math">In the general dice experiment with \(n\) distinct \(k\)-sided dice, let \(Y\) denote the sum of the scores, \(U\) the minimum score, and \(V\) the maximum score.</p>
+<ol class="sub">
+<li>Give the set of outcomes \( S \) and find \( \#(S) \).</li>
+<li>Express \(Y\) as a function on \( S \), and give the set of possible values in list form.</li>
+<li>Express \(U\) as a function on \( S \), and give the set of possible values in list form.</li>
+<li>Express \(V\) as a function on \( S \), and give the set of possible values in list form.</li>
+<li>Give the set of possible values of \((U, V)\) in predicate from.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(S = \{1, 2, \ldots, k\}^n\) and \(\#(S) = k^n\)</li>
+<li>\(Y(x_1, x_2, \ldots, x_n) = x_1 + x_2 + \cdots + x_n\). The set of possible values is \(\{n, n + 1, \ldots, n k\}\)</li>
+<li>\(U(x_1, x_2, \ldots, x_n) = \min\{x_1, x_2, \ldots, x_n\}\). The set of possible values is \(\{1, 2, \ldots, k\}\).</li>
+<li>\(V(x_1, x_2, \ldots, x_n) = \max\{x_1, x_2 \ldots, x_n\}\). The set of possible values is \(\{1, 2, \ldots, k\}\)	</li>
+<li>\(\left\{(u, v) \in \{1, 2, \ldots, k\}^2: u \le v\right\}\)</li>
+</ol>
+</details>
+</div>
+<p>The set of outcomes of a random experiment depends of course on what information is recorded. The following exercise is an illustration.</p>
+<div class="unit" id="crp">
+<p class="math">An experiment consists of throwing a pair of standard dice repeatedly until the sum of the two scores is either 5 or 7.  Let \(A\) denote the event that the sum is 5 rather than 7 on the final throw.</p>
+<ol class="sub">
+<li>Suppose that the pair of scores on each throw is recorded.  Define the set of outcomes of the experiment and describe \(A\) as a subset of this set. </li>
+<li>Suppose that the pair of scores on the final throw is recorded. Define the set of outcomes of the experiment and describe \(A\) as a subset of this set. </li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Let \(D_5 = \{(1,4), (2,3), (3,2), (4,1)\}\), \(D_7 = \{(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\}\), \(D = D_5 \cup D_7 \), and \( C = D^c \)</p>
+<ol class="sub">
+<li>\(S = D \cup (C \times D) \cup (C^2 \times D) \cup \cdots\), \(A = D_5 \cup (C \times D_5) \cup (C^2 \times D_5) \cup \cdots\)</li>
+<li>\(S = D\), \(A = D_5\)</li>
+</ol>
+</details>
+</div>
+<p>Experiments of the type in <a class="ref" href="#crp">linked result</a> arise in the casino game <a>craps</a>. Note the simplicity of part (b) compared to part (a).</p>
+<div class="unit" id="cal">
+<p class="math">Suppose that 3 standard dice are rolled and the sequence of scores \((X_1, X_2, X_3)\) is recorded. A person pays $1 to play. If some of the dice come up 6, then the player receives her $1 back, plus $1 for each 6. Otherwise she loses her $1. Let \(W\) denote the person's net winnings.</p>
+<ol class="sub">
+<li>Give the set of outcomes \(S\) in Cartesian product form.</li>
+<li>Express \(W\) as a function on \(S\) and give the set of possible values in list form.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(S = \{1, 2, 3, 4, 5, 6\}^3\)</li>
+<li>\(W(x_1, x_2, x_3) = \bs 1\left(x_1 = 6\right) + \bs 1\left(x_2 = 6\right) + \bs 1\left(x_3 = 6\right) - \bs 1\left(x_1 \ne 6, x_2 \ne 6, x_3 \ne 6\right)\). The set of possible values is \(\{-1, 1, 2, 3\}\)</li>
+</ol>
+</details>
+</div>
+<p>The game in <a class="ref" href="#cal">linked result</a> is known as <a>chuck-a-luck</a>.</p>
+<div class="unit">
+<p class="app">Play the <a class="ancillary">chuck-a-luck experiment</a> a few times and see how you do.</p>
+</div>
+<div class="unit" id="diecoin">
+<p class="math">In the <dfn>die-coin experiment</dfn>, a standard die is rolled and then a coin is tossed the number of times shown on the die. The sequence of coin scores \(\bs X\) is recorded (0 for tails, 1 for heads). Let \(N\) denote the die score and \(Y\) the number of heads. </p>
+<ol class="sub">
+<li>Give the set of outcomes \(S\) in terms of Cartesian powers and find \(\#(S)\).</li>
+<li>Express \(N\) as a function on \(S\) and give the set of possible values in list form.</li>
+<li>Express \(Y\) as a function on \(S\) and give the set of possible values in list form.</li>
+<li>Give the event \(A\) that all tosses result in heads in list form.
+		</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(S = \bigcup_{n=1}^6 \{0, 1\}^n\), \(\#(S) = 126\)</li>
+<li>\(N(x_1, x_2, \ldots, x_n) = n\) for \((x_1, x_2, \ldots, x_n) \in S\). The set of values is \(\{1, 2, 3, 4, 5, 6\}\).</li>
+<li>\(Y(x_1, x_2, \ldots, x_n) = \sum_{i=1}^n x_i\) for \((x_1, x_2, \ldots, x_n) \in S\). The set of possible values is \(\{0, 1, 2, 3, 4, 5, 6\}\).</li>
+<li>\(A = \{1, 11, 111, 1111, 11111, 111111\}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">Run the simulation of the <a class="ancillary">die-coin experiment</a> 10 times. For each run, give the values of the random variables \(\bs X\), \(N\), and \(Y\) of the previous exercise. Count the number of times the event \(A\) occurs.</p>
+</div>
+<div class="unit" id="coindie">
+<p class="math">In the <dfn>coin-die experiment</dfn>, we have a coin and two distinct dice, say one red and one green. First the coin is tossed, and then if the result is heads the red die is thrown, while if the result is tails the green die is thrown.  The coin score \(X\) and the score of the chosen die \(Y\) are recorded. Suppose now that the red die is a standard 6-sided die, and the green die a 4-sided die.</p>
+<ol class="sub">
+<li>Give the set of outcomes \(S\) in list form.</li>
+<li>Express \(X\) as a function on \( S \). </li>
+<li>Express \(Y\) as a function on \( S \). </li>
+<li>Give the event \(\{Y \ge 3\}\) as a subset of \( S \) in list form.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(S = \{(0,1), (0,2), (0,3), (0,4), (1,1), (1,2), (1,3), (1,4), (1,5), (1,6)\}\)</li>
+<li>\(X(i, j) = i\) for \((i, j) \in S\)</li>
+<li>\(Y(i, j) = j\) for \((i, j) \in S\)</li>
+<li>\(\{(0,3), (0,4), (1,3), (1,4), (1,5), (1,6)\}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">Run the <a class="ancillary">coin-die experiment</a> 100 times, with various types of dice.</p>
+</div>
+<p>The die-coin experiment <a class="ref" href="#diecoin">linked result</a> and the coin-die experiment <a class="ref" href="#coindie">linked result</a> are examples of experiments that occur in two stages, where the result of the second stage is infuencned by the result of the first stage.</p>
+<h4 id="sam">Sampling Models</h4>
+<p>Recall that many random experiments can be thought of as <dfn>sampling experiments</dfn>. For the general <a>finite sampling model</a>, we start with a population \(D\) with \(m\) (distinct) objects. We select a sample of \(n\) objects from the population.  If the sampling is done in a random way, then we have a random experiment with the sample as the basic outcome. Thus, the set of outcomes \(S\) of the experiment is literally the <em>set of samples</em>; this is the historical origin of the term <em>sample space</em>. There are four common types of sampling from a finite population, based on the criteria of <dfn>order</dfn> and <dfn>replacement</dfn>. Recall the following facts from <a>combinatorial structures</a>:</p>
+<div class="unit">
+<p class="math">Samples of size \( n \) chosen from a population with \( m \) elements.</p>
+<ol class="sub">
+<li>If the sampling is with replacement and with regard to order, then \(S\) is the Cartesian power \(D^n\). The number of samples is \(m^n\).</li>
+<li>If the sampling is without replacement and with regard to order, then \(S\) is the set of all <em>permutations</em> of size \(n\) from \(D\). The number of samples is \(m^{(n)} = m (m - 1) \cdots [m - (n - 1)]\).</li>
+<li>If the sampling is without replacement and without regard to order, then \(S\) is the set of all <em>combinations</em> (or <em>subsets</em>) of size \(n\) from \(D\). The number of samples is \(\binom{m}{n}\).</li>
+<li>If the sampling is with replacement and without regard to order, then \(S\) is the set of all <em>multisets</em> of size \(n\) from \(D\). The number of samples is \(\binom{m + n - 1}{n}\).</li>
+</ol>
+</div>
+<p>If we sample with replacement, the sample size \(n\) can be any positive integer.  If we sample without replacement, the sample size cannot exceed the population size, so we must have \(n \in \{1, 2, \ldots, m\}\).</p>
+<p>The basic coin experiment <a class="ref" href="#coi1">linked result</a> and the basic dice experiment <a class="ref" href="#die1">linked result</a> are examples of sampling <em>with</em> replacement.  If we toss a coin \(n\) times and record the sequence of scores (where as usual, 0 denotes tails and 1 denotes heads), then we generate an ordered sample of size \(n\) with replacement from the population \(\{0, 1\}\). If we throw \(n\) (distinct) standard dice and record the sequence of scores, then we generate an ordered sample of size \(n\) with replacement from the population \(\{1, 2, 3, 4, 5, 6\}\).</p>
+<p>Suppose that the sampling is without replacement (the most common case). If we record the <em>ordered</em> sample \(\bs X = (X_1, X_2, \ldots, X_n)\), then the <em>unordered</em> sample \(\bs W = \{X_1, X_2, \ldots, X_n\}\) is a random variable (that is, a function of \(\bs X\)).  On the other hand, if we just record the unordered sample \(\bs W\) in the first place, then we cannot recover the ordered sample. Note also that the number of ordered samples of size \(n\) is simply \(n!\) times the number of unordered samples of size \(n\). No such simple relationship exists when the sampling is with replacement.  This will turn out to be an important point when we study probability models based on <a href="book156.html">random samples</a>.</p>
+<div class="unit">
+<p class="math">Consider a sample of size \(n = 3\) chosen without replacement from the population \(\{a, b, c, d, e\}\).</p>
+<ol class="sub">
+<li>Give \(S\), the set of unordered samples in list form.</li>
+<li>Give in list form the set of all ordered samples that correspond to the unordered sample \(\{b, c, e\}\).</li>
+<li>Note that for every unordered sample, there are 6 ordered samples.</li>
+<li>Give the cardinality of \(S\), the set of ordered samples.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(S = \left\{\{a,b,c\}, \{a,b,d\}, \{a,b,e\}, \{a,c,d\}, \{a,c,e\}, \{a,d,e\}, \{b,c,d\}, \{b,c,e\}, \{b,d,e\}, \{c,d,e\}\right\}\)</li>
+<li>\(\{(b,c,e), (b,e,c), (c,b,e), (c,e,b), (e,b,c), (e,c,b)\}\)</li>
+<li>60</li>
+</ol>
+</details>
+</div>
+<p>Traditionally in probability theory, an <dfn>urn</dfn> containing <dfn>balls</dfn> is often used as a metaphor for a finite population.</p>
+<div class="unit">
+<p class="math">Suppose that an urn contains 50 (distinct) balls. A sample of 10 balls is selected from the urn.  Find the number of samples in each of the following cases:</p>
+<ol class="sub">
+<li>Ordered samples with replacement</li>
+<li>Ordered samples without replacement</li>
+<li>Unordered samples without replacement</li>
+<li>Unordered samples with replacement</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(97\,656\,250\,000\,000\,000\)</li>
+<li>\(37\,276\,043\,023\,296\,000\)</li>
+<li>\(10\,272\,278\,170\)</li>
+<li>\(62\,828\,356\,305\)</li>
+</ol>
+</details>
+</div>
+<p>Suppose again that we have a population \(D\) with \(m\)  (distinct) objects, but suppose now that each object is one of two types—either type 1 or type 0.  Such populations are said to be <dfn>dichotomous</dfn>. Here are some specific examples:</p>
+<ul>
+<li>The population consists of persons, each either <em>male</em> or <em>female</em>.</li>
+<li>The population consists of voters, each either <em>democrat</em> or <em>republican</em>.</li>
+<li>The population consists of devices, each either <em>good</em> or <em>defective</em>.</li>
+<li>The population consists of balls, each either <em>red</em> or <em>green</em>.</li>
+</ul>
+<p>Suppose that the population \(D\) has \(r\) type 1 objects and hence \(m - r\) type 0 objects.  Of course, we must have \(r \in \{0, 1, \ldots, m\}\). Now suppose that we select a sample of size \(n\) without replacement from the population. Note  that this model has three parameters: the population size \(m\), the number of type 1 objects in the population \(r\), and the sample size \(n\).</p>
+<div class="unit">
+<p class="math">Let \(Y\) denote the number of type 1 objects in the sample. Then</p>
+<ol class="sub">
+<li>\(\#\{Y = k\} = \binom{n}{k} r^{(k)} (m - r)^{(n - k)}\) for each \(k \in \{0, 1, \ldots, n\}\), if the event is considered as a subset of \(S\), the set of ordered samples. </li>
+<li>\(\#\{Y = k\} = \binom{r}{k} \binom{m - r}{n - k}\) for each \(k \in \{0, 1, \ldots, n\}\), if the event is considered as a subset of \(T\), the set of unordered samples.</li>
+<li>The expression in (a) is \(n!\) times the expression in (b).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\binom{n}{k}\) is the number of ways to pick the coordinates (in the ordered sample) where the type 1 objects will go, \(r^{(k)}\) is the number of ways to select a permutation of \(k\) type 1 objects, and \((m - r)^{(n-k)}\) is the number of ways to select a permutation of \(n - k\) type 0 objects. The result follows from the multiplication principle.</li>
+<li>\(\binom{r}{k}\) is the number of ways to select a combatination of \(k\) type 1 objects and \(\binom{m - r}{n - k}\) is the number of ways to select a combination of \(n - k\) type 0 objects. The result again follows from the multiplication principle.</li>
+<li>This result can be shown algebraically, but a combinatorial argument is better. For every combination of size \(n\) there are \(n!\) permutations of those objects.</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">A batch of 50 components consists of 40 good components and 10 defective components.  A sample of 5 components is selected, without replacement. Let \(Y\) denote the number of defectives in the sample.</p>
+<ol class="sub">
+<li>Let \(S\) denote the set of ordered samples.  Find \(\#(S)\).</li>
+<li>Let \(S\) denote the set of unordered samples. Find \(\#(S)\).	</li>
+<li>As a subset of \(S\), find \(\#\{Y = k\}\) for each \(k \in \{0, 1, 2, 3, 4, 5\}\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(254\,251\,200\)</li>
+<li>\(2\,118\,760\)</li>
+<li>\(\#\{Y = 0\} = 658\,008\), \(\#\{Y = 1\} = 913\,900\), \(\#\{Y = 2\} = 444\,600\), \(\#\{Y = 3\} = 93\,600\), \(\#\{Y = 4\} = 8\,400\), \(\#\{Y = 5\} = 252\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">Run the simulation of the <a class="ancillary">ball and urn experiment</a> 100 times for the parameter values in the last exercise: \( m = 50 \), \( r = 10 \), \( n = 5 \). Note the values of the random variable \(Y\).</p>
+</div>
+<h4>Cards</h4>
+<p>Recall that a standard <dfn>card deck</dfn> can be modeled by the Cartesian product set
+\[D = \{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, j, q, k\} \times \{\clubsuit, \diamondsuit, \heartsuit, \spadesuit\}\]
+where the first coordinate encodes the <dfn>denomination</dfn> or <dfn>kind</dfn> (ace, 2–10, jack, queen, king) and  where the second coordinate encodes the <dfn>suit</dfn> (clubs, diamonds, hearts, spades). Sometimes we represent a card as a <em>string</em> rather than an ordered pair (for example \(q \heartsuit\) rather than \((q, \heartsuit)\) for the queen of hearts).</p>
+<p>Most card games involve sampling without replacement from the deck \(D\), which plays the role of the population, as described <a class="ref" href="#sam">above</a>. Thus, the basic <dfn>card experiment</dfn> consists of dealing \(n\) cards from a standard deck without replacement; in this special context, the sample of cards is often referred to as a <dfn>hand</dfn>. Just as in the general sampling model, if we record the <em>ordered</em> hand \(\bs X = (X_1, X_2, \ldots, X_n)\), then the <em>unordered</em> hand \(\bs W = \{X_1, X_2, \ldots, X_n\}\) is a random variable (that is, a function of \(\bs X\)).  On the other hand, if we just record the unordered hand \(\bs W\) in the first place, then we cannot recover the ordered hand. Finally, recall that in this text, \(n = 5\) is the <dfn>poker experiment</dfn> and \(n = 13\) is the <dfn>bridge experiment</dfn>. The game of <a>poker</a> is treated in more detail in the chapter on <a>games of chance</a>.</p>
+<div class="unit">
+<p class="math">Suppose that a single card is dealt from a standard deck. Let \(Q\) denote the event that the card is a queen and \(H\) the event that the card is a heart. Give each of the following events in list form: </p>
+<ol class="sub">
+<li>\(Q\)</li>
+<li>\(H\)</li>
+<li>\(Q \cup H\)</li>
+<li>\(Q \cap H\)</li>
+<li>\(Q \setminus H\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(Q = \{q \clubsuit, q \diamondsuit, q \heartsuit, q \spadesuit\}\)</li>
+<li>\(H = \{1 \heartsuit, 2 \heartsuit, \ldots, 10 \heartsuit, j \heartsuit, q \heartsuit, k \heartsuit\}\)</li>
+<li>\(Q \cup H = \{1 \heartsuit, 2 \heartsuit, \ldots, 10 \heartsuit, j \heartsuit, q \heartsuit, k \heartsuit, q \clubsuit, q \diamondsuit, q \spadesuit\}\)</li>
+<li>\(Q \cap H = \{q \heartsuit\}\)</li>
+<li>\(Q \setminus H = \{q \clubsuit, q \diamondsuit, q \spadesuit\}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">card experiment</a>, set \(n = 1\). Run the experiment 100 times and count the number of times each event in the previous exercise occurs.</p>
+</div>
+<div class="unit">
+<p class="math">Suppose that two cards are dealt from a standard deck and the sequence of cards recorded. Let \( S \) denote the set of outcomes, and let \(Q_i\) denote the event that the \(i\)th card is a queen and \(H_i\) the event that the \(i\)th card is a heart for \(i \in \{1, 2\}\). Find the number of outcomes in each of the following events:</p>
+<ol class="sub">
+<li>\(S\)</li>
+<li>\(H_1\)</li>
+<li>\(H_2\)</li>
+<li>\(H_1 \cap H_2\)</li>
+<li>\(Q_1 \cap H_1\)</li>
+<li>\(Q_1 \cap H_2\)</li>
+<li>\(H_1 \cup H_2\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>2652</li>
+<li>663</li>
+<li>663</li>
+<li>156</li>
+<li>51</li>
+<li>51</li>
+<li>1170</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Consider the general card experiment in which \(n\) cards are dealt from a standard deck, and the ordered hand \(\bs X\) is recorded.</p>
+<ol class="sub">
+<li>Give cardinality of \(S\), the set of values of the ordered hand \( \bs X \).</li>
+<li>Give the cardinality of \(S\), the set of values of the unordered hand \(\bs W\).</li>
+<li>How many ordered hands correspond to a given unordered hand?</li>
+<li>Explicitly compute the numbers in (a) and (b) when \(n = 5\) (poker). </li>
+<li>Explicitly compute the numbers in (a) and (b) when \(n = 13\) (bridge). </li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub" start="3">
+<li>\(\#(S) = 52^{(n)}\)</li>
+<li>\(\#(S) = \binom{52}{n}\)</li>
+<li>\(n!\)</li>
+<li>\(311\,875\,200\), \(2\,598\,960\)</li>
+<li>\(3\,954\,242\,643\,911\,239\,680\,000\), \(635\,013\,559\,600\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="bri">
+<p class="math">Consider the bridge experiment of dealing 13 cards from a deck and recording the unordered hand. In the most common <dfn>honor point count system</dfn>, an ace is worth 4 points, a king 3 points, a queen 2 points, and a jack 1 point. The other cards are worth 0 points. Let \( S \) denote the set of outcomes of the experiment and \(V\) the honor-card value of the hand. </p>
+<ol class="sub">
+<li>Find the set of possible values of \(V\).</li>
+<li>Find the cardinality of the event \(\{V = 0\}\) as a subset of \( S \).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\{0, 1, \ldots, 37\}\)</li>
+<li>\(\#\{V = 0\} = 2\,310\,789\,600\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">card experiment</a>, set \(n = 13\) and run the experiment 100 times. For each run, compute the value of random variable \(V\) in exercise <a class="ref" href="#bri">linked result</a>.</p>
+</div>
+<div class="unit" id="pok">
+<p class="math">Consider the poker experiment of dealing 5 cards from a deck. Find the cardinality of each of the events below, as a subset of the set of unordered hands.</p>
+<ol class="sub">
+<li>\(A\): the event that the hand is a <dfn>full house</dfn> (3 cards of one kind and 2 of another kind).</li>
+<li>\(B\): the event that the hand has <dfn>4 of a kind</dfn> (4 cards of one kind and 1 of another kind).</li>
+<li>\(C\): the event that all cards in the hand are in the same suit (the hand is a <dfn>flush</dfn> or a <dfn>straight flush</dfn>).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\#(A) = 3744\)</li>
+<li>\(\#(B) = 624\)</li>
+<li>\(\#(C) = 5148\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">Run the <a class="ancillary">poker experiment</a> 1000 times. Note the number of times that the events \(A\), \(B\), and \(C\) in exercise <a class="ref" href="#pok">linked result</a> occurred.</p>
+</div>
+<div class="unit">
+<p class="math">Consider the bridge experiment of dealing 13 cards from a standard deck. Let \( S \) denote the set of unordered hands, \(Y\) the number of hearts in the hand, and \(Z\) the number of queens in the hand.</p>
+<ol class="sub">
+<li>Find the cardinality of the event \(\{Y = y\}\) as a subset of \( S \) for each \(y \in \{0, 1, \ldots, 13\}\).</li>
+<li>Find the cardinality of the event \(\{Z = z\}\) as a subset of \( S \) for each \(z \in \{0, 1, 2, 3, 4\}\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\#(Y = y) = \binom{13}{y} \binom{39}{13 - y}\) for \(y \in \{0, 1, \ldots, 13\}\)</li>
+<li>\(\#(Z = z) = \binom{4}{z} \binom{48}{4 - z}\) for \(z \in \{0, 1, 2, 3, 4\}\)</li>
+</ol>
+</details>
+</div>
+<h4 id="geo">Geometric Models</h4>
+<p>In the experiments that we have considered so far, the sample spaces have all been discrete (so that the set of outcomes is finite or countably infinite). In this subsection, we consider Euclidean sample spaces where the set of outcomes \(S\) is <em>continuous</em> in a sense that we will make clear later. The experiments we consider are sometimes referred to as <dfn>geometric models</dfn> because they involve selecting a point <dfn>at random</dfn> from a Euclidean set.</p>
+<div class="unit">
+<p class="dfn"><dfn>Buffon's coin experiment</dfn> consists of tossing a coin with radius \(r \le \frac{1}{2}\) randomly on a floor covered with square tiles of side length 1. The coordinates \((X, Y)\) of the center of the coin are recorded relative to axes through the center of the square in which the coin lands.</p>
+<figure>
+<figcaption>Buffon's coin experiment</figcaption>
+<img alt="CoinFloor.png" src="fig/97d8db055192c263.png" title="Buffon's coin experiment"/>
+</figure>
+</div>
+
+Buffon's experiments are studied in more detail in the chapter on <a>geometric models</a> and are named for <a class="ancillary">Compte de Buffon</a>
+<div class="unit">
+<p class="math">In Buffon's coin experiment, let \( S \) denote the set of outcomes, \(A\) the event that the coin does not touch the sides of the square, and let \(Z\) denote the distance form the center of the coin to the center of the square. </p>
+<ol class="sub">
+<li>Describe \(S\) as a Cartesian product. </li>
+<li>Describe \(A\) as a subset of \(S\).</li>
+<li>Describe \(A^c\) as a subset of \(S\).</li>
+<li>Express \(Z\) as a function on \(S\).</li>
+<li>Express the event \(\{X \lt Y\}\) as a subset of \(S\).</li>
+<li>Express the event \(\left\{Z \leq \frac{1}{2}\right\}\) as a subset of \(S\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(S = \left[-\frac{1}{2}, \frac{1}{2}\right]^2\)</li>
+<li>\(A = \left[r - \frac{1}{2}, \frac{1}{2} - r\right]^2\)</li>
+<li>\(A^c = \left\{(x, y) \in S: x \lt r - \frac{1}{2} \text{ or } x \gt \frac{1}{2} - r \text{ or } y \lt r - \frac{1}{2} \text{ or } y \gt \frac{1}{2} - r\right\}\)</li>
+<li>\(Z(x, y) = \sqrt{x^2 + y^2}\) for \((x, y) \in S\)</li>
+<li>\(\{X \lt Y\} = \{(x, y) \in S: x \lt y\}\)</li>
+<li>\(\{Z \lt \frac{1}{2}\} = \left\{(x, y) \in S: x^2 + y^2 \lt \frac{1}{4}\right\}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">Run <a class="ancillary">Buffon's coin experiment</a> 100 times with \(r = 0.2\). For each run, note whether event \(A\) occurs and compute the value of random variable \(Z\).</p>
+</div>
+<div class="unit">
+<p class="math">A point \((X, Y)\) is chosen at random in the circular region of radius 1 in \(\R^2\) centered at the origin. Let \(S\) denote the set of outcomes. Let \(A\) denote the event that the point is in the inscribed square region centered at the origin, with sides parallel to the coordinate axes. Let \(B\) denote the event that the point is in the inscribed square with vertices \((\pm 1, 0)\), \((0, \pm 1)\).</p>
+<ol class="sub">
+<li>Describe \(S\) mathematically and sketch the set.</li>
+<li>Describe \(A\) mathematically and sketch the set.</li>
+<li>Describe \(B\) mathematically and sketch the set.</li>
+<li>Sketch \(A \cup B\)</li>
+<li>Sketch \(A \cap B\)</li>
+<li>Sketch \(A \cap B^c\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(S = \left\{(x, y): x^2 + y^2 \le 1\right\}\)</li>
+<li>\(A = \left\{(x, y): -\frac{1}{\sqrt{2}} \le x \le \frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}} \le y \le \frac{1}{\sqrt{2}}\right\}\)</li>
+<li>\(B = \left\{(x, y) \in S: -1 \le \left|x + y\right| \le 1, -1 \le \left|y - x\right| \le 1\right\}\)</li>
+</ol>
+</details>
+</div>
+<h4>Reliability</h4>
+<p>In the simple model of <dfn>structural reliability</dfn>, a system is composed of \(n\) components, each of which is either <dfn>working</dfn> or <dfn>failed</dfn>. The state of component \(i\) is an indicator random variable \(X_i\), where 1 means working and 0 means failure.  Thus, \(\bs X = (X_1, X_2, \ldots, X_n)\) is a vector of indicator random variables that specifies the states of all of the components, and therefore the set of outcomes of the experiment is \(S = \{0, 1\}^n\). The system as a whole is also either working or failed, depending only on the states of the components and how the components are connected together. Thus, the state of the system is also an indicator random variable and is a function of \( \bs X \). The state of the system (working or failed) as a function of the states of the components is the <dfn>structure function</dfn>.</p>
+<div class="unit">
+<p class="math">A <dfn>series system</dfn> is working if and only if each component is working. The state of the system is
+	\[U = X_1 X_2 \cdots X_n = \min\left\{X_1, X_2, \ldots, X_n\right\}\]
+	</p>
+</div>
+<div class="unit">
+<p class="math">A <dfn>parallel system</dfn> is working if and only if at least one component is working. The state of the system is
+	\[V = 1 - \left(1 - X_1\right)\left(1 - X_2\right) \cdots \left(1 - X_n\right) = \max\left\{X_1, X_2, \ldots, X_n\right\}\]
+	</p>
+</div>
+<p>More generally, a <dfn>\(k\) out of \(n\) system</dfn> is working if and only if at least \(k\) of the \(n\) components are working. Note that a parallel system is a 1 out of \(n\) system and a series system is an \(n\) out of \(n\) system. A \(k\) out of \(2 k\) system is a <dfn>majority rules system</dfn>.</p>
+<div class="unit">
+<p class="math">The state of the \(k\) out of \(n\) system is \( U_{n,k} = \bs 1\left(\sum_{i=1}^n X_i \ge k\right) \). The structure function can also be expressed as a polynomial in the variables.</p>
+</div>
+<div class="unit">
+<p class="math">Explicitly give the state of the \(k\) out of 3 system, as a polynomial function of the component states \((X_1, X_2, X_3)\), for each \(k \in \{1, 2, 3\}\).</p>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(U_{3,1} = X_1 + X_2 + X_3 - X_1 X_2 - X_1 X_3 - X_2 X_3 + X_1 X_2 X_3\)</li>
+<li>\(U_{3,2} = X_1 X_2 + X_1 X_3 + X_2 X_3 - 2 \, X_1 X_2 X_3\)</li>
+<li>\(U_{3,3} = X_1 X_2 X_3\)</li>
+</ol>
+</details>
+</div>
+<p>In some cases, the system can be represented as a <dfn>graph</dfn> or <dfn>network</dfn>. The <dfn>edges</dfn> represent the components and the <dfn>vertices</dfn> the connections between the components. The system functions if and only if there is a working path between two designated vertices, which we will denote by \(a\) and \(b\).</p>
+<div class="unit">
+<p class="math">Find the state of the <dfn>Wheatstone bridge network</dfn> shown below, as a function of the component states. The network is named for <a class="ancillary">Charles Wheatstone</a>.</p>
+<details>
+<summary>Details:</summary>
+<p>\(Y = X_3 (X_1 + X_2 - X_1 X_2)(X_4 + X_5 - X_4 X_5) + (1 - X_3)(X_1 X_ 4 + X_2 X_5 - X_1 X_2 X_4 X_5)\). Note that if component 3 works, then the system works if and only if component 1 or 2 works, and component 4 or 5 works. On the other hand, if component 3 does not work, then the system works if and only if components 1 and 4 work, or components 2 and 5 work.</p>
+</details>
+<figure>
+<figcaption>The Wheatstone bridge network</figcaption>
+<img alt="Bridge Network" src="fig/839eee1629274bc3.png" title="Bridge Network"/>
+</figure>
+</div>
+<div class="unit">
+<p class="math">Not every function \(u: \{0, 1\}^n \to \{0, 1\}\) makes sense as a structure function.  Explain why the following properties might be desirable:</p>
+<ol class="sub">
+<li>\(u(0, 0, \ldots, 0) = 0\) and \(s(1, 1, \ldots, 1) = 1\)</li>
+<li>\(u\) is an <a>increasing function</a> where \(\{0, 1\}\) is given the ordinary order and \(\{0, 1\}^n\) the corresponding product order.</li>
+<li>For each \(i \in \{1, 2, \ldots, n\}\), there exist \(\bs{x}\) and \(\bs{y}\) in \(\{0, 1\}^n\) all of whose coordinates agree, except \(x_i = 0\) and \(y_i = 1\), and \(u(\bs{x}) = 0\) while \(u(\bs{y}) = 1\).
+		</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>This means that if all components have failed then the system has failed, and if all components are working then the system is working.</li>
+<li>This means that if a particular component is changed from failed to working, then the system may also go from failed to working, but not from working to failed. That is, the system can only improve.</li>
+<li>This means that every component is relevant to the system, that is, there exists a configuration in which changing component \(i\) from failed to working changes the system from failed to working.</li>
+</ol>
+</details>
+</div>
+<p>The model just discussed is a <dfn>static model</dfn>.  We can extend it to a <dfn>dynamic model</dfn> by assuming that component \(i\) is initially working, but has a random <dfn>time to failure</dfn> \(T_i\), taking values in \([0, \infty)\), for each \(i \in \{1, 2, \ldots, n\}\). Thus, the basic outcome of the experiment is the random vector of failure times \((T_1, T_2, \ldots, T_n)\), and so the set of outcomes is \([0, \infty)^n\).</p>
+<div class="unit">
+<p class="math">Consider the dynamic reliability model for a system with structure function \(u\) (valid in the sense of the previous exercise).</p>
+<ol class="sub">
+<li>The state of component \(i\) at time \(t \ge 0\) is \(X_i(t) = \bs 1\left(T_i \gt t\right)\).</li>
+<li>The state of the system at time \(t\) is \(X(t) = u\left[X_1(t), X_2(t), \ldots, X_n(t)\right]\).</li>
+<li>The time to failure of the system is \(T = \min\{t \ge 0: X(t) = 0\}\).</li>
+</ol>
+</div>
+<div class="unit">
+<p class="math">Suppose that we have two devices and that we record \((X, Y)\), where \(X\) is the failure time of device 1 and \(Y\) is the failure time of device 2. Both variables take values in the interval \([0, \infty)\), where the units are in hundreds of hours. Sketch each of the following events:</p>
+<ol class="sub">
+<li>The set of outcomes \(S\)</li>
+<li>\(\{X \lt Y\}\)	</li>
+<li>\(\{X + Y \gt 2\}\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\( S = [0, \infty)^2 \), the first quadrant of the coordinate plane.</li>
+<li>\( \{X \lt Y\} = \{(x, y) \in S: x \lt y\} \). This is the region below the diagonal line \( x = y \).</li>
+<li>\( \{X + Y \gt 2\} = \{(x, y) \in S: x + y \gt 2 \). This is the region above (or to the right) of the line \( x + y = 2 \).</li>
+</ol>
+</details>
+</div>
+<h4 id="gen">Genetics</h4>
+<p>Recalll the previous discussion of <a>genetics</a> if you need to review some of the definitions in this subsection.</p>
+<p>Recall first that the <dfn>ABO blood type</dfn> in humans is determined by three alleles: \(a\), \(b\), and \(o\). Furthermore, \(o\) is recessive and \(a\) and \(b\) are co-dominant.</p>
+<div class="unit">
+<p class="math">Suppose that a person is chosen at random and his genotype is recorded. Give each of the following in list form.</p>
+<ol class="sub">
+<li>The set of outcomes \(S\)</li>
+<li>The event that the person is type \(A\)</li>
+<li>The event that the person is type \(B\)</li>
+<li>The event that the person is type \(AB\)</li>
+<li>The event that the person is type \(O\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(S = \{aa, ab, ao, bb, bo, oo\}\)</li>
+<li>\(A = \{aa, ao\}\)</li>
+<li>\(B = \{bb, bo\}\)</li>
+<li>\(AB = \{ab\}\)</li>
+<li>\(O = \{oo\}\)</li>
+</ol>
+</details>
+</div>
+<p>Suppose next that pod color in certain type of pea plant is determined by a gene with two alleles: \(g\) for green and \(y\) for yellow, and that \(g\) is dominant.</p>
+<div class="unit">
+<p class="math">Suppose that \(n\) (distinct) pea plants are collected and the sequence of pod color genotypes is recorded.</p>
+<ol class="sub">
+<li>Give the set of outcomes \(S\) in Cartesian product form and find \(\#(S)\).</li>
+<li>Let \(N\) denote the number of plants with green pods. Find \(\#(N = k)\) (as a subset of \( S \)) for each \(k \in \{0, 1, \ldots, n\}\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(S = \{gg, gy, yy\}^n \), \(\#(S) = 3^n\)</li>
+<li>\(\binom{n}{k} 2^k\)</li>
+</ol>
+</details>
+</div>
+<p>Next consider a sex-linked hereditary disorder in humans (such as colorblindness or hemophilia). Let \(h\) denote the healthy allele and \(d\) the defective allele for the gene linked to the disorder. Recall that \(d\) is recessive for women.</p>
+<div class="unit">
+<p class="math">Suppose that \(n\) women are sampled and the sequence of genotypes is recorded.</p>
+<ol class="sub">
+<li>Give the set of outcomes \(S\) in Cartesian product form and find \(\#(S)\).</li>
+<li>Let \(N\) denote the number of women who are completely healthy (genotype \(hh\)). Find \(\#(N = k)\) (as a subset of \( S \)) for each \(k \in \{0, 1, \ldots, n\}\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(S = \{hh, hd, dd\}^n\), \(\#(S) = 3^n\)</li>
+<li>\(\binom{n}{k} 2^{n-k}\)</li>
+</ol>
+</details>
+</div>
+<h4>Radioactive Emissions</h4>
+<p>The emission of elementary particles from a sample of radioactive material occurs in a random way.  Suppose that the time of emission of the \(i\)th particle is a random variable \(T_i\) taking values in \((0, \infty)\). If we measure these <dfn>arrival times</dfn>, then basic outcome vector is \((T_1, T_2, \ldots)\) and so the set of outcomes is \(S = \{(t_1, t_2, \ldots): 0 \lt t_1 \lt t_2 \lt \cdots\}\).</p>
+<div class="unit">
+<p class="app">Run the simulation of the <a class="ancillary">gamma experiment</a> in single-step mode for different values of the parameters.  Observe the arrival times.</p>
+</div>
+<div class="unit">
+<p class="math">Now let \(N_t\) denote the number of emissions in the interval \((0, t]\). Then</p>
+<ol class="sub">
+<li>\(N_t = \max\left\{n \in \N_+: T_n \le t\right\}\).</li>
+<li>\(N_t \ge n\) if and only if \(T_n \le t\).</li>
+</ol>
+</div>
+<div class="unit">
+<p class="app">Run the simulation of the <a class="ancillary">Poisson experiment</a> in single-step mode for different parameter values. Observe the arrivals in the specified time interval.</p>
+</div>
+<h4>Statistical Experiments</h4>
+<div class="unit">
+<p class="stat">In the basic cicada experiment, a cicada in the Middle Tennessee area is captured and the following measurements recorded: body weight (in grams), wing length, wing width, and body length (in millimeters), species type, and gender. The <a class="ancillary">cicada data set</a> gives the results of 104 repetitions of this experiment.</p>
+<ol class="sub">
+<li>Define the set of outcomes \( S \) for the basic experiment. </li>
+<li>Let \(F\) be the event that a cicada is female. Describe \(F\) as a subset of \( S \). Determine whether \(F\) occurs for each cicada in the data set.</li>
+<li>Let \(V\) denote the ratio of wing length to wing width. Compute \(V\) for each cicada.</li>
+<li>Give the set of outcomes for the compound experiment that consists of 104 repetitions of the basic experiment. </li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>For gender, let 0 denote female and 1 male, for species, let 1 denote tredecula, 2 tredecim, and 3 tredecassini.</p>
+<ol class="sub">
+<li>\(S = (0, \infty)^4 \times \{0, 1\} \times \{1, 2, 3\}\)</li>
+<li>\(F = \{(x_1, x_2, x_3, x_4, y, z) \in S: y = 0\}\)</li>
+<li>\(S^{104}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="stat">In the basic M&amp;M experiment, a bag of M&amp;Ms (of a specified size) is purchased and the following measurements recorded: the number of red, green, blue, yellow, orange, and brown candies, and the net weight (in grams). The <a class="ancillary">M&amp;M data set</a> gives the results of 30 repetitions of this experiment.</p>
+<ol class="sub">
+<li>Define the set of outcomes \( S \) for the basic experiment. </li>
+<li>Let \(A\) be the event that a bag contains at least 57 candies. Describe \(A\) as a subset of \( S \). </li>
+<li>Determine whether \(A\) occurs for each bag in the data set.</li>
+<li>Let \(N\) denote the total number of candies. Compute \(N\) for each bag in the data set.</li>
+<li>Give the set of outcomes for the compound experiment that consists of 30 repetitions of the basic experiment. </li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(S = \N^6 \times (0, \infty)\)</li>
+<li>\(A = \{(n_1, n_2, n_3, n_4, n_5, n_6, w) \in S: n_1 + n_2 + \cdots + n_6 \gt 57\}\)</li>
+<li>\(S^{30}\)</li>
+</ol>
+</details>
+</div>
+
+
+</div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

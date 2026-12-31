@@ -1,0 +1,213 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>6.2.2 Markov Chebyshev Inequalities</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter6/6_2_2_markov_chebyshev_inequalities.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>6.2.2 Markov Chebyshev Inequalities</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>6.2.2 Markov and Chebyshev Inequalities</h2></div>
+<div class="clear"></div>
+<p>
+
+			Let $X$ be any positive continuous random variable, we can write
+
+            <table>
+<tr>
+<td>$EX$</td>
+<td>$= \int_{-\infty}^{\infty} x f_X(x) dx$</td>
+</tr>
+<tr>
+<td></td>
+<td>$= \int_{0}^{\infty} x f_X(x) dx $</td><td>$ \textrm{(since $X$ is positive-valued)}$</td>
+</tr><tr>
+<td></td>
+<td>$\geq \int_{a}^{\infty} x f_X(x) dx  $</td><td>$\textrm{(for any $a&gt;0$)}$</td>
+</tr><tr>
+<td></td>
+<td>$\geq \int_{a}^{\infty} a f_X(x) dx $</td><td>$ \textrm{(since $x&gt;a$ in the integrated region)}$</td>
+</tr><tr>
+<td></td>
+<td>$= a \int_{a}^{\infty} f_X(x) dx $</td>
+</tr><tr>
+<td></td>
+<td>$= a P(X \geq a).$</td>
+</tr>
+</table><br/>
+
+Thus, we conclude
+
+\begin{align}%\label{}
+
+  P(X \geq a) \leq \frac{EX}{a}, &amp;\qquad \textrm{for any $a&gt;0$}.
+
+\end{align}
+
+We can prove the above inequality for discrete or mixed random variables similarly (using the generalized PDF), so we have the following result, called <b>Markov's inequality</b>.
+
+
+
+           </p>
+<div>
+<p>Markov's Inequality</p>
+<p>If $X$ is any <u>nonnegative</u> random variable, then</p>
+<table>
+<tr>
+<td>$P(X \geq a) \leq \frac{EX}{a},$</td>
+<td>$\textrm{for any $a&gt;0$}.$</td>
+</tr>
+</table><br/>
+</div><br/>
+<hr/><br/>
+<span class="example">Example </span><br/>
+<p>Prove the union bound using Markov's inequality.</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+
+						 Similar to the discussion in the previous section, let $A_1, A_2, ..., A_n$ be any events and $X$ be the number events $A_i$ that occur. 
+
+						 We saw that
+
+\begin{align}
+
+    EX=P(A_1)+P(A_2)+...+P(A_n)=\sum_{i=1}^n P(A_i).
+
+\end{align}
+
+Since $X$ is a nonnegative random variable, we can apply Markov's inequality. Choosing $a=1$, we have
+
+\begin{align}%\label{}
+
+  P(X \geq 1) \leq {EX}= \sum_{i=1}^n P(A_i).
+
+\end{align}
+
+But note that $P(X \geq 1)= P\biggl(\bigcup_{i=1}^n A_i\biggr)$.
+
+						 </li>
+</ul></details></div>
+<hr/><br/>
+<span class="example">Example </span><br/>
+<p>Let $X \sim Binomial(n,p)$. Using Markov's inequality, find an upper bound on $P(X \geq \alpha n)$, where $p&lt; \alpha&lt;1$. Evaluate the bound for $p=\frac{1}{2}$ and $\alpha=\frac{3}{4}$.</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+
+						 Note that $X$ is a nonnegative random variable and $EX=np$. Applying Markov's inequality, we obtain
+
+\begin{align}%\label{}
+
+  P(X \geq \alpha n) &amp;\leq \frac{EX}{\alpha n}=\frac{pn}{\alpha n}=\frac{p}{\alpha}.
+
+\end{align}
+
+For $p=\frac{1}{2}$ and $\alpha=\frac{3}{4}$, we obtain
+
+\begin{align}%\label{}
+
+  P(X \geq \frac{3n}{4})\leq \frac{2}{3}.
+
+\end{align}
+
+						 </li>
+</ul></details></div>
+<hr/><br/>
+<p><b><font>Chebyshev's Inequality:</font></b></p>
+<p>Let $X$ be any random variable. If you define $Y=(X-EX)^2$, then $Y$ is a nonnegative random variable, so we can apply Markov's inequality to $Y$. In particular, for any positive real number $b$, we have
+
+\begin{align}%\label{}
+
+  P(Y \geq b^2) \leq \frac{EY}{b^2}.
+
+\end{align}
+
+But note that
+
+\begin{align}%\label{}
+
+  &amp;EY=E(X-EX)^2=Var(X),\\
+
+  &amp;P(Y \geq b^2)=P\big((X-EX)^2 \geq b^2\big)=P\big(|X-EX|\geq b\big).
+
+\end{align}
+
+Thus, we conclude that
+
+\begin{align}%\label{}
+
+  P\big(|X-EX|\geq b\big) \leq \frac{Var(X)}{b^2}.
+
+\end{align}
+
+This is <b>Chebyshev's inequality</b>.</p>
+<div>
+<p>Chebyshev's Inequality</p>
+
+If $X$ is any random variable, then for any $b&gt;0$ we have
+
+\begin{align}%\label{}
+
+  P\big(|X-EX|\geq b\big) \leq \frac{Var(X)}{b^2}.
+
+\end{align}
+
+			</div><br/>
+<p>Chebyshev's inequality states that the difference between $X$ and $EX$ is somehow limited by $Var(X)$. This is intuitively expected as variance shows on average how far we are from the mean.</p>
+<hr/><br/>
+<span class="example">Example </span><br/>
+<p>Let $X \sim Binomial(n,p)$. Using Chebyshev's inequality, find an upper bound on $P(X \geq \alpha n)$, where $p&lt; \alpha&lt;1$. Evaluate the bound for $p=\frac{1}{2}$ and $\alpha=\frac{3}{4}$.</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+
+						 One way to obtain a bound is to write
+
+                         <table>
+<tr>
+<td>$P(X \geq \alpha n)$</td>
+<td>$=P(X-np \geq \alpha n-np)$</td>
+</tr>
+<tr>
+<td></td>
+<td>$\leq P\big(|X-np|\geq n\alpha-np\big)$</td>
+</tr><tr>
+<td></td>
+<td>$\leq \frac{Var(X)}{(n\alpha-np)^2}$</td>
+</tr><tr>
+<td></td>
+<td>$=\frac{p(1-p)}{n(\alpha-p)^2}.$</td>
+</tr>
+</table><br/>
+
+
+
+For $p=\frac{1}{2}$ and $\alpha=\frac{3}{4}$, we obtain
+
+\begin{align}%\label{}
+
+  P(X \geq \frac{3n}{4})\leq \frac{4}{n}.
+
+\end{align}
+
+						 </li>
+</ul></details></div>
+<hr/><br/>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.85.html" id="previous">previous</a></div>
+<div class="right"><a id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

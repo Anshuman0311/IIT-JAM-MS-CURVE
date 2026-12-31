@@ -1,0 +1,677 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Generating Functions</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/expect/Generating.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>Generating Functions</small><div>
+<div class="latex">
+	\(\newcommand{\var}{\text{var}}\)
+	\(\newcommand{\sd}{\text{sd}}\)
+	\(\renewcommand{\P}{\mathbb{P}}\)
+	\(\newcommand{\E}{\mathbb{E}}\)
+	\(\newcommand{\R}{\mathbb{R}}\)
+	\(\newcommand{\N}{\mathbb{N}}\)
+</div>
+<header>
+
+<h2>6. Generating Functions</h2>
+</header>
+<p>As usual, our starting point is a <a>random experiment</a>, modeled by a <a href="book156.html">probability space</a> \((\Omega, \mathscr F, \P)\). A <dfn>generating function</dfn> of a real-valued <a href="book155.html">random variable</a> is an <a href="book86.html">expected value</a> of a certain transformation of the random variable involving another (deterministic) variable. Most generating functions share four important properties:</p>
+<ol>
+<li>Under mild conditions, the generating function completely determines the distribution of the random variable.</li>
+<li>The generating function of a sum of independent variables is the product of the generating functions</li>
+<li>The moments of the random variable can be obtained from the derivatives of the generating function.</li>
+<li>Ordinary (pointwise) convergence of a sequence of generating functions corresponds to the <a href="book227.html">convergence</a> of the corresponding distributions.</li>
+</ol>
+<p>Property 1 is perhaps the most important. Often a random variable is shown to have a certain distribution by showing that the generating function has a certain form.  The process of recovering the distribution from the generating function is known  as <dfn>inversion</dfn>. Property 2 is frequently used to determine the distribution of a sum of independent variables. By contrast, recall that the probability density function of a sum of independent variables is the <a href="book226.html">convolution</a> of the individual density functions, a much more complicated operation. Property 3 is useful because often computing moments from the generating function is easier than computing the moments directly from the probability density function.  The last property is known as the <dfn>continuity theorem</dfn>. Often it is easer to show the convergence of the generating functions than to prove convergence of the distributions directly.</p>
+<p>The numerical value of the generating function at a particular value of the free variable is of no interest, and so generating functions can seem rather unintuitive at first. But the important point is that the generating function as a whole encodes all of the information in the probability distribution in a very useful way. Generating functions are important and valuable tools in probability, as they are in other areas of mathematics, from combinatorics to differential equations.</p>
+<p>We will study the three generating functions in the subssections below, which correspond to increasing levels of generality. The fist is the most restrictive, but also by far the simplest, since the theory reduces to basic facts about power series that you will remember from calculus. The third is the most general and the one for which the theory is most complete and elegant, but it also requires basic knowledge of complex analysis. The one in the middle is perhaps the one most commonly used, and suffices for most distributions in applied probability. </p>
+<ol>
+<li><a href="#pgf">The probability generating function</a></li>
+<li><a href="#mgf">The moment generating function</a></li>
+<li><a href="#chf">The characteristic function</a></li>
+</ol>
+<p>We will also study the characteristic function for multivariate distributions, although analogous results hold for the other two types. In the basic theory below, be sure to try the proofs yourself before opening the details.</p>
+<h3>Basic Theory</h3>
+<h4 id="pgf">The Probability Generating Function</h4>
+<p>For our first generating function, assume that \(N\) is a random variable taking values in \(\N\), and hence has a <a>discrete distribution</a>.</p>
+<div class="unit" id="pgf1">
+<p class="dfn">The <dfn>probability generating function</dfn> \(P\) of \(N\) is defined by
+	\[ P(t) = \E\left(t^N\right) \]
+	for all \(t \in \R\) for which the expected value exists in \( \R \).</p>
+</div>
+<p>That is, \( P(t) \) is defined when \( \E\left(|t|^N\right) \lt \infty \). The probability generating function can be written nicely in terms of the probability density function.</p>
+<div class="unit" id="pgf2">
+<p class="math">Suppose that \(N\) has probability density function \(f\) and probability generating function \(P\). Then
+	\[ P(t) = \sum_{n=0}^\infty f(n) t^n, \quad t \in (-r, r) \]
+	where \( r \in [1, \infty] \) is the radius of convergence of the series.</p>
+<details>
+<summary>Details:</summary>
+<p>The expansion follows from the discrete <a href="book86.html#cov1">change of variables theorem</a> for expected value. Note that the series is a power series in \( t \), and hence by basic calculus, converges absolutely for \( t \in (-r, r) \) where \( r \in [0, \infty] \) is the radius of convergence. But since \( \sum_{n=0}^\infty f(n) = 1 \) we must have \( r \ge 1 \), and the series converges absolutely at least for \( t \in [-1, 1] \).</p>
+</details>
+</div>
+<p>In the language of combinatorics, \(P\) is the <dfn>ordinary generating function</dfn> of \(f\). Of course, if \( N \) just takes a finite set of values in \( \N \) then \( r = \infty \). Recall from calculus that a power series can be differentiated term by term, just like a polynomial. Each derivative series has the same radius of convergence as the original series (but may behave differently at the endpoints of the interval of convergence). We denote the derivative of order \(n\) by \(P^{(n)}\). Recall also that if \(n \in \N\) and \(k \in \N\) with \(k \le n\), then the number of <a>permutations</a> of size \(k\) chosen from a population of \(n\) objects is
+\[ n^{(k)} = n (n - 1) \cdots (n - k + 1) \]
+The following theorem is the inversion result for probability generating functions: the generating function completely determines the distribution.</p>
+<div class="unit" id="pgf3">
+<p class="math">Suppose again that \(N\) has probability density function \(f\) and probability generating function \(P\). Then
+	\[ f(k) = \frac{P^{(k)}(0)}{k!}, \quad k \in \N \]</p>
+<details>
+<summary>Details:</summary>
+<p>This is a standard result from the theory of power series. Differentiating \( k \) times gives \( P^{(k)}(t) = \sum_{n=k}^\infty n^{(k)} f(n) t^{n-k} \) for \( t \in (-r, r) \). Hence \( P^{(k)}(0) = k^{(k)} f(k) = k! f(k) \)</p>
+</details>
+</div>
+<p>Our next result is not particularly important, but has a certain curiosity.</p>
+<div class="unit" id="pgf4">
+<p class="math">\(\P(N \text{ is even}) = \frac{1}{2}\left[1 + P(-1)\right]\).</p>
+<details>
+<summary>Details:</summary>
+<p>Note that
+		\[ P(1) + P(-1) = \sum_{n=0}^\infty f(n) + \sum_{n=0}^\infty (-1)^n f(n) = 2 \sum_{k=0}^\infty f(2 k) = 2 \P(N \text{ is even }) \]
+		We can combine the two sum since we know that the series converge absolutely at 1 and \(-1\).</p>
+</details>
+</div>
+<p>Recall that the <dfn>factorial moment</dfn> of \( N \) of order \( k \in \N \) is \( \E\left[N^{(k)}\right] \). The factorial moments can be computed from the derivatives of the probability generating function. The factorial moments, in turn, determine the ordinary moments about 0 (sometimes referred to as <dfn>raw moments</dfn>).</p>
+<div class="unit" id="pgf5">
+<p class="math">Suppose that the radius of convergence \(r \gt 1\). Then \(P^{(k)}(1) = \E\left[N^{(k)}\right]\) for \(k \in \N\). In particular, \(N\) has finite moments of all orders.</p>
+<details>
+<summary>Details:</summary>
+<p>As before, \( P^{(k)}(t) = \sum_{n=k}^\infty n^{(k)} f(n) t^{n-k} \) for \( t \in (-r, r) \). Hence if \( r \gt 1 \) then \( P^{(k)}(1) = \sum_{n=k}^\infty n^{(k)} f(n) = \E\left[N^{(k)}\right] \)</p>
+</details>
+</div>
+<div class="unit" id="pgf6">
+<p class="math">Suppose again that \( r \gt 1 \). Then</p>
+<ol class="sub">
+<li>\(\E(N) = P^\prime(1)\)</li>
+<li>\(\var(N) = P^{\prime \prime}(1) + P^\prime(1)\left[1 - P^\prime(1)\right]\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\( \E(N) = \E\left[N^{(1)}\right] = P^\prime(1) \).</li>
+<li>\( \E\left(N^2\right) = \E[N (N - 1)] + \E(N) = \E\left[N^{(2)}\right] + \E(N) = P^{\prime\prime}(1) + P^\prime(1) \). Hence from (a), \( \var(N) = P^{\prime\prime}(1) + P^\prime(1) - \left[P^\prime(1)\right]^2 \).</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="pgf7">
+<p class="math">Suppose that \(N_1\) and \(N_2\) are independent random variables taking values in \(\N\), with probability generating functions \(P_1\) and \(P_2\) having radii of convergence \( r_1 \) and \( r_2 \), respectively. Then the probability generating function \( P \) of \(N_1 + N_2\) is given by \(P(t) = P_1(t) P_2(t)\) for \( \left|t\right| \lt r_1 \wedge r_2 \).</p>
+<details>
+<summary>Details:</summary>
+<p>Recall that the expected product of independent variables is the product of the expected values. Hence
+		\[ P(t) = \E\left(t^{N_1 + N_2}\right) = \E\left(t^{N_1} t^{N_2}\right) = \E\left(t^{N_1}\right) \E\left(t^{N_2}\right) = P_1(t) P_2(t), \quad \left|t\right| \lt r_1 \wedge r_2 \]</p>
+</details>
+</div>
+<h4 id="mgf">The Moment Generating Function</h4>
+<p>Our next generating function is defined more generally, so in this discussion we assume that the random variables are real-valued.</p>
+<div class="unit" id="mgf1">
+<p class="dfn">The <dfn>moment generating function</dfn> of \(X\) is the function \(M\) defined by
+	\[ M(t) = \E\left(e^{tX}\right), \quad t \in \R \]</p>
+</div>
+<p>Note that since \(e^{t X} \ge 0\) with probability 1, \(M(t)\) exists, as a real number or \(\infty\), for any \(t \in \R\). But as we will see, our interest will be in the domain where \( M(t) \lt \infty \).</p>
+<div class="unit" id="mgf2">
+<p class="math">Suppose that \(X\) has a continuous distribution on \(\R\) with probability density function \(f\). Then
+	\[ M(t) = \int_{-\infty}^\infty e^{t x} f(x) \, dx \]</p>
+<details>
+<summary>Details:</summary>
+<p>This follows from the <a href="book86.html">change of variables theorem</a> for expected value.</p>
+</details>
+</div>
+<p>So the moment generating function of \(X\) is closely related to the <dfn>Laplace transform</dfn> of the probability density function \(f\). The Laplace transform is named for <a class="ancillary">Pierre Simon Laplace</a>, and is widely used in many areas of applied mathematics, particularly differential equations. The basic inversion theorem for moment generating functions (similar to the inversion theorem for Laplace transforms) states that if \(M(t) \lt \infty\) for \(t\) in an open interval about 0, then \(M\) completely determines the distribution of \(X\). Thus, if two distributions on \(\R\) have moment generating functions that are equal (and finite) in an open interval about 0, then the distributions are the same.</p>
+<div class="unit" id="mgf3">
+<p class="math">Suppose that \(X\) has moment generating function \(M\) that is finite in an open interval \( I \) about 0.  Then \(X\) has moments of all orders and
+	\[ M(t) = \sum_{n=0}^\infty \frac{\E\left(X^n\right)}{n!} t^n, \quad t \in I \]</p>
+<details>
+<summary>Details:</summary>
+<p>Under the hypotheses, the expected value operator can be interchanged with the infinite series for the exponential function:
+		\[ M(t) = \E\left(e^{t X}\right) = \E\left(\sum_{n=0}^\infty \frac{X^n}{n!} t^n\right) = \sum_{n=0}^\infty \frac{\E(X^n)}{n!} t^n, \quad t \in I \]
+		The interchange is a special case of <a>Fubini's theorem</a>, named for <a class="ancillary">Guido Fubini</a>.</p>
+</details>
+</div>
+<p>So under the finite assumption in <a class="ref" href="#mgf3">linked result</a>, the moment generating function, like the probability generating function, is a power series in \( t \).</p>
+<div class="unit" id="mgf4">
+<p class="math">Suppose again that \( X \) has moment generating function \( M \) that is finite in an open interval about 0. Then \(M^{(n)}(0) = \E\left(X^n\right)\) for \(n \in \N\)</p>
+<details>
+<summary>Details:</summary>
+<p>This follows by the same argument as in <a class="ref" href="#pgf3">linked result</a>: \( M^{(n)}(0) / n! \) is the coefficient of order \( n \) for the power series in <a class="ref" href="#mgf3">linked result</a>, namely \( \E\left(X^n\right) / n! \). Hence \( M^{(n)}(0) = \E\left(X^n\right) \).</p>
+</details>
+</div>
+<p>Thus, the derivatives of the moment generating function at 0 determine the moments of the variable (hence the name). In the language of combinatorics, the moment generating function is the <dfn>exponential generating function</dfn> of the sequence of moments. Thus, a random variable that does not have finite moments of all orders cannot have a finite moment generating function.  Even when a random variable <em>does</em> have moments of all orders, the moment  generating function may not exist. A <a href="#cex">counterexample</a> is given below.</p>
+<p>For nonnegative random variables (which are very common in applications), the domain where the moment generating function is finite is easy to understand.</p>
+<div class="unit" id="mgf5">
+<p class="math">Suppose that \( X \) takes values in \( [0, \infty) \) and has moment generating function \( M \). If \( M(t) \lt \infty \) for \( t \in \R \) then \( M(s) \lt \infty \) for \( s \le t \).</p>
+<details>
+<summary>Details:</summary>
+<p>Since \( X \ge 0 \), if \( s \le t \) then \( s X \le t X \) and hence \( e^{s X} \le e^{t X} \). Hence \( \E\left(e^{s X}\right) \le \E\left(e^{t X} \right) \).</p>
+</details>
+</div>
+<p>So for a nonnegative random variable, either \( M(t) \lt \infty \) for all \( t \in \R \) or there exists \( r \in (0, \infty) \) such that \( M(t) \lt \infty \) for \( t \lt r \). Of course, there are complementary results for non-positive random variables, but such variables are much less common. Next we consider what happens to the moment generating function under some simple transformations of the random variables.</p>
+<div class="unit" id="mgf6">
+<p class="math">Suppose that \(X\) has moment generating function \(M\) and that \(a, \, b \in \R\). The moment generating function \( N \) of \(Y = a + b X\) is given by \(N(t) = e^{a t} M(b t)\) for \( t \in \R \).</p>
+<details>
+<summary>Details:</summary>
+<p>\( \E\left[e^{t (a + b X)}\right] = \E\left(e^{t a} e^{t b X}\right) = e^{t a} \E\left[e^{(t b) X}\right] = e^{a t} M(b t) \) for \(t \in \R).</p>
+</details>
+</div>
+<p>Recall that if \( a \in \R \) and \( b \in (0, \infty) \) then the transformation \( a + b X \) is a <dfn>location-scale</dfn> transformation on the distribution of \( X \), with <dfn>location parameter</dfn> \(a\) and <dfn>scale parameter</dfn> \(b\). Location-scale transformations frequently arise when units are changed, such as length changed from inches to centimeters or temperature from degrees Fahrenheit to degrees Celsius.</p>
+<div class="unit" id="mgf7">
+<p class="math">Suppose that \(X_1\) and \(X_2\) are independent random variables with moment generating functions \(M_1\) and \(M_2\) respectively. The moment generating function \( M \) of \(Y = X_1 + X_2\) is given by \(M(t) = M_1(t) M_2(t)\) for \( t \in \R \).</p>
+<details>
+<summary>Details:</summary>
+<p>As with the PGF, the proof for the MGF relies on the law of exponents and the fact that the expected value of a product of independent variables is the product of the expected values:
+		\[ \E\left[e^{t (X_1 + X_2)}\right] = \E\left(e^{t X_1} e^{t X_2}\right) = \E\left(e^{t X_1}\right) \E\left(e^{t X_2}\right) = M_1(t) M_2(t), \quad t \in \R \]</p>
+</details>
+</div>
+<p>The probability generating function of a variable can easily be converted into the moment generating function of the variable.</p>
+<div class="unit" id="mgf8">
+<p class="math">Suppose that \(X\) is a random variable taking values in \(\N\) with probability generating function \(G\) having radius of convergence \( r \), as in definition <a class="ref" href="#pgf">linked result</a>. The moment generating function \( M \) of \(X\) is given by \(M(t) = G\left(e^t\right)\) for \( t \lt \ln(r) \).</p>
+<details>
+<summary>Details:</summary>
+<p>\( M(t) = \E\left(e^{t X}\right) = \E\left[\left(e^t\right)^X\right] = G\left(e^t\right) \) for \( e^t \lt r \).</p>
+</details>
+</div>
+<p>The following theorem gives the <dfn>Chernoff bounds</dfn>, named for the mathematician Herman Chernoff. These are upper bounds on the tail events of a random variable.</p>
+<div class="unit" id="mgf9">
+<p class="math">If \(X\) has moment generating function \(M\) then </p>
+<ol class="sub">
+<li>\(\P(X \ge x) \le e^{-t x} M(t)\) for \(t \gt 0\)</li>
+<li>\(\P(X \le x) \le e^{-t x} M(t)\) for \(t \lt 0\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>From <a>Markov's inequality</a>, \(\P(X \ge x) = \P\left(e^{t X} \ge e^{t x}\right) \le \E\left(e^{t X}\right) \big/ e^{t x} = e^{-t x} M(t) \) if \(t \gt 0\).</li>
+<li>Similarly, \(\P(X \le x) = \P\left(e^{t X} \ge e^{t x}\right) \le e^{-t x} M(t) \) if \(t \lt 0\). </li>
+</ol>
+</details>
+</div>
+<p>Naturally, the best Chernoff bound (in either (a) or (b)) is obtained by finding \(t\) that minimizes \(e^{-t x} M(t)\).</p>
+<h4 id="chf">The Characteristic Function</h4>
+<p>Our last generating function is the nicest from a mathematical point of view. Once again, we assume that our random variables are real-valued.</p>
+<div class="unit" id="chf1">
+<p class="dfn">The <dfn>characteristic function</dfn> of \(X\) is the function \( \chi \) defined by by
+	\[ \chi(t) = \E\left(e^{i t X}\right) = \E\left[\cos(t X)\right] + i \E\left[\sin(t X)\right], \quad t \in \R \]</p>
+</div>
+<p>Note that \(\chi\) is a complex valued function, and so this subsection requires some basic knowledge of complex analysis. The function \(\chi\) is defined for all \(t \in \R\) because the random variable in the expected value is bounded in magnitude.  Indeed, \(\left|e^{i t X}\right| = 1\) for all \(t \in \R\). Many of the properties of the characteristic function  are more elegant than the corresponding properties of the probability or moment generating functions, because the characteristic function always exists.</p>
+<div class="unit" id="chi2">
+<p class="math">If \(X\) has a continuous distribution on \(\R\) with probability density function \(f\) and characteristic function \( \chi \) then
+	\[ \chi(t) = \int_{-\infty}^{\infty} e^{i t x} f(x) dx, \quad t \in \R \]</p>
+<details>
+<summary>Details:</summary>
+<p>This follows from the <a href="book86.html#cov">change of variables theorem</a> for expected value, albeit a complex version.</p>
+</details>
+</div>
+<p>Thus, the characteristic function of \(X\) is closely related to the <dfn>Fourier transform</dfn> of the probability density function \(f\). The Fourier transform is named for <a class="ancillary">Joseph Fourier</a>, and is widely used in many areas of applied mathematics.</p>
+<p>As with other generating functions, the characteristic function completely determines the distribution.  That is, random variables \(X\) and \(Y\) have the same distribution if and only if they have the same characteristic function. Indeed, the general <dfn>inversion formula</dfn> given next is a formula for computing certain combinations of probabilities from the characteristic function.</p>
+<div class="unit" id="chi3">
+<p class="math">Suppose again that \( X \) has characteristic function \( \chi \). If \( a, \, b \in \R \) and \(a \lt b\) then
+	\[ \int_{-n}^n \frac{e^{-i a t} - e^{- i b t}}{2 \pi i t} \chi(t) \, dt \to \P(a \lt X \lt b) + \frac{1}{2}\left[\P(X = b) - \P(X = a)\right] \text{ as } n \to \infty \]</p>
+</div>
+<p>The probability combinations on the right side completely determine the distribution of \(X\). A special inversion formula holds for continuous distributions:</p>
+<div class="unit" id="chi4">
+<p class="math">Suppose that \(X\) has a continuous distribution with probability density function \(f\) and characteristic function \( \chi \). At every point \(x \in \R\) where \(f\) is differentiable,
+	\[ f(x) = \frac{1}{2 \pi} \int_{-\infty}^\infty e^{-i t x} \chi(t) \, dt \]
+	</p>
+</div>
+<p>This formula is essentially the <dfn>inverse Fourrier transform</dfn>. As with the other generating functions, the characteristic function can be used to find the moments of \(X\). Moreover, this can be done even when only some of the moments exist.</p>
+<div class="unit">
+<p class="math">Suppose again that \( X \) has characteristic function \( \chi \). If \(n \in \N_+\) and \(\E\left(\left|X^n\right|\right) \lt \infty\). Then
+	\[ \chi(t) = \sum_{k=0}^n \frac{\E\left(X^k\right)}{k!} (i t)^k + o(t^n) \]
+	and therefore \(\chi^{(n)}(0) = i^n \E\left(X^n\right)\).</p>
+<details>
+<summary>Details:</summary>
+<p>Recall that the last term is a generic function that satisfies \(o(t^n) / t^n \to 0\) as \(t \to \infty\).</p>
+</details>
+</div>
+<p>Next we consider how the characteristic function is changed under some simple transformations of the variables.</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) has characteristic function \(\chi\) and that \(a, \, b \in \R\). The characteristic function \( \psi \) of \(Y = a + b X\) is given by \(\psi(t) = e^{i a t} \chi(b t)\) for \( t \in \R \).</p>
+<details>
+<summary>Details:</summary>
+<p>The proof is just like the one for the MGF: \( \psi(t) = \E\left[e^{i t (a + b X)}\right] = \E\left(e^{i t a} e^{i t b X}\right) = e^{i t a} \E\left[e^{i (t b) X}\right] = e^{i a t} \chi(b t) \) for \(t \in \R\).</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \(X_1\) and \(X_2\) are independent random variables with characteristic functions \(\chi_1\) and \(\chi_2\) respectively. The characteristic function \( \chi \) of \(Y = X_1 + X_2\) is given by \(\chi(t) = \chi_1(t) \chi_2(t)\) for \( t \in \R \).</p>
+<details>
+<summary>Details:</summary>
+<p>Again, the proof is just like the one for the MGF:
+		\[ \chi(t) = \E\left[e^{i t (X_1 + X_2)}\right] = \E\left(e^{i t X_1} e^{i t X_2}\right) = \E\left(e^{i t X_1}\right) \E\left(e^{i t X_2}\right) = \chi_1(t) \chi_2(t), \quad t \in \R \]</p>
+</details>
+</div>
+<p>The characteristic function of a random variable can be obtained from the moment generating function, under the basic existence condition that we saw earlier.</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) has moment generating function \(M\) that satisfies \(M(t) \lt \infty\) for \(t\) in an open interval \(I\) about 0. Then the characteristic function \(\chi\) of \(X\) satisfies \(\chi(t) = M(i t)\) for \(t \in I\).</p>
+</div>
+<p>The final important property of characteristic functions that we will discuss relates to <a href="book227.html">convergence in distribution</a>. Suppose that \((X_1, X_2, \ldots)\) is a sequence of real-valued random with characteristic functions \((\chi_1, \chi_2, \ldots)\) respectively. Since we are only concerned with distributions, the random variables need not be defined on the same probability space.</p>
+<div class="unit">
+<p class="math"><strong>The Continuity Theorem</strong></p>
+<ol class="sub">
+<li>If the distribution of \(X_n\) converges to the distribution of a random variable \(X\) as \(n \to \infty\) and \(X\) has characteristic function \(\chi\), then \(\chi_n(t) \to \chi(t)\) as \(n \to \infty\) for all \(t \in \R\).</li>
+<li>Conversely, if \(\chi_n(t)\) converges to a function \(\chi(t)\) as \(n \to \infty\) for \(t\) in an open interval about 0, and if \(\chi\) is continuous at 0, then \(\chi\) is the characteristic function of a random variable \(X\), and the distribution of \(X_n\) converges to the distribution of \(X\) as \(n \to \infty\).</li>
+</ol>
+</div>
+<p>There are analogous versions of the continuity theorem for probability generating functions and moment generating functions. The continuity theorem can be used to prove the <a href="book145.html">central limit theorem</a>, one of the fundamental theorems of probability. Also, the continuity theorem has a straightforward generalization to distributions on \(\R^n\).</p>
+<h4 id="jnt">The Joint Characteristic Function</h4>
+<p>All of the generating functions that we have discussed have multivariate extensions. However, we will discuss the extension only for the characteristic function, the most important and versatile of the generating functions. There are analogous results for the other generating functions. So in this discussion, we assume that \((X, Y)\) is a random vector for our experiment, taking values in \(\R^2\).</p>
+<div class="unit">
+<p class="math">The (joint) <dfn>characteristic function</dfn> \( \chi \) of \((X, Y)\) is defined by
+	\[ \chi(s, t) = \E\left[\exp(i s X + i t Y)\right], \quad (s, t) \in \R^2 \]</p>
+</div>
+<p>Once again, the most important fact is that \(\chi\) completely determines the distribution: two random vectors taking values in \(\R^2\) have the same characteristic function if and only if they have the same distribution.</p>
+<p>The joint moments can be obtained from the derivatives of the characteristic function.</p>
+<div class="unit">
+<p class="math">Suppose that \( (X, Y) \) has characteristic function \( \chi \). If \(m, \, n \in \N\) and \(\E\left(\left|X^m Y^n\right|\right) \lt \infty\) then
+	\[ \chi^{(m, n)}(0, 0) = e^{i \, (m + n)} \E\left(X^m Y^n\right) \]</p>
+</div>
+<p>The marginal characteristic functions and the characteristic function of the sum can be easily obtained from the joint characteristic function:</p>
+<div class="unit">
+<p class="math">Suppose again that \( (X, Y) \) has characteristic function \( \chi \), and let \(\chi_1\), \(\chi_2\), and \(\chi_+\) denote the characteristic functions of \(X\), \(Y\), and \(X + Y\), respectively. For \(t \in \R\)</p>
+<ol class="sub">
+<li>\(\chi(t, 0) = \chi_1(t)\)</li>
+<li>\(\chi(0, t) = \chi_2(t)\)</li>
+<li>\(\chi(t, t) = \chi_+(t)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>All three results follow immediately from the definitions.</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose again that \( \chi_1 \), \( \chi_2 \), and \( \chi \) are the characteristic functions of \(X\), \(Y\), and \( (X, Y) \) respectively. Then \( X \) and \( Y \) are independent if and only if \(\chi(s, t) = \chi_1(s) \chi_2(t)\) for all \((s, t) \in \R^2\).</p>
+</div>
+<p>Naturally, the results for bivariate characteristic functions have analogies in the general multivariate case. Only the notation is more complicated.</p>
+<h3 id="Examples">Examples and Applications</h3>
+<p>As always, be sure to try the computational problems yourself before expanding the solutions and answers in the text.</p>
+<h4>Dice</h4>
+<p>Recall that an <dfn>ace-six flat die</dfn> is a six-sided die for which faces numbered 1 and 6 have probability \( \frac{1}{4} \) each, while faces numbered 2, 3, 4, and 5 have probability \( \frac{1}{8} \) each. Similarly, a <dfn>3-4 flat die</dfn> is a six-sided die for which faces numbered 3 and 4 have probability \( \frac{1}{4} \) each, while faces numbered 1, 2, 5, and 6 have probability \( \frac{1}{8} \) each.</p>
+<div class="unit">
+<p class="math">Suppose that an ace-six flat die and a 3-4 flat die are rolled. Use probability generating functions to find the probability density function of the sum of the scores.</p>
+<details>
+<summary>Details:</summary>
+<p>Let \( X \) and \( Y \) denote the score on the ace-six die and 3-4 flat die, respectively. Then \( X \) and \( Y \) have PGFs \( P \) and \( Q \) given by
+		\begin{align*}
+			P(t) &amp;= \frac{1}{4} t + \frac{1}{8} t^2 + \frac{1}{8} t^3 + \frac{1}{8} t^4 + \frac{1}{8} t^5 + \frac{1}{4} t^6, \quad t \in \R\\
+			Q(t) &amp;= \frac{1}{8} t + \frac{1}{8} t^2 + \frac{1}{4} t^3 + \frac{1}{4} t^4 + \frac{1}{8} t^5 + \frac{1}{8} t^6, \quad t \in \R
+		\end{align*}
+		Hence \( X + Y \) has PGF \( P Q \). Expanding (a computer algebra program helps) gives
+			\[ P(t) Q(t) = \frac{1}{32} t^2 + \frac{3}{64} t^3 + \frac{3}{32} t^4 + \frac{1}{8} t^5 + \frac{1}{8} t^6 + \frac{5}{32} t^7 + \frac{1}{8} t^8 + \frac{1}{8} t^9 + \frac{3}{32} t^{10} + \frac{3}{64} t^{11} + \frac{1}{32} t^{12}, \quad t \in \R\]
+		Thus the PDF \( f \) of \( X + Y \) is given by \( f(2) = f(12) = \frac{1}{32} \), \( f(3) = f(11) = \frac{3}{64} \), \( f(4) = f(10) = \frac{3}{32} \), \( f(5) = f(6) = f(8) = f(9) = \frac{1}{8} \) and \( f(7) = \frac{5}{32} \).</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">Two fair, 6-sided dice are rolled. One has faces numbered \( (0, 1, 2, 3, 4, 5) \) and the other has faces numbered \( (0, 6, 12, 18, 24, 30) \). Use probability generating functions to find the probability density function of the sum of the scores, and identify the distribution.</p>
+<details>
+<summary>Details:</summary>
+<p>Let \( X \) and \( Y \) denote the score on the first die and the second die described, respectively. Then \( X \) and \( Y \) have PGFs \( P \) and \( Q \) given by
+		\begin{align*}
+			P(t) &amp;= \frac{1}{6} \sum_{k=0}^5 t^k \quad t \in \R \\
+			Q(t) &amp;= \frac{1}{6} \sum_{j=0}^5 t^{6 j} \quad t \in \R
+		\end{align*}
+		Hence \( X + Y \) has PGF \( P Q \). Simplifying gives
+		\[ P(t) Q(t) =  \frac{1}{36} \sum_{j=0}^5 \sum_{k=0}^5 t^{6 j + k} = \frac{1}{36} \sum_{n=0}^{35} t^n, \quad t \in \R\]
+		Hence \( X + Y \) is uniformly distributed on \( \{0, 1, 2, \ldots, 35\} \).</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that random variable \( Y \) has probability generating function \( P \) given by
+	\[ P(t) = \left(\frac{2}{5} t + \frac{3}{10} t^2 + \frac{1}{5} t^3 + \frac{1}{10} t^4\right)^5, \quad t \in \R \]
+	</p>
+<ol class="sub">
+<li>Interpret \( Y \) in terms of rolling dice.</li>
+<li>Use the probability generating function to find the first two factorial moments of \( Y \).</li>
+<li>Use (b) to find the variance of \( Y \).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>A four-sided die has faces numbered \((1, 2, 3, 4)\) with respective probabilities \( \left(\frac{2}{5}, \frac{3}{10}, \frac{1}{5}, \frac{1}{10}\right) \). \( Y \) is the sum of the scores when the die is rolled 5 times.</li>
+<li>\( \E(Y) = P^\prime(1) = 10 \), \( \E[Y(Y - 1)] = P^{\prime \prime}(1) = 95 \)</li>
+<li>\( \var(Y) = 5 \)</li>
+</ol>
+</details>
+</div>
+<h4 id="btr">Bernoulli Trials</h4>
+<div class="unit" id="btr1">
+<p class="math">Suppose \(X\) is an indicator random variable with \(p = \P(X = 1)\), where \(p \in [0, 1]\) is a parameter. Then \(X\) has probability generating function \(P(t) = 1 - p + p t\) for \(t \in \R\).</p>
+<details>
+<summary>Details:</summary>
+<p>\( P(t) = \E\left(t^X\right) = t^0 (1 - p) + t^1 p = 1 - p + p t \) for \( t \in \R \).</p>
+</details>
+</div>
+<p>Recall that a <a href="book61.html">Bernoulli trials process</a>, named for <a class="ancillary">Jacob Bernoulli</a>, is a sequence \((X_1, X_2, \ldots)\) of independent, identically distributed indicator random variables.  In the usual language of reliability, \(X_i\) denotes the outcome of trial \(i\), where 1 denotes success and 0 denotes failure.  The probability of success \(p = \P(X_i = 1)\) is the basic parameter of the process..</p>
+<p>For \(n \in \N_+\), the number of successes in the first \(n\) trials is \(Y_n = \sum_{i=1}^n X_i\). Recall that this random variable has the <a href="book61.html">binomial distribution</a> with parameters \(n\) and \(p\), which has probability density function \( f_n \) given by
+\[ f_n(y) = \binom{n}{y} p^y (1 - p)^{n - y}, \quad y \in \{0, 1, \ldots, n\} \]</p>
+<div class="unit" id="btr2">
+<p class="math">Random variable \(Y_n\) has probability generating function \(P_n\) given by \(P_n(t) = (1 - p + p t)^n\) for \( t \in \R \).</p>
+<details>
+<summary>Details:</summary>
+<p>This follows immediately from <a class="ref" href="#btr1">linked result</a> and and <a class="ref" href="#pgf7">linked result</a>.</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">Random variable \(Y_n\) has the following parameters:</p>
+<ol class="sub">
+<li>\(\E\left[Y_n^{(k)}\right] = n^{(k)} p^k\)</li>
+<li>\(\E\left(Y_n\right) = n p\)</li>
+<li>\(\var\left(Y_n\right) = n p (1 - p)\)</li>
+<li>\(\P(Y_n \text{ is even}) = \frac{1}{2}\left[1 - (1 - 2 p)^n\right]\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Repeated differentiation gives \( P^{(k)}(t) = n^{(k)} p^k (1 - p + p t)^{n-k} \). Hence \( P^{(k)}(1) = n^{(k)} p^k \), which is \( \E\left[X^{(k)} \right]\) by <a class="ref" href="#pgf5">linked result</a> above.</li>
+<li>This follows from <a class="ref" href="#pgf6">linked result</a>.</li>
+<li>This follows from <a class="ref" href="#pgf6">linked result</a>.</li>
+<li>This follows from <a class="ref" href="#pgf4">linked result</a>.</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \(U\) has the binomial distribution with parameters \(m \in \N_+\) and \(p \in [0, 1]\), \(V\) has the binomial distribution with parameters \(n \in \N_+\) and \(q \in [0, 1]\), and that \(U\) and \(V\) are independent.</p>
+<ol class="sub">
+<li>If \(p = q\) then \(U + V\) has the binomial distribution with parameters \(m + n\) and \(p\).</li>
+<li>If \(p \ne q\) then \(U + V\) does not have a binomial distribution.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>From <a class="ref" href="#pgf7">linked result</a> and <a class="ref" href="#btr2">linked result</a>, note that the probability generating function of \(U + V\) is \(P(t) = (1 - p + p t)^m (1 - q + q t)^n\) for \(t \in \R\).</p>
+<ol class="sub">
+<li>If \( p = q \) then \( U + V \) has PGF \( P(t) = (1 - p + p t)^{m + n} \), which is the PGF of the binomial distribution with parameters \( m + n \) and \( p \).</li>
+<li>On the other hand, if \( p \ne q \), the PGF \( P \) does not have the functional form of a binomial PGF.</li>
+</ol>
+</details>
+</div>
+<p>Suppose now that \( p \in (0, 1] \). The trial number \( N \) of the first success in the sequence of Bernoulli trials has the <a href="book62.html">geometric distribution</a> on \( \N_+ \) with success parameter \( p \). The probability density function  \( h \) is given by
+\[h(n) = p (1 - p)^{n-1}, \quad n \in \N_+\]</p>
+<div class="unit">
+<p class="math">Let \(Q\) denote the probability generating function of \(N\). Then</p>
+<ol class="sub">
+<li>\(Q(t) = \frac{p t}{1 - (1 - p)t}\) for \(-\frac{1}{1 - p} \lt t \lt \frac{1}{1 - p}\)</li>
+<li>\(\E\left[N^{(k)}\right] = k! \frac{(1 - p)^{k-1}}{p^k}\) for \( k \in \N \)</li>
+<li>\(\E(N) = \frac{1}{p}\)</li>
+<li>\(\var(N) = \frac{1 - p}{p^2}\)</li>
+<li>\(\P(N \text{ is even}) = \frac{1 - p}{2 - p}\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Using the formula for the sum of a geometric series,
+			\[ Q(t) = \sum_{n=1}^\infty (1 - p)^{n-1} p t^n = p t \sum_{n=1}^\infty [(1 - p) t]^{n-1} = \frac{p t}{1 - (1 - p) t}, \quad \left|(1 - p) t\right| \lt 1  \]</li>
+<li>Repeated differentiation gives \( H^{(k)}(t) = k! p (1 - p)^{k-1} \left[1 - (1 - p) t\right]^{-(k+1)} \) and then the result follows from the inversion <a class="ref" href="#pgf3">linked result</a>.</li>
+<li>This follows from (b) and <a class="ref" href="#pgf6">linked result</a>.</li>
+<li>This follows from (b) and <a class="ref" href="#pgf6">linked result</a>.</li>
+<li>This follows from <a class="ref" href="#pgf4">linked result</a>.</li>
+</ol>
+</details>
+</div>
+<p>The probability that \( N \) is even comes up in the <a href="book62.html#act">alternating coin tossing game</a> with two players.</p>
+<h4 id="poi">The Poisson Distribution</h4>
+<p>Recall that the <a href="book75.html">Poisson distribution</a> has probability density function \(f\) given by
+\[ f(n) = e^{-a} \frac{a^n}{n!}, \quad n \in \N \]
+where \(a \in (0, \infty)\) is a parameter. The Poisson distribution is named after <a class="ancillary">Simeon Poisson</a> and is widely used to model the number of <q>random points</q> in a region of time or space; the parameter is proportional to the size of the region of time or space.</p>
+<div class="unit" id="poi1">
+<p class="math">Suppose that \(N\) has Poisson distribution with parameter \(a \in (0, \infty)\). Let \(P_a\) denote the probability generating function of \(N\). Then</p>
+<ol class="sub">
+<li>\(P_a(t) = e^{a (t - 1)}\) for \(t \in \R\)</li>
+<li>\(\E\left[N^{(k)}\right] = a^k\)</li>
+<li>\(\E(N) = a\)</li>
+<li>\(\var(N) = a\)</li>
+<li>\(\P(N \text{ is even}) = \frac{1}{2}\left(1 + e^{-2 a}\right)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Using the exponential series,
+			\[ P_a(t) = \sum_{n=0}^\infty e^{-a} \frac{a^n}{n!} t^n = e^{-a} \sum_{n=0}^\infty \frac{(a t)^n}{n!} = e^{-a} e^{a t}, \quad t \in \R \]
+			</li>
+<li>Repeated differentiation gives \( P_a^{(k)}(t) = e^{a (t - 1)} a^k \), so the result follows from inversion <a class="ref" href="#pgf3">linked result</a>.</li>
+<li>This follows from (b) and <a class="ref" href="#pgf6">linked result</a>.</li>
+<li>This follows from (b) and propostion <a class="ref" href="#pgf6">linked result</a>.</li>
+<li>This follows from <a class="ref" href="#pgf4">linked result</a>.</li>
+</ol>
+</details>
+</div>
+<p>The Poisson family of distributions is closed with respect to sums of independent variables, a very important property.</p>
+<div class="unit">
+<p class="math">Suppose that \(X, \, Y\) have Poisson distributions with parameters \(a, \, b \in (0, \infty)\), respectively, and that \(X\) and \(Y\) are independent.  Then \(X + Y\) has the Poisson distribution with parameter \(a + b\).</p>
+<details>
+<summary>Details:</summary>
+<p>In the notation of <a class="ref" href="#poi1">linked result</a>, note that \( P_a P_b = P_{a+b} \).</p>
+</details>
+</div>
+<p>The right distribution function of the Poisson distribution does not have a simple, closed-form expression. The following exercise gives an upper bound.</p>
+<div class="unit">
+<p class="math">Suppose that \(N\) has the Poisson distribution with parameter \(a \gt 0\). Then
+	\[ \P(N \ge n) \le e^{n - a} \left(\frac{a}{n}\right)^n, \quad n \gt a \]</p>
+<details>
+<summary>Details:</summary>
+<p>The PGF of \( N \) is \( P(t) = e^{a (t - 1)} \) and hence the MGF is \( P\left(e^t\right) = \exp\left(a e^t - a\right) \). From the Chernov bounds <a class="ref" href="#mgf9">linked result</a> we have
+		\[ \P(N \ge n) \le e^{-t n} \exp\left(a e^t - a\right) = \exp\left(a e^t - a - tn\right) \]
+		If \( n \gt a \) the expression on the right is minimized when \( t = \ln(n / a) \). Substituting gives the upper bound.</p>
+</details>
+</div>
+<p>The following theorem gives an important convergence result that is explored in more detail in the chapter on the <a>Poisson process</a>.</p>
+<div class="unit">
+<p class="math">Suppose that \( p_n \in (0, 1) \) for \( n \in \N_+ \) and that \( n p_n \to a \in (0, \infty)  \) as \( n \to \infty \). Then the binomial distribution with parameters \( n \) and \( p_n \) converges to the Poisson distribution with parameter \( a \) as \( n \to \infty \).</p>
+<details>
+<summary>Details:</summary>
+<p>Let \(P_n\) denote the probability generating function of the binomial distribution with parameters \(n\) and \(p_n\). From <a class="ref" href="#btr2">linked result</a> we have
+		\[ P_n(t) = \left[1 + p_n (t - 1)\right]^n = \left[1 + \frac{n p_n (t - 1)}{n}\right]^n, \quad t \in \R\]
+		Using a famous theorem from calculus, \( P_n(t) \to e^{a (t - 1)} \) as \( n \to \infty \). But this is the PGF of the Poisson distribution with parameter \( a \), so the result follows from the continuity theorem for PGFs</p>
+</details>
+</div>
+<h4 id="exp">The Exponential Distribution</h4>
+<p>Recall that the <a href="book73.html">exponential distribution</a> is a continuous distribution on \([0, \infty)\) with probability density function \(f\) given by
+\[ f(t) = r e^{-r t}, \quad t \in (0, \infty) \]
+where \(r \in (0, \infty)\) is the <dfn>rate parameter</dfn>. This distribution is widely used to model failure times and other random times, and in particular governs the time between arrivals in the <a>Poisson model</a>.</p>
+<div class="unit" id="exp1">
+<p class="math">Suppose that \(T\) has the exponential distribution with rate parameter \(r \in (0, \infty)\) and let \(M\) denote the moment generating function of \(T\). Then</p>
+<ol class="sub">
+<li>\(M(s) = \frac{r}{r - s}\) for \(s \in (-\infty, r)\).</li>
+<li>\(\E(T^n) = n! / r^n\) for \(n \in \N\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\( M(s) = \E\left(e^{s T}\right) = \int_0^\infty e^{s t} r e^{-r t} \, dt = \int_0^\infty r e^{(s - r) t} \, dt = \frac{r}{r - s} \) for \( s \lt r \).</li>
+<li>\( M^{(n)}(s) = \frac{r n!}{(r - s)^{n+1}} \) for \( n \in \N \)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="exp2">
+<p class="math">Suppose that \((T_1, T_2, \ldots)\) is a sequence of independent random variables, each having the exponential distribution with rate parameter \(r \in (0, \infty)\). For \(n \in \N_+\), the moment generating function \( M_n \) of \(U_n = \sum_{i=1}^n T_i\) is given by
+	\[ M_n(s) = \left(\frac{r}{r - s}\right)^n, \quad s \in (-\infty, r) \]</p>
+<details>
+<summary>Details:</summary>
+<p>This follows from <a class="ref" href="#exp1">linked result</a> and <a class="ref" href="#mgf7">linked result</a>.</p>
+</details>
+</div>
+<p>Random variable \(U_n\)in <a class="ref" href="#exp2">linked result</a> has the <a href="book74.html">Erlang distribution</a> with shape parameter \(n\) and rate parameter \(r\), named for <a class="ancillary">Agner Erlang</a>. This distribution governs the \( n \)th arrival time in the <a>Poisson model</a>. and is a special case of the <a href="book74.html">gamma distribution</a>.</p>
+<h4 id="uni">Uniform Distributions</h4>
+<p>Suppose that \( a, \, b \in \R \) and \( a \lt b \). Recall that the <a> continuous uniform distribution</a> on the interval \( [a, b] \) has probability density function \( f \) given by
+\[ f(x) = \frac{1}{b - a}, \quad x \in [a, b] \]
+The distribution corresponds to selecting a point <dfn>at random</dfn> from the interval. Continuous uniform distributions arise in the various <a>geometric probability models</a> and in a variety of other applied problems.</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) is uniformly distributed on the interval \([a, b]\) and let \(M\) denote the moment generating function of \(X\). Then</p>
+<ol class="sub">
+<li>\(M(t) = \frac{e^{b t} - e^{a t}}{(b - a)t}\) if \( t \ne 0 \) and \( M(0) = 1 \)</li>
+<li>\(\E\left(X^n\right) = \frac{b^{n+1} - a^{n + 1}}{(n + 1)(b - a)}\) for \(n \in \N\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\( M(t) = \int_a^b e^{t x} \frac{1}{b - a} \, dx  = \frac{e^{b t} - e^{a t}}{(b - a)t}\) if \( t \ne 0 \). Trivially \( M(0) = 1 \)</li>
+<li>This is a case where the MGF is not helpful, and it's much easier to compute the moments directly: \( \E\left(X^n\right) = \int_a^b x^n \frac{1}{b - a} \, dx = \frac{b^{n+1} - a^{n + 1}}{(n + 1)(b - a)} \)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \((X, Y)\) is uniformly distributed on the triangle \(T = \{(x, y) \in \R^2: 0 \le x \le y \le 1\}\). Compute each of the following:</p>
+<ol class="sub">
+<li>The joint moment generating function of \((X, Y)\).</li>
+<li>The moment generating function of \(X\).</li>
+<li>The moment generating function of \(Y\).</li>
+<li>The moment generating function of \(X + Y\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(M(s, t) = 2 \frac{e^{s+t} - 1}{s (s + t)} - 2 \frac{e^t - 1}{s t}\) if \( s \ne 0, \; t \ne 0\). \( M(0, 0) = 1 \)</li>
+<li>\(M_1(s) = 2 \left(\frac{e^2}{s^2} - \frac{1}{s^2} - \frac{1}{s}\right)\) if \(s \ne 0\). \( M_1(0) = 1 \)</li>
+<li>\(M_2(t) = 2 \frac{t e^t - e^t + 1}{t^2}\) if  \( t \ne 0\). \( M_2(0) = 1 \)</li>
+<li>\(M_+(t) = \frac{e^{2 t} - 1}{t^2} - 2 \frac{e^t - 1}{t^2}\) if \(t \ne 0\). \( M_+(0) = 1 \)</li>
+</ol>
+</details>
+</div>
+<h4>A Bivariate Distribution</h4>
+<div class="unit">
+<p class="math">Suppose that \( (X, Y) \) has probability density function \(f\) given by \(f(x, y) = x + y\) for \((x, y) \in [0, 1]^2\). Compute each of the following:</p>
+<ol class="sub">
+<li>The joint moment generating function \( (X, Y) \).</li>
+<li>The moment generating function of \(X\).</li>
+<li>The moment generating function of \(Y\).</li>
+<li>The moment generating function of \(X + Y\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(M(s, t) = \frac{e^{s+t}(-2 s t + s + t) + e^s(s t - s - t) + s + t}{s^2 t^2}\) if \(s \ne 0, \, t \ne 0\). \( M(0, 0) = 1 \)</li>
+<li>\(M_1(s) = \frac{3 s e^2 - 2 e^2 - s + 2}{2 s^2}\) if \(s \ne 0\). \( M_1(0) = 1 \)</li>
+<li>\(M_2(t) = \frac{3 t e^t - 2 e^t - t + 2}{2 t^2}\) if \(t \ne 0\). \( M_2(0) = 1 \)</li>
+<li>\(M_+(t) = \frac{[e^{2 t}(1 - t) + e^t (t - 2) + 1]}{t^3}\) if \(t \ne 0\). \( M_+(0) = 1 \)</li>
+</ol>
+</details>
+</div>
+<h4 id="nor">The Normal Distribution</h4>
+<p>Recall that the standard <a href="book24.html">normal distribution</a> is a continuous distribution on \(\R\) with probability density function \(\phi\) given by
+\[ \phi(z) = \frac{1}{\sqrt{2 \pi}} e^{-\frac{1}{2} z^2}, \quad z \in \R \]
+Normal distributions are widely used to model physical measurements subject to small, random errors.</p>
+<div class="unit" id="nor1">
+<p class="math">Suppose that \(Z\) has the standard normal distribution and let \(M\) denote the moment generating function of \(Z\). Then</p>
+<ol class="sub">
+<li>\(M(t) = e^{\frac{1}{2} t^2}\) for \(t \in \R\)</li>
+<li>\(\E\left(Z^n\right) = 1 \cdot 3 \cdots (n - 1)\) if \( n \) is even and \(\E\left(Z^n\right) = 0\) if \(n\) is odd.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>First,
+			\[ M(t) = \E\left(e^{t Z}\right) = \int_{-\infty}^\infty e^{t z} \frac{1}{\sqrt{2 \pi}} e^{-z^2 / 2} \, dz = \int_{-\infty}^\infty \frac{1}{\sqrt{2 \pi}} \exp\left(-\frac{z^2}{2} + t z\right) \, dz \]
+			Completing the square in \( z \) gives \(\exp\left(-\frac{z^2}{2} + t z\right) = \exp\left[\frac{1}{2} t^2 - \frac{1}{2}(z - t)^2 \right] = e^{\frac{1}{2} t^2} \exp\left[-\frac{1}{2} (z - t)^2\right] \). hence
+			\[ M(t) = e^{\frac{1}{2} t^2} \int_{-\infty}^\infty \frac{1}{\sqrt{2 \pi}} \exp\left[-\frac{1}{2} (z - t)^2\right] \, dz = e^{\frac{1}{2} t^2} \]
+			because the function of \( z \) in the last integral is the probability density function for the normal distribution with mean \( t \) and variance 1.</li>
+<li>Note that \( M^\prime(t) = t M(t) \). Thus, repeated differentiation gives \( M^{(n)}(t) = p_n(t) M(t) \) for \( n \in \N \), where \( p_n \) is a polynomial of degree \( n \) satisfying \( p_{n+1}^\prime(t) = t p_n(t) + p_n^\prime(t) \). Since \( p_0 = 1 \), it's easy to see that \( p_n \) has only even or only odd terms, depending on whether \( n \) is even or odd, respectively. Thus, \( \E\left(X^n\right) = p_n(0) \). This is 0 if \( n \) is odd, and is the constant term \( 1 \cdot 3 \cdots (n - 1) \) if \( n \) is even. Of course, we can also see that the odd order moments must be 0 by symmetry.</li>
+</ol>
+</details>
+</div>
+<p>More generally, for \(\mu \in \R\) and \(\sigma \in (0, \infty)\), recall that the normal distribution with mean \(\mu\) and standard deviation \(\sigma\) is a continuous distribution on \(\R\) with probability density function \( f \) given by
+\[ f(x) = \frac{1}{\sqrt{2 \pi} \sigma} \exp\left[-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2\right], \quad x \in \R \]
+Moreover, if \( Z \) has the standard normal distribution, then \( X = \mu + \sigma Z \) has the normal distribution with mean \( \mu \) and standard deviation \( \sigma \). Thus, we can easily find the moment generating function of \( X \):</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) has the normal distribution with mean \(\mu\) and standard deviation \(\sigma\). The moment generating function of \(X\) is
+	\[M(t) = \exp\left(\mu t + \frac{1}{2} \sigma^2 t^2\right), \quad t \in \R\]</p>
+<details>
+<summary>Details:</summary>
+<p>This follows easily from <a class="ref" href="#nor1">linked result</a> and <a class="ref" href="#mgf6">linked result</a>: \( X = \mu + \sigma Z \) where \( Z \) has the standard normal distribution. Hence
+		\[ M(t) = \E\left(e^{t X}\right) = e^{\mu t} \E\left(e^{\sigma t Z}\right) = e^{\mu t} e^{\frac{1}{2} \sigma^2 t ^2}, \quad t \in \R \]
+		</p>
+</details>
+</div>
+<p>So the normal family of distributions in closed under location-scale transformations. The family is also closed with respect to sums of independent variables:</p>
+<div class="unit">
+<p class="math">If \(X\) and \(Y\) are independent, normally distributed random variables then \(X + Y\) has a normal distribution.</p>
+<details>
+<summary>Details:</summary>
+<p>Suppose that \( X \) has the normal distribution with mean \( \mu \in \R \) and standard deviation \( \sigma \in (0, \infty) \), and that \( Y \) has the normal distribution with mean \( \nu \in \R \) and standard deviation \( \tau \in (0, \infty) \). By <a class="ref" href="#mgf7">linked result</a>, the MGF of \( X + Y \) is
+		\[ M_{X+Y}(t) = M_X(t) M_Y(t) = \exp\left(\mu t + \frac{1}{2} \sigma^2 t^2\right) \exp\left(\nu t + \frac{1}{2} \tau^2 t^2\right) = \exp\left[(\mu + \nu) t + \frac{1}{2}\left(\sigma^2 + \tau^2\right) t^2 \right] \]
+		which we recognize as the MGF of the normal distribution with mean \( \mu + \nu \) and variance \( \sigma^2 + \tau^2 \). Of course, we already knew that \( \E(X + Y) = \E(X) + \E(Y) \), and since \( X \) and \( Y \) are independent, \( \var(X + Y) = \var(X) + \var(Y) \), so the new information is that the distribution is also normal.</p>
+</details>
+</div>
+<h4 id="par">The Pareto Distribution</h4>
+<p>Recall that the <a>Pareto distribution</a> is a continuous distribution on \([1, \infty)\) with probability density function \(f\) given by
+\[ f(x) = \frac{a}{x^{a + 1}}, \quad x \in [1, \infty) \]
+where \(a \in (0, \infty)\) is the shape parameter. The Pareto distribution, named for <a class="ancillary">Vilfredo Pareto</a>, is a heavy-tailed distribution that is widely used to model financial variables such as income.</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) has the Pareto distribution with shape parameter \( a \), and let \( M \) denote the moment generating function of \( X \). Then</p>
+<ol class="sub">
+<li>\(\E\left(X^n\right) = \frac{a}{a - n}\) if \(n \lt a\) and \(\E\left(X^n\right) = \infty\) if \(n \ge a\)</li>
+<li>\(M(t) = \infty\) for \(t \gt 0\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>We have seen this computation before.  \( \E\left(X^n\right) = \int_1^\infty x^n \frac{a}{x^{a+1}} \, dx = \int_1^\infty x^{n - a - 1} \, dx \). The integral evaluates to \( \frac{a}{a - n} \) if \( n \lt a \) and \( \infty \) if \( n \ge a \).</li>
+<li>This follows from part (a). Since \( X \ge 1 \), \( M(t) \) is increasing in \( t \). Thus \( M(t) \le 1 \) if \( t \lt 0 \). If \( M(t) \lt \infty \) for some \( t \gt 0 \), then \( M(t) \) would be finite for \( t \) in an open interval about 0, in which case \( X \) would have finite moments of all orders. Of course, it's also easy to see directly from the integral that \( M(t) = \infty \) for \( t \gt 0 \)</li>
+</ol>
+</details>
+</div>
+<p>On the other hand, like all distributions on \( \R \), the Pareto distribution has a characteristic function. However, the characteristic function of the Pareto distribution does not have a simple, closed form.</p>
+<h4 id="cau">The Cauchy Distribution</h4>
+<p>Recall that the (standard) <a href="book50.html">Cauchy distribution</a> is a continuous distribution on \(\R\) with probability density function \(f\) given by
+\[ f(x) = \frac{1}{\pi \left(1 + x^2\right)}, \quad x \in \R \]
+and is named for <a class="ancillary">Augustin Cauchy</a>. The graph of \(f\) is known as the <dfn>Witch of Agnesi</dfn>, named for <a class="ancillary">Maria Agnesi</a>.</p>
+<div class="unit">
+<p class="math">Suppose that \( X \) has the standard Cauchy distribution, and let \(M\) denote the moment generating function of \(X\). Then</p>
+<ol class="sub">
+<li>\(\E(X)\) does not exist.</li>
+<li>\(M(t) = \infty\) for \(t \ne 0\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>We have seen this computation before.  \( \int_a^\infty \frac{x}{\pi (1 + x^2)} \, dx = \infty \) and \( \int_{-\infty}^a \frac{x}{\pi (1 + x^2)} \, dx = -\infty \) for every \( a \in \R \), so \( \int_{-\infty}^\infty \frac{x}{\pi (1 + x^2)} \, dx \) does not exist.</li>
+<li>Note that \( \int_0^\infty \frac{e^{t x}}{\pi (1 + x^2) } \, dx = \infty\) if \( t \ge 0 \) and \( \int_{-\infty}^0 \frac{e^{t x}}{\pi (1 + x^2)} \, dx = \infty \) if \( t \le 0 \).</li>
+</ol>
+</details>
+</div>
+<p>Once again, all distributions on \( \R \) have characteristic functions, and the standard Cauchy distribution has a particularly simple one.</p>
+<div class="unit">
+<p class="math">Let \(\chi\) denote the characteristic function of \(X\). Then \(\chi(t) = e^{-\left|t\right|}\) for \(t \in \R\).</p>
+<details>
+<summary>Details:</summary>
+<p>The proof of this result requires contour integrals in the complex plane, and is given in the section on the <a href="book50.html">Cauchy distribution</a>.</p>
+</details>
+</div>
+<h4 id="cex">Counterexample</h4>
+<p>For the Pareto distribution, only some of the moments are finite; so course, the moment generating function cannot be finite in an interval about 0. We will now give an example of a distribution for which <em>all</em> of the moments are finite, yet still the moment generating function is not finite in any interval about 0. Furthermore, we will see two different distributions that have the same moments of all orders.</p>
+<p>Suppose that Z has the standard normal distribution and let \(X = e^Z\). The distribution of \(X\) is known as the (standard) <a>lognormal distribution</a>. This distribution has finite moments of all orders, but infinite moment generating function.</p>
+<div class="unit" id="cex1">
+<p class="math">\(X\) has probability density function \(f\) given by
+	\[ f(x) = \frac{1}{\sqrt{2 \pi} x} \exp\left(-\frac{1}{2} \ln^2(x)\right), \quad x \gt 0 \]</p>
+<ol class="sub">
+<li>\(\E\left(X^n\right) = e^{\frac{1}{2}n^2}\) for \(n \in \N\).</li>
+<li>\(\E\left(e^{t X}\right) = \infty\) for \(t \gt 0\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>We use the <a href="book226.html">change of variables theorem</a>. The transformation is \( x = e^z \) so the inverse transformation is \( z = \ln x \) for \( x \in (0, \infty) \) and \( z \in \R \). Letting \( \phi \) denote the PDF of \( Z \), it follows that the PDF of \( X \) is \( f(x) = \phi(z) \, dz / dx = \phi\left(\ln x\right) \big/ x  \) for \( x \gt 0 \).</p>
+<ol class="sub">
+<li>We use the moment generating function of the standard normal distribution in <a class="ref" href="#nor1">linked result</a>: \( \E\left(X^n\right) = \E\left(e^{n Z}\right) = e^{n^2 / 2}\).</li>
+<li>Note that
+			\[ \E\left(e^{t X}\right) = \E\left[\sum_{n=0}^\infty \frac{(t X)^n}{n!}\right] = \sum_{n=0}^\infty \frac{\E(X^n)}{n!} t^n = \sum_{n=0}^\infty \frac{e^{n^2 / 2}}{n!} t^n = \infty, \quad t \gt 0 \]
+			The <a>interchange of expected value and sum</a> is justified since \( X \) is nonnegative.</li>
+</ol>
+</details>
+</div>
+<p>Next we construct a different distribution with the same moments as \( X \).</p>
+<div class="unit" id="cex2">
+<p class="math">Let \(h\) be the function defined by \(h(x) = \sin\left(2 \pi \ln x \right)\) for \(x \gt 0\) and let \(g\) be the function defined by \(g(x) = f(x)\left[1 + h(x)\right]\) for \(x \gt 0\). Then</p>
+<ol class="sub">
+<li>\(g\) is a probability density function.</li>
+<li>If \( Y \) has probability density function \( g \) then \(\E\left(Y^n\right) = e^{\frac{1}{2} n^2}\) for \(n \in \N\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Note first that \( g(x) \ge 0 \) for \( x \gt 0 \). Next, let \( U \) have the normal distribution with mean \( n \) and variance 1. Using the change of variables \(u = \ln x\) and completing the square shows that for \(n \in \N\),
+		\[ \int_0^\infty x^n f(x) h(x) \, dx = e^{-\frac{1}{2}n^2} \E\left[\sin(2 \pi U)\right] \]
+		From symmetry it follows that \( \int_0^\infty x^n f(x) h(x) \, dx = 0 \) for \( n \in \N \). Therefore
+		\[ \int_0^\infty x^n g(x) \, dx = \int_0^\infty x^n f(x) \, dx + \int_0^\infty x^n f(x) h(x) \, dx = \int_0^\infty x^n f(x) \, dx \]
+		Letting \( n = 0 \) shows that \( g \) is a PDF, and then more generally, the moments of \( Y \) are the same as the moments of \( X \).</p>
+</details>
+</div>
+<figure>
+<figcaption>The graphs of \( f \) and \( g \), probability density functions for two distributions with the same moments of all orders.</figcaption>
+<img alt="Densities of two distributions with the same moments" src="fig/3cbb848c0a2df54d.png"/>
+</figure>
+
+
+</div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

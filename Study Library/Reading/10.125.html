@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>8.5.0 Linear Regression</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter8/8_5_0_linear_regression.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>8.5.0 Linear Regression</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>8.5.0 Linear Regression</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+
+
+
+Sometimes we are interested in obtaining a simple model that explains the relationship between two or more variables. For example, suppose that we are interested in studying the relationship between the income of parents and the income of their children in a certain country. In general, many factors can impact the income of a person. Nevertheless, we suspect that children from wealthier families generally tend to become wealthier when they grow up. Here, we can consider two variables:
+
+<ol>
+<li> The family income can be defined as the average income of parents at a certain period.</li>
+<li> The child income can be defined as his/her average income at a certain period (e.g, age).</li>
+</ol>
+
+To examine the relationship between the two variables, we collect some data
+
+\begin{equation}
+
+   (x_i,y_i), \quad \textrm{ for }i=1,2,\cdots, n,
+
+\end{equation}
+
+where $y_i$ is the average income of the $i$th child, and $x_i$ is the average income of his/her parents. We are often interested in finding a simple model. A <b>linear</b> model is probably the simplest model that we can define, where we write
+
+\begin{align}
+
+   y_i \approx \beta_0+\beta_1 x_i.
+
+\end{align}
+
+Of course, there are other factors that impact each child's future income, so we might write
+
+\begin{align}
+
+   y_i = \beta_0+\beta_1 x_i +\epsilon_i,
+
+\end{align}
+
+where $\epsilon_i$ is modeled as a random variable. More specifically, if we approximate a child's future income by $\hat{y_i}=\beta_0+\beta_1 x_i$, then $\epsilon_i$ indicates the error in our approximation. The goal here is to obtain the best values of $\beta_0$ and $\beta_1$ that result in the smallest errors. In other words, we would like to draw a "line" in the $x-y$ plane that best fits our data points. The line
+
+\begin{align}
+
+   \hat{y} = \beta_0+\beta_1 x
+
+\end{align}
+
+is called the <b>regression line</b>. Figure 8.11 shows the regression line.
+
+
+
+<center>
+<figure>
+<img alt="alpha-color" src="fig/e2b53a16210de2be.png" title="alpha-color"/>
+<figcaption>Figure 8.11 - Regression line is the line that best represents the data points $(x_i,y_i)$.</figcaption>
+</figure>
+</center>
+
+
+
+We may summarize our model as
+
+\begin{align}
+
+   Y = \beta_0+\beta_1 x +\epsilon.
+
+\end{align}
+
+Note that since $\epsilon$ is a random variable, $Y$ is also a random variable. The variable $x$ is called the <b>predictor</b> or the <b>explanatory variable</b>, and the random variable $Y$ is called the <b>response</b> variable. That is, here, we use $x$ to predict/estimate $Y$.
+
+
+
+
+
+			<div class="thinblock">
+<div class="left"><a>← </a><a href="10.124.html" id="previous">previous</a></div>
+<div class="right"><a href="10.126.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

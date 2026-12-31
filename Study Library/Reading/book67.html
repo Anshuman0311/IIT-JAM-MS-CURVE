@@ -1,0 +1,455 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>The Hypergeometric Distribution</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/urn/Hypergeometric.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>The Hypergeometric Distribution</small><div>
+<div class="latex">
+	\(\newcommand{\P}{\mathbb{P}}\)
+	\(\newcommand{\E}{\mathbb{E}}\) 
+	\(\newcommand{\R}{\mathbb{R}}\) 
+	\(\newcommand{\N}{\mathbb{N}}\)
+	\(\newcommand{\bs}{\boldsymbol}\)
+	\(\newcommand{\var}{\text{var}}\)
+	\(\newcommand{\cov}{\text{cov}}\)
+	\(\newcommand{\cor}{\text{cor}}\)
+</div>
+<header>
+
+<h2>2. The Hypergeometric Distribution</h2>
+</header>
+<h3 id="bas">Basic Theory</h3>
+<h4>Dichotomous Populations</h4>
+<div class="unit">
+<p class="dfn">Suppose that we have a <dfn>dichotomous</dfn> population \(D\). That is, a population that consists of two types of objects, which we will refer to as type 1 and type 0. For example, we could have</p>
+<ol class="sub">
+<li>balls in an urn that are either <em>red</em> or <em>green</em></li>
+<li>a batch of components that are either <em>good</em> or <em>defective</em></li>
+<li>a population of people who are either <em>male</em> or <em>female</em></li>
+<li>a population of animals that are either <em>tagged</em> or <em>untagged</em></li>
+<li>voters who are either <em>democrats</em> or <em>republicans</em></li>
+</ol>
+</div>
+<p>Let \(R\) denote the subset  of \(D\) consisting of the type 1 objects, and suppose that \(\#(D) = m\) and \(\#(R) = r\) where \(m \in \N_+\), \(r \in \N\) and \(r \le m\). As in the basic <a>sampling model</a>, we sample \(n\) objects at random from \(D\). In this section, our only concern is in the types of the objects, so let \(X_i\) denote the type of the \(i\)th object chosen (1 or 0) so that the random vector of types is \(\bs{X} = (X_1, X_2, \ldots, X_n)\). Our main interest is the random variable \(Y\) that gives the number of type 1 objects in the sample. Note that \(Y\) is a counting variable, and thus like all counting variables, can be written as a sum of <a href="book156.html">indicator variables</a>, in this case the type variables:
+\[ Y = \sum_{i=1}^n X_i \]
+We will assume initially that the sampling is without replacement, which is usually the realistic setting with dichotomous populations. So in this case, \(n \in \N_+\) and \(n \le m\).</p>
+<h4 id="pdf">The Probability Density Function</h4>
+<p>Recall that since the sampling is without replacement, the unordered sample is uniformly distributed over the set of all combinations of size \(n\) chosen from \(D\). This observation leads to a simple combinatorial derivation of the  <a>probability density function</a> of \(Y\).</p>
+<div class="unit" id="pdf1">
+<p class="math">The probability density function of \(Y\) is given by
+	\[ \P(Y = y) = \frac{\binom{r}{y} \binom{m - r}{n -y}}{\binom{m}{n}}, \quad y \in \left\{\max\{0, n - (m - r)\}, \ldots, \min\{n, r\}\right\} \]</p>
+<details>
+<summary>Details:</summary>
+<p>Consider the unordered outcome, which is uniformly distributed on the set of combinations of size \(n\) chosen from the population of size \(m\). The number of ways to select \(y\) type 1 objects from the \(r\) type 1 objects in the population is \(\binom{r}{y}\). Similarly the number of ways to select the remaining \(n - y\) type 0 objects from the \(m - r\) type 0 objects in the population is \(\binom{m - r}{n - y}\). Finally the number of ways to select the sample of size \(n\) from the population of size \(m\) is \(\binom{m}{n}\).</p>
+</details>
+</div>
+<p>This distribution defined by the probability density function in <a class="ref" href="#pdf1">linked result</a> is known as the <dfn>hypergeometric distribution</dfn> with parameters \(m\), \(r\), and \(n\).</p>
+<div class="unit" id="pdf2">
+<p class="math">Another form of the probability density function of \(Y\) is</p>
+	\[ \P(Y = y) = \binom{n}{y} \frac{r^{(y)} (m - r)^{(n - y)}}{m^{(n)}}, \quad y \in \left\{\max\{0, n - (m - r)\}, \ldots, \min\{n, r\}\right\} \]
+	<details>
+<summary>Details:</summary>
+<p>A combinatorial proof is much like the proof in <a class="ref" href="#pdf1">linked result</a>, except that we consider the ordered sample, which is uniformly distributed on the set of permutations of size \(n\) chosen from the population of \(m\) objects. The binomial coefficient \(\binom{n}{y}\) is the number of ways to select the coordinates where the type 1 objects will go; \(r^{(y)}\) is the number of ways to select an ordered sequence of \(y\) type 1 objects objects; and \((m - r)^{(n-y)}\) is the number of ways to select an ordered sequence of \(n - y\) type 0 objects. Finally \(m^{(n)}\) is the number of ways to select an ordered sequence of \(n\) objects from the population. </p>
+<p>The new form of the PDF can also be derived algebraically by starting with the form in <a class="ref" href="#pdf1">linked result</a>. Use the formula \(\binom{k}{j} = k^{(j)} / j!\) for each binomial coefficient, and then rearrange things a bit.</p>
+</details>
+</div>
+<p>Recall our convention that \(j^{(i)} = \binom{j}{i} = 0\) for \(i \gt j\). With this convention, the two formulas for the probability density function are correct for \(y \in \{0, 1, \ldots, n\}\). We usually use this simpler set as the set of values for the hypergeometric distribution.</p>
+<div class="unit" id="pdf3">
+<p class="math">The hypergeometric distribution is unimodal. Let \(v = \frac{(r + 1)(n + 1)}{m + 2}\). Then</p>
+<ol class="sub">
+<li>\(\P(Y = y) \gt \P(Y = y - 1)\) if and only if \(y \lt v\).</li>
+<li>The mode occurs at \(\lfloor v \rfloor\) if \(v\) is not an integer, and at \(v\) and \(v - 1\) if \(v\) is an integer greater than 0.</li>
+</ol>
+</div>
+<div class="unit" id="pdf4">
+<p class="app">In the <a class="ancillary">ball and urn experiment</a>, select sampling without replacement. Vary the parameters and note the shape of the probability density function. For selected values of the parameters, run the experiment 1000 times and compare the relative frequency function to the probability density function.</p>
+</div>
+<p>You may wonder about the rather exotic name <em>hypergeometric distribution</em>, which seems to have nothing to do with sampling from a dichotomous population. The name comes from a power series, which was studied by <a class="ancillary">Leonhard Euler</a>, <a class="ancillary">Carl Friedrich Gauss</a>, <a class="ancillary">Bernhard Riemann</a>, and others. </p>
+<div class="unit" id="pdf5">
+<p class="math">A (generalized) <dfn>hypergeometric series</dfn> is a power series
+	\[ \sum_{k=0}^\infty a^k x^k \]
+	where \( k \mapsto a_{k+1} \big/ a_k \) is a rational function (that is, a ratio of polynomials).</p>
+</div>
+<p>Many of the basic power series studied in calculus are hypergeometric series, including the ordinary geometric series and the exponential series.</p>
+<div class="unit">
+<p class="math">The <a href="book91.html#pgf">probability generating function</a> of the hypergeometric distribution is a hypergeometric series.</p>
+<details>
+<summary>Details:</summary>
+<p>The PGF is \( P(t) = \sum_{k=0}^n f(k) t^k \) where \( f \) is the hypergeometric PDF in <a class="ref" href="#pdf1">linked result</a>. Simple algebra shows that
+		\[ \frac{f(k+1)}{f(k)} = \frac{(r - k)(n - k)}{(k + 1)(N - r - n + k + 1)} \]</p>
+</details>
+</div>
+<p>In addition, the hypergeometric <a href="book225.html">distribution function</a> can be expressed in terms of a hypergeometric <em>series</em>. These representations are not particularly helpful, so basically were stuck with the non-descriptive term for historical reasons.</p>
+<h4 id="mom">Moments</h4>
+<p>Next we will derive the <a href="book86.html">mean</a> and <a>variance</a> of \(Y\). The exchangeable property of the indicator variables, and  <a>properties of covariance and correlation</a> will play a key role.</p>
+<div class="unit" id="mom1">
+<p class="math">\(\E(X_i) = \frac{r}{m}\) for each \(i\).</p>
+<details>
+<summary>Details:</summary>
+<p>Recall that \(X_i\) is an indicator variable with \(\P(X_i = 1) = r / m\) for each \(i\).</p>
+</details>
+</div>
+<p>From the representation of \( Y \) as the sum of indicator variables, the expected value of \( Y \) is trivial to compute. But just for fun, we give the derivation from the probability density function as well.</p>
+<div class="unit" id="mom2">
+<p class="math">\(\E(Y) = n \frac{r}{m}\).</p>
+<details>
+<summary>Details:</summary>
+<p>The result follows immediately from <a class="ref" href="#mom1">linked result</a> and the additive property of expected value.</p>
+<p>For a second proof from the probability density function, we have
+		\[\E(Y) = \sum_{y=0}^n y \frac{\binom{r}{y} \binom{m - r}{n - y}}{\binom{m}{n}}\]
+		Note that the \(y = 0\) term is 0. For the other terms, we can use the identity \(y \binom{r}{y} = r \binom{r-1}{y-1}\) to get
+		\[\E(Y) = \frac{r}{\binom{m}{n}} \sum_{y=1}^n \binom{r - 1}{y - 1} \binom{m - r}{n - y}\]
+		But substituting \(k = y - 1\) and using another fundamental identity,
+		\[\sum_{y=1}^n \binom{r - 1}{y - 1} \binom{m - r}{n - y} = \sum_{k=0}^{n-1} \binom{r - 1}{k} \binom{m - r}{n - 1 - k} = \binom{m - 1}{n - 1}\]
+		So substituting and doing a bit of algebra gives \(\E(Y) = n \frac{r}{m}\). </p>
+</details>
+</div>
+<p>Next we turn to the variance of the hypergeometric distribution. For that, we will need not only the variances of the indicator variables, but their covariances as well.</p>
+<div class="unit" id="mom3">
+<p class="math">\(\var(X_i) = \frac{r}{m}(1 - \frac{r}{m})\) for each \(i\).</p>
+<details>
+<summary>Details:</summary>
+<p>Again this follows because \(X_i\) is an indicator variable with \(\P(X_i = 1) = r / m\) for each \(i\).</p>
+</details>
+</div>
+<div class="unit" id="mom4">
+<p class="math">For distinct \(i, \; j\), </p>
+<ol class="sub">
+<li>\(\cov\left(X_i, X_j\right) = -\frac{r}{m}(1 - \frac{r}{m}) \frac{1}{m - 1}\)</li>
+<li>\(\cor\left(X_i, X_j\right) = -\frac{1}{m - 1}\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Note that \(X_i \, X_j\) is an indicator variable that indicates the event that the \(i\)th and \(j\)th objects are both type 1. By the exchangeable property, \(\P\left(X_i \, X_j = 1\right) = \P(X_i = 1) \P\left(X_j = 1 \mid X_i = 1\right) = \frac{r}{m} \frac{r-1}{m-1}\). Part (a) then follows from \(\cov\left(X_i, X_j\right) = \E\left(X_i X_j\right) - \E(X_i) \E\left(X_j\right)\). Part (b) follows from part (a) and the definition of correlation.</p>
+</details>
+</div>
+<p>Note that the event of a type 1 object on draw \(i\) and the event of a type 1 object on draw \(j\) are negatively correlated, but the correlation depends only on the population size and not on the number of type 1 objects. Note also that the correlation is perfect if \(m = 2\), which must be the case.</p>
+<div class="unit" id="mom5">
+<p class="math">\(\var(Y) = n \frac{r}{m} (1 - \frac{r}{m}) \frac{m - n}{m - 1}\).</p>
+<details>
+<summary>Details:</summary>
+<p>This result follows from exercose <a class="ref" href="#mom3">linked result</a> and <a class="ref" href="#mom4">linked result</a>. Recall that the variance of \(Y\) is the sum of \(\cov\left(X_i, X_j\right)\) over all \(i\) and \(j\).</p>
+</details>
+</div>
+<p>Note that \(\var(Y) = 0\) if \(r = 0\) or \(r = m\) or \(n = m\), which must be true since \(Y\) is deterministic in each of these cases.</p>
+<div class="unit" id="mom6">
+<p class="app">In the <a class="ancillary">ball and urn experiment</a>, select sampling without replacement. Vary the parameters and note the size and location of the mean \(\pm\) standard deviation bar. For selected values of the parameters, run the experiment 1000 times and compare the empirical mean and standard deviation to the true mean and standard deviation.</p>
+</div>
+<h4 id="wth">Sampling with Replacement</h4>
+<p>Suppose now that the sampling is <em>with</em> replacement, even though this is usually not realistic in applications.</p>
+<div class="unit" id="wth1">
+<p class="math">\((X_1, X_2, \ldots, X_n)\) is a sequence of \(n\) <a> Bernoulli trials</a> with success parameter \(\frac{r}{m}\).</p>
+</div>
+<p>The following results now follow immediately from the general theory of Bernoulli trials, although modifications of the arguments above could also be used.</p>
+<div class="unit" id="wth2">
+<p class="math">\(Y\) has the <a href="book61.html">binomial distribution</a> with parameters \(n\) and \(\frac{r}{m}\):
+	\[ \P(Y = y) = \binom{n}{y} \left(\frac{r}{m}\right)^y \left(1 - \frac{r}{m}\right)^{n-y}, \quad y \in \{0, 1, \ldots, n\} \]</p>
+</div>
+<div class="unit" id="wth3">
+<p class="math">The mean and variance of \(Y\) are</p>
+<ol class="sub">
+<li>\(\E(Y) = n \frac{r}{m}\)</li>
+<li>\(\var(Y) = n \frac{r}{m} (1 - \frac{r}{m})\)</li>
+</ol>
+</div>
+<p>Note that for any values of the parameters, the mean of \(Y\) is the same, whether the sampling is with or without replacement. On the other hand, the variance of \(Y\) is smaller, by a factor of \(\frac{m - n}{m - 1}\), when the sampling is without replacement than with replacement. It certainly makes sense that the variance of \(Y\) should be smaller when sampling without replacement, since each selection reduces the variablility in the population that remains. The factor \(\frac{m - n}{m - 1}\) is sometimes called the <dfn>finite population correction factor</dfn>.</p>
+<div class="unit" id="wth4">
+<p class="app">In the <a class="ancillary">ball and urn experiment</a>, vary the parameters and switch between sampling without replacement and sampling with replacement. Note the difference between the graphs of the hypergeometric probability density function and the binomial probability density function. Note also the difference between the mean \( \pm \) standard deviation bars. For selected values of the parameters and for the two different sampling modes, run the simulation 1000 times.</p>
+</div>
+<h4 id="bin">Convergence of the Hypergeometric Distribution to the Binomial</h4>
+<p>Suppose that the population size \(m\) is very large compared to the sample size \(n\). In this case, it seems reasonable that sampling  <em>without</em> replacement is not too much different than sampling  <em>with</em> replacement, and hence the hypergeometric distribution should be well approximated by the binomial. The following exercise makes this observation precise. Practically, it is a valuable result, since the binomial distribution has fewer parameters. More specifically, we do not need to know the population size \(m\) and the number of type 1 objects \(r\) <em>individually</em>, but only in the <em>ratio</em> \(r / m\).</p>
+<div class="unit" id="bin1">
+<p class="math">Suppose that \(r_m \in \{0, 1, \ldots, m\}\) for each \(m \in \N_+\) and that \(r_m / m \to p \in [0, 1]\) as \(m \to \infty\). Then for fixed \(n\), the hypergeometric probability density function with parameters \(m\), \(r_m\), and \(n\) converges to the binomial probability density function with parameters \(n\) and \(p\) as \(m \to \infty\)</p>
+<details>
+<summary>Details:</summary>
+<p>Consider the second version of the hypergeometric PDF in <a class="ref" href="#pdf2">linked result</a>. In the fraction, note that there are \(n\) factors in the numerator and \(n\) in the denominator.  Suppose we pair the factors to write the original fraction as the product of \(n\) fractions. The first \(y\) fractions have the form \(\frac{r_m - i}{m - i}\) where \(i\) does not depend on \(m\). Hence each of these fractions converge to \(p\) as \(m \to \infty\). The remaining \(n - y\) fractions have the form \(\frac{m - r_m - j}{m - y - j}\), where again, \(j\) does not depend on \(m\). Hence each of these fractions converges to \(1 - p\) as \(m \to \infty\).</p>
+</details>
+</div>
+<p>The type of convergence in the previous exercise is known as <a href="book227.html">convergence in distribution</a>.</p>
+<div class="unit" id="bin2">
+<p class="app">In the <a class="ancillary">ball and urn experiment</a>, vary the parameters and switch between sampling without replacement and sampling with replacement. Note the difference between the graphs of the hypergeometric probability density function and the binomial probability density function. In particular, note the similarity when \(m\) is large and \(n\) small. For selected values of the parameters, and for both sampling modes, run the experiment 1000 times.</p>
+</div>
+<div class="unit" id="bin3">
+<p class="math">In the setting of <a class="ref" href="#bin1">linked result</a>, note that the mean and variance of the hypergeometric distribution converge to the mean and variance of the binomial distribution as \(m \to \infty\).</p>
+</div>
+<h3 id="inf">Inferences in the Hypergeometric Model</h3>
+<p>In many real problems, the parameters \(r\) or \(m\) (or both) may be unknown. In this case we are interested in drawing inferences about the unknown parameters based on our observation of \(Y\), the number of type 1 objects in the sample. We will assume initially that the sampling is without replacement, the realistic setting in most applications.</p>
+<h4 id="esr">Estimation of \(r\) with \(m\) Known</h4>
+<p>Suppose that the size of the population \(m\) is known but that the number of type 1 objects \(r\) is unknown. This type of problem could arise, for example, if we had a batch of \(m\) manufactured items containing an unknown number \(r\) of defective items. It would be too costly to test all \(m\) items (perhaps even destructive), so we might instead select \(n\) items at random and test those.</p>
+<p>A simple <a href="book129.html">estimator</a> of \(r\) can be derived by hoping that the <em>sample</em> proportion of type 1 objects is close to the <em>population</em> proportion of type 1 objects. That is,
+\[ \frac{Y}{n} \approx \frac{r}{m} \implies r \approx \frac{m}{n} Y \]
+Thus, our estimator of \(r\) is \(\frac{m}{n} Y\). This method of deriving an estimator is known as the <a href="book130.html">method of moments</a>.</p>
+<div class="unit" id="esr1">
+<p class="math">\(\E \left(\frac{m}{n} Y \right) = r\)</p>
+<details>
+<summary>Details:</summary>
+<p>This follows from <a class="ref" href="#mom2">linked result</a>, and the scaling property of expected value.</p>
+</details>
+</div>
+<p>The result in <a class="ref" href="#esr1">linked result</a> means that \(\frac{m}{n} Y\) is an <dfn>unbiased</dfn> estimator of \(r\). Hence the <a>variance</a> is a measure of the quality of the estimator, in the mean square sense.</p>
+<div class="unit" id="esr2">
+<p class="math">\(\var \left(\frac{m}{n} Y \right) = (m - r) \frac{r}{n} \frac{m - n}{m - 1}\).</p>
+<details>
+<summary>Details:</summary>
+<p>This follows from <a class="ref" href="#mom5">linked result</a> and standard properties of variance.</p>
+</details>
+</div>
+<div class="unit" id="esr3">
+<p class="math">For fixed \(m\) and \(r\), \(\var\left(\frac{m}{n} Y\right) \downarrow 0\) as \(n \uparrow m\).</p>
+</div>
+<p>Thus, the estimator improves as the sample size increases; this property is known as <dfn>consistency</dfn>.</p>
+<div class="unit" id="esr4">
+<p class="app">In the <a class="ancillary">ball and urn experiment</a>, select sampling without replacement. For selected values of the parameters, run the experiment 100 times and note the estimate of \(r\) on each run.</p>
+<ol class="sub">
+<li>Compute the average error and the average squared error over the 100 runs.</li>
+<li>Compare the average squared error with the mean square error in <a class="ref" href="#esr2">linked result</a>.</li>
+</ol>
+</div>
+<p>Often we just want to estimate the <em>ratio</em> \(r / m\) (particularly if we don't know \(m\) either. In this case, the natural estimator is the sample proportion \(Y / n\).</p>
+<div class="unit" id="esr5">
+<p class="math">The estimator of \(\frac{r}{m}\) has the following properties:</p>
+<ol class="sub">
+<li>\( \E\left(\frac{Y}{n}\right) = \frac{r}{m} \), so the estimator is unbiased.</li>
+<li>\( \var\left(\frac{Y}{n}\right) = \frac{1}{n} \frac{r}{m} (1 - \frac{r}{m} \frac{m - n}{m - 1}) \)</li>
+<li>\( \var\left(\frac{Y}{n}\right) \downarrow 0 \) as \( n \uparrow m \) so the estimator is consistent.</li>
+</ol>
+</div>
+<h4 id="esm">Estimation of \(m\) with \(r\) Known</h4>
+<p>Suppose now that the number of type 1 objects \(r\) is known, but the population size \(m\) is unknown. As an example of this type of problem, suppose that we have a lake containing \(m\) fish where \(m\) is unknown. We capture \(r\) of the fish, tag them, and return them to the lake. Next we capture \(n\) of the fish and observe \(Y\), the number of tagged fish in the sample. We wish to estimate \(m\) from the observed value of \(Y\). In this context, the estimation problem is sometimes called the <dfn>capture-recapture problem</dfn>.</p>
+<div class="unit" id="esm1">
+<p class="math">Do you think that the main assumption of the sampling model, namely equally likely samples, would be satisfied for a real capture-recapture problem? Explain.</p>
+</div>
+<p>Once again, we can use the method of moments to derive a simple estimate of \(m\), by hoping that the <em>sample</em> proportion of type 1 objects is close the <em>population</em> proportion of type 1 objects. That is,
+\[ \frac{Y}{n} \approx \frac{r}{m} \implies m \approx \frac{n r}{Y} \]
+Thus, our estimator of \(m\) is \(\frac{n r}{Y}\) if \(Y \gt 0\) and is \(\infty\) if \(Y = 0\).</p>
+<div class="unit" id="esm2">
+<p class="app">In the <a class="ancillary">ball and urn experiment</a>, select sampling without replacement. For selected values of the parameters, run the experiment 100 times.</p>
+<ol class="sub">
+<li>On each run, compare the true value of \(m\) with the estimated value.</li>
+<li>Compute the average error and the average squared error over the 100 runs.</li>
+</ol>
+</div>
+<div class="unit" id="esm3">
+<p class="math">If \(y \gt 0\) then \(\frac{n r}{y}\) maximizes \(\P(Y = y)\) as a function of \(m\) for fixed \(r\) and \(n\). This means that \(\frac{n r}{Y}\) is a <a href="book131.html">maximum likelihood estimator</a> of \(m\).</p>
+</div>
+<div class="unit" id="esm4">
+<p class="math">\(\E\left(\frac{n r}{Y}\right) \ge m\).</p>
+<details>
+<summary>Details:</summary>
+<p>This result follows from <a>Jensen's inequality</a> since \(y \mapsto \frac{n r}{y}\) is a convex function on \((0, \infty)\).</p>
+</details>
+</div>
+<p>So the estimator is <em>positivley biased</em> and tends to over-estimate \(m\). Indeed, if \(n \le m - r\), so that \(\P(Y = 0) \gt 0\) then \(\E\left(\frac{n r}{Y}\right) = \infty\). Another approach to estimating the population size \(m\) will be explored in the section on <a>order statistics</a>.</p>
+<h4 id="esw">Sampling with Replacement</h4>
+<p>Suppose now that the sampling is with replacement, even though this is unrealistic in most applications. In this case, \(Y\) has the  <a href="book61.html">binomial distribution</a> with parameters \(n\) and \(\frac{r}{m}\). The estimators of \(r\) with \(m\) known, \(\frac{r}{m}\), and \(m\) with \(r\) known make sense, just as before, but have slightly different properties.</p>
+<div class="unit" id="esw1">
+<p class="math">The estimator \(\frac{m}{n}Y\) of \(r\) with \(m\) known satisfies</p>
+<ol class="sub">
+<li>\(\E\left(\frac{m}{n} Y\right) = r\)</li>
+<li>\(\var\left(\frac{m}{n}Y \right) = \frac{r(m - r)}{n}\)</li>
+</ol>
+</div>
+<div class="unit" id="esw2">
+<p class="math">The estimator \(\frac{1}{n}Y\) of \(\frac{r}{m}\) satisfies</p>
+<ol class="sub">
+<li>\(\E\left(\frac{1}{n} Y\right) = \frac{r}{m}\)</li>
+<li>\(\var\left(\frac{1}{n}Y \right) = \frac{1}{n} \frac{r}{m}(1 - \frac{r}{m})\)</li>
+</ol>
+</div>
+<p>So the estimators are still unbiased and consistent, but have larger mean square error than before. Thus, sampling without replacement works better, for any values of the parameters, than sampling with replacement.</p>
+<div class="unit" id="esw3">
+<p class="app">In the <a class="ancillary">ball and urn experiment</a>, select sampling with replacement. For selected values of the parameters, run the experiment 100 times.</p>
+<ol class="sub">
+<li>On each run, compare the true value of \(r\) with the estimated value.</li>
+<li>Compute the average error and the average squared error over the 100 runs.</li>
+</ol>
+</div>
+<h3 id="exe">Examples and Applications</h3>
+<div class="unit" id="exe1">
+<p class="math">A batch of 100 computer chips contains 10 defective chips. Five chips are chosen at random, without replacement. Find each of the following:</p>
+<ol class="sub">
+<li>The probability density function of the number of defective chips in the sample.</li>
+<li>The mean and variance of the number of defective chips in the sample</li>
+<li>The probability that the sample contains at least one defective chip.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Let \(Y\) denote the number of defective chips in the sample</p>
+<ol class="sub">
+<li>\(\P(Y = y) = \frac{\binom{10}{y} \binom{90}{5 - y}}{\binom{100}{5}}, \quad y \in \{0, 1, 2, 3, 4, 5\}\)</li>
+<li>\(\E(Y) = 0.5\), \(\var(Y) = 0.432\)</li>
+<li>\(\P(Y \gt 0) = 0.416\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="exe2">
+<p class="math">A club contains 50 members; 20 are men and 30 are women. A committee of 10 members is chosen at random. Find each of the following:</p>
+<ol class="sub">
+<li>The probability density function of the number of women on the committee.</li>
+<li>The mean and variance of the number of women on the committee.</li>
+<li>The mean and variance of the number of men on the committee.</li>
+<li>The probability that the committee members are all the same gender.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p> Let \(Y\) denote the number of women, so that \(Z = 10 - Y\) is the number of men.</p>
+<ol class="sub">
+<li>\(\P(Y = y) = \frac{\binom{30}{y} \binom{20}{10 - y}}{\binom{50}{10}}, \quad y \in \{0, 1, \ldots, 10\}\)</li>
+<li>\(\E(Y) = 6, \var(Y) = 1.959\)</li>
+<li>\(\E(Z) = 4\), \(\var(Z) = 1.959\)</li>
+<li>\(\P(Y = 0) + \P(Y = 10) = 0.00294\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="exe3">
+<p class="math">A small pond contains 1000 fish; 100 are tagged. Suppose that 20 fish are caught. Find each of the following:</p>
+<ol class="sub">
+<li>The probability density function of the number of tagged fish in the sample.</li>
+<li>The mean and variance of the number of tagged fish in the sample.</li>
+<li>The probability that the sample contains at least 2 tagged fish.</li>
+<li>The binomial approximation to the probability in (c).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Let \(Y\) denote the number of tagged fish in the sample</p>
+<ol class="sub">
+<li>\(\P(Y = y) = \frac{\binom{100}{y} \binom{900}{20-y}}{\binom{1000}{20}}, \quad y \in \{0, 1, \ldots, 20\}\)</li>
+<li>\(\E(Y) = 2\), \(\var(Y) = \frac{196}{111}\)</li>
+<li>\(\P(Y \ge 2) = 0.6108\)</li>
+<li>\(\P(Y \ge 2) = 0.6083\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="exe4">
+<p class="math">Forty percent of the registered voters in a certain district prefer candidate \(A\). Suppose that 10 voters are chosen at random. Find each of the following:</p>
+<ol class="sub">
+<li>The probability density function of the number of voters in the sample who prefer \(A\).</li>
+<li>The mean and variance of the number of voters in the sample who prefer \(A\).</li>
+<li>The probability that at least 5 voters in the sample prefer \(A\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\P(Y = y) = \binom{10}{y} (0.4)^y (0.6)^{10-y}, \quad y \in \{0, 1, \ldots, 10\}\)</li>
+<li>\(\E(Y) = 4\), \(\var(Y) = 2.4\)</li>
+<li>\(\P(Y \ge 5) = 0.3669\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="exe5">
+<p class="math">Suppose that 10 memory chips are sampled at random and without replacement from a batch of 100 chips. The chips are tested and 2 are defective. Estimate the number of defective chips in the entire batch. </p>
+<details>
+<summary>Details:</summary>
+<p>20</p>
+</details>
+</div>
+<div class="unit" id="exe6">
+<p class="math">A voting district has 5000 registered voters. Suppose that 100 voters are selected at random and polled, and that 40 prefer candidate \(A\). Estimate the number of voters in the district who prefer candidate \(A\). </p>
+<details>
+<summary>Details:</summary>
+<p>2000</p>
+</details>
+</div>
+<div class="unit" id="exe7">
+<p class="math">From a certain lake, 200 fish are caught, tagged and returned to the lake. Then 100 fish are caught and it turns out that 10 are tagged. Estimate the population of fish in the lake. </p>
+<details>
+<summary>Details:</summary>
+<p>2000</p>
+</details>
+</div>
+<h4 id="car">Cards</h4>
+<p>Recall that the general <dfn>card experiment</dfn> is to select \(n\) cards at random and without replacement from a standard deck of 52 cards.  The special case \(n = 5\) is the <dfn>poker experiment</dfn> and the special case \(n = 13\) is the <dfn>bridge experiment</dfn>.</p>
+<div class="unit" id="car1">
+<p class="math">In a poker hand, find the probability density function, mean, and variance of the following random variables:</p>
+<ol class="sub">
+<li>The number of spades</li>
+<li>The number of aces</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Let \(U\) denote the number of spades and \(V\) the number of aces.</p>
+<ol class="sub">
+<li>\(\P(U = u) = \frac{\binom{13}{u} \binom{39}{5-u}}{\binom{52}{5}}, \quad u \in \{0, 1, \ldots, 5\}\), \(\E(U) = \frac{5}{4}\), \(\var(U) = \frac{235}{272}\)</li>
+<li>\(\P(V = v) = \frac{\binom{4}{v} \binom{48}{5-v}}{\binom{52}{5}}, \quad v \in \{0, 1, 2, 3, 4\}\), \(\E(V) = \frac{5}{13}\), \(\var(V) = \frac{940}{2873}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="car2">
+<p class="math">In a bridge hand, find each of the following:</p>
+<ol class="sub">
+<li>The probability density function, mean, and variance of the number of hearts</li>
+<li>The probability density function, mean, and variance of the number of cards of denoomination 10 or higher.</li>
+<li>The probability that the hand has no cards of denomination 10 or higher. A hand of this kind is known as a Yarborough, in honor of <a class="ancillary">Second Earl of Yarborough</a>.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Let \(U\) denote the number of hearts and \(V\) the number of cards of denomination 10 or higher.</p>
+<ol class="sub">
+<li>\(\P(U = u) = \frac{\binom{13}{u} \binom{39}{13-u}}{\binom{52}{13}}, \quad u \in \{0, 1, \ldots, 13\}\), \(\E(U) = \frac{13}{4}\), \(\var(U) = \frac{507}{272}\)</li>
+<li>\(\P(V = v) = \frac{\binom{20}{v} \binom{32}{13-v}}{\binom{52}{13}}, \quad v \in \{0, 1, \ldots, 13\}\), \(\E(V) = 5\), \(\var(V) = 2.353 \)</li>
+<li>\( \frac{5394}{9\,860\,459} \approx 0.000547 \)</li>
+</ol>
+</details>
+</div>
+<h4 id="rnd">The Randomized Urn</h4>
+<p>An interesting thing to do in almost any parametric probability model is to randomize one or more of the parameters.  Done in the right way, this often leads to an interesting new parametric model, since the distribution of the randomized parameter will often itself belong to a parametric family.  This is also the natural setting to apply Bayes' theorem.</p>
+<p>In this section, we will randomize the number of type 1 objects in the basic hypergeometric model.  Specifically, we assume that we have \(m\) objects in the population, as before.  However, instead of a fixed number \(r\) of type 1 objects, we assume that each of the \(m\) objects in the population, independently of the others, is type 1 with probability \(p\) and type 0 with probability \(1 - p\). We have eliminated one parameter, \(r\), in favor of a new parameter \(p\) with values in the interval \([0, 1]\). Let \(U_i\) denote the type of the \(i\)th object in the population, so that \(\bs{U} = (U_1, U_2, \ldots, U_n)\) is a sequence of Bernoulli trials with success parameter \(p\). Let \(V = \sum_{i=1}^m U_i\) denote the number of type 1 objects in the population, so that \(V\) has the binomial distribution with parameters \(m\) and \(p\).</p>
+<p>As before, we sample \(n\) object from the population. Again we let \(X_i\) denote the type of the \(i\)th object sampled, and we let \(Y = \sum_{i=1}^n X_i\) denote the number of type 1 objects in the sample. We will consider sampling with and without replacement. In the first case, the sample size can be any positive integer, but in the second case, the sample size cannot exceed the population size. The key technique in the analysis of the randomized urn is to <em>condition on \(V\)</em>. If we know that \(V = r\), then the model reduces to the model studied above: a population of size \(m\) with \(r\) type 1 objects, and a sample of size \(n\).</p>
+<div class="unit" id="rnd1">
+<p class="math">With either type of sampling, \(\P(X_i = 1) = p\)</p>
+<details>
+<summary>Details:</summary>
+<p>\(\P(X_i = 1) = \E\left[\P(X_i = 1 \mid V)\right] = \E(V / m) = p\)</p>
+</details>
+</div>
+<p>Thus, in either model, \(\bs{X}\) is a sequence of identically distributed indicator variables. Ah, but what about dependence?</p>
+<div class="unit" id="rnd2">
+<p class="math">Suppose that the sampling is without replacement. Let \((x_1, x_2, \ldots, x_n) \in \{0, 1\}^n\) and let \(y = \sum_{i=1}^n x_i\). Then
+	\[ \P(X_1 = x_1, X_2 = x_2, \ldots, X_n = x_n) = p^y (1 - p)^{n-y} \]</p>
+<details>
+<summary>Details:</summary>
+<p>Conditioning on \(V\) gives
+		\[ \P(X_1 = x_1, X_2 = x_2, \ldots, X_n = x_n) = \E\left[\P(X_1 = x_1, X_2 = x_2, \ldots, X_n = x_n \mid V)\right] =  \E\left[\frac{V^{(y)} (m - V)^{(n-y)}}{m^{(n)}}\right] \]
+		Now let \(G(s, t) = \E(s^V t^{m - V})\).  Note that \(G\) is a is a <a href="book91.html#pgf">probability generating function</a> of sorts. From the binomial theorem, \(G(s, t) = [p s + (1 - p)t]^m\). Let \(G_{j,k}\) denote the partial derivative of \(G\) of order \(j + k\), with \(j\) derivatives with respect to the first argument and \(k\) derivatives with respect to the second argument. From the definition of \(G\), \(G_{j,k}(1, 1) = \E[V^{(j)} (m - V)^{(k)}]\). But from the binomial representation, \(G_{j,k}(1,1) = m^{j+k} p^j (1 - p)^k\)</p>
+</details>
+</div>
+<p>From the joint distribution in <a class="ref" href="#rnd2">linked result</a>, we see that \(\bs{X}\) is a sequence of Bernoulli trials with success parameter \(p\), and hence \(Y\) has the binomial distribution with parameters \(n\) and \(p\).  We could also argue that \(\bs{X}\) is a Bernoulli trials sequence directly, by noting that \(\{X_1, X_2, \ldots, X_n\}\) is a randomly chosen subset of \(\{U_1, U_2, \ldots, U_m\}\).</p>
+<div class="unit" id="rnd3">
+<p class="math">Suppose now that the sampling is with replacement. Again, let \((x_1, x_2, \ldots, x_n) \in \{0, 1\}^n\) and let \(y = \sum_{i=1}^n x_i\). Then
+	\[ \P(X_1 = x_1, X_2 = x_2, \ldots, X_n = x_n) = \E\left[\frac{V^y (m - V)^{n-y}}{m^n}\right] \]</p>
+<details>
+<summary>Details:</summary>
+<p>The result follows as before by conditioning on \(V\):
+		\[ \P(X_1 = x_1, X_2 = x_2, \ldots, X_n = x_n) = \E\left[\P(X_1 = x_1, X_2 = x_2, \ldots, X_n = x_n \mid V)\right] =  \E\left[\frac{V^y (m - V)^{n-y}}{m^n}\right] \]</p>
+</details>
+</div>
+<p>A closed form expression for the joint distribution of \(\bs{X}\) in <a class="ref" href="#rnd3">linked result</a>, in terms of the parameters \(m\), \(n\), and \(p\) is not easy, but it is at least clear that the joint distribution will not be the same as the one when the sampling is without replacement in <a class="ref" href="#rnd2">linked result</a>. In particular, \(\bs{X}\) is a dependent sequence. Note however that \(\bs{X}\) is an exchangeable sequence, since the joint distribution is invariant under a permutation of the coordinates (this is a simple consequence of the fact that the joint distribution depends only on the sum \(y\)). For the exercises that follow, we assume again that the sampling is with replacement.</p>
+<div class="unit" id="rnd4">
+<p class="math">The probability density function of \(Y\) is given by
+	\[ \P(Y = y) = \binom{n}{y} \E\left[\frac{V^y (m - V)^{n - y}}{m^n} \right], \quad y \in \{0, 1, \ldots, n\} \]</p>
+</div>
+<div class="unit" id="rnd5">
+<p class="math">Suppose that \(i\) and \(j\) are distinct indices. The covariance and correlation of \((X_i, X_j)\) are</p>
+<ol class="sub">
+<li>\(\cov\left(X_i, X_j\right) = \frac{p (1 - p)}{m}\)</li>
+<li>\(\cor\left(X_i, X_j\right) = \frac{1}{m}\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Conditioning on \(V\) once again we have \(\P\left(X_i = 1, X_j = 1\right) = \E\left[\left(\frac{V}{m}\right)^2\right] = \frac{p(1 - p)}{m} + p^2\). The results now follow from standard formulas for covariance and correlation. </p>
+</details>
+</div>
+<div class="unit" id="rnd6">
+<p class="math">The mean and variance of \(Y\) are</p>
+<ol class="sub">
+<li>\(\E(Y) = n p\)</li>
+<li>\(\var(Y) = n p (1 - p) \frac{m + n - 1}{m}\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Part (a) follows from <a class="ref" href="#rnd1">linked result</a> and the additive property of expected value. Part (b) follows from <a class="ref" href="#rnd5">linked result</a>. Recall again that the variance of \(Y\) is the sum of \(\cov\left(X_i, X_j\right)\) over all \(i\) and \(j\).</p>
+</details>
+</div>
+<p>Let's conclude with an interesting observation: For the randomized urn, \(\bs{X}\) is a sequence of independent variables when the sampling is without replacement but a sequence of dependent variables when the sampling is with replacement—just the opposite of the situation for the deterministic urn with a fixed number of type 1 objects.</p>
+
+
+</div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

@@ -1,0 +1,803 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>The Binomial Distribution</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/bernoulli/Binomial.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>The Binomial Distribution</small><div>
+<div class="latex">
+	\(\newcommand{\P}{\mathbb{P}}\)
+	\(\newcommand{\E}{\mathbb{E}}\) 
+	\(\newcommand{\R}{\mathbb{R}}\) 
+	\(\newcommand{\N}{\mathbb{N}}\)
+	\(\newcommand{\bs}{\boldsymbol}\)
+	\(\newcommand{\var}{\text{var}}\) 
+	\(\newcommand{\skw}{\text{skew}}\) 
+	\(\newcommand{\kur}{\text{kurt}}\) 
+</div>
+<header>
+
+<h2>2. The Binomial Distribution</h2>
+</header>
+<h3 id="the">Basic Theory</h3>
+<h4 id="dfn">Definitions</h4>
+<p>Our <a>random experiment</a> is to perform a sequence of <a>Bernoulli trials </a> \(\bs{X} = (X_1, X_2, \ldots) \). Recall that \(\bs{X}\) is a sequence of independent, identically distributed indicator random variables, and in the usual language of reliability, 1 denotes success and 0 denotes failure. The common probability of success \( p = \P(X_i = 1) \), is the basic parameter of the process. In statistical terms, the first \(n\) trails \((X_1, X_2, \ldots, X_n)\) form a <a href="book142.html">random sample</a> of size \(n\) from the Bernoulli distribution.</p>
+<p>In this section we will study the <a href="book156.html">random variable</a> that gives the number of successes in the first \(n\) trials and the random variable that gives the proportion of successes in the first \(n\) trials. The underlying distribution, the binomial distribution, is one of the most important in probability theory, and so deserves to be studied in considerable detail. As you will see, some of the results in this section have two or more proofs. In almost all cases, note that the proof from Bernoulli trials is the simplest and most elegant.</p>
+<div class="unit" id="dfn1">
+<p class="math">For \( n \in \N \), the number of successes in the first \(n\) trials is the random variable
+	\[ Y_n = \sum_{i=1}^n X_i, \quad n \in \N\]
+	The distribution of \( Y_n \) is the <dfn>binomial distribution</dfn> with trial parameter \( n \) and success parameter \( p \).</p>
+</div>
+<p>Note that \(\bs{Y} = (Y_0, Y_1, \ldots)\) is the <a href="book145.html">partial sum process</a> associated with the Bernoulli trials sequence \(\bs{X}\). In particular, \( Y_0 = 0 \), so point mass at 0 is considered a degenerate form of the binomial distribution.</p>
+<h4 id="dst">Distribution Functions</h4>
+<div class="unit" id="dst1">
+<p class="math">The probability density function \( f_n \) of \(Y_n\) is given by
+	\[ f_n(y) = \binom{n}{y} p^y (1 - p)^{n-y}, \quad y \in \{0, 1, \ldots, n\} \]</p>
+<details>
+<summary>Details:</summary>
+<p>Recall that if \((x_1, x_2 \ldots) \in \{0, 1\}^n\) with \(\sum_{i=1}^n x_i = y\) (that is, a bit string of length \(n\) with 1 occurring exactly \(y\) times), then by independence,
+		\[ \P\left[(X_1, X_2, \ldots, X_n) = (x_1, x_2, \ldots, x_n)\right] = p^y (1 - p)^{n - y} \]
+		Moreover, the number of bit strings of length \(n\) with 1 occurring exactly \(y\) times is the <a>binomial coefficient</a> \(\binom{n}{y}\). By the additive property of probability
+		\[ \P(Y_n = y) = \binom{n}{y} p^y (1 - p)^{n-y}, \quad y \in \{0, 1, \ldots, n\} \]</p>
+<p>We can check that \(f_n\) is a valid PDF. Clearly \( f_n(y) \ge 0 \) for \( y \in \{0, 1, \ldots, n\} \). From the <a>binomial theorem</a>
+		\[ \sum_{y=0}^n f_n(y) = \sum_{y=0}^n \binom{n}{y} p^y (1 - p)^{n-y} = \left[p + (1 - p)\right]^n = 1 \]</p>
+</details>
+</div>
+<div class="unit" id="dst2">
+<p class="app">In the <a class="ancillary"> binomial coin experiment</a>, vary \(n\) and \(p\) with the scrollbars, and note the shape and location of the probability density function. For selected values of the parameters, run the simulation 1000 times and compare the relative frequency function to the probability density function.</p>
+</div>
+<div class="unit" id="dst3">
+<p class="math">The binomial distribution is unimodal: For \( k \in \{1, 2, \ldots, n\} \),</p>
+<ol class="sub">
+<li>\(f_n(k) \gt f_n(k - 1)\) if and only if \(k \lt (n + 1) p\).</li>
+<li>\(f_n(k) = f_n(k - 1)\) if and only if \(k = (n + 1) p\) is an integer an integer between 1 and \(n\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\( f_n(k) \gt f_n(k - 1) \) if and only if \( \binom{n}{k} p^k (1 - p)^{n-k} \gt \binom{n}{k - 1} p^{k-1} (1 - p)^{n - k + 1} \) if and only if \( \frac{p}{k} \gt \frac{1 - p}{n - k + 1} \) if and only if \( k \lt (n + 1) p \)</li>
+<li>As in (a), \( f_n(k) = f_n(k - 1) \) if and only if \( k = (n + 1) p \), which must be an integer.</li>
+</ol>
+</details>
+</div>
+<p>So the density function at first increases and then decreases, reaching its maximum value at \(\lfloor (n + 1) p \rfloor\). This integer is a <em>mode</em> of the distribution. In the case that \(m = (n + 1) p\) is an integer between 1 and \(n\), there are two consecutive modes, at \(m - 1\) and \(m\).</p>
+<p>Now let \( F_n \) denote the <a href="book225.html">distribution function</a> of \( Y_n \), so that 
+\[ F_n(y) = \P(Y_n \le y) = \sum_{k=0}^y f_n(k) = \sum_{k=0}^y \binom{n}{k} p^k (1 - p)^{n-k}, \quad y \in \{0, 1, \ldots, n\}  \]
+The distribution function \( F_n \) and the quantile function \( F_n^{-1} \) do not have simple, closed forms, but values of these functions can be computed from mathematical and statistical software.</p>
+<div class="unit" id="dst4">
+<p class="app">Open the <a class="ancillary">quantile app</a> and select the binomial distribution. Vary \( n \) and \( p \) and note the shape and location of the distribution function. For various values of the parameters, compute the median and the first and third quartiles.</p>
+</div>
+<p>The binomial distribution function also has a nice relationship to the <a href="book35.html">beta distribution function</a>.</p>
+<div class="unit" id="dst5">
+<p class="math">The distribution function \( F_n \) can be written in the form 
+	\[ F_n(k) = \frac{n!}{(n - k - 1)! k!} \int_0^{1-p} x^{n-k-1} (1 - x)^k \, dx, \quad k \in \{0, 1, \ldots, n\} \]</p>
+<details>
+<summary>Details:</summary>
+<p>Let \( G_n(k) \) denote the expression on the right. Substitution and simple integration shows that \( G_n(0) = (1 - p)^n = f_n(0) = F_n(0) \). For \( k \in \{1, 2, \ldots, n\} \), integrating by parts with \( u = (1 - x)^k \) and \( dv = x^{n - k - 1} dx \) gives
+		\[ G_n(k) = \binom{n}{k} p^k (1 - p)^{n-k} + \frac{n!}{(n - k)! (k - 1)!} \int_0^{1-p} x^{n-k} (1 - x)^k \, dx = f_n(k) + G_n(k - 1) \]
+		It follows that \( G_n(k) = \sum_{j=0}^k f_n(j) = F_n(k) \) for \( k \in \{0, 1, \ldots, n\} \).</p>
+</details>
+</div>
+<p>The expression on the right in <a class="ref" href="#dst5">linked result</a> is the beta distribution function, with left parameter \( n - k \) and right parameter \( k + 1 \), evaluated at \( 1 - p \).</p>
+<h4 id="mom">Moments</h4>
+<p>The <a href="book86.html">mean</a>, <a>variance</a> and other moments of the binomial distribution can be computed in several different ways. Again let \(Y_n = \sum_{i=1}^n X_i\) where \(\bs{X} = (X_1, X_2, \ldots)\) is a sequence of Bernoulli trials with success parameter \(p\).</p>
+<div class="unit" id="mom1">
+<p class="math">The mean and variance of \( Y_n \) are</p>
+<ol class="sub">
+<li>\(E(Y_n) = n p \)</li>
+<li>\(\var(Y_n) = n p (1 - p)\)</li>
+</ol>
+<details>
+<summary>Details</summary>
+<p>The best proof is based on the \(Y_n\) as a sum of independent indicator variables:</p>
+<ol class="sub">
+<li>Recall that \(\E(X_i) = p\) for each \(i\). Hence from the additive property of expected value,
+		\[ \E(Y_n) = \sum_{i=1}^n \E(X_i) = \sum_{i=1}^n p = n p \]
+		</li>
+<li>Recall that \(\var(X_i) = p (1 - p)\) for each \(i\). Hence from the additive property of variance for <em>independent</em> variables,
+		\[ \var(Y_n) = \sum_{i=1}^n \var(X_i) = \sum_{i=1}^n p (1 - p) = n p (1 - p) \]
+		</li>
+</ol>
+<p>For a proof using the probability density function, recall the identity \(y \binom{n}{y} = n \binom{n - 1}{y - 1}\) for \( n, \, y \in \N_+ \). Using the binomial theorem,
+	\begin{align}
+		\E(Y_n) &amp; = \sum_{y=0}^n y \binom{n}{y} p^y (1 - p)^{n-y} = \sum_{y=1}^n y \binom{n}{y} p^y (1 - p)^{n-y} \\
+		&amp; = \sum_{y=1}^n n \binom{n - 1}{y - 1} p^y (1 - p)^{n-y} = n p \sum_{y=1}^n \binom{n - 1}{y - 1} p^{y-1} (1 - p)^{(n - 1) - (y - 1)} \\
+		&amp; = n p \sum_{k=0}^{n-1} \binom{n - 1}{k} p^k (1 - p)^{n - 1 - k} = n p \left[p + (1 - p)\right]^{n-1} = n p  
+	\end{align}
+	A similar, but more complicated proof can be used for part (b).</p>
+</details>
+</div>
+<p>The expected value of \(Y_n\) also makes intuitive sense, since \(p\) should be approximately the proportion of successes in a large number of trials.  We will discuss the point further in the subsection below on the <a class="ref" href="#pro">proportion of successes</a>. Note that the graph of \(\var(Y_n)\) as a function of \(p \in [0, 1]\) is parabola opening downward. In particular the maximum value of the variance is \(n / 4\) when \(p = 1 / 2\), and the minimm value is 0 when \(p = 0\) or \(p = 1\). Of course, in the last two cases, \( Y_n \) is deterministic, taking just the value 0 if \( p = 0 \) and just the value \( n \) when \( p = 1 \).</p>
+<div class="unit" id="mom2">
+<p class="app">In the <a class="ancillary"> binomial coin experiment</a>, vary \(n\) and \(p\) with the scrollbars and note the location and size of the mean\(\pm\)standard deviation bar. For selected values of the parameters, run the simulation 1000 times and compare the sample mean and standard deviation to the distribution mean and standard deviation.</p>
+</div>
+<div class="unit" id="mom3">
+<p class="math">The <a href="book91.html#pgf"> probability generating function</a> of \(Y_n\) is \( P_n(t) = \E \left(t^{Y_n} \right) = \left[(1 - p) + p t\right]^n\) for \( t \in \R \).</p>
+<details>
+<summary>Details:</summary>
+<p>The best proof uses the fact that the probability generating function of a sum of indpendent variables is the product of the probability generating functions of the terms. Recall that the PGF of \(X_i\) is \( P(t) = \E\left(t^{X_i}\right) = (1 - p) + p t\) for each \(i\). Hence \( P_n(t) = P^n(t) \).</p>
+<p>For a direct proof we use the binomial theorem yet again,
+	\[ \E\left(t^{Y_n}\right) = \sum_{y=0}^n t^y \binom{n}{y} p^y (1 - p)^{n-y} = \sum_{y=0}^n \binom{n}{y} (p t)^y (1 - p)^{n-y} = \left[ p t + (1 - p)\right]^n\]
+	</p>
+</details>
+</div>
+<p>Recall that for \( x \in \R \) and \( k \in \N \), the <dfn>falling power</dfn> of \( x \) of order \( k \) is \( x^{(k)} = x (x - 1) \cdots (x - k + 1) \). If \( X \) is a random variable and \( k \in \N \), then \( \E\left[X^{(k)}\right] \) is the <dfn>factorial moment</dfn> of \( X \) of onder \( k \). The probability generating function in <a class="ref" href="#mom3">linked result</a> provides an easy way to compute the factorial moments of the binomial distribution.</p>
+<div class="unit" id="mom4">
+<p class="math">\( \E\left[Y_n^{(k)}\right] = n^{(k)} p^k \) for \( k \in \N \).</p>
+<details>
+<summary>Details:</summary>
+<p>Recall that \( P_n^{(k)}(1) = \E\left[Y_n^{(k)}\right] \) where \( P_n^{(k)} \) denotes the \( k \)th derivative of \( P_n \). By simple calculus, \(P_n^{(k)}(t) = n^{(k)} \left[(1 - p) + p t\right]^{n-k} p^k \), so \( P_n^{(k)} = n^{(k)} p^k \).</p>
+</details>
+</div>
+<p>Our next result gives a recursion equation and initial conditions for the moments of the binomial distribution.</p>
+<div class="unit" id="mom5">
+<p class="math">Recursion relation and initial conditions</p>
+<ol class="sub">
+<li>\( \E \left(Y_n^k\right) = n p \E \left[ \left(Y_{n-1} + 1\right)^{k-1} \right] \) for \( n, \, k \in \N_+ \)</li>
+<li>\( \E\left(Y_n^0\right) = 1 \) for \( n \in \N \)</li>
+<li>\(\E\left(Y_0^k\right) = 0 \) for \( k \in \N_+ \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Recall again the identity \(y \binom{n}{y} = n \binom{n - 1}{y - 1}\).
+		\begin{align}
+			\E\left(Y_n^k\right) &amp; = \sum_{y=0}^n y^k \binom{n}{y} p^y (1 - p)^{n-y} = \sum_{y=1}^n y^{k-1} y \binom{n}{y} p^y (1 - p)^{n-y} \\
+			&amp; = \sum_{y=1}^n y^{k-1} n \binom{n-1}{y-1} p^y (1 - p)^{n-y} = n p \sum_{y=1}^n y^{k-1} \binom{n-1}{y-1} p^{y-1} (1 - p)^{(n-1)-(y-1)} \\
+			&amp; = n p \sum_{j=0}^{n-1} (j + 1)^{k-1} \binom{n-1}{j} p^j (1 - p)^{n-1 - j} = n p \E\left[(Y_{n-1} + 1)^{k-1}\right]
+		\end{align}</p>
+</details>
+</div>
+<p>The ordinary (raw) moments of \( Y_n \) can be computed from the factorial moments and from the recursion relation. Here are the first four, which will be needed below.</p>
+<div class="unit" id="mom6">
+<p class="math">The first four moments of \( Y_n \) are</p>
+<ol class="sub">
+<li>\( \E\left(Y_n\right) = n p \)</li>
+<li>\( \E\left(Y_n^2\right) = n^{(2)} p^2 + n p\)</li>
+<li>\( \E\left(Y_n^3\right) = n^{(3)} p^3 + 3 n^{(2)} p^2 + n p \)</li>
+<li>\( \E\left(Y_n^4\right) = n^{(4)} p^4 + + 6 n^{(3)} p^3 + 7 n^{(2)} p^2 + n p \)</li>
+</ol>
+</div>
+<p>Our final moment results gives the <a href="book89.html#skw">skewness</a> and <a href="book89.html#kur">kurtosis</a> of the binomial distribution.</p>
+<div class="unit" id="mom7">
+<p class="math">For \( p \in (0, 1) \), the skewness of \( Y_n \) is
+	\[ \skw(Y_n) = \frac{1 - 2 p}{\sqrt{n p (1 - p)}} \]</p>
+<ol class="sub">
+<li>\( \skw(Y_n) \gt 0 \) if \( p \lt \frac{1}{2} \), \( \skw(Y_n) \lt 0 \) if \( p \gt \frac{1}{2} \), and \( \skw(Y_n) = 0 \) if \( p = \frac{1}{2} \)</li>
+<li>For fixed \( n \), \( \skw(Y_n) \to \infty \) as \( p \downarrow 0 \) and as \( p \uparrow 1 \)</li>
+<li>For fixed \( p \), \( \skw(Y_n) \to 0 \) as \( n \to \infty \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>These result follow from the standard computational formulas for skewness and the first three moments of the binomial distribution in <a class="ref" href="#mom6">linked result</a></p>
+</details>
+</div>
+<div class="unit" id="mom8">
+<p class="app">Open the <a class="ancillary">binomial timeline experiment</a>. For each of the following values of \( n \), vary \( p \) from 0 to 1 and note the shape of the probability density function in light of the previous results on skewness.</p>
+<ol class="sub">
+<li>\( n = 10 \)</li>
+<li>\( n = 20 \)</li>
+<li>\( n = 100 \)</li>
+</ol>
+</div>
+<div class="unit" id="mom9">
+<p class="math">For \( p \in (0, 1) \), the kurtosis of \( Y_n \) is
+	\[ \kur(Y_n) = 3 - \frac{6}{n} + \frac{1}{n p (1 - p)} \]</p>
+<ol class="sub">
+<li>For fixed \( n \), \( \kur(Y_n) \) decreases and then increases as a function of \( p \), with minimum value \( 3 - \frac{2}{n} \) at the point of symmetry \( p = \frac{1}{2} \)</li>
+<li>For fixed \( n \), \( \kur(Y_n) \to \infty \) as \( p \downarrow 0 \) and as \( p \uparrow 1 \)</li>
+<li>For fixed \( p \), \( \kur(Y_n) \to 3 \) as \( n \to \infty \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>These result follow from the standard computational formulas for kurtosis and the first four moments of the binomial distribution in <a class="ref" href="#mom6">linked result</a></p>
+</details>
+</div>
+<p>Note that the <dfn>excess kurtosis</dfn> is \( \kur(Y_n) - 3 = \frac{1}{n p (1 - p)} - \frac{6}{n} \to 0\) as \( n \to \infty \). This is related to the <a href="#nor">convergence of the binomial distribution to the normal</a>, which we will discuss below.</p>
+<h4 id="sum">The Partial Sum Process</h4>
+<p>Several important properties of the random process \(\bs{Y} = (Y_0, Y_1, Y_2, \ldots)\) stem from the fact that it is a <a href="book145.html">partial sum process</a> corresponding to the sequence \(\bs{X} = (X_1, X_2, \ldots)\) of independent, identically distributed indicator variables.</p>
+<div class="unit" id="sum1">
+<p class="math">\(\bs{Y}\) has <dfn>stationary, independent increments</dfn>:</p>
+<ol class="sub">
+<li>If \(m\) and \(n\) are positive integers with \(m \le n\) then \(Y_n - Y_m\) has the same distribution as \(Y_{n-m}\), namely binomial with parameters \(n - m\) and \(p\).</li>
+<li>If \(n_1 \le n_2 \le n_3 \le \cdots\) then \(\left(Y_{n_1}, Y_{n_2} - Y_{n_1}, Y_{n_3} - Y_{n_1}, \ldots\right)\) is a sequence of independent variables.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Every partial sum process corresponding to a sequence of independent, identically distributed variables has stationary, independent increments.</p>
+</details>
+</div>
+<p>The following result gives the finite dimensional distributions of \( \bs{Y} \).</p>
+<div class="unit" id="sum2">
+<p class="math">The joint probability density functions of the sequence \(\bs{Y}\) are given as follows:
+	\[ \P\left(Y_{n_1} = y_1, Y_{n_2} = y_2, \ldots, Y_{n_k} = y_k\right) = \binom{n_1}{y_1} \binom{n_2 - n_1}{y_2 - y_1} \cdots \binom{n_k - n_{k-1}}{y_k - y_{k-1}} p^{y_k} (1 - p)^{n_k - y_k} \]
+	where \( n_1, n_2, \ldots, n_k \in \N_+ \) with \( n_1 \lt n_2 \lt \cdots \lt n_k \) and where \( y_1, y_2, \ldots, y_k \in \N \) with \( 0 \le y_j - y_{j-1} \le n_j - n_{j-1} \) for each \( j \in \{1, 2, \ldots, k\} \).</p>
+<details>
+<summary>Details:</summary>
+<p>From the stationary and independent increments properties,
+		\[ \P\left(Y_{n_1} = y_1, Y_{n_2} = y_2, \ldots, Y_{n_k} = y_k\right) = f_{n_1}(y_1) f_{n_2 - n_1}(y_2 - y_1) \cdots f_{n_k - n_{k-1}}(y_k - y_{k-1}) \]
+		The result then follows from substitution and simplification.</p>
+</details>
+</div>
+<h4 id="bin">Transformations that Preserve the Binomial Distribution</h4>
+<p>There are two simple but important transformations that perserve the binomial distribution.</p>
+<div class="unit" id="bin1">
+<p class="math">If \(U\) is a random variable having the binomial distribution with parameters \(n\) and \(p\), then \(n - U\) has the binomial distribution with parameters \(n\) and \(1 - p\).</p>
+<details>
+<summary>Details:</summary>
+<p>Recall that if \( (X_1, X_2, \ldots) \) is a Bernoulli trials sequence with parameter \( p \), then \( (1 - X_1, 1 - X_2, \ldots) \) is a Bernoulli trials sequence with parameter \( 1 - p \). Also \( U \) has the same distribution as \( \sum_{i=1}^n X_i \) (binomial with parameters \( n \) and \( p \)) so \( n - U \) has the same distribution as \( \sum_{i=1}^n (1 - X_i) \) (binomial with parameters \( n \) and \( 1 - p \)).</p>
+<p>For a direct proof, note that \(\P(n - U = k) = \P(U = n - k) = \binom{n}{k} p^{n-k} (1 - p)^k\) for \(k \in \{0, 1, \ldots, n\}\)</p>
+</details>
+</div>
+<p>The sum of two independent binomial variables <em>with the same success parameter</em> also has a binomial distribution.</p>
+<div class="unit" id="bin2">
+<p class="math">Suppose that \(U\) and \(V\) are independent random variables, and that \(U\) has the binomial distribution with parameters \(m\) and \(p\), and \(V\) has the binomial distribution with parameters \(n\) and \(p\). Then \(U + V\) has the binomial distribution with parameters \(m + n\) and \(p\).</p>
+<details>
+<summary>Details:</summary>
+<p>Our first proof uses Bernoulli trials. So let \( (X_1, X_2, \ldots) \) be a Bernoulli trials sequence with parameter \( p \), and let \( Y_k = \sum_{i=1}^k X_i\) for \( k \in \N \). Then \(U\) has the same distribution as \(Y_m\) and \(V\) has the same distribution as \(Y_{m+n} - Y_m\). Since \( Y_m \) and \( Y_{m+n} - Y_m \) are independent, \( U + V \) has the same distribution as \( Y_m + (Y_{m+n} - Y_m) = Y_{m+n} \).</p>
+<p>Our second proof uses probability density functions. Let \( f \) denote the PDF of an indicator variable \( X \) with parameter \( p \), so that \( f(x) = p^x (1 - p)^{1 - x} \) for \( x \in \{0, 1\} \). The binomial distribution with parameters \( k \in \N_+ \) and \( p \) has PDF \( f_k = f^{* k} \), the \( k \)-fold convolution power of \( f \). In particular, \( U \) has PDF \( f^{* m} \), \( V \) has PDF \( f^{* n} \) and hence \( U + V \) has PDF \( f^{* m} * f^{* n} = f^{* (m + n)} \).</p>
+<p>Our third proof uses probability generating functions. By <a class="ref" href="#mom3">linked result</a>, \( U \) and \( V \) have PGFs \( P_m(t) = (1 - p + p t)^m \) and \( P_n(t) = (1 - p + p t)^n \) for \( t \in \R \), respectively. Hence by independence, \( U + V \) has PGF \(P_m P_n = P_{n+m} \).</p>
+</details>
+</div>
+<h4 id="hyp">Sampling and the Hypergeometric Distribution</h4>
+<p>Suppose that we have a <dfn>dichotomous population</dfn>, that is a population of two types of objects. Specifically, suppose that we have \( m \) objects, and that  \( r \) of the objects are type 1 and the remaining \( m - r \) objects are type 0. Thus \( m \in \N_+ \) and \( r \in \{0, 1, \ldots, m\} \). We select \( n \) objects at random from the population, so that all samples of size \( n \) are equally likely. If the sampling is <em>with replacement</em>, the sample size \( n \) can be any positive integer. If the sampling is <em>without replacement</em>, then we must have \( n \in \{1, 2, \ldots, m\} \).</p>
+<p>In either case, let \( X_i \) denote the type of the \( i \)'th object selected for \( i \in \{1, 2, \ldots, n\} \) so that \( Y = \sum_{i=1}^n X_i\) is the number of type 1 objects in the sample. As noted in the <a>Introduction</a>, if the sampling is with replacement, \( (X_1, X_2, \ldots, X_n) \) is a sequence of Bernoulli trials, and hence \( Y \) has the binomial distribution parameters \( n \) and \( p = r / m \). If the sampling is without replacement, then \( Y \) has the <a href="book67.html">hypergeometric distribution</a> with parameters \( m \), \( r \), and \( n \). The probability density function of \( Y \) is given by
+\[ \P(Y = y) = \frac{\binom{r}{y} \binom{m - r}{n - y}}{\binom{m}{n}} = \binom{n}{y} \frac{r^{(y)} (m - r)^{(n-y)}}{m^{(n)}}, \quad y \in \{0, 1, \ldots, n\} \]
+and the mean and variance of \( Y \) are
+\[ \E(Y) = n \frac{r}{m}, \quad \var(Y) = n \frac{r}{m} \left(1 - \frac{r}{m}\right) \frac{m - n}{m - 1} \]
+If the population size \( m \) is large compared to the sample size \( n \), then the dependence between the indicator variables is slight, and so the hypergeometric distribution should be close to the binomial distribution. The following theorem makes this precise.</p>
+<div class="unit" id="hyp1">
+<p class="math">Suppose that \( r_m \in \{0, 1, \ldots, m\} \) for each \( m \in \N_+ \) and that \( r_m/m \to p \in [0, 1] \) as \( m \to \infty \). Then for fixed \( n \in \N_+ \)the hypergeometric distribution with parameters \( m \), \( r_m \) and \( n \) converges to the binomial distribution with parameters \( n \) and \( p \) as \( m \to \infty \).</p>
+<details>
+<summary>Details:</summary>
+<p>The hypergeometric PDF has the form
+		\[ g_m(y) = \binom{n}{y} \frac{r_m^{(y)} (m - r_m)^{(n-y)}}{m^{(n)}}, \quad y \in \{0, 1, \ldots, n\} \]
+		Note that the fraction above has \( n \) factors in the numerator and \( n \) factors in the denominator. We can group these, in order, to form a product of \( n \) fractions. The first \( y \) fractions have the form
+		\[ \frac{r_m - i}{m - i} \]
+		where \( i \in \{0, 1, \ldots, y - 1\} \). Each of these converges to \( p \) as \( m \to \infty \). The remaining \( n - y \) fractions have the form
+		\[ \frac{m - r_m - j}{m - y - j} \]
+		where \( j \in \{0, 1, \ldots, n - y - 1\} \). For fixed \( y \) and \( n \), each of these converges to \( 1 - p \) as \( m \to \infty \). Hence \( g_m(y) \to \binom{n}{y} p^y (1 - p)^{n -y} \) as \( m \to \infty \) for each \( y \in \{0, 1, \ldots, n\} \) </p>
+</details>
+</div>
+<div class="unit" id="hyp2">
+<p class="math">Under the conditions in <a class="ref" href="#hyp1">linked result</a>, the mean and variance of the hypergeometric distribution converge to the mean and variance of the limiting binomial distribution:</p>
+<ol class="sub">
+<li>\( n \frac{r_m}{m} \to n p \) as \( m \to \infty \)</li>
+<li>\( n \frac{r_n}{m} \left(1 - \frac{r_m}{m}\right) \frac{m - n}{m - 1} \to n p (1 - p) \) as \( m \to \infty \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p class="exercise">By assumption \( r_m / m \to p \) as \( m \to \infty \) and \( n \) is fixed, so also \( (m - n) \big/ (m - 1) \to 1\) as \( n \to \infty \)</p>
+</details>
+</div>
+<div class="unit" id="hyp3">
+<p class="app">In the <a class="ancillary">ball and urn experiment</a>, vary the parameters and switch between sampling without replacement and sampling with replacement. Note the difference between the graphs of the hypergeometric probability density function and the binomial probability density function. In particular, note the similarity when \(m\) is large and \(n\) small. For selected values of the parameters, and for both sampling modes, run the experiment 1000 times.</p>
+</div>
+<p>From a practical point of view, the convergence of the hypergeometric distribution to the binomial means that if the population size \(m\) is <q>large</q> compared to the sample size, then the hypergeometric distribution with parameters \( m \), \(r\) and \(n\) is well approximated by the binomial distribution with parameters \( n \) and \(p = r / m\).  This is often a useful result, because the binomial distribution has fewer parameters than the hypergeometric distribution (and often in real problems, the parameters may only be known approximately).  Specifically, in the approximating binomial distribution, we do not need to know the population size \( m \) and the number of type 1 objects \(r\) <em>individually</em>, but only in the <em>ratio</em> \(r / m\). Generally, the approximation works well if \( m \) is large compared to \( n \) that \( \frac{m - n}{m - 1} \) is close to 1. This ensures that the variance of the hypergeometric distribution is close to the variance of the approximating binomial distribution.</p>
+<p>Now let's return to our usual sequence of Bernoulli trials \( \bs{X} = (X_1, X_2, \ldots) \), with success parameter \( p \), and to the binomial variables \( Y_n = \sum_{i=1}^n X_i \) for \( n \in \N \). Our next result shows that given \( k \) successes in the first \( n \) trials, the trials on which the successes occur is simply a random sample of size \( k \) chosen without replacement from \( \{1, 2, \ldots, n\} \).</p>
+<div class="unit" id="hyp4">
+<p class="math">Suppose that \( n \in \N_+ \) and \( k \in \{0, 1, \ldots, n\} \). Then for \( (x_1, x_2, \ldots, x_n) \in \{0, 1\}^n \) with \( \sum_{i=1}^n x_i = k \),
+	\[ \P\left[(X_1, X_2, \ldots, X_n) = (x_1, x_2, \ldots, x_n) \mid Y_n = k\right] = \frac{1}{\binom{n}{k}} \]</p>
+<details>
+<summary>Details:</summary>
+<p>From the definition of conditional probability,
+		\[ \P\left[(X_1, X_2, \ldots, X_n) = (x_1, x_2, \ldots, x_n) \mid Y_n = k\right] = \frac{\P\left[(X_1, X_2, \ldots, X_n) = (x_1, x_2, \ldots, x_n)\right]}{\P(Y_n = k)} = \frac{p^k (1 - p)^{n-k}}{\binom{n}{k} p^k (1 - p)^{n-k}}= \frac{1}{\binom{n}{k}} \]</p>
+</details>
+</div>
+<p>Note in particular that the conditional distribution in exercise <a class="ref"></a> not depend on \( p \). In statistical terms, this means that relative to \( (X_1, X_2, \ldots, X_n) \), random variable \( Y_n \) is a <a href="book134.html">sufficient statistic</a> for \( p \). Roughly, \( Y_n \) contains all of the information about \( p \) that is available in the entire sample \( (X_1, X_2, \ldots, X_n) \). Next, if \( m \le n \) then the conditional distribution of \( Y_m \) given \( Y_n = k \) is hypergeometric, with population size \( n \), type 1 size \( m \), and sample size \( k \).</p>
+<div class="unit" id="hyp5">
+<p class="math">Suppose that \( p \in (0, 1) \) and that \(m, \, n, \, k \in \N_+\) with \(m \le n\) and \(k \le n\). Then
+	\[ \P(Y_m = j \mid Y_n = k) = \frac{\binom{m}{j} \binom{m - n}{k - j}}{\binom{n}{k}}, \quad j \in \{0, 1, \ldots, k\} \]</p>
+<details>
+<summary>Details:</summary>
+<p>Our first proof uses <a class="ref" href="#hyp4">linked result</a>. Given \( Y_n = k \), the trial numbers of the successes form a random sample of size \( k \) chosen without replacement from \( \{1, 2, \ldots, n\} \). Designate trials \( \{1, 2, \ldots, m\} \) as type 1 and trials \( \{m + 1, m+2, \ldots, n\} \) as type 0. Then \( Y_m \) is the number of type 1 trials in the sample, and hence (given \( Y_n = k \)) has the hypergeometric distribution with population size \( n \), type 1 size \( m \), and sample size \( k \).</p>
+<p>Our second proof uses the definition of conditional probability:
+		\[ \P(Y_m = j \mid Y_n = k) = \frac{\P(Y_m = j, Y_n = k)}{\P(Y_n = k)} = \frac{\P(Y_m = j, Y_n - Y_m = k - j)}{\P(Y_n = k)} \]
+		But \( Y_m \) and \( Y_n - Y_m \) are independent. Both variables have binomial distributions; the first with parameters \( m \) and \( p \), and the second with parameters \( n - m \) and \( p \). Hence</p>
+		\[ \P(Y_m = j \mid Y_n = k) = \frac{\binom{m}{j} p^j (1 - p)^{m - j} \binom{n - m}{k - j} p^{k - j} (1 - p)^{n - m - (k - j)}}{\binom{n}{k} p^k (1 - p)^{n - k}} = \frac{\binom{m}{j} \binom{m - n}{k - j}}{\binom{n}{k}}\]
+	</details>
+</div>
+<p>Once again, note that the conditional distribution in <a class="ref" href="#hyp5">linked result</a> is independent of the success parameter \( p \).</p>
+<h4 id="poi">The Poisson Approximation</h4>
+<p>The <a>Poisson process</a> on \( [0, \infty) \), named for <a class="ancillary">Simeon Poisson</a>, is a model for random points in continuous time. There are many deep and interesting connections between the Bernoulli trials process (which can be thought of as a model for random points in <em>discrete</em> time) and the Poisson process. These connections are explored in detail in the chapter referenced abvoe. In this section we just give the most famous and important result—the <a href="book227.html">convergence</a> of the binomial distribution to the Poisson distribution.</p>
+<p>The <a href="book75.html">Poisson distribution</a> with rate parameter \( r \in (0, \infty) \) has probability density function
+\[ g(n) = e^{-r} \frac{r^n}{n!}, \quad n \in \N \]
+The parameter \( r \) is both the mean and the variance of the distribution. In addition, the probability generating function is \( t \mapsto e^{t (r - 1)} \).</p>
+<div class="unit" id="poi1">
+<p class="math">Suppose that \( p_n \in (0, 1) \) for \( n \in \N_+ \) and that \( n p_n \to r \in (0, \infty) \) as \( n \to \infty \). Then the binomial distribution with parameters \(n\) and \(p_n\) converges to the Poisson distribution with parameter \(r\) as \(n \to \infty\).</p>
+<details>
+<summary>Details:</summary>
+<p>Our first proof uses probability density functions. Let \( f_n \) denote the binomial PDF with parameters \( n \) and \( p_n \). Then for \( k \in \{0, 1, \ldots, n\} \)
+		\[ f_n(k) = \binom{n}{k} p_n^k (1 - p_n)^{n-k} = \frac{1}{k!}\left[n p_n\right]\left[(n - 1) p_n\right] \cdots \left[(n - k + 1) p_n\right] \left(1 - n \frac{p_n}{n}\right)^{n-k} \]
+		But \((n - j) p_n \to r\) as \(n \to \infty\) for fixed \(j\). Also, using a basic theorem from calculus, \(\left(1 - n p_n \big/ n\right)^{n-k} \to e^{-r}\) as \(n \to \infty\). Hence \(f_n(k) \to e^{-r} \frac{r^k}{k!} \) as \( n \to \infty \).</p>
+<p>Our second proof uses probability generating functions. For \(t \in \R\), using the same basic limit from calculus,
+		\[ \left[(1 - p_n) + p_n t\right]^n = \left[1 + n \frac{p_n}{n}(t - 1)\right]^n \to e^{r(t - 1)} \text{ as } n \to \infty \]
+		The left side is the PGF of the binomial distribution with parameters \( n \) and \( p_n \), while the right side is the PGF of the Poisson distribution with parameter \( r \).</p>
+</details>
+</div>
+<div class="unit" id="poi2">
+<p class="math">Under the same conditions as in <a class="ref" href="#poi1">linked result</a>, the mean and variance of the binomial distribution converge to the mean and variance of the limiting Poisson distribution, respectively.</p>
+<ol class="sub">
+<li>\(n p_n \to r\) as \(n \to \infty\)</li>
+<li>\(n p_n (1 - p_n) \to r\) as \(n \to \infty\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>By assumption, \( n p_n \to r \) as \( n \to \infty \), and so it also follows that \( p_n \to 0 \) as \( n \to \infty \).</p>
+</details>
+</div>
+<div class="unit" id="poi3">
+<p class="app">Compare the Poisson experiment and the binomial timeline experiment.</p>
+<ol class="sub">
+<li>Open the <a class="ancillary">Poisson experiment</a> and set \( r = 1 \) and \( t = 5 \). Run the experiment a few times and note the general behavior of the random points in time. Note also the shape and location of the probability density function and the mean\( \pm \)standard deviation bar.</li>
+<li>Now open the <a class="ancillary">binomial timeline experiment</a> and set \( n = 100 \) and \( p = 0.05 \). Run the experiment a few times and note the general behavior of the random points in time. Note also the shape and location of the probability density function and the mean\( \pm \)standard deviation bar.</li>
+</ol>
+</div>
+<p>From a practical point of view, the convergence of the binomial distribution to the Poisson means that if the number of trials \(n\) is <q>large</q> and the probability of success \(p\) <q>small</q>, so that \(n p^2\) is small, then the binomial distribution with parameters \(n\) and \(p\) is well approximated by the Poisson distribution with parameter \(r = n p\).  This is often a useful result, because the Poisson distribution has fewer parameters than the binomial distribution (and often in real problems, the parameters may only be known approximately). Specifically, in the approximating Poisson distribution, we do not need to know the number of trials \(n\) and the probability of success \(p\) <em>individually</em>, but only in the <em>product</em> \(n p\). The condition that \(n p^2\) be small means that the variance of the binomial distribution, namely \(n p (1 - p) = n p - n p^2\) is approximately \(r\), the variance of the approximating Poisson distribution.</p>
+<h4 id="gen">General Families</h4>
+<p>For a fixed number of trials \( n \), the binomial distribution is a member of two general families of distributions. First, it is a <a>general exponential distribution</a>.</p>
+<div class="unit" id="gen1">
+<p class="math">Suppose that \(Y\) has the binomial distribution with parameters \(n\) and \(p\), where \(n \in \N_+\) is fixed and \(p \in (0, 1)\). The distribution of \( Y \) is a one-parameter exponential family with natural parameter \(\ln \left( \frac{p}{1 - p} \right)\) and natural statistic \(Y\). </p>
+<details>
+<summary>Details:</summary>
+<p>This follows from the definition of the general exponential family. The support set \(\{0, 1, \ldots, n\} \) does not depend on \( p \), and for \( y \) in this set,
+		\[ f_n(y) = \binom{n}{y} p^y (1 - p)^{n-y} = \binom{n}{y} (1 - p)^n \left(\frac{p}{1 - p}\right)^y = \binom{n}{y} (1 - p)^n \exp\left[y \ln\left(\frac{p}{1 - p}\right)\right] \]</p>
+</details>
+</div>
+<p>Note that the natural parameter is the logarithm of the <dfn>odds ratio</dfn> corresponding to \(p\). This function is sometimes called the <dfn>logit</dfn> function. The binomial distribution is also a <a>power series distribution</a></p>
+<div class="unit" id="gen2">
+<p class="math">Suppose again that \( Y \) has the binomial distribution with parameters \( n \) and \( p \), where \( n \in \N_+ \) is fixed and \( p \in (0, 1) \). The distribution of \( Y \) is a power series distribution in the parameter \( \theta = \frac{p}{1 - p} \), corresponding to the function \( \theta \mapsto (1 + \theta)^n \).</p>
+<details>
+<summary>Details:</summary>
+<p>This follows from the definition of the power series distribution. As before,
+		for \( y \in \{0, 1, \ldots, n\} \),
+		\[ f_n(y) = \binom{n}{y} p^y (1 - p)^{n-y} = \binom{n}{y} (1 - p)^n \left(\frac{p}{1 - p}\right)^y =  \frac{1}{(1 + \theta)^n} \binom{n}{y} \theta^y\]
+		where \( \theta = \frac{p}{1 - p} \). This is the power series distribution in \( \theta \), with coefficients \( \binom{n}{y} \), corresponding to the function \(\theta \mapsto (1 + \theta)^n \).</p>
+</details>
+</div>
+<h4 id="pro">The Proportion of Successes</h4>
+<p>Suppose again that \( \bs{X} = (X_1, X_2, \ldots) \) is a sequence of Bernoulli trials with success parameter \( p \), and that as usual, \( Y_n = \sum_{i=1}^n X_i \) is the number of successes in the first \( n \) trials for \( n \in \N \).</p>
+<div class="unit">
+<p class="dfn">The <dfn>proportion of successes</dfn> in the first \(n\) trials is the random variable
+	\[ M_n = \frac{Y_n}{n} = \frac{1}{n} \sum_{i=1}^n X_i \]</p>
+</div>
+
+In statistical terms, \(M_n\) is the <a href="book143.html">sample mean</a> of the random sample \((X_1, X_2, \ldots, X_n)\). The proportion of successes \(M_n\) is typically used to estimate the probability of success \(p\) when this probability is unknown.
+<p>It is easy to express the probability density function of the proportion of successes \(M_n\) in terms of the probability density function of the number of successes \(Y_n\). First, note that \(M_n\) takes the values \(k / n\) where \(k \in \{0, 1, \dots, n\}\).</p>
+<div class="unit" id="pro1">
+<p class="math">The probabiliy density function of \(M_n\) is given by
+	\[ \P \left( M_n = \frac{k}{n} \right) = \binom{n}{k} p^k (1 - p)^{n-k}, \quad k \in \{0, 1, \ldots, n\} \]</p>
+<details>
+<summary>Details:</summary>
+<p>Trivially, \( M_n = k / n \) if and only if \( Y_n = k \) for \( k \in \{0, 1, \ldots, n\} \).</p>
+</details>
+</div>
+<div class="unit" id="pro2">
+<p class="app">In the <a class="ancillary">binomial coin experiment</a>, select the proportion of heads. Vary \(n\) and \(p\) with the scrollbars and note the shape of the probability density function. For selected values of the parameters, run the experiment 1000 times and compare the relative frequency function to the probability density function.</p>
+</div>
+<p>The mean and variance of the proportion of successes \( M_n \) are easy to compute from the mean and variance of the number of successes \( Y_n \).</p>
+<div class="unit" id="pro3">
+<p class="math">The mean and variance of \( M_n \) are </p>
+<ol class="sub">
+<li>\(\E(M_n) = p\)</li>
+<li>\(\var(M_n) = \frac{1}{n} p (1 - p)\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>From the scaling properties of expected value and variance,</p>
+<ol class="sub">
+<li>\( \E(M_n) = \frac{1}{n} \E(Y_n) = \frac{1}{n} n p = p \)</li>
+<li>\( \var(M_n) = \frac{1}{n^2} \var(Y_n) = \frac{1}{n^2} n p (1 - p) = \frac{1}{n} p (1 - p) \)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="pro4">
+<p class="app">In the <a class="ancillary">binomial coin experiment</a>, select the proportion of heads. Vary \(n\) and \(p\) and note the size and location of the mean\(\pm\)standard deviation bar. For selected values of the parameters, run the experiment 1000 times and compare the empirical moments to the distribution moments.</p>
+</div>
+<p>Recall that skewness and kurtosis are standardized measures. Since \( M_n \) and \( Y_n \) have the same standard score, the skewness and kurtosis of \( M_n \) are the same as the skewness and kurtosis in of \( Y_n \) given in <a class="ref" href="#mom7">linked result</a> and <a class="ref" href="#mom9">linked result</a></p>
+<p>In statistical terms, part (a) of the moment result above means that \(M_n\) is an <a href="book129.html">unbiased estimator</a> of \(p\). From part (b) note that \(\var(M_n) \le \frac{1}{4 n}\) for any \(p \in [0, 1]\). In particular, \(\var(M_n) \to 0\) as \(n \to \infty\) and the convergence is uniform in \(p \in [0, 1]\). Thus, the estimate improves as \(n\) increases; in statistical terms, this is known as <dfn>consistency</dfn>.</p>
+<div class="unit" id="pro5">
+<p class="math">For every \(\epsilon \gt 0\), \(\P\left(\left|M_n - p\right| \ge \epsilon\right) \to 0\) as \(n \to \infty\) and the convergence is uniform in \(p \in [0, 1]\).</p>
+<details>
+<summary>Details:</summary>
+<p>This follows from <a class="ref" href="#pro3">linked result</a> and <a>Chebyshev's inequality</a>.</p>
+</details>
+</div>
+<p>Exercise <a class="ref" href="#pro5">linked result</a> a special case of the <a href="book143.html">weak law of large numbers</a> and means that \(M_n \to p\) as \(n \to \infty\) in probability. The <a href="book143.html">strong law of large numbers</a> states that the convergence actually holds with probability 1.</p>
+<p>The proportion of successes \( M_n \) has a number of nice properties as an estimator of the <em>probability</em> of success \( p \). As already noted, it is unbiased and consistent. By <a class="ref" href="#hyp3">linked result</a>, \( Y_n \) is a sufficient statistic for \( p \), based on the sample \( (X_1, X_2, \ldots, X_n) \). It follows that \( M_n \) is sufficient for \( p \) as well. Since \( \E(X_i) = p \), \( M_n \) is trivially the <a href="book130.html">method of moments estimator</a> of \( p \). Assuming that the parameter space for \( p \) is \( [0, 1] \), it is also the <a href="book131.html">maximum likelihood estimator</a> of \( p \).</p>
+<div class="unit" id="pro6">
+<p class="math">The likelihood function for \( p \in [0, 1] \), based on the observed sample \( (x_1, x_2, \ldots, x_n) \in \{0, 1\}^n \), is \( L_y(p) = p^y (1 - p)^{n-y} \), where \( y = \sum_{i=1}^n x_i \). The likelihood is maximized at \( m = y / n \).</p>
+<details>
+<summary>Details:</summary>
+<p>By definition, the likelihood function is simply the joint PDF of \( (X_1, X_2, \ldots, X_n) \) thought of as a function of the parameter \( p \), for fixed \( (x_1, x_2, \ldots, x_n) \). Thus the form of the likelihood function follows from the joint PDF given in the <a>introduction</a>. If \( y = 0 \), \( L_y \) is decreasing and hence is maximized at \( p = 0 = y / n \). If \( y = n \), \( L_y \) is increasing and is maximized at \( p = 1 = y / n \). If \( 0 \lt y \lt n \), the log-likelihood function is
+		\[ \ln\left[L_y(p)\right] = y \ln(p) + (n - y) \ln(1 - p) \]
+		and the derivative is
+		\[ \frac{d}{dp} \ln\left[L_y(p)\right] = \frac{y}{p} - \frac{n - y}{1 - p} \]
+		There is a single critical point at \( y / n \). The second derivative of the log-likelihood function is negative, so the maximum on \( (0, 1) \) occurs at the critical point.</p>
+</details>
+</div>
+<p>See the section on <a>estimation in the Bernoulli model</a> in the chapter on <a>set estimation</a> for a different approach to the problem of estimating \(p\).</p>
+<h4 id="nor">Normal Approximations</h4>
+<div class="unit" id="nor1">
+<p class="app">Open the <a class="ancillary">binomial timeline experiment</a>. For selected values of \(p \in (0, 1)\), start with \(n = 1\) and successively increase \(n\) by 1. For each value of \(n\), Note the shape of the probability density function of the number of successes and the proportion of successes. With \(n = 100\), run the experiment 1000 times and compare the empirical density function to the probability density function for the number of successes and the proportion of successes</p>
+</div>
+<p>The characteristic bell shape that you should observe in <a href="#nor1"></a> is an example of the <a href="book145.html">central limit theorem</a>, because the binomial variable can be written as a sum of \(n\) independent, identically distributed random variables (the indicator variables).</p>
+<div class="unit" id="nor2">
+<p class="math">The standard score \( Z_n \) of \(Y_n\) is the same as the standard score of \(M_n\):
+	\[ Z_n = \frac{Y_n - n p}{\sqrt{n p (1 - p)}} = \frac{M_n - p}{\sqrt{p (1 - p) / n}} \]
+	The distribution of \( Z_n \) <a href="book227.html">converges</a> to the standard <a href="book24.html">normal distribution</a> as \(n \to \infty\).</p>
+</div>
+<p>This version of the central limit theorem is known as the <dfn>DeMoivre-Laplace theorem</dfn>, and is named after <a class="ancillary"> Abraham DeMoivre</a> and <a class="ancillary">Simeon Laplace</a>. From a practical point of view, this result means that, for large \(n\), the distribution of \(Y_n\) is approximately normal, with mean \(n p\) and standard deviation \(\sqrt{n p (1 - p)}\) and the distribution of \(M_n\) is approximately normal, with mean \(p\) and standard deviation \(\sqrt{p (1 - p) / n}\). Just how large \(n\) needs to be for the normal approximation to work well depends on the value of \(p\). The rule of thumb is that we need \(n p \ge 5\) and \(n (1 - p) \ge 5\) (the first condition is the significant one when \( p \le \frac{1}{2} \) and the second condition is the significant one when \( p \ge \frac{1}{2} \)). Finally, when using the normal approximation, we should remember to use the <a href="book145.html#cor">continuity correction</a>, since the binomial is a discrete distribution.</p>
+<h3 id="exa">Examples and Applications</h3>
+<h4 id="sim">Simple Exercises</h4>
+<div class="unit" id="sim1">
+<p class="math">A student takes a multiple choice test with 20 questions, each with 5 choices (only one of which is correct). Suppose that the student blindly guesses. Let \(X\) denote the number of questions that the student answers correctly. Find each of the following:</p>
+<ol class="sub">
+<li>The probability density function of \(X\).</li>
+<li>The mean of \(X\).</li>
+<li>The variance of \(X\).</li>
+<li>The probability that the  student answers at least 12 questions correctly (the score that she needs to pass).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\P(X = x) = \binom{20}{x} \left(\frac{1}{5}\right)^x \left(\frac{4}{5}\right)^{20-x}\) for \( x \in \{0, 1, \ldots, 20\}\)</li>
+<li>\(\E(X) = 4\)</li>
+<li>\(\var(X) = \frac{16}{5}\)</li>
+<li>\(\P(X \ge 12) \approx 0.000102\). She has no hope of passing.</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="sim2">
+<p class="math">A certain type of missile has failure probability 0.02. Let \(Y\) denote the number of failures in 50 tests. Find each of the following:</p>
+<ol class="sub">
+<li>The probability density function of \(Y\).</li>
+<li>The mean of \(Y\).</li>
+<li>The variance of \(Y\).</li>
+<li>The probability of at least 47 successful tests.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\P(Y = y) = \binom{50}{k} \left(\frac{1}{50}\right)^y \left(\frac{49}{50}\right)^{50-y}\) for \(y \in \{0, 1, \ldots, 50\}\)</li>
+<li>\(\E(Y) = 1\)</li>
+<li>\(\var(Y) = \frac{49}{50}\)</li>
+<li>\(\P(Y \le 3) \approx 0.9822\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="sim3">
+<p class="math">Suppose that in a certain district, 40% of the registered voters prefer candidate \(A\). A random sample of 50 registered voters is selected.  Let \(Z\) denote the number in the sample who prefer \(A\). Find each of the following:</p>
+<ol class="sub">
+<li>The probability density function of \(Z\).</li>
+<li>The mean of \(Z\).</li>
+<li>The variance of \(Z\).</li>
+<li>The probability that \(Z\) is less that 19.</li>
+<li>The normal approximation to the probability in (d).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\P(Z = z) = \binom{50}{z} \left(\frac{2}{5}\right)^z \left(\frac{3}{5}\right)^{50-z}\) for \( z \in \{0, 1, \ldots, 50\}\)</li>
+<li>\(\E(Z) = 20\)</li>
+<li>\(\var(Z) = 12\)</li>
+<li>\(\P(Z \lt 19) = 0.3356\)</li>
+<li>\(\P(Z \lt 19) \approx 0.3330\)</li>
+</ol>
+</details>
+</div>
+<h4 id="coi">Coins and Dice</h4>
+<p>Recall that a <dfn>standard</dfn> die is a six-sided die. A <dfn>fair</dfn> die is one in which the faces are equally likely. An <dfn>ace-six flat</dfn> die is a standard die in which faces 1 and 6 have probability \(\frac{1}{4}\) each, and faces 2, 3, 4, and 5 have probability \(\frac{1}{8}\).</p>
+<div class="unit" id="coi1">
+<p class="math">A standard, fair die is tossed 10 times. Let \(N\) denote the number of aces. Find each of the following:</p>
+<ol class="sub">
+<li>The probability density function of \(N\).</li>
+<li>The mean of \(N\).</li>
+<li>The variance of \(N\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\P(N = k) = \binom{10}{k} \left(\frac{1}{6}\right)^k \left(\frac{5}{6}\right)^{10-k}\) for  \( k \in \{0, 1, \ldots, 10\}\)</li>
+<li>\(\E(N) = \frac{5}{3}\)</li>
+<li>\(\var(N) = \frac{25}{18}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="coi2">
+<p class="math">A coin is tossed 100 times and results in 30 heads. Find the probability density function of the number of heads in the first 20 tosses.</p>
+<details>
+<summary>Details:</summary>
+<p>Let \(Y_n\) denote the number of heads in the first \(n\) tosses.</p>
+		\[ \P(Y_{20} = y \mid Y_{100} = 30) = \frac{\binom{20}{y} \binom{80}{30 - y}}{\binom{100}{30}}, \quad y \in \{0, 1, \ldots, 20\} \]
+	</details>
+</div>
+<div class="unit" id="coi3">
+<p class="math">An ace-six flat die is rolled 1000 times. Let \(Z\) denote the number of times that a score of 1 or 2 occurred. Find each of the following:</p>
+<ol class="sub">
+<li>The probability density function of \(Z\).</li>
+<li>The mean of \(Z\).</li>
+<li>The variance of \(Z\).</li>
+<li>The probability that \(Z\) is at least 400.</li>
+<li>The normal approximation of the probability in (d)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\P(Z = z) = \binom{1000}{z} \left(\frac{3}{8}\right)^z \left(\frac{5}{8}\right)^{1000-z}\) for \( z \in \{0, 1, \ldots, 1000\}\)</li>
+<li>\(\E(Z) = 375\)</li>
+<li>\(\var(Z) = 1875 / 8\)</li>
+<li>\(\P(Z \ge 400) \approx 0.0552\)</li>
+<li>\(\P(Z \ge 400) \approx 0.0550\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="coi4">
+<p class="app">In the <a class="ancillary">binomial coin experiment</a>, select the proportion of heads. Set \(n = 10\) and \(p = 0.4\). Run the experiment 100 times. Over all 100 runs, compute the square root of the average of the squares of the errors, when \(M\) used to estimate \(p\). This number is a measure of the quality of the estimate.</p>
+</div>
+<div class="unit" id="coi5">
+<p class="app">In the <a class="ancillary">binomial coin experiment</a>, select the number of heads \(Y\), and set \(p = 0.5\) and \(n = 15\). Run the experiment 1000 times with and compute the following:</p>
+<ol class="sub">
+<li>\(\P(5 \le Y \le 10)\)</li>
+<li>The relative frequency of the event \(\{5 \le Y \le 10\}\)</li>
+<li>The normal approximation to \(\P(5 \le Y \le 10)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\P(5 \le Y \le 10) = 0.8815\)</li>
+<li>\(\P(5 \le Y \le 10) \approx 0.878\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="coi6">
+<p class="app">In the <a class="ancillary">binomial coin experiment</a>, select the proportion of heads \(M\) and set \(n = 30\), \(p = 0.6\). Run the experiment 1000 times and compute each of the following:</p>
+<ol class="sub">
+<li>\(\P(0.5 \le M \le 0.7)\)</li>
+<li>The relative frequency of the event \(\{0.5 \le M \le 0.7\}\)</li>
+<li>The normal approximation to \(\P(0.5 \le M \le 0.7)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\P(0.5 \le M \le 0.7) = 0.8089\)</li>
+<li>\(\P(0.5 \le M \le 0.7) \approx 0.808\)</li>
+</ol>
+</details>
+</div>
+<h4 id="fam">Famous Problems</h4>
+<p>In 1693, <a class="ancillary">Samuel Pepys</a> asked
+<a class="ancillary">Isaac Newton</a> whether it is more likely to get at least one 6 in 6 rolls of a die, or at least two 6's in 12 rolls, or at least three 6's in 18 rolls. This problems is known a <dfn>Pepys' problem</dfn>; naturally, Pepys had fair dice in mind.</p>
+<div class="unit" id="fam1">
+<p class="math">Solve Pepys' problem using the binomial distribution. </p>
+<details>
+<summary>Details:</summary>
+<p>Let \(Y_n\) denote the number of 6's in \(n\) rolls of a fair die, so that \( Y_n \) has the binomial distribution with parameters \( n \) and \( p = \frac{1}{6} \). Using the binomial PDF (and complements to simplify the computations),</p>
+<ol class="sub">
+<li>\(\P(Y_6 \ge 1) = 1 - \P(Y_6 = 0) = 0.6651\)</li>
+<li>\(\P(Y_{12} \ge 2) = 1 - \P(Y_{12} \le 1) = 0.6187\)</li>
+<li>\( \P(Y_{18} \ge 3) = 1 - \P(Y_{18} \le 2) = 0.5973 \)</li>
+</ol>
+</details>
+</div>
+<p>So the first event, at least one 6 in 6 rolls, is the most likely, and in fact the three events, in the order given, decrease in probability.</p>
+<div class="unit" id="fam2">
+<p class="app">With fair dice run the <a class="ancillary"> simulation of the dice experiment</a> 500 times and compute the relative frequency of the event of interest. Compare the results with the theoretical probabilities above.</p>
+<ol class="sub">
+<li>At least one 6 with \( n = 6 \).</li>
+<li>At least two 6's with \(n = 12\).</li>
+<li>At least three 6's with \( n = 18 \).</li>
+</ol>
+</div>
+<p>It appears that Pepys had some sort of misguided linearity in mind, given the comparisons that he wanted. Let's solve the general problem.</p>
+<div class="unit" id="fam3">
+<p class="math">For \( k \in \N_+ \), let \( Y_k \) denote the number of 6's in \(6 k\) rolls of a fair die.</p>
+<ol class="sub">
+<li>Identify the distribution of \( Y_k \).</li>
+<li>Find the mean and variance of  \( Y_k \).</li>
+<li>Give an exact formula for \( \P(Y_k \ge k) \), the probability of at least \( k \) 6's in \( 6 k \) rolls of a fair die.</li>
+<li>Give the normal approximation of the probability in (c).</li>
+<li>Find the limit of the probability in (d) as \( k \to \infty \).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\( Y_k \) has the binomial distribution with parameters \( n = 6 k \) and \( p = \frac{1}{6} \).</li>
+<li>\( \E(Y_k) =  (6 k) \frac{1}{6} = k \), \( \var(Y_k) = (6 k) \frac{1}{6} \frac{5}{6} = \frac{5}{6} k\)</li>
+<li>\( \P(Y_k \ge k) = 1 - \P(Y \le k - 1) = 1 - \sum_{j=0}^{k-1} \binom{6 k}{j} \left(\frac{1}{6}\right)^j \left(\frac{5}{6}\right)^{6 k - j} \)</li>
+<li>Let \(\Phi\) denote the <a href="book225.html">distribution function</a> of the <a href="book24.html">standard normal distribution</a>. Using the continuity correction,
+			\[ \P(Y_k \ge k) = \P\left(Y_k \ge k - \frac{1}{2}\right) = \P\left(\frac{Y_k - k}{\sqrt{(5/6)k}} \ge \frac{-1/2}{\sqrt{(5/6)k}}\right) = 1 - \Phi\left(\frac{-1/2}{\sqrt{(5/6)k}}\right) \]
+			</li>
+<li>\( 1 - \Phi\left(\frac{-1/2}{\sqrt{(5/6)k}}\right) \to 1 - \Phi(0) = \frac{1}{2} \) as \( k \to \infty \)</li>
+</ol>
+</details>
+</div>
+<p>So on average, the number of 6's in \( 6 k \) rolls of a fair die is \( k \), and that fact might have influenced Pepys thinking. The next problem is known as <dfn>DeMere's problem</dfn>, named after <a class="ancillary">Chevalier De Mere</a></p>
+<div class="unit" id="fam4">
+<p class="math">Which is more likely: at least one 6 with 4 throws of a fair die or at least one double 6 in 24 throws of two fair dice? . </p>
+<details>
+<summary>Details:</summary>
+<p>Let \(Y_n\) denote the number of 6's in \(n\) rolls of a fair die, and let \(Z_n\) denote the number of double 6's in \(n\) rolls of a pair of fair dice. Then \( Y_n \) as the binomial distribution with parameters \( n \) and \( p = \frac{1}{6} \), and \( Z_n \) has the binomial distribution with parameters \( n \) and \( p = \frac{1}{36} \). Using the binomial PDF,</p>
+<ol class="sub">
+<li>\(\P(Y_4 \ge 1) = 0.5177\)</li>
+<li>\(\P(Z_{24} \ge 1) = 0.4914\)</li>
+</ol>
+</details>
+</div>
+<h4 id="dat">Data Analysis Exercises</h4>
+<div class="unit">
+<p class="stat">In the <a class="ancillary">cicada data</a>, compute the proportion of males in the entire sample, and the proportion of males of each species in the sample.</p>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(m = 0.433\)</li>
+<li>\(m_0 = 0.636\)</li>
+<li>\(m_1 = 0.259\)</li>
+<li>\(m_2 = 0.5\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="dat3">
+<p class="stat">In the <a class="ancillary">M&amp;M data</a>, pool the bags to create a large sample of M&amp;Ms. Now compute the sample proportion of red M&amp;Ms.</p>
+<details>
+<summary>Details:</summary>
+<p>\(m_{\text{red}} = 0.168\)</p>
+</details>
+</div>
+<h4 id="gal">The Galton Board</h4>
+<p>The <dfn>Galton board</dfn> is a triangular array of pegs. The rows are numbered by the natural numbers \(\N = \{0, 1, \ldots\}\) from top downward. Row \(n\) has \(n + 1\) pegs numbered from left to right by the integers \(\{0, 1, \ldots, n\}\). Thus a peg can be uniquely identified by the ordered pair \((n, k)\) where \(n\) is the row number and \(k\) is the peg number in that row. The Galton board is named after <a class="ancillary">Francis Galton</a>.</p>
+<p>Now suppose that a ball is dropped from above the top peg \((0, 0)\). Each time the ball hits a peg, it bounces to the right with probability \(p\) and to the left with probability \(1 - p\), independently from bounce to bounce.</p>
+<div class="unit" id="gal1">
+<p class="math">The number of the peg that the ball hits in row \(n\) has the binomial distribution with parameters \(n\) and \(p\).</p>
+</div>
+<div class="unit" id="gal2">
+<p class="app">In the <a class="ancillary">Galton board experiment</a>, select random variable \(Y\) (the number of moves right).  Vary the parameters \(n\) and \(p\) and note the shape and location of the probability density function and the mean\(\pm\)standard deviation bar.  For selected values of the parameters, click single step several times and watch the ball fall through the pegs.  Then run the experiment 1000 times and watch the path of the ball. Compare the relative frequency function and empirical moments to the probability density function and distribution moments, respectively.</p>
+</div>
+<h4 id="rel">Structural Reliability</h4>
+<p>Recall the discussion of <dfn>structural reliability</dfn> given in the <a>introduction</a>. In particular, we have a system of \(n\) similar components that function independently, each with reliability \(p\). Suppose now that the system as a whole functions properly if and only if at least \(k\) of the \(n\) components are good. Such a systems is called, appropriately enough, a <dfn>\(k\) out of \(n\) system</dfn>. Note that the <dfn>series</dfn> and <dfn>parallel</dfn> systems considered in the previous section are \(n\) out of \(n\) and 1 out of \(n\) systems, respectively. </p>
+<div class="unit" id="rel1">
+<p class="math">Consider the \(k\) out of \(n\) system.</p>
+<ol class="sub">
+<li>The state of the system is \(\bs{1}(Y_n \ge k)\) where \(Y_n\) is the number of working components.</li>
+<li>The reliability function is \(r_{n,k}(p) = \sum_{i=k}^n \binom{n}{i} p^i (1 - p)^{n-i}\).</li>
+</ol>
+</div>
+<div class="unit" id="rel2">
+<p class="app">In the <a class="ancillary">binomial coin experiment</a>, set \(n = 10\) and \(p = 0.9\) and run the simulation 1000 times. Compute the empirical reliability and compare with the true reliability in each of the following cases: </p>
+<ol class="sub">
+<li>10 out of 10 (series) system.</li>
+<li>1 out of 10 (parallel) system.</li>
+<li>4 out of 10 system.</li>
+</ol>
+</div>
+<div class="unit" id="rel3">
+<p class="math">Consider a system with \(n = 4\) components. Sketch the graphs of \(r_{4,1}\), \(r_{4,2}\), \(r_{4,3}\), and \(r_{4,4}\) on the same set of axes.</p>
+</div>
+<div class="unit" id="rel4">
+<p class="math">An \(n\) out of \(2 n - 1\) system is a <dfn>majority rules</dfn> system. </p>
+<ol class="sub">
+<li>Compute the reliability of a 2 out of 3 system.</li>
+<li>Compute the reliability of a 3 out of 5 system</li>
+<li>For what values of \(p\) is a 3 out of 5 system more reliable than a 2 out of 3 system?</li>
+<li>Sketch the graphs of \(r_{3,2}\) and \(r_{5,3}\) on the same set of axes.</li>
+<li>Show that \(r_{2 n - 1, n} \left( \frac{1}{2} \right) = \frac{1}{2}\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(r_{3,2}(p) = 3 p^2 - 2 p^3\)</li>
+<li>\(r_{5,3}(p) = 10 p^3 - 15 p^4 + 6 \, p^5\)</li>
+<li>3 out of 5 is better for \(p \ge \frac{1}{2}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="rel5">
+<p class="app">In the <a class="ancillary">binomial coin experiment</a>, compute the empirical reliability, based on 100 runs, in each of the following cases. Compare your results to the true probabilities.</p>
+<ol class="sub">
+<li>A 2 out of 3 system with \(p = 0.3\)</li>
+<li>A 3 out of 5 system with \(p = 0.3\)</li>
+<li>A 2 out of 3 system with \(p = 0.8\)</li>
+<li>A 3 out of 5 system with \(p = 0.8\)</li>
+</ol>
+</div>
+<h4 id="com">Reliable Communications</h4>
+<p>Consider the transmission of bits (0s and 1s) through a noisy channel.  Specifically, suppose that when bit \(i \in \{0, 1\}\) is transmitted, bit \(i\) is received with probability \(p_i \in (0, 1)\) and the complementary bit \(1 - i\) is received with probability \(1 - p_i\). Given the bits transmitted, bits are received correctly or incorrectly independently of one-another. Suppose now, that to increase reliability, a given bit \(I\) is repeated \(n \in \N_+\) times in the transmission. <em>A priori</em>, we believe that \(\P(I = 1) = \alpha \in (0, 1)\) and \(\P(I = 0) = 1 - \alpha\). Let \(X\) denote the number of 1s received when bit \(I\) is transmitted \(n\) times.</p>
+<div class="unit" id="com1">
+<p class="math">Find each of the following:</p>
+<ol class="sub">
+<li>The conditional distribution of \(X\) given \(I = i \in \{0, 1\}\)</li>
+<li>he probability density function of \(X\)</li>
+<li>\(\E(X)\)</li>
+<li>\(\var(X)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Give \(I = 1\), \(X\) has the binomial distribution with parameters \(n\) and \(p_1\). Given \(I = 0\), \(X\) has the binomial distribution with parameters \(n\) and \(1 - p_0\).</li>
+<li>\(\P(X = k) = \binom{n}{k} \left[\alpha p_1^k (1 - p_1)^{n-k} + (1 - \alpha) (1 - p_0)^k p_0^{n-k}\right]\) for \(k \in \{0, 1, \ldots, n\}\).</li>
+<li>\(\E(X) = n \left[\alpha p_1 + (1 - \alpha) (1 - p_0)\right]\)</li>
+<li>\(\var(X) = \alpha \left[n p_1 (1 - p_1) + n^2 p_1^2\right] + (1 - \alpha)\left[n p_0 (1 - p_0) + n^2 (1 - p_0)^2\right] - n^2 \left[\alpha p_1 + (1 - \alpha)(1 - p_0)\right]^2\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="com2">
+<p class="math">Simplify the results in <a class="ref" href="#com1">linked result</a> in the symmetric case where \(p_1 = p_0 =: p\) (so that the bits are equally reliable) and with \(\alpha = \frac{1}{2}\) (so that we have no prior information).</p>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Give \(I = 1\), \(X\) has the binomial distribution with parameters \(n\) and \(p\). Given \(I = 0\), \(X\) has the binomial distribution with parameters \(n\) and \(1 - p\).</li>
+<li>\(\P(X = k) = \frac{1}{2}\binom{n}{k} \left[p^k (1 - p)^{n-k} + (1 - p)^k p^{n-k}\right]\) for \(k \in \{0, 1, \ldots, n\}\).</li>
+<li>\(\E(X) = \frac{1}{2}n\)</li>
+<li>\(\var(X) = n p (1 - p) + \frac{1}{2} n^2 \left[p^2 + (1 - p)^2\right] - \frac{1}{4} n^2\)</li>
+</ol>
+</details>
+</div>
+<p>Our interest, of course, is predicting the bit transmitted given the bits received.</p>
+<div class="unit" id="com3">
+<p class="math">Find the posterior probability that \(I = 1\) given \(X = k \in \{0, 1, \ldots, n\}\).</p>
+<details>
+<summary>Details:</summary>
+<p>\[\P(I = 1 \mid X = k) = \frac{\alpha p_1^k (1 - p_1)^{n-k}}{\alpha p_1^k (1 - p_1)^{n-k} + (1 - \alpha) (1 - p_0)^k p_0^{n-k}}\]</p>
+</details>
+</div>
+<p>Presumably, our decision rule would be to conclude that 1 was transmitted if the posterior probability in the previous exercise is greater than \(\frac{1}{2}\) and to conclude that 0 was transmitted if the this probability is less than \(\frac{1}{2}\). If the probability equals \(\frac{1}{2}\), we have no basis to prefer one bit over the other.</p>
+<div class="unit" id="com4">
+<p class="math">Give the decision rule in the symmetric case where \(p_1 = p_0 =: p\), so that the bits are equally reliable. Assume that \(p \gt \frac{1}{2}\), so that we at least have a better than even chance of receiving the bit transmitted.</p>
+<details>
+<summary>Details:</summary>
+<p>Give \(X = k\), we conclude that bit 1 was transmitted if 
+		\[k \gt \frac{n}{2} - \frac{1}{2} \frac{\ln(\alpha) - \ln(1 - \alpha)}{\ln(p) - \ln(1 - p)}\]
+		and we conclude that bit 0 was transmitted if the reverse inequality holds.</p>
+</details>
+</div>
+<p>Not surprisingly, in the symmetric case with no prior information, so that \(\alpha = \frac{1}{2}\), we conclude that bit \(i\) was transmitted if a majority of bits received are \(i\).</p>
+<h4 id="ber">Bernstein Polynomials</h4>
+<p>The <dfn>Weierstrass Approximation Theorem</dfn>, named after <a class="ancillary">Karl Weierstrass</a>, states that any real-valued function that is continuous on a closed, bounded interval can be uniformly approximated on that interval, to any degree of accuracy, with a polynomial. The theorem is important, since polynomials are simple and basic functions, and a bit surprising, since continuous functions can be quite strange. In 1911, <a class="ancillary">Sergi Bernstein</a> gave an explicit construction of polynomials that uniformly approximate a given continuous function, using Bernoulli trials. Bernstein's result is a beautiful example of the <dfn>probabilistic method</dfn>, the  use of probability theory to obtain results in other areas of mathematics that are seemingly unrelated to probability.</p>
+<div class="unit" id="ber0">
+<p class="dfn">Suppose that \(f\) is a real-valued function that is continuous on the interval \([0, 1]\). The <dfn>Bernstein polynomial</dfn> of degree \(n\) for \(f\) is defined by
+	\[ b_n(p) = \E_p\left[f(M_n)\right], \quad p \in [0, 1] \]
+	where \(M_n\) is the proportion of successes in the first \(n\) Bernoulli trials with success parameter \(p\).</p>
+</div>
+<p>Note that we are emphasizing the dependence on \(p\) in the expected value operator. Our next <a class="ref" href="#ber1">linked result</a> gives a more explicit representation, and shows that the Bernstein polynomial is, in fact, a polynomial</p>
+<div class="unit" id="ber1">
+<p class="math">The Bernstein polynomial of degree \(n\) can be written as follows:
+	\[ b_n(p) = \sum_{k=0}^n f \left(\frac{k}{n} \right) \binom{n}{k} p^k (1 - p)^{n-k}, \quad p \in [0, 1] \]</p>
+<details>
+<summary>Details:</summary>
+<p>This follows from the change of variables theorem for expected value.</p>
+</details>
+</div>
+<div class="unit" id="ber2">
+<p class="math">The Bernstein polynomials satisfy the following properties:</p>
+<ol class="sub">
+<li>\(b_n(0) = f(0)\) and \(b_n(1) = f(1)\)</li>
+<li>\(b_1(p) = f(0) + \left[f(1) - f(0)\right]  p\) for \(p \in [0, 1]\).</li>
+<li>\(b_2(p) = f(0) + 2 \, \left[ f \left( \frac{1}{2} \right) - f(0) \right] p + \left[ f(1) - 2 f \left( \frac{1}{2} \right) + f(0) \right] p^2\) for \(p \in [0, 1]\)</li>
+</ol>
+</div>
+<p>From part (a) of <a class="ref" href="#ber2">linked result</a>, the graph of \(b_n\) passes through the endpoints \(\left(0, f(0)\right)\) and \(\left(1, f(1)\right)\). From part (b), the graph of \(b_1\) is a line connecting the endpoints.  From (c), the graph of \(b_2\) is parabola passing through the endpoints and the point \(\left( \frac{1}{2}, \frac{1}{4} \, f(0) + \frac{1}{2} \, f\left(\frac{1}{2}\right) + \frac{1}{4} \, f(1) \right)\).</p>
+<p>Our next <a class="ref" href="#ber3">linked result</a> next gives <dfn>Bernstein's theorem</dfn> explicitly.</p>
+<div class="unit" id="ber3">
+<p class="math">\(b_n \to f\) as \(n \to \infty\) uniformly on \([0, 1]\).</p>
+<details>
+<summary>Details:</summary>
+<p>Since \(f\) is continuous on the closed, bounded interval \([0, 1]\), it is bounded on this interval. Thus, there exists a constant \(C\) such that \(\left|f(p)\right| \le C\) for all \(p \in [0, 1]\). Also, \(f\) it is uniformly continuous on \([0, 1]\). Thus, for any \(\epsilon \gt 0\) there exists \(\delta \gt 0\) such that if \(p, \, q \in [0, 1]\) and \(\left|p - q\right| \lt \delta\) then \(\left|f(p) - f(q)\right| \lt \epsilon\). From basic properties of expected value,
+		\[ \left|b_n(p) - f(p)\right| \le \E_p\left[\left|f(M_n) - f(p)\right|, \left|M_n - p\right| \lt \delta\right] + \E_p\left[\left|f(M_n) - f(p)\right|, \left|M_n - p\right| \ge \delta\right] \]
+		Hence \(\left|b_n(p) - f(p)\right| \le \epsilon + 2 C \P_p\left(\left|M_n - p\right| \ge \delta\right)\) for any \(p \in [0, 1]\). But by weak law of large numbers in <a class="ref" href="#pro5">linked result</a>, \(\P_p\left(\left|M_n - p\right| \ge \delta\right) \to 0\) as \(n \to \infty\) uniformly in \(p \in [0, 1]\).</p>
+</details>
+</div>
+<div class="unit" id="ber4">
+<p class="math">Compute the Bernstein polynomials of orders 1, 2, and 3 for the function \(f\) defined by \(f(x) = \cos(\pi x)\) for \( x \in [0, 1]\). Graph \(f\) and the three polynomials on the same set of axes.</p>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(b_1(p) = 1 - 2 p\)</li>
+<li>\(b_2(p) = 1 - 2 p\)</li>
+<li>\(b_3(p) = 1 - \frac{3}{2} p - \frac{3}{2} p^2 + p^3\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="ber5">
+<p class="math">Use a computer algebra system to compute the Bernstein polynomials of orders 10, 20, and 30 for the function \(f\) defined below. Use the CAS to graph the function and the three polynomials on the same axes.
+	\[ f(x) = \begin{cases} 0, &amp; x = 0 \\ x \sin\left(\frac{\pi}{x}\right), &amp; x \in (0, 1] \end{cases} \]</p>
+</div>
+
+
+</div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

@@ -1,0 +1,364 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>8.6.0 End of Chapter Problems</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter8/8_6_0_ch_probs.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>8.6.0 End of Chapter Problems</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>8.6.0 End of Chapter Problems</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+<span class="problem">Problem </span><br/>
+<p>Let $X$ be the weight of a randomly chosen individual from a population of adult men. In order to estimate the mean and variance of $X$, we observe a random sample $X_1$,$X_2$,$\cdots$,$X_{10}$. Thus, the $X_i$'s are i.i.d. and have the same distribution as $X$. We obtain the following values (in pounds):
+  \begin{equation}%\label{}
+     165.5, \; 175.4, \;   144.1, \;  178.5, \;  168.0, \;  157.9, \;  170.1, \; 202.5, \; 145.5, \; 135.7
+  \end{equation}
+  Find the values of the sample mean, the sample variance, and the sample standard deviation for the observed sample.
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Let $X_1$, $X_2$, $X_3$, $...$, $X_n$  be a random sample with unknown mean $EX_i=\mu$, and unknown variance $\textrm{Var}(X_i)=\sigma^2$. Suppose that we would like to estimate $\theta=\mu^2$. We define the estimator $\hat{\Theta}$ as
+  \begin{align}%\label{}
+     \hat{\Theta}=\big(\overline{X}\big)^2= \left[\frac{1}{n} \sum_{k=1}^n X_k \right]^2
+  \end{align}
+  to estimate $\theta$. Is $\hat{\Theta}$ an unbiased estimator of $\theta$? Why?
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Let $X_1$, $X_2$, $X_3$, $...$, $X_n$  be a random sample from the following distribution
+  \begin{align}
+  \nonumber f_X(x) = \left\{
+  \begin{array}{l l}
+    \theta \left(x-\frac{1}{2}\right)+1  &amp;  \quad  \textrm{for }0 \leq x \leq 1 \\
+      &amp;  \quad   \\
+    0 &amp;  \quad \text{otherwise}
+  \end{array} \right.
+  \end{align}
+  where $\theta \in [-2,2]$ is an unknown parameter. We define the estimator $\hat{\Theta}_n$ as
+  \begin{align}%\label{}
+     \hat{\Theta}_n=12 \overline{X}-6
+  \end{align}
+  to estimate $\theta$.
+  <ol type="a">
+<li> Is $\hat{\Theta}_n$ an unbiased estimator of $\theta$? </li>
+<li> Is $\hat{\Theta}_n$ a consistent estimator of $\theta$? </li>
+<li> Find the mean squared error (MSE) of $\hat{\Theta}_n$. </li>
+</ol>
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Let $X_1, \dots, X_4$ be a random sample from a $Geometric(p)$ distribution. 
+Suppose we observed $(x_1, x_2, x_3, x_4)$ = $(2, 3, 3, 5)$. 
+Find the likelihood function using $P_{X_i}(x_i; p) = p(1-p)^{x_i-1}$ as the PMF.
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>
+Let $X_1, \dots, X_4$ be a random sample from an $Exponential(\theta)$ distribution. Suppose we observed $(x_1, x_2, x_3, x_4)$ = $(2.35, 1.55, 3.25, 2.65)$. Find the likelihood function using
+    \begin{align}
+     f_{X_i}(x_i; \theta) = \theta e^{-\theta x_i}, \quad \textrm{ for }x_i \geq 0
+  \end{align}
+  as the PDF.
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Often when working with maximum likelihood functions, out of ease we maximize the log-likelihood
+ rather than the likelihood to find the maximum likelihood estimator. Why is maximizing $L(\mathbf{x}; \theta)$ as a function of $\theta$ equivalent to maximizing log $L(\mathbf{x}; \theta)$?
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Let $X$ be one observation from a $N(0, \sigma^2)$ distribution.
+	<ol type="a">
+<li> Find an unbiased estimator of $\sigma^2$.</li>
+<li> Find the log likelihood, log$(L(x; \sigma^2))$, using
+		  \begin{align}
+			 f_{X}(x; \sigma^2) = \frac{1}{\sqrt{2\pi}\sigma} exp \left\{-\frac{x^2}{2\sigma^2}\right\}
+		  \end{align}
+		  as the PDF.</li>
+<li> Find the Maximum Likelihood Estimate (MLE) for the standard deviation $\sigma$, $\hat{\sigma}_{ML}$.</li>
+</ol>
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Let $X_1, \dots, X_n$ be a random sample from a $Poisson(\lambda)$ distribution.
+	<ol type="a">
+<li> Find the likelihood function, $L(x_1, \dots, x_n; \lambda)$, using
+		  \begin{align}
+			 P_{X_i}(x_i; \lambda) = \frac{e^{-\lambda}\lambda^{x_i}}{x_i!}
+		  \end{align}
+		  as the PMF. </li>
+<li> Find the log likelihood function and use that to obtain the MLE for $\lambda$, $\hat{\lambda}_{ML}$.</li>
+</ol>
+</p>
+<br/><hr/><br/>
+<a></a>
+<span class="problem">Problem </span><br/>
+<p> In this problem, we would like to find the CDFs of the order statistics. Let $X_1, \dots, X_n$ be a random sample from a continuous distribution with CDF $F_X(x)$ and PDF $f_X(x)$. Define $X_{(1)}, \dots, X_{(n)}$ as the order statistics and show that
+  \begin{align*}
+  F_{X_{(i)}}(x)=\sum_{k=i}^{n} {n \choose k} \big[ F_X(x)\big]^{k} \big[1-F_X(x) \big]^{n-k}.
+  \end{align*}
+
+   <i>Hint:</i> Fix $x \in \mathbb{R}$. Let $Y$ be a random variable that counts the number of $X_j$'s $\leq x$. Define $\{X_j \leq x\}$ as a "success" and $\{X_j &gt; x\}$ as a "failure," and show that $Y \sim Binomial(n,p=F_X(x))$.
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>In this problem, we would like to find the PDFs of order statistics. Let $X_1, \dots, X_n$ be a random sample from a continuous distribution with CDF $F_X(x)$ and PDF $f_X(x)$. Define $X_{(1)}, \dots, X_{(n)}$ as the order statistics. Our goal here is to show that
+  \begin{align}%\label{}
+     f_{X_{(i)}}(x)&amp;=\frac{n!}{(i-1)!(n-i)!}f_X(x) \big[ F_X(x)\big]^{i-1} \big[1-F_X(x) \big]^{n-i}.
+  \end{align}
+  One way to do this is to differentiate the CDF (found in <a href="10.131.html#eoc_problem8_9"> Problem 9</a>). However, here, we would like to derive the PDF directly. Let  $f_{X_{(i)}}(x)$ be the PDF of $X_{(i)}$. By definition of the PDF, for small $\delta$, we can write
+  \begin{align}\label{}
+  \nonumber  f_{X_{(i)}}(x) \delta \approx P(x \leq X_{(i)} \leq x+\delta).
+  \end{align}
+  Note that the event $\{x \leq X_{(i)} \leq x+\delta \}$ occurs if $i-1$ of the $X_j$'s are less than $x$, one of them is in $[x,x+\delta]$, and $n-i$ of them are larger than $x+\delta$. Using this, find $f_{X_{(i)}}(x)$.
+</p>
+<p>
+<i>Hint:</i> Remember the multinomial distribution. More specifically, suppose that an experiment has $3$ possible outcomes, so the sample space is given by
+  \begin{align}\label{}
+  \nonumber  S=\{s_1,s_2, s_3\}.
+  \end{align}
+  Also, suppose that $P(s_i)=p_i$ for $i=1,2,3$. Then for $n=n_1+n_2+n_3$ independent trials of this experiment, the probability that each $s_i$ appears $n_i$ times is given by
+  \begin{align}\label{}
+  \nonumber  {n \choose n_1,n_2,n_3}p_1^{n_1} p_2^{n_2} p_3^{n_3}=\frac{n!}{n_1! n_2! n_3!} p_1^{n_1} p_2^{n_2} p_3^{n_3}.
+  \end{align}
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>A random sample $X_1$, $X_2$, $X_3$, $...$, $X_{100}$ is given from a distribution with known variance $\textrm{Var}(X_i)=81$. For the observed sample, the sample mean is $\overline{X}=50.1$.  Find an approximate $95 \%$ confidence interval for $\theta=EX_i$.</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>To estimate the portion of voters who plan to vote for Candidate A in an election, a random sample of size $n$ from the voters is chosen. The sampling is done with replacement. Let $\theta$ be the portion of voters who plan to vote for Candidate A among all voters.
+	<ol type="a">
+<li> How large does $n$ need to be so that we can obtain a $90 \%$ confidence interval with $3 \%$ margin of error?</li>
+<li> How large does $n$ need to be so that we can obtain a $99 \%$ confidence interval with $3 \%$ margin of error?</li>
+</ol>
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Let $X_1$, $X_2$, $X_3$, $...$, $X_{100}$ be a random sample from a distribution with unknown
+ variance $\textrm{Var}(X_i)=\sigma^2 \lt \infty$. For the observed sample, the sample mean is 
+ $\overline{X}=110.5$, and the sample variance is $S^2=45.6$. Find a $95 \%$ confidence interval 
+ for $\theta=EX_i$.
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>A random sample $X_1$, $X_2$, $X_3$, $...$, $X_{36}$ is given from a normal distribution with unknown mean $\mu=EX_i$ and unknown variance $\textrm{Var}(X_i)=\sigma^2$. For the observed sample, the sample mean is $\overline{X}=35.8$, and the sample variance is $S^2=12.5$.
+	<ol type="a">
+<li> Find and compare $90 \%$, $95 \%$, and $99 \%$ confidence interval for $\mu$.</li>
+<li> Find and compare $90 \%$, $95 \%$, and $99 \%$ confidence interval for $\sigma^2$.</li>
+</ol>
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Let $X_1$, $X_2$, $X_3$, $X_4$, $X_5$  be a random sample from a $N(\mu,1)$ distribution, where $\mu$ is unknown. Suppose that we have observed the following values
+  \begin{equation}
+     \; 5.45,  \quad   4.23,   \quad  7.22, \quad   6.94, \quad 5.98
+  \end{equation}
+
+	We would like to decide between
+	<br/><br/>
+<p>
+	  $\quad$ $H_0$: $\mu=\mu_0=5$,<br/><br/>
+	  $\quad$ $H_1$: $\mu \neq 5$.
+	</p>
+<ol type="a">
+<li> Define a test statistic to test the hypotheses and draw a conclusion assuming $\alpha=0.05$.</li>
+<li> Find a $95\%$ confidence interval around $\overline{X}$. Is $\mu_0$ included in the interval? How does the exclusion of $\mu_0$ in the interval relate to the hypotheses we are testing?</li>
+</ol>
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Let $X_1,\dots, X_9$  be a random sample from a $N(\mu, 1)$ distribution, where $\mu$ is unknown. Suppose that we have observed the following values
+  \begin{equation}
+     \; 16.34,  \quad   18.57,   \quad  18.22, \quad   16.94, \quad 15.98, \quad 15.23,   \quad  17.22, \quad   16.54, \quad 17.54
+  \end{equation}
+</p>
+<p>
+  We would like to decide between
+	<br/><br/>
+<p>
+		$\quad$ $H_0$: $\mu=\mu_0=16$, <br/><br/>
+		$\quad$ $H_1$: $\mu \neq 16$.
+	</p>
+<ol type="a">
+<li>Find a $90\%$ confidence interval around $\overline{X}$. Is $\mu_0$ included in the interval? How does this relate to our hypothesis test?</li>
+<li>Define a test statistic to test the hypotheses and draw a conclusion assuming $\alpha=0.1$.</li>
+</ol>
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Let $X_1$, $X_2$ ,..., $X_{150}$ be a random sample from an unknown distribution. After observing this sample, the sample mean and the sample variance are calculated to be
+      \begin{equation}
+          \overline{X}=52.28, \quad S^2=30.9
+      \end{equation}
+  Design a level $0.05$ test to choose between
+	<br/><br/>
+<p>
+		$\quad$ $H_0$: $\mu=50$,<br/><br/>
+		$\quad$ $H_1$: $\mu &gt; 50$.
+	</p>
+	Do you accept or reject $H_0$?
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Let $X_1$, $X_2$, $X_3$, $X_4$, $X_5$ be a random sample from a $N(\mu,\sigma^2)$ distribution, where $\mu$ and $\sigma$ are both unknown. Suppose that we have observed the following values
+  \begin{equation}
+     \; 27.72,  \quad 22.24, \quad   32.86, \quad  19.66, \quad  35.34
+  \end{equation}
+  We would like to decide between
+	<br/><br/>
+<p>
+		$\quad$ $H_0$: $\mu \geq 30$,<br/><br/>
+		$\quad$ $H_1$: $\mu \lt 30$.
+	</p>
+Assuming $\alpha=0.05$, what do you conclude?
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Let $X_1$, $X_2$ ,..., $X_{121}$ be a random sample from an unknown distribution. After observing this sample, the sample mean and the sample variance are calculated to be
+      \begin{equation}
+          \overline{X}= 29.25, \quad S^2=20.7
+      \end{equation}
+  Design a test to decide between
+	<br/><br/>
+<p>
+		$\quad$ $H_0$: $\mu=30$, <br/><br/>
+		$\quad$ $H_1$: $\mu \lt 30$,
+ 	</p>
+  and calculate the $P$-value for the observed data.
+<p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Suppose we would like to test the hypothesis that at least 10% of students suffer from allergies. We collect a random sample of 225 students and 21 of them suffer from allergies.
+
+	<ol type="a">
+<li> State the null and alternative hypotheses.</li>
+<li> Obtain a test statistic and a $P$-value.</li>
+<li> State the conclusion at the $\alpha = 0.05$ level.</li>
+</ol>
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Consider the following observed values of $(x_i,y_i)$:
+  \begin{equation}
+    (-5,-2), \quad (-3,1), \quad (0,4), \quad (2,6), \quad (1,3).
+  \end{equation}
+	<ol type="a">
+<li> Find the estimated regression line
+		\begin{align}
+		\hat{y} = \hat{\beta_0}+\hat{\beta_1} x
+		\end{align}
+		based on the observed data.</li>
+<li> For each $x_i$, compute the fitted value of $y_i$ using
+		\begin{align}
+		\hat{y}_i = \hat{\beta_0}+\hat{\beta_1} x_i.
+		\end{align} </li>
+<li> Compute the residuals, $e_i=y_i-\hat{y}_i$.</li>
+<li> Calculate $R$-squared. </li>
+</ol>
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Consider the following observed values of $(x_i,y_i)$:
+  \begin{equation}
+    (1,3), \quad (3,7).
+  \end{equation}
+  <ol type="a">
+<li> Find the estimated regression line
+	  \begin{align}
+		\hat{y} = \hat{\beta_0}+\hat{\beta_1} x
+	  \end{align}
+	  based on the observed data.</li>
+<li> For each $x_i$, compute the fitted value of $y_i$ using
+	  \begin{align}
+		\hat{y}_i = \hat{\beta_0}+\hat{\beta_1} x_i.
+	  \end{align} </li>
+<li> Compute the residuals, $e_i=y_i-\hat{y}_i$.
+
+	  <li> Calculate $R$-squared.</li>
+<li> Explain the above results. In particular, can you conclude that the obtained regression line is a good model here?</li>
+</li></ol>
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Consider the simple linear regression model
+  \begin{align}
+    Y_i = \beta_0+\beta_1 x_i +\epsilon_i,
+  \end{align}
+  where $\epsilon_i$'s are independent $N(0,\sigma^2)$ random variables. Therefore, $Y_i$ is a normal random variable with mean $\beta_0+\beta_1 x_i$ and variance $\sigma^2$. Moreover, $Y_i$'s are independent. As usual, we have the observed data pairs  $(x_1,y_1)$, $(x_2,y_2)$, $\cdots$, $(x_n,y_n)$ from which we would like to estimate $\beta_0$ and $\beta_1$. In this chapter, we found the following estimators
+  \begin{align}
+    &amp;\hat{\beta_1}=\frac{s_{xy}}{s_{xx}},\\
+    &amp;\hat{\beta_0}=\overline{Y}-\hat{\beta_1} \overline{x}.
+  \end{align}
+  where
+  \begin{align}
+    &amp;s_{xx}=\sum_{i=1}^n (x_i-\overline{x})^2,\\
+    &amp;s_{xy}=\sum_{i=1}^{n} (x_i-\overline{x})(Y_i-\overline{Y}).
+  \end{align}
+  <ol type="a">
+<li> Show that $\hat{\beta_1}$ is a normal random variable.</li>
+<li> Show that $\hat{\beta_1}$ is an unbiased estimator of $\beta_1$, i.e.,
+	  \begin{align*}
+		E[\hat{\beta_1}]= \beta_1.
+	  \end{align*}</li>
+<li> Show that
+	  \begin{align*}
+		\textrm{Var}(\hat{\beta_1})= \frac{\sigma^2}{s_{xx}}.
+	  \end{align*}</li>
+</ol>
+</p>
+<br/><hr/><br/>
+<span class="problem">Problem </span><br/>
+<p>Again consider the simple linear regression model
+  \begin{align}
+    Y_i = \beta_0+\beta_1 x_i +\epsilon_i,
+  \end{align}
+  where $\epsilon_i$'s are independent $N(0,\sigma^2)$ random variables, and
+  \begin{align}
+    &amp;\hat{\beta_1}=\frac{s_{xy}}{s_{xx}},\\
+    &amp;\hat{\beta_0}=\overline{Y}-\hat{\beta_1} \overline{x}.
+  \end{align}
+
+  <ol type="a">
+<li> Show that $\hat{\beta_0}$ is a normal random variable.</li>
+<li> Show that $\hat{\beta_0}$ is an unbiased estimator of $\beta_0$, i.e.,
+	  \begin{align*}
+		E[\hat{\beta_0}]= \beta_0.
+	  \end{align*}</li>
+<li> For any $i=1,2,3,...,n$, show that
+	   \begin{align*}
+		\textrm{Cov}(\hat{\beta_1},Y_i)=\frac{x_i-\overline{x}}{s_{xx}} \sigma^2.
+	  \end{align*}</li>
+<li> Show that
+	  \begin{align*}
+		\textrm{Cov}(\hat{\beta_1},\overline{Y})=0.
+	  \end{align*}</li>
+<li> Show that
+	  \begin{align*}
+		\textrm{Var}(\hat{\beta_0})=\frac{\sum_{i=1}^{n} x_i^2}{n s_{xx}} \sigma^2.
+	  \end{align*}</li>
+</ol>
+</p>
+<br/><hr/><br/>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.130.html" id="previous">previous</a></div>
+<div class="right"><a id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</p></p></div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

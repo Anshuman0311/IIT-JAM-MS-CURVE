@@ -1,0 +1,315 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Power Series</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://tutorial.math.lamar.edu/Classes/CalcII/PowerSeries.aspx" target="_blank" rel="noopener">tutorial.math.lamar.edu · original online ↗</a><br>Power Series</small><div>
+<div class="sh-all-chip">
+<span class="SH-Link SH-All">Show All Solutions</span>
+
+   | 
+
+  <span class="SH-Link SH-All">Hide All Solutions</span>
+</div>
+<h3>Section 10.14 : Power Series</h3>
+<p>We’ve spent quite a bit of time talking about series now and with only a couple of exceptions we’ve spent most of that time talking about how to determine if a series will converge or not.  It’s now time to start looking at some specific kinds of series and we’ll eventually reach the point where we can talk about a couple of applications of series.</p>
+<p>In this section we are going to start talking about power series.  A <strong>power series about a</strong>, or just <strong>power series</strong>, is any series that can be written in the form,</p>
+
+    
+
+        \[\sum\limits_{n = 0}^\infty  {{c_n}{{\left( {x - a} \right)}^n}} \]
+
+    <p>where \(a\) and \({c_n}\) are numbers.  The \({c_n}\)’s are often called the <strong>coefficients</strong> of the series.  The first thing to notice about a power series is that it is a function of \(x\).  That is different from any other kind of series that we’ve looked at to this point.  In all the prior sections we’ve only allowed numbers in the series and now we are allowing variables to be in the series as well.  This will not change how things work however.  Everything that we know about series still holds.</p>
+<p>In the discussion of power series convergence is still a major question that we’ll be dealing with.  The difference is that the convergence of the series will now depend upon the values of \(x\) that we put into the series.  A power series may converge for some values of \(x\) and not for other values of \(x\).</p>
+<p>Before we get too far into power series there is some terminology that we need to get out of the way.</p>
+<p>First, as we will see in our examples, we will be able to show that there is a number \(R\) so that the power series will converge for, \(\left| {x - a} \right| &lt; R\) and will diverge for \(\left| {x - a} \right| &gt; R\).  This number is called the <strong>radius of convergence</strong> for the series.  Note that the series may or may not converge if \(\left| {x - a} \right| = R\).  What happens at these points will not change the radius of convergence.</p>
+<p>Secondly, the interval of all \(x\)’s, including the endpoints if need be, for which the power series converges is called the <strong>interval of convergence</strong> of the series.</p>
+<p>These two concepts are fairly closely tied together.  If we know that the radius of convergence of a power series is \(R\) then we have the following.</p>
+
+
+
+      \[\begin{array}{cl}a - R &lt; x &lt; a + R &amp;\hspace{0.25in}{\mbox{power series converges}}\\ x &lt; a - R\,\,\,{\mbox{and  }}x &gt; a + R &amp; \hspace{0.25in}{\mbox{power series diverges}}\end{array}\]
+
+    
+
+    <p>The interval of convergence must then contain the interval \(a - R &lt; x &lt; a + R\) since we know that the power series will converge for these values.  We also know that the interval of convergence can’t contain \(x\)’s in the ranges \(x &lt; a - R\) and \(x &gt; a + R\) since we know the power series diverges for these value of \(x\).  Therefore, to completely identify the interval of convergence all that we have to do is determine if the power series will converge for \(x = a - R\) or \(x = a + R\).  If the power series converges for one or both of these values then we’ll need to include 
+
+      those in the interval of convergence.</p>
+<p>Before getting into some examples let’s take a quick look at the convergence of a power series for the case of \(x = a\).  In this case the power series becomes,</p>
+
+    
+
+      \[\sum\limits_{n = 0}^\infty  {{c_n}{{\left( {a - a} \right)}^n}}  = \sum\limits_{n = 0}^\infty  {{c_n}{{\left( 0 \right)}^n}}  = {c_0}{\left( 0 \right)^0} + \sum\limits_{n = 1}^\infty  {{c_n}{{\left( 0 \right)}^n}}  = {c_0} + \sum\limits_{n = 1}^\infty  0  = {c_0} + 0 = {c_0}\]
+
+    <p>and so the power series converges.  Note that we had to strip out the first term since it was the only non-zero term in the series.  We also need to make a quick comment about the \( 0^{0} \) in the first term.  Normally \( 0^{0} \) is an <a href="6.198.html">indeterminate form</a> and we can't say just what that will be equal to.  However, in the case of power series the first term is \( c_{0} \) and so we define \( 0^{0} = 1 \) in this case to make sure the first time does become \( c_{0} \) as it should be.</p>
+<p>It is important to note that no matter what else is happening in the power series we are guaranteed to get convergence for \(x = a\).  The series may not converge for any other value of \(x\), but it will always converge for \(x = a\).</p>
+<p>Let’s work some examples.  We’ll put quite a bit of detail into the first example and then not put quite as much detail in the remaining examples.</p>
+<a class="anchor" href="6.272.html"></a>
+<div class="example">
+<span class="example-title">Example 1</span> Determine the radius of convergence and interval of convergence for the following power series.
+
+          
+
+            \[\sum\limits_{n = 1}^\infty  {\frac{{{{\left( { - 1} \right)}^n}n}}{{{4^n}}}{{\left( {x + 3} \right)}^n}} \]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Okay, we know that this power series will converge for \(x =  - 3\), but that’s it at this point.  To determine the remainder of the \(x\)’s for which we’ll get convergence we can use any of the tests that we’ve discussed to this point.  After application of the test that we choose to work with we will arrive at condition(s) on \(x\) that we can use to determine the values of \(x\) for which the power series will converge and the values of \(x\) for which the power series will diverge.  From this we can get the radius of convergence and most of the interval of convergence (with the possible exception of the endpoints).</p>
+<p>With all that said, the best tests to use here are almost always the ratio or root test.  Most of the power series that we’ll be looking at are set up for one or the other.  In this case we’ll use the ratio test.</p>
+
+
+
+            \[\begin{align*}L &amp; = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{{{\left( { - 1} \right)}^{n + 1}}\left( {n + 1} \right){{\left( {x + 3} \right)}^{n + 1}}}}{{{4^{n + 1}}}}\,\frac{{{4^n}}}{{{{\left( { - 1} \right)}^n}\left( n \right){{\left( {x + 3} \right)}^n}}}} \right|\\ &amp;  = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{ - \left( {n + 1} \right)\left( {x + 3} \right)}}{{4n}}} \right|\end{align*}\]
+
+          
+
+          <p>Before going any farther with the limit let’s notice that since \(x\) is not dependent on the limit it can be factored out of the limit.  Notice as well that in doing this we’ll need to keep the absolute value bars on it since we need to make sure everything stays positive and \(x\) could well be a value that will make things negative.  The limit is then,</p>
+
+          
+
+            \[\begin{align*}L &amp; = \left| {x + 3} \right|\mathop {\lim }\limits_{n \to \infty } \frac{{n + 1}}{{4n}}\\ &amp;  = \frac{1}{4}\left| {x + 3} \right|\end{align*}\]
+
+          <p>So, the ratio test tells us that if \(L &lt; 1\) the series will converge, if \(L &gt; 1\) the series will diverge, and if \(L = 1\) we don’t know what will happen.  So, we have,</p>
+
+          
+
+            \[\begin{align*}&amp; \frac{1}{4}\left| {x + 3} \right| &lt; 1\hspace{0.25in} \Rightarrow \hspace{0.25in}\left| {x + 3} \right| &lt; 4\hspace{0.25in}\hspace{0.25in}{\mbox{series converges}}\\ &amp; \frac{1}{4}\left| {x + 3} \right| &gt; 1\hspace{0.25in} \Rightarrow \hspace{0.25in}\left| {x + 3} \right| &gt; 4\hspace{0.25in}\hspace{0.25in}{\mbox{series diverges}}\end{align*}\]
+
+          
+
+          <p>We’ll deal with the \(L = 1\) case in a bit.  Notice that we now have the radius of convergence for this power series.  These are exactly the conditions required for the radius of convergence.  The radius of convergence for this power series is \(R = 4\).</p>
+<p>Now, let’s get the interval of convergence.  We’ll get most (if not all) of the interval by solving the first inequality from above.</p>
+
+          
+
+              \[\begin{array}{c} - 4 &lt; x + 3 &lt; 4\\  - 7 &lt; x &lt; 1\end{array}\]
+
+          
+
+          <p>So, most of the interval of validity is given by \( - 7 &lt; x &lt; 1\).  All we need to do is determine if the power series will converge or diverge at the endpoints of this interval.  Note that these values of \(x\) will correspond to the value of \(x\) that will give \(L = 1\).</p>
+<p>The way to determine convergence at these points is to simply plug them into the original power series and see if the series converges or diverges using any test necessary.</p>
+<p>\(x =  - 7\):<br/>In this case the series is,</p>
+
+          
+
+            \[\begin{align*}\sum\limits_{n = 1}^\infty  {\frac{{{{\left( { - 1} \right)}^n}n}}{{{4^n}}}{{\left( { - 4} \right)}^n}} &amp; = \sum\limits_{n = 1}^\infty  {\frac{{{{\left( { - 1} \right)}^n}n}}{{{4^n}}}{{\left( { - 1} \right)}^n}{4^n}} \\ &amp;  = \sum\limits_{n = 1}^\infty  {{{\left( { - 1} \right)}^n}{{\left( { - 1} \right)}^n}n} \hspace{0.25in}\hspace{0.25in}{\left( { - 1} \right)^n}{\left( { - 1} \right)^n} = {\left( { - 1} \right)^{2n}} = 1\\ &amp;  = \sum\limits_{n = 1}^\infty  n \end{align*}\]
+
+          <p>This series is divergent by the Divergence Test since \(\mathop {\lim }\limits_{n \to \infty } n = \infty  \ne 0\).</p>
+<p>\(x = 1\):<br/>In this case the series is,</p>
+
+          
+
+            \[\sum\limits_{n = 1}^\infty  {\frac{{{{\left( { - 1} \right)}^n}n}}{{{4^n}}}{{\left( 4 \right)}^n}}  = \sum\limits_{n = 1}^\infty  {{{\left( { - 1} \right)}^n}n} \]
+
+          <p>This series is also divergent by the Divergence Test since \(\mathop {\lim }\limits_{n \to \infty } {\left( { - 1} \right)^n}n\) doesn’t exist.</p>
+<p>So, in this case the power series will not converge for either endpoint.  The interval of convergence is then,</p>
+
+          
+
+            \[ - 7 &lt; x &lt; 1\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>In the previous example the power series didn’t converge for either endpoint of the interval.  Sometimes that will happen, but don’t always expect that to happen.  The power series could converge at either both of the endpoints or only one of the endpoints.</p>
+<a class="anchor" href="6.272.html"></a>
+<div class="example">
+<span class="example-title">Example 2</span> Determine the radius of convergence and interval of convergence for the following power series.
+
+          
+
+              \[\sum\limits_{n = 1}^\infty  {\frac{{{2^n}}}{n}{{\left( {4x - 8} \right)}^n}} \]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Let’s jump right into the ratio test.</p>
+
+          
+
+            \[\begin{align*}L &amp; = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{{2^{n + 1}}{{\left( {4x - 8} \right)}^{n + 1}}}}{{n + 1}}\,\,\frac{n}{{{2^n}{{\left( {4x - 8} \right)}^n}}}} \right|\\ &amp;  = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{2n\left( {4x - 8} \right)}}{{n + 1}}} \right|\\ &amp;  = \left| {4x - 8} \right|\mathop {\lim }\limits_{n \to \infty } \frac{{2n}}{{n + 1}}\\ &amp;  = 2\left| {4x - 8} \right|\end{align*}\]
+
+          
+
+          <p>So we will get the following convergence/divergence information from this.</p>
+
+          
+
+            \[\begin{align*}&amp; 2\left| {4x - 8} \right| &lt; 1\hspace{0.25in}\hspace{0.25in}{\mbox{series converges}}\\ &amp; 2\left| {4x - 8} \right| &gt; 1\hspace{0.25in}\hspace{0.25in}{\mbox{series diverges}}\end{align*}\]
+
+          
+
+          <p>We need to be careful here in determining the interval of convergence. The interval of convergence requires \(\left| {x - a} \right| &lt; R\) and \(\left| {x - a} \right| &gt; R\).  In other words, we need to factor a 4 out of the absolute value bars in order to get the correct radius of convergence.  Doing this gives,</p>
+
+          
+
+            \[\begin{align*} &amp; 8\left| {x - 2} \right| &lt; 1\hspace{0.25in} \Rightarrow \hspace{0.25in}\left| {x - 2} \right| &lt; \frac{1}{8}\hspace{0.25in}\hspace{0.25in}{\mbox{series converges}}\\ &amp; 8\left| {x - 2} \right| &gt; 1\hspace{0.25in} \Rightarrow \hspace{0.25in}\left| {x - 2} \right| &gt; \frac{1}{8}\hspace{0.25in}\hspace{0.25in}{\mbox{series diverges}}\end{align*}\]
+
+          
+
+          <p>So, the radius of convergence for this power series is \(R = \frac{1}{8}\).</p>
+<p>Now, let’s find the interval of convergence.  Again, we’ll first solve the inequality that gives convergence above.</p>
+
+          
+
+              \[\begin{array}{c} - \frac{1}{8} &lt; x - 2 &lt; \frac{1}{8}\\ \frac{{15}}{8} &lt; x &lt; \frac{{17}}{8}\end{array}\]
+
+          <p>Now check the endpoints.</p>
+<p>\(\displaystyle x = \frac{{15}}{8}\):<br/>The series here is,</p>
+
+          
+
+            \[\begin{align*}\sum\limits_{n = 1}^\infty  {\frac{{{2^n}}}{n}{{\left( {\frac{{15}}{2} - 8} \right)}^n}} &amp; = \sum\limits_{n = 1}^\infty  {\frac{{{2^n}}}{n}{{\left( { - \frac{1}{2}} \right)}^n}} \\ &amp;  = \sum\limits_{n = 1}^\infty  {\frac{{{2^n}}}{n}\frac{{{{\left( { - 1} \right)}^n}}}{{{2^n}}}} \\ &amp;  = \sum\limits_{n = 1}^\infty  {\frac{{{{\left( { - 1} \right)}^n}}}{n}} \end{align*}\]
+
+          
+
+          <p>This is the alternating harmonic series and we know that it converges.</p>
+<p>\(\displaystyle x = \frac{{17}}{8}\):<br/>The series here is,</p>
+
+          
+
+            \[\begin{align*}\sum\limits_{n = 1}^\infty  {\frac{{{2^n}}}{n}{{\left( {\frac{{17}}{2} - 8} \right)}^n}} &amp; = \sum\limits_{n = 1}^\infty  {\frac{{{2^n}}}{n}{{\left( {\frac{1}{2}} \right)}^n}} \\ &amp;  = \sum\limits_{n = 1}^\infty  {\frac{{{2^n}}}{n}\frac{1}{{{2^n}}}} \\ &amp;  = \sum\limits_{n = 1}^\infty  {\frac{1}{n}} \end{align*}\]
+
+          
+
+          <p>This is the harmonic series and we know that it diverges.</p>
+<p>So, the power series converges for one of the endpoints, but not the other.  This will often happen so don’t get excited about it when it does.  The interval of convergence for this power series is then,</p>
+
+          
+
+              \[\frac{{15}}{8} \le x &lt; \frac{{17}}{8}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>We now need to take a look at a couple of special cases with radius and intervals of convergence.</p>
+<a class="anchor" href="6.272.html"></a>
+<div class="example">
+<span class="example-title">Example 3</span> Determine the radius of convergence and interval of convergence for the following power series.
+
+          
+
+              \[\sum\limits_{n = 0}^\infty  {n!{{\left( {2x + 1} \right)}^n}} \]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>We’ll start this example with the ratio test as we have for the previous ones.</p>
+
+          
+
+            \[\begin{align*}L &amp; = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{\left( {n + 1} \right)!{{\left( {2x + 1} \right)}^{n + 1}}}}{{n!{{\left( {2x + 1} \right)}^n}}}} \right|\\ &amp;  = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{\left( {n + 1} \right)n!\,\,\left( {2x + 1} \right)}}{{n!}}} \right|\\ &amp;  = \left| {2x + 1} \right|\mathop {\lim }\limits_{n \to \infty } \left( {n + 1} \right)\end{align*}\]
+
+          
+
+          <p>At this point we need to be careful.  The limit is infinite, but there is that term with the \(x\)’s in front of the limit.  We’ll have \(L = \infty  &gt; 1\) provided \(x \ne  - \frac{1}{2}\).</p>
+<p>So, this power series will only converge if \(x =  - \frac{1}{2}\).  If you think about it we actually already knew that however.  From our initial discussion we know that every power series will converge for \(x = a\) and in this case \(a =  - \frac{1}{2}\).  Remember that we get \(a\) from \({\left( {x - a} \right)^n}\), and notice the coefficient of the \(x\) must be a one!</p>
+<p>In this case we say the radius of convergence is \(R = 0\) and the interval of convergence is \(x =  - \frac{1}{2}\), and yes we really did mean interval of convergence even though it’s only a point.</p>
+</div>
+</details>
+</div>
+</div>
+<a class="anchor" href="6.272.html"></a>
+<div class="example">
+<span class="example-title">Example 4</span> Determine the radius of convergence and interval of convergence for the following power series.
+
+          
+
+              \[\sum\limits_{n = 1}^\infty  {\frac{{{{\left( {x - 6} \right)}^n}}}{{{n^n}}}} \]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>In this example the root test seems more appropriate.  So,</p>
+
+          
+
+              \[\begin{align*}L &amp; = \mathop {\lim }\limits_{n \to \infty } {\left| {\frac{{{{\left( {x - 6} \right)}^n}}}{{{n^n}}}} \right|^{\frac{1}{n}}}\\ &amp;  = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{x - 6}}{n}} \right|\\ &amp;  = \left| {x - 6} \right|\mathop {\lim }\limits_{n \to \infty } \frac{1}{n}\\ &amp;  = 0\end{align*}\]
+
+          
+
+          <p>So, since \(L = 0 &lt; 1\) regardless of the value of \(x\) this power series will converge for every \(x\).</p>
+<p>In these cases, we say that the radius of convergence is \(R = \infty \) and interval of convergence is \( - \infty  &lt; x &lt; \infty \).</p>
+</div>
+</details>
+</div>
+</div>
+<p>So, let’s summarize the last two examples.  If the power series only converges for \(x = a\) then the radius of convergence is \(R = 0\) and the interval of convergence is \(x = a\).  Likewise, if the power series converges for every \(x\) the radius of convergence is \(R = \infty \) and interval of convergence is \( - \infty  &lt; x &lt; \infty \).</p>
+<p>Let’s work one more example.</p>
+<a class="anchor" href="6.272.html"></a>
+<div class="example">
+<span class="example-title">Example 5</span> Determine the radius of convergence and interval of convergence for the following power series.
+
+          
+
+              \[\sum\limits_{n = 1}^\infty  {\frac{{{x^{2n}}}}{{{{\left( { - 3} \right)}^n}}}} \]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>First notice that \(a = 0\) in this problem.  That’s not really important to the problem, but it’s worth pointing out so people don’t get excited about it.</p>
+<p>The important difference in this problem is the exponent on the \(x\).  In this case it is 2\(n\) rather than the standard \(n\).  As we will see some power series will have exponents other than an \(n\) and so we still need to be able to deal with these kinds of problems.</p>
+<p>This one seems set up for the root test again so let’s use that.</p>
+
+          
+
+            \[\begin{align*}L &amp; = \mathop {\lim }\limits_{n \to \infty } {\left| {\frac{{{x^{2n}}}}{{{{\left( { - 3} \right)}^n}}}} \right|^{\frac{1}{n}}}\\ &amp;  = \mathop {\lim }\limits_{n \to \infty } \left| {\frac{{{x^2}}}{{ - 3}}} \right|\\ &amp;  = \frac{{{x^2}}}{3}\end{align*}\]
+
+          
+
+          <p>So, we will get convergence if</p>
+
+          
+
+            \[\frac{{{x^2}}}{3} &lt; 1\hspace{0.25in}\hspace{0.25in} \Rightarrow \hspace{0.25in}\hspace{0.25in}{x^2} &lt; 3\]
+
+          <p>The radius of convergence is NOT 3 however.  The radius of convergence requires an exponent of 1 on the \(x\).  Therefore,</p>
+
+          
+
+              \[\begin{align*}\sqrt {{x^2}} &amp; &lt; \sqrt 3 \\ \left| x \right| &amp; &lt; \sqrt 3 \end{align*}\]
+
+          
+
+          <p>Be careful with the absolute value bars!  In this case it looks like the radius of convergence is \(R = \sqrt 3 \).  Notice that we didn’t bother to put down the inequality for divergence this time.  The inequality for divergence is just the interval for convergence that the test gives with the inequality switched and generally isn’t needed.  We will usually skip that part.</p>
+<p>Now let’s get the interval of convergence.  First from the inequality we get,</p>
+
+          
+
+              \[ - \sqrt 3  &lt; x &lt; \sqrt 3 \]
+
+          
+
+          <p>Now check the endpoints.</p>
+<p>\(x =  - \sqrt 3 \):<br/>Here the power series is,</p>
+
+          
+
+            \[\begin{align*}\sum\limits_{n = 1}^\infty  {\frac{{{{\left( { - \sqrt 3 } \right)}^{2n}}}}{{{{\left( { - 3} \right)}^n}}}} &amp; = \sum\limits_{n = 1}^\infty  {\frac{{{{\left( {{{\left( { - \sqrt 3 } \right)}^2}} \right)}^n}}}{{{{\left( { - 3} \right)}^n}}}} \\ &amp;  = \sum\limits_{n = 1}^\infty  {\frac{{{{\left( 3 \right)}^n}}}{{{{\left( { - 1} \right)}^n}{{\left( 3 \right)}^n}}}} \\ &amp;  = \sum\limits_{n = 1}^\infty  {{{\left( { - 1} \right)}^n}} \end{align*}\]
+
+          <p>This series is divergent by the Divergence Test since \(\mathop {\lim }\limits_{n \to \infty } {\left( { - 1} \right)^n}\) doesn’t exist.</p>
+<p>\(x = \sqrt 3 \):<br/>Because we’re squaring the \(x\) this series will be the same as the previous step.</p>
+
+          
+
+            \[\sum\limits_{n = 1}^\infty  {\frac{{{{\left( {\sqrt 3 } \right)}^{2n}}}}{{{{\left( { - 3} \right)}^n}}}}  = \sum\limits_{n = 1}^\infty  {{{\left( { - 1} \right)}^n}} \]
+
+          <p>which is divergent.</p>
+<p>The interval of convergence is then,</p>
+
+          
+
+            \[ - \sqrt 3  &lt; x &lt; \sqrt 3 \]
+
+      </div>
+</details>
+</div>
+</div>
+</div><hr><small>Personal study copy from tutorial.math.lamar.edu. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

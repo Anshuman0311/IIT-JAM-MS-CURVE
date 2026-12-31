@@ -1,0 +1,368 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>The Chi-Square Distribution</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/special/ChiSquare.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>The Chi-Square Distribution</small><div>
+<div class="latex">
+	\(\newcommand{\R}{\mathbb{R}}\)
+	\(\newcommand{\N}{\mathbb{N}}\)
+	\(\newcommand{\E}{\mathbb{E}}\)
+	\(\newcommand{\P}{\mathbb{P}}\)
+	\(\newcommand{\var}{\text{var}}\)
+	\(\newcommand{\sd}{\text{sd}}\)
+	\(\newcommand{\skw}{\text{skew}}\)
+	\(\newcommand{\kur}{\text{kurt}}\)
+	\(\newcommand{\bs}{\boldsymbol}\)
+</div>
+<header>
+
+<h2>Chi-Square and Related Distributions</h2>
+</header>
+<p>In this section we will study a distribution, and some relatives, that have special importance in statistics. In particular, the chi-square distribution will arise in the study of the <a href="book146.html">sample variance</a> when the underlying distribution is <a href="book24.html">normal</a> and in <a>goodness of fit tests</a>.</p>
+<h4>Contents</h4>
+<ul>
+<li><a href="#chis">The chi-square Distribution</a></li>
+<li><a href="#chi">The chi distribution</a></li>
+<li><a href="#non">The non-central chi-square distribution</a></li>
+</ul>
+<h3 id="chis">The Chi-Square Distribution</h3>
+<h4>Distribution Functions</h4>
+<p>Recall that the <a href="book26.html#gam">gamma function</a> \(\Gamma\) is the special function defined by
+\[ \Gamma(k) = \int_0^\infty x^{k-1} e^{-x} \, dx, \quad k \in (0, \infty) \]</p>
+<div class="unit" id="pdf">
+<p class="dfn">For \(n \in (0, \infty)\), the <a href="book26.html">gamma distribution</a> with shape parameter \(n / 2\) and scale parameter 2 is called the <dfn>chi-square distribution</dfn> with \(n\) <dfn>degrees of freedom</dfn>. The probability density function \( f \) is given by
+	\[ f(x) = \frac{1}{2^{n/2} \Gamma(n/2)} x^{n/2 - 1} e^{-x/2}, \quad x \in (0, \infty) \]</p>
+</div>
+<p>So the chi-square distribution is a <a>continuous distribution</a> on \( (0, \infty) \). For reasons that will be clear later, \(n\) is usually a positive integer, although technically this is not a mathematical requirement. When \( n \) is a positive integer, the gamma function in the normalizing constant can be be given explicitly.</p>
+<div class="unit">
+<p class="math">If \( n \in \N_+ \) then
+	<ol class="sub">
+<li>\( \Gamma(n/2) = (n/2 - 1)! \) if \( n \) is even.
+		<li>\(\Gamma(n/2) = \frac{(n - 1)!}{2^{n-1} (n/2 - 1/2)!} \sqrt{\pi} \) if \( n \) is odd.</li>
+</li></ol>
+</p></div>
+<p>The chi-square distribution has a rich collection of shapes.</p>
+<div class="unit">
+<p class="math">The chi-square probability density function with \( n \in (0, \infty) \) degrees of freedom satisfies the following properties:</p>
+<ol class="sub">
+<li>If \(0 \lt n \lt 2\), \(f\) is decreasing with \(f(x) \to \infty\) as \(x \downarrow 0\).</li>
+<li>If \(n = 2\), \(f\) is decreasing with \(f(0) = \frac{1}{2}\).</li>
+<li>If \( n \gt 2 \), \( f \) increases and then decreases with mode at \( n - 2 \).</li>
+<li>If \( 0 \lt n \le 2 \), \( f \) is concave downward.</li>
+<li>If \( 2 \lt n \le 4 \), \( f \) is concave downward and then upward, with inflection point at \( n - 2 + \sqrt{2 n - 4} \)</li>
+<li>If \( n \gt 4 \) then \( f \) is concave upward then downward and then upward again, with inflection points at \( n - 2 \pm \sqrt{2 n - 4} \)</li>
+</ol>
+</div>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">special distribution simulator</a> and select the chi-square distribution. Keep the app open while you read this section. First, vary \(n\)  with the scrollbar and note the shape of the probability density function. For selected values of \(n\), run the simulation 1000 times and compare the empirical density function to the true probability density function.</p>
+</div>
+<p>The <a href="book225.html">distribution function</a> and the <a href="book225.html#qnt">quantile function</a> do not have simple, closed-form representations for most values of the parameter. However, the distribution function can be given in terms of the complete and incomplete <a href="book26.html#gam">gamma functions</a>.</p>
+<div class="unit" id="cdf">
+<p class="math">Suppose that \( X \) has the chi-square distribution with \( n \in (0, \infty) \) degrees of freedom. The distribution function \( F \) of \( X \) is given by
+	\[ F(x) = \frac{\Gamma(n/2, x/2)}{\Gamma(n/2)}, \quad x \in (0, \infty) \]</p>
+</div>
+<p>Approximate values of the distribution and quantile functions can be obtained from most mathematical and statistical software packages.</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">quantile app</a>, select the chi-square distribution. Vary the parameter and note the shape of the probability density, distribution, and quantile functions. In each of the following cases, find the median, the first and third quartiles, and the interquartile range. </p>
+<ol class="sub">
+<li>\(n = 1\)</li>
+<li>\(n = 2\)</li>
+<li>\(n = 5\)</li>
+<li>\(n = 10\)</li>
+</ol>
+</div>
+<h4 id="mom">Moments</h4>
+<p>The <a href="book86.html">mean</a>, <a>variance</a>, moments, and <a href="book91.html#mgf">moment generating function</a> of the chi-square distribution can be obtained easily from general results for the <a href="book26.html#gam">gamma distribution</a>. </p>
+<div class="unit">
+<p class="math">If \(X\) has the chi-square distribution with \(n \in (0, \infty)\) degrees of freedom then</p>
+<ol class="sub">
+<li>\(\E(X) = n\)</li>
+<li>\(\var(X) = 2 n\)	</li>
+</ol>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">special distribution simulator</a>, select the chi-square distribution. Vary \(n\) with the scrollbar and note the size and location of the mean \( \pm \) standard deviation bar. For selected values of \(n\), run the simulation 1000 times and compare the empirical moments to the distribution moments.</p>
+</div>
+<p>The <a href="book89.html#skw">skewness</a> and <a href="book89.html#kur">kurtosis</a> of the chi-square distribution are given next.</p>
+<div class="unit" id="skew">
+<p class="math">If \( X \) has the chi-square distribution with \( n \in (0, \infty) \) degrees of freedom, then</p>
+<ol class="sub">
+<li>\( \skw(X) = 2 \sqrt{2 / n} \)</li>
+<li>\( \kur(X) = 3 + 12/n \)</li>
+</ol>
+</div>
+<p>Note that \( \skw(X) \to 0 \) and \( \kur(X) \to 3 \) as \( n \to \infty \). In particular, the <dfn>excess kurtosis</dfn> \( \kur(X) - 3 \to 0 \) as \( n \to \infty \).</p>
+<div class="unit">
+<p class="app">In the <a class="ancillary">special distribution simulator</a>, select the chi-square distribution. Increase \(n\) with the scrollbar and note the shape of the probability density function in light of the results on skewness and kurtosis in <a class="ref" href="#skew">linked result</a>. For selected values of \(n\), run the simulation 1000 times and compare the empirical density function to the true probability density function.</p>
+</div>
+<p>The next result gives the general moments of the chi-square distribution.</p>
+<div class="unit">
+<p class="math">If \(X\) has the chi-square distribution with \(n \in (0, \infty)\) degrees of freedom, then for \(k \gt -n/2\),
+	\[ \E\left(X^k\right) = 2^k \frac{\Gamma(n/2 + k)}{\Gamma(n/2)} \]</p>
+</div>
+<p>In particular, if \( k \in \N_+ \) then
+\[ \E\left(X^k\right) = 2^k \left(\frac{n}{2}\right)\left(\frac{n}{2} + 1\right) \cdots \left(\frac{n}{2} + k - 1\right) \]
+Note also \( \E\left(X^k\right) = \infty \) if \( k \le -n/2 \).</p>
+<div class="unit" id="mgf">
+<p class="math">If \(X\) has the chi-square distribution with \(n \in (0, \infty)\) degrees of freedom, then \(X\) has moment generating function
+	\[ \E\left(e^{t X}\right) = \frac{1}{(1 - 2 t)^{n / 2}}, \quad t \lt \frac{1}{2} \]</p>
+</div>
+<h4>Related Distributions</h4>
+<p>The chi-square distribution is connected to a number of other special distributions. Of course, the most important relationship is the definition—the chi-square distribution with \( n \) degrees of freedom is a special case of the <a href="book26.html">gamma distribution</a>, corresponding to shape parameter \( n/2 \) and scale parameter 2. On the other hand, any gamma distributed variable can be re-scaled into a variable with a chi-square distribution.</p>
+<div class="unit" id="rel1">
+<p class="math">If \(X\) has the gamma distribution with shape parameter \(k \in (0, \infty)\) and scale parameter \(b \in (0, \infty)\) then \(Y = \frac{2}{b}  X\) has the chi-square distribution with \(2 k\) degrees of freedom.</p>
+<details>
+<summary>Details:</summary>
+<p>Since the gamma distribution is a scale family, \( Y \) has a gamma distribution with shape parameter \( k \) and scale parameter \( b \frac{2}{b} = 2 \). Hence \( Y \) has the chi-square distribution with \( 2 k \) degrees of freedom.</p>
+</details>
+</div>
+<div class="unit" id="rel2">
+<p class="math">The chi-square distribution with 2 degrees of freedom is the <a href="book73.html">exponential distribution</a> with scale parameter 2.</p>
+<details>
+<summary>Details:</summary>
+<p>The chi-square distribution with 2 degrees of freedom is the gamma distribution with shape parameter 1 and scale parameter 2, which we already know is the exponential distribution with scale parameter 2.</p>
+</details>
+</div>
+<div class="unit" id="rel3">
+<p class="math">If \(Z\) has the <a href="book24.html">standard normal distribution</a> then \(X = Z^2\) has the chi-square distribution with 1 degree of freedom.</p>
+<details>
+<summary>Details:</summary>
+<p>As usual, let \( \phi \) and \( \Phi \) denote the PDF and CDF of the standard normal distribution, respectivley Then for \( x \gt 0 \),
+		\[ \P(X \le x) = \P(-\sqrt{x} \le Z \le \sqrt{x}) = 2 \Phi\left(\sqrt{x}\right) - 1 \]
+		Differentiating with respect to \( x \) gives the density function \( f \) of \( X \):
+		\[ f(x) =  \phi\left(\sqrt{x}\right) x^{-1/2} = \frac{1}{\sqrt{2 \pi}} x^{-1/2} e^{-x / 2}, \quad x \in (0, \infty)\]
+		which we recognize as the chi-square PDF with 1 degree of freedom.</p>
+</details>
+</div>
+<p>Recall that if we add independent gamma variables with a common scale parameter, the resulting random variable also has a gamma distribution, with the common scale parameter and with shape parameter that is the sum of the shape parameters of the terms. Specializing to the chi-square distribution, we have the following important result:</p>
+<div class="unit" id="rel4">
+<p class="math">If \(X\) has the chi-square distribution with \(m \in (0, \infty)\) degrees of freedom, \(Y\) has the chi-square distribution with \(n \in (0, \infty)\) degrees of freedom, and \(X\) and \(Y\) are independent, then \(X + Y\) has the chi-square distribution with \(m + n\) degrees of freedom.</p>
+</div>
+<p>Theorems <a class="ref" href="#rel3">linked result</a> and <a class="ref" href="#rel4">linked result</a> lead to the following theorem, which is fundamentally important in statistics.</p>
+<div class="unit" id="sum">
+<p class="math">Suppose that \( n \in \N_+ \) and that \((Z_1, Z_2, \ldots, Z_n)\) is a sequence of <a href="book158.html">independent</a> standard normal variables. Then the sum of the squares 
+	\[ V = \sum_{i=1}^n Z_i^2 \]
+	has the chi-square distribution with \(n\) degrees of freedom:</p>
+</div>
+<p>Theorem <a class="ref" href="#sum">linked result</a> is the reason that the chi-square distribution deserves a name of its own, and the reason that the degrees of freedom parameter is usually a positive integer. Sums of squares of independent normal variables occur frequently in statistics. </p>
+<p>From the <a href="book145.html">central limit theorem</a> and previous results for the gamma distribution, it follows that if \(n\) is large, the chi-square distribution with \(n\) degrees of freedom can be approximated by the normal distribution with mean \(n\) and variance \(2 n\). Here is the precise statement:</p>
+<div class="unit">
+<p class="math">If \(X_n\) has the chi-square distribution with \(n \in (0, \infty)\) degrees of freedom, then the distribution of the standard score 
+	\[ Z_n = \frac{X_n - n}{\sqrt{2 n}} \]
+	<a href="book227.html">converges</a> to the standard normal distribution as \(n \to \infty\).</p>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">special distribution simulator</a>, select the chi-square distribution. Start with \(n = 1\) and increase \(n\). Note the shape of the probability density function in light of the previous theorem. For selected values of \(n\), run the experiment 1000 times and compare the empirical density function to the true density function.</p>
+</div>
+<p>Like the gamma distribution, the chi-square distribution is <a>infinitely divisible</a>:</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) has the chi-square distribution with \(n \in (0, \infty)\) degrees of freedom. For \( k \in \N_+ \), \( X \) has the same distribution as \( \sum_{i=1}^k X_i \), where \((X_1, X_2, \ldots, X_k)\) is a sequence of independent random variables, each with the chi-square distribution with \( n / k \) degrees of freedom.</p>
+</div>
+<p>Also like the gamma distribution, the chi-square distribution is a member of the <a>general exponential</a> family of distributions:</p>
+<div class="unit">
+<p class="math">Suppose that \(X\) has the chi-square distribution with with \(n \in (0, \infty)\) degrees of freedom. Then the distribution of \(X\) is a one-parameter exponential family with natural parameter \(n/2 - 1\), and natural statistic \(\ln X\).</p>
+<details>
+<summary>Details:</summary>
+<p>This follows from the definition of the general exponential family. The PDF can be written as
+		\[ f(x) = \frac{e^{-x/2}}{2^{n/2} \Gamma(n/2)} \exp\left[(n/2 - 1) \ln x\right], \quad x \in (0, \infty) \]</p>
+</details>
+</div>
+<h3 id="chi">The Chi Distribution</h3>
+<p>The chi distribution, appropriately enough, is the distribution of the square root of a variable with the chi-square distribution</p>
+<div class="unit" id="dfn">
+<p class="dfn">Suppose that \( X \) has the chi-square distribution with \( n \in (0, \infty) \) degrees of freedom. Then \( U = \sqrt{X} \) has the <dfn>chi distribution</dfn> with \( n \) degrees of freedom.</p>
+</div>
+<p>So like the chi-square distribution, the chi distribution is a continuous distribution on \( (0, \infty) \).</p>
+<h4>Distribution Functions</h4>
+<div class="unit">
+<p class="math">The distribution function \( G \) of the chi distribution with \( n \in (0, \infty) \) degrees of freedom is given by
+	\[ G(u) = \frac{\Gamma(n/2, u^2/2)}{\Gamma(n/2)}, \quad u \in (0, \infty) \]</p>
+<details>
+<summary>Details:</summary>
+<p>Suppose that \( U \) has the chi distribution with \( n \) degrees of freedom so that \( X = U^2 \) has the chi-square distribution with \( n \) degrees of freedom. For \( u \in (0, \infty) \),
+		\[ G(u) = \P(U \le u) = \P(U^2 \le u^2) = \P(X \le u^2) = F(x^2) \]
+		where \( F \) is the chi-square distribution function with \( n \) degrees of freedom in <a class="ref" href="#cdf">linked result</a>.</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">The probability density function \( g \) of the chi distribution with \( n \in (0, \infty) \) degrees of freedom is given by
+	\[ g(u) = \frac{1}{2^{n/2 - 1} \Gamma(n/2)} u^{n-1} e^{-u^2/2}, \quad u \in (0, \infty) \]</p>
+<details>
+<summary>Details:</summary>
+<p>Suppose again that \( U \) has the chi distribution with \( n \) degrees of freedom so that \( X = U^2 \) has the chi-square distribution with \( n \) degrees of freedom. The transformation \( u = \sqrt{x} \) maps \( (0, \infty) \) one-to-one onto \( (0, \infty) \). The inverse transformation is \( x = u^2 \) with \( dx/du = 2 u \). Hence by the standard change of variables formula,
+		\[ g(u) = f(x) \frac{dx}{du} = f(u^2) 2 u \]
+		where \( f \) is the chi-square PDF with \(n\) degrees of freedom in <a class="ref" href="#pdf">linked result</a>.</p>
+</details>
+</div>
+<p>The chi probability density function also has a variety of shapes.</p>
+<div class="unit">
+<p class="math">The chi probability density function with \( n \in (0, \infty) \) degrees of freedom satisfies the following properties:</p>
+<ol class="sub">
+<li>If \( 0 \lt n \lt 1 \), \( g \) is decreasing with \( g(u) \to \infty \) as \( u \downarrow 0 \). </li>
+<li>If \( n = 1 \), \( g \) is decreasing with \( g(0) = \sqrt{2 / \pi} \) as \( u \downarrow 0 \).</li>
+<li>If \( n \gt 1 \), \( g \) increases and then decreases with mode \(u = \sqrt{n - 1} \)</li>
+<li>If \( 0 \lt n \lt 1 \), \( g \) is concave upward.</li>
+<li>If \( 1 \le n \le 2 \), \( g \) is concave downward and then upward with inflection point at \( u = \sqrt{\frac{1}{2}[2 n - 1 + \sqrt{8 n - 7}]} \)</li>
+<li>If \( n \gt 2 \), \( g \) is concave upward then downward then upward again with inflection points at \( u = \sqrt{\frac{1}{2}[2 n - 1 \pm \sqrt{8 n - 7}]} \)</li>
+</ol>
+</div>
+<h4>Moments</h4>
+<p>The <a href="book86.html">raw moments</a> of the chi distribution are easy to comput in terms of the <a href="book26.html#gam">gamma function</a>.</p>
+<div class="unit">
+<p class="math">Suppose that \( U \) has the chi distribution with \( n \in (0, \infty) \) degrees of freedom. Then
+	\[ \E(U^k) = 2^{k/2} \frac{\Gamma[(n + k) / 2]}{\Gamma(n/2)}, \quad k \in (0, \infty) \]</p>
+<details>
+<summary>Details:</summary>
+<p>By definition
+		\[ E(U^k) = \int_0^\infty u^k g(u) \, du = \frac{1}{2^{n/2-1} \Gamma(n/2)} \int_0^\infty u^{n+k-1} e^{-u^2/2} du  \]
+		The change of variables \( v = u^2/2 \), so that \( u = 2^{1/2} v^{1/2} \) and \( du = 2^{-1/2} v^{-1/2} \) gives (after simplification)
+		\[  E(U^k) = \frac{2^{k/2}}{\Gamma(n/2)} \int_0^\infty v^{(n+k)/2 - 1} e^{-v} dv \]
+		The last integral is \( \Gamma[(n + k) / 2] \).</p>
+</details>
+</div>
+<p>Curiously, the second moment is simply the degrees of freedom parameter.</p>
+<div class="unit">
+<p class="math">Suppose again that \( U \) has the chi distribution with \( n \in (0, \infty) \) degrees of freedom. Then</p>
+<ol class="sub">
+<li>\( \E(U) = 2^{1/2} \frac{\Gamma[(n+1)/2]}{\Gamma(n/2)} \)</li>
+<li>\( \E(U^2) = n \)</li>
+<li>\( \var(U) = n - 2 \frac{\Gamma^2[(n+1)/2]}{\Gamma^2(n/2)} \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>For part (b), using the <a href="book26.html#gam1">fundamental identity</a> of the gamma function we have
+		\[ \E(U^2) = 2 \frac{\Gamma(n/2 + 1)}{\Gamma(n/2)} = 2 \frac{(n/2) \Gamma(n/2)}{\Gamma(n/2)} = n \]
+		The other parts follow from direct substitution.</p>
+</details>
+</div>
+<h4>Related Distributions</h4>
+<p>The fundamental relationship of course is the one between the chi distribution and the chi-square distribution given in definition <a class="ref" href="#dfn">linked result</a>. In turn, this leads to a fundamental relationship between the chi distribution and the <a href="book24.html">normal distribution</a>.</p>
+<div class="unit">
+<p class="math">Suppose that \( n \in \N_+ \) and that \( (Z_1, Z_2, \ldots, Z_n) \) is a sequence of independent variables, each with the standard normal distribution. Then
+	\[U = \sqrt{Z_1^2 + Z_2^2 + \cdots + Z_n^2}\]
+	has the chi distribution with \( n \) degrees of freedom.</p>
+</div>
+<p>Note that the random variable \( U \) in the last result is the standard Euclidean norm of \( (Z_1, Z_2, \ldots, Z_n) \), thought of as a random vector in \( \R^n \). Note also that the chi distribution with 1 degree of freedom is the distribution of \( \left|Z\right| \), the absolute value of a standard normal variable, which is known as the <a>standard half-normal distribution.</a> The chi distribution with 2 degrees of freedom is the <a>Rayleigh distribution</a>, and the chi-square distribution with 3 dgrees of freedom is the <a>Maxwell distribution</a>.</p>
+<h3 id="non">The Non-Central Chi-Square Distribution</h3>
+<p>Much of the importance of the chi-square distribution stems from the fact that it is the distribution that governs the sum of squares of independent, standard normal variables. A natural generalization, and one that is important in statistical applications, is to consider the distribution of a sum of squares of independent normal variables, each with variance 1 but with different means.</p>
+<div class="unit" id="dfn2">
+<p class="dfn">Suppose that \( n \in \N_+ \) and that \( (X_1, X_2, \ldots, X_n) \) is a sequence of independent variables, where \( X_k \) has the normal distribution with mean \( \mu_k \in \R \) and variance 1 for \( k \in \{1, 2, \ldots, n\} \). The distribution of \( Y = \sum_{k=1}^n X_k^2 \) is the <dfn>non-central chi-square distribution</dfn> with \( n \) <dfn>degrees of freedom</dfn> and <dfn>non-centrality parameter</dfn> \( \lambda = \sum_{k=1}^n \mu_k^2 \).</p>
+</div>
+<p>Note that the degrees of freedom is a positive integer while the non-centrality parameter \( \lambda \in [0, \infty) \), but we will soon generalize the degrees of freedom.</p>
+<h4>Distribution Functions</h4>
+<p>Like the chi-square and chi distributions, the non-central chi-square distribution is a continuous distribution on \( (0, \infty) \). The <a>probability density function</a> and <a href="book225.html">distribution function</a> do not have simple, closed expressions, but there is a fascinating connection to the <a href="book75.html">Poisson distribution</a>. To set up the notation, let \( f_k \) and \( F_k \) denote the probability density and distribution functions of the chi-square distribution with \( k \in (0, \infty) \) degrees of freedom. Suppose that \( Y \) has the non-central chi-square distribution with \( n \in \N_+ \) degrees of freedom and non-centrality parameter \( \lambda \in [0, \infty) \). The following fundamental theorem gives the probability density function of \( Y \) as an infinite series, and shows that the distribution does in fact depend only on \( n \) and \( \lambda \).</p>
+<div class="unit" id="pdf2">
+<p class="math">The probability density function \( g \) of \( Y \) is given by
+	\[ g(y) = \sum_{k=0}^\infty e^{-\lambda / 2} \frac{(\lambda / 2)^k}{k!} f_{n + 2 k}(y), \quad y \in (0, \infty) \]
+	</p>
+<details>
+<summary>Details:</summary>
+<p>Suppose that \( \bs{X} = (X_1, X_2, \ldots, X_n) \) is a sequence of independent random variables, where \( X_i \) has the normal distribution with mean \( \mu_i \) and variance 1, and where \( \lambda = \sum_{i=1}^n \mu_i^2 \). So by definition, \( Y = \sum_{i=1}^n X_i^2 \) has the non-central chi-square distribution with \( n \) degrees of freedom and non-centrality parameter \( \lambda \). The random vector \( \bs{X} \) has a <a href="book25.html">multivariate normal distribution</a> with mean vector \( \bs{\mu} = (\mu_1, \mu_2, \ldots, \mu_n) \) and variance-covariance matrix \( I \) (the \( n \times n \) identity matrix). The (joint) PDF \( h \) of \( \bs{X} \) is symmetric about \( \bs{\mu} \): \( h(\bs{\mu} - \bs{x}) = h(\bs{\mu} + \bs{x}) \) for \( \bs{x} \in \R^n \). Because of this symmetry, the distribution of \( Y \) depends on \( \bs{\mu} \) only through the parameter \( \lambda \). It follows that \( Y \) has the same distribution as \(\sum_{i=1}^n U_i^2 \) where \( (U_1, U_2, \ldots, U_n) \) are independent, \( U_1 \) has the normal distribution with mean \( \sqrt{\lambda} \) and variance 1, and \( (U_2, U_3, \ldots, U_n) \) are standard normal. </p>
+<p>The distribution of \( U_1^2 \) is found by the usual change of variables methods. Let \( \phi \) and \( \Phi \) denote the standard normal PDF and CDF, respectively, so that \( U_1 \) has CDF given by \( \P(U_1 \le x) = \Phi\left(x - \sqrt{\lambda}\right) \) for \( x \in \R \). Thus,
+	\[ \P\left(U_1^2 \le x\right) = \P\left(-\sqrt{x} \le U_1 \le \sqrt{x}\right) = \Phi\left(\sqrt{x} - \sqrt{\lambda}\right) - \Phi\left(-\sqrt{x} - \sqrt{\lambda}\right), \quad x \in (0, \infty) \]
+	Taking derivatives, the PDF \( g \) of \( U_1^2 \) is given by
+	\[ g(x) = \frac{1}{2 \sqrt{x}}\left[\phi\left(\sqrt{x} - \sqrt{\lambda}\right) + \phi\left(-\sqrt{x} - \sqrt{\lambda}\right)\right] \frac{1}{2 \sqrt{x}}\left[\phi\left(\sqrt{x} - \sqrt{\lambda}\right) + \phi\left(\sqrt{x} + \sqrt{\lambda}\right)\right], \quad x \in (0, \infty)\]
+	But \( \phi(z) = \frac{1}{\sqrt{2 \pi}} e^{-z^2/2} \) for \( z \in \R \), so substituting and simplifying gives
+	\[ g(x) = \frac{1}{\sqrt{2 \pi x}} e^{-\frac{1}{2}(x + \lambda)} \frac{1}{2} \left(e^{\sqrt{\lambda x}} + e^{- \sqrt{\lambda x}} \right) = \frac{1}{\sqrt{2 \pi x}} e^{-\frac{1}{2}(x + \lambda)} \cosh\left(\sqrt{\lambda x}\right), \quad x \in (0, \infty)\]
+	Next, recall that the Taylor series for the hyperbolic cosine function is
+	\[ \cosh(x) = \sum_{k=0}^\infty \frac{x^{2 k}}{(2 k)!}, \quad x \in \R \]
+	which leads to
+	\[ g(x) = \sum_{k=0}^\infty \frac{1}{\sqrt{2 \pi}} e^{-\frac{1}{2}(x + \lambda)} \frac{\lambda^k x^{k - 1/2}}{(2 k)!}, \quad x \in (0, \infty)\]
+	After a bit more algebra, we get the representation in the theorem, with \( n = 1 \). That is,
+	\[ g(x) = \sum_{k=0}^\infty e^{-\lambda / 2} \frac{(\lambda / 2)^k}{k!} \frac{1}{2^{(2 k + 1) / 2} \Gamma[(2 k + 1) / 2]} x^{(2 k + 1)/2 - 1} e^{-x/2}, \quad x \in (0, \infty) \]
+	Or in functional form, \( g = \sum_{k=0}^\infty e^{-\lambda / 2} \frac{(\lambda / 2)^k}{k!} f_{2 k + 1}\).</p>
+<p>To complete the proof, we know that \( \sum_{j=2}^n U_j^2 \) has the chi-square distribution with \( n - 1 \) degrees of freedom, and hence has PDF \( f_{n-1} \), and is independent of \( U_1 \). Therefore the distribution of \( \sum_{j=1}^n U_j^2 \) is
+	\[ g * f_{n-1} = \left(\sum_{k=0}^\infty e^{-\lambda / 2} \frac{(\lambda / 2)^k}{k!} f_{2 k + 1}\right) * f_{n-1} = \sum_{k=0}^\infty e^{-\lambda / 2} \frac{(\lambda / 2)^k}{k!} f_{2 k + n} \]
+	where \( * \) denotes <a href="book226.html#sum">convolution</a> as usual, and where we have used the fundamental result on the sum of independent chi-square variables in  <a class="ref" href="#sum">linked result</a>.</p>
+</details>
+</div>
+<p>The function \( k \mapsto e^{-\lambda / 2} \frac{(\lambda / 2)^k}{k!} \) on \( \N \) is the probability density function of the Poisson distribution with parameter \( \lambda / 2 \). So it follows that if \( N \) has the Poisson distribution with parameter \( \lambda / 2 \) and the conditional distribution of \( Y \) given \( N \) is chi-square with parameter \( n + 2 N \), then \( Y \) has the distribution discussed here—non-central chi-square with \( n \) degrees of freedom and non-centrality parameter \( \lambda \). Moreover, it's clear that \( g \) is a valid probability density function for any \( n \in (0, \infty) \), so we can generalize our definition a bit.</p>
+<div class="unit">
+<p class="dfn">For \( n \in (0, \infty) \) and \( \lambda \in [0, \infty) \), the distribution with probability density function \( g \) in <a class="ref" href="#pdf2">linked result</a> is the <dfn>non-central chi-square distribution</dfn> with \( n \) degrees of freedom and non-centrality parameter \( \lambda \).</p>
+</div>
+<div class="unit">
+<p class="math">The distribution function \( G \) is given by 
+	\[ G(y) = \sum_{k=0}^\infty e^{-\lambda/2} \frac{(\lambda / 2)^k}{k!} F_{n + 2 k}(y), \quad y \in (0, \infty) \]</p>
+<details>
+<summary>Details:</summary>
+<p>This follows immediately from <a class="ref" href="#pdf2">linked result</a>, since \( G(0) = 0 \) and \( G^\prime = g \).</p>
+</details>
+</div>
+<h4>Moments</h4>
+<p>In this discussion, we assume again that \( Y \) has the non-central chi-square distribution with \( n \in (0, \infty) \) degrees of freedom and non-centrality parameter \( \lambda \in [0, \infty) \).</p>
+<div class="unit">
+<p class="math">The <a href="book91.html#mgf">moment generating function</a> \( M \) of \( Y \) is given by
+	\[ M(t) = \E\left(e^{t Y}\right) = \frac{1}{(1 - 2 t)^{n/2}} \exp\left(\frac{\lambda t}{1 - 2 t}\right), \quad t \in (-\infty, 1/2) \]</p>
+<details>
+<summary>Details:</summary>
+<p>We will use the fundamental relationship in <a class="ref" href="#pdf2">linked result</a>. Thus, suppose that \( N \) has the Poisson distribution with parameter \( \lambda / 2 \), and that given \( N \), \( Y \) has the chi-square distribution with \( n + 2 N \) degrees of freedom. Conditioning and using <a class="ref" href="#mgf">linked result</a> gives
+		\[ E\left(e^{t Y}\right) = \E\left[\E\left(e^{t Y} \mid N\right)\right] = \E \left(\frac{1}{(1 - 2 t)^{(n + 2 N) / 2}}\right) = \frac{1}{(1 - 2 t)^{n/2}} \E\left[\left(\frac{1}{1 - 2 t}\right)^{N}\right] \]
+		The last expected value is the <a href="book91.html#pgf">probability generating function</a> of \( N \), evaluated at \( \frac{1}{1 - 2 t} \). Hence
+		\[ \E\left(e^{t Y}\right) = \frac{1}{1 - 2 t} \exp\left[\frac{\lambda}{2}\left(\frac{1}{1 - 2 t} - 1\right)\right] = \frac{1}{(1 - 2 t)^{n/2}} \exp\left(\frac{\lambda t}{1 - 2 t}\right) \]
+	</p></details>
+</div>
+<div class="unit">
+<p class="math">The mean and variance of \( Y \) are</p>
+<ol class="sub">
+<li>\( \E(Y) = n + \lambda \)</li>
+<li>\( \var(Y) = 2(n + 2 \lambda) \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>These results can be obtained by taking derivatives of the MGF, but the derivation using the connection with the Poisson distribution is more interesting. So suppose again that \( N \) has the Poisson distribution with parameter \( \lambda / 2 \) and that the conditional distribution of \( Y \) given \( N \) is chi-square with \( n + 2 N \) degrees of freedom. Conditioning and using the means and variances of the chi-square and Poisson distributions, we have</p>
+<ol class="sub">
+<li>\( \E(Y) = \E[\E(Y \mid N)] = \E(n + 2 N) = n + 2 (\lambda / 2) = n + \lambda \)</li>
+<li>\( \var(Y) = \E[\var(Y \mid N)] + \var[\E(Y \mid N)] = \E[2 (n + 2 N)] + \var(n + 2 N) = 2 n + 4 (\lambda / 2) + 4 \lambda / 2 = 2 n + 4 \lambda \)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">The skewness and kurtosis of \( Y \) are</p>
+<ol class="sub">
+<li>\( \skw(Y) = 2^{3/2} \frac{n + 3 \lambda}{(n + 2 \lambda)^{3/2}} \)</li>
+<li>\( \kur(Y) = 3 + 12 \frac{n + 4 \lambda}{(n + 2 \lambda)^2} \)</li>
+</ol>
+</div>
+<p>Note that \( \skw(Y) \to 0 \) as \( n \to \infty \) or as \( \lambda \to \infty \). Note also that the excess kurtosis is \( \kur(Y) - 3 = 12 \frac{n + 4 \lambda}{(n + 2 \lambda)^2} \). So \( \kur(Y) \to 3 \) (the kurtosis of the normal distribution) as \( n \to \infty \) or  as \( \lambda \to \infty \).</p>
+<h4>Related Distributions</h4>
+<p>Trivially of course, the ordinary chi-square distribution is a special case of the non-central chi-square distribution, with non-centrality parameter 0. The most important relation is the orignal definition <a class="ref" href="#dfn2">linked result</a>. The non-central chi-square distribution with \( n \in \N_+ \) degrees of freedom and non-centrality parameter \( \lambda \in [0, \infty) \) is the distribution of the sum of the squares of \( n \) independent normal variables with variance 1 and whose means satisfy \( \sum_{k=1}^n \mu_k^2 = \lambda \). The next most important relation is the one that arose in the probability density function and was so useful for computing moments. We state this one again for emphasis.</p>
+<div class="unit">
+<p class="math">Suppose that \( N \) has the Poisson distribution with parameter \( \lambda / 2 \), where \( \lambda \in (0, \infty) \), and that the conditional distribution of \( Y \) given \( N \) is chi-square with \( n + 2 N \) degrees of freedom, where \( n \in (0, \infty) \). Then the (unconditional) distribution of \( Y \) is non-central chi-square with \( n \) degree of freedom and non-centrality parameter \( \lambda \).</p>
+<details>
+<summary>Details:</summary>
+<p>For \( j \in \N_+ \), let \( f_j \) denote the chi-square PDF with \( j \) degrees of freedom. Then from the assumptions, the PDF \( g \) of \( Y \) is given by
+		\[ g(y) = \sum_{n=0}^\infty \P(N = k) f_{n + 2 k}(y) = \sum_{n=0}^\infty e^{-\lambda / 2} \frac{(\lambda / 2)^k}{k!} f_{n + 2 k}(y), \quad y \in (0, \infty) \]
+		which is the PDF of the non-central chi-square distribution with \( n \) degrees of freedom and non-centrality parameter \( \lambda \), derived above.</p>
+</details>
+</div>
+<p>As the asymptotic results for the skewness and kurtosis suggest, there is also a <a href="book145.html">central limit theorem</a>.</p>
+<div class="unit">
+<p class="math">Suppose that \( Y \) has the non-central chi-square distribution with \( n \in (0, \infty) \) degrees of freedom and non-centrality parameter \( \lambda \in (0, \infty) \). Then the distribution of the standard score
+	\[ \frac{Y - (n + \lambda)}{\sqrt{2(n + 2 \lambda)}} \]
+	<a href="book227.html">converges</a> to the standard normal distribution as \( n \to \infty \) or as \( \lambda \to \infty \).</p>
+</div>
+<h3>Computational Exercises</h3>
+<div class="unit">
+<p class="math">Suppose that a missile is fired at a target at the origin of a plane coordinate system, with units in meters. The missile lands at \((X, Y)\) where \(X\) and \(Y\) are independent and each has the normal distribution with mean 0 and variance 100. The missile will destroy the target if it lands within 20 meters of the target. Find the probability of this event. </p>
+<details>
+<summary>Details:</summary>
+<p>Let \(Z\) denote the distance from the missile to the target. \(\P(Z \lt 20) = 1 - e^{-2} \approx 0.8647\)</p>
+</details>
+</div>
+<div class="unit">
+<p class="app">Suppose that \(X\) has the chi-square distribution with \(n = 18\) degrees of freedom. For each of the following, compute the true value using the <a class="ancillary">quantile app</a> and then compute the normal approximation. Compare the results.</p>
+<ol class="sub">
+<li>\(\P(15 \lt X \lt 20)\)</li>
+<li>The 75th percentile of \(X\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\P(15 \lt X \lt 20) = 0.3252\), \(\P(15 \lt X \lt 20) \approx 0.3221\)</li>
+<li>\(x_{0.75} = 21.605\), \(x_{0.75} \approx 22.044\)</li>
+</ol>
+</details>
+</div>
+
+
+</div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

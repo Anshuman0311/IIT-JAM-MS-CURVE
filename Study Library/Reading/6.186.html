@@ -1,0 +1,281 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Higher Order Derivatives</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://tutorial.math.lamar.edu/Classes/CalcI/HigherOrderDerivatives.aspx" target="_blank" rel="noopener">tutorial.math.lamar.edu · original online ↗</a><br>Higher Order Derivatives</small><div>
+<div class="sh-all-chip">
+<span class="SH-Link SH-All">Show All Solutions</span>
+
+   | 
+
+  <span class="SH-Link SH-All">Hide All Solutions</span>
+</div>
+<h3>Section 3.12 : Higher Order Derivatives</h3>
+<p>Let’s start this section with the following function.</p>
+
+    
+
+        \[f\left( x \right) = 5{x^3} - 3{x^2} + 10x - 5\]
+
+    
+
+    <p>By this point we should be able to differentiate this function without any problems.  Doing this we get,</p>
+
+    
+
+        \[f'\left( x \right) = 15{x^2} - 6x + 10\]
+
+    
+
+    <p>Now, this is a function and so it can be differentiated.  Here is the notation that we’ll use for that, as well as the derivative.</p>
+
+    
+
+        \[f''\left( x \right) = {\left( {f'\left( x \right)} \right)^\prime } = 30x - 6\]
+
+    <p>This is called the <strong>second derivative</strong> and \(f'\left( x \right)\) is now called the <strong>first derivative</strong>.</p>
+<p>Again, this is a function, so we can differentiate it again.  This will be called the <strong>third derivative</strong>.  Here is that derivative as well as the notation for the third derivative.</p>
+
+    
+
+        \[f'''\left( x \right) = {\left( {f''\left( x \right)} \right)^\prime } = 30\]
+
+    
+
+    <p>Continuing, we can differentiate again.  This is called, oddly enough, the <strong>fourth derivative</strong>.  We’re also going to be changing notation at this point.  We can keep adding on primes, but that will get cumbersome after a while.</p>
+
+    
+
+        \[{f^{(4)}}\left( x \right) = {\left( {f'''\left( x \right)} \right)^\prime } = 0\]
+
+    
+
+    <p>This process can continue but notice that we will get zero for all derivatives after this point.  This set of derivatives leads us to the following fact about the differentiation of polynomials.</p>
+<a class="anchor" href="6.186.html"></a>
+<h4>Fact</h4>
+<div class="fact">
+<p>If \(p\left( x \right)\) is a polynomial of degree \(n\) (<em>i.e.</em> the largest exponent in the polynomial) then,</p>
+
+          
+
+            \[{p^{\left( k \right)}}\left( x \right) = 0\hspace{0.25in}\hspace{0.25in}{\mbox{for }}k \ge n + 1\]
+
+    </div>
+<p>We will need to be careful with the “non-prime” notation for derivatives.  Consider each of the following.</p>
+
+    
+
+      \[\begin{align*}{f^{\left( 2 \right)}}\left( x \right) &amp; = f''\left( x \right)\\ {f^2}\left( x \right) &amp; = {\left[ {f\left( x \right)} \right]^2}\end{align*}\]
+
+    <p>The presence of parenthesis in the exponent denotes differentiation while the absence of parenthesis denotes exponentiation.</p>
+<p>Collectively the second, third, fourth, <em>etc</em>. derivatives are called <strong>higher order derivatives</strong>.</p>
+<p>Let’s take a look at some examples of higher order derivatives.</p>
+<a class="anchor" href="6.186.html"></a>
+<div class="example">
+<span class="example-title">Example 1</span> Find the first four derivatives for each of the following.
+
+    <ol class="example_parts_list">
+<li>\(R\left( t \right) = 3{t^2} + 8{t^{\frac{1}{2}}} + {{\bf{e}}^t}\)</li>
+<li>\(y = \cos x\)</li>
+<li>\(f\left( y \right) = \sin \left( {3y} \right) + {{\bf{e}}^{ - 2y}} + \ln \left( {7y} \right)\)</li>
+</ol>
+<span class="SH-Link SH-All">Show All Solutions</span> <span class="SH-Link SH-All">Hide All Solutions</span>
+<div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">a</span> \(R\left( t \right) = 3{t^2} + 8{t^{\frac{1}{2}}} + {{\bf{e}}^t}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>There really isn’t a lot to do here other than do the derivatives.</p>
+
+          
+
+            \[\begin{align*}R'\left( t \right) &amp; = 6t + 4{t^{ - \,\frac{1}{2}}} + {{\bf{e}}^t}\\  R''\left( t \right) &amp; = 6 - 2{t^{ - \,\frac{3}{2}}} + {{\bf{e}}^t}\\  R'''\left( t \right) &amp; = 3{t^{ - \,\frac{5}{2}}} + {{\bf{e}}^t}\\ {R^{(4)}}\left( t \right) &amp; =  - \frac{{15}}{2}{t^{ - \,\frac{7}{2}}} + {{\bf{e}}^t}\end{align*}\]
+
+          
+
+          <p>Notice that differentiating an exponential function is very simple.  It doesn’t change with each differentiation.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">b</span> \(y = \cos x\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Again, let’s just do some derivatives.</p>
+
+          
+
+            \[\begin{align*}y &amp; = \cos x\\ y' &amp; =  - \sin x\\ y'' &amp; =  - \cos x\\ y''' &amp; = \sin x\\ {y^{\left( 4 \right)}} &amp; = \cos x\end{align*}\]
+
+          
+
+          <p>Note that cosine (and sine) will repeat every four derivatives.  The other four trig functions will not exhibit this behavior.  You might want to take a few derivatives to convince yourself of this.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">c</span> \(f\left( y \right) = \sin \left( {3y} \right) + {{\bf{e}}^{ - 2y}} + \ln \left( {7y} \right)\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>In the previous two examples we saw some patterns in the differentiation of exponential functions, cosines and sines.  We need to be careful however since they only work if there is just a \(t\) or an \(x\) in the argument.  This is the point of this example.  In this example we will need to use the chain rule on each derivative.</p>
+
+          
+
+            \[\begin{align*}f'\left( y \right) &amp; = 3\cos \left( {3y} \right) - 2{{\bf{e}}^{ - 2y}} + \frac{1}{y} = 3\cos \left( {3y} \right) - 2{{\bf{e}}^{ - 2y}} + {y^{ - 1}}\\ f''\left( y \right) &amp; =  - 9\sin \left( {3y} \right) + 4{{\bf{e}}^{ - 2y}} - {y^{ - 2}}\\ f'''\left( y \right) &amp; =  - 27\cos \left( {3y} \right) - 8{{\bf{e}}^{ - 2y}} + 2{y^{ - 3}}\\ {f^{\left( 4 \right)}}\left( y \right) &amp; = 81\sin \left( {3y} \right) + 16{{\bf{e}}^{ - 2y}} - 6{y^{ - 4}}\end{align*}\]
+
+          
+
+          <p>So, we can see with slightly more complicated arguments the patterns that we saw for exponential functions, sines and cosines no longer completely hold.</p>
+</div>
+</details>
+</div>
+</div>
+<p>Let’s do a couple more examples to make a couple of points.</p>
+<a class="anchor" href="6.186.html"></a>
+<div class="example">
+<span class="example-title">Example 2</span> Find the second derivative for each of the following functions.
+
+    <ol class="example_parts_list">
+<li>\(Q\left( t \right) = \sec \left( {5t} \right)\)</li>
+<li>\(g\left( w \right) = {{\bf{e}}^{1 - 2{w^3}}}\)</li>
+<li>\(f\left( t \right) = \ln \left( {1 + {t^2}} \right)\)</li>
+</ol>
+<span class="SH-Link SH-All">Show All Solutions</span> <span class="SH-Link SH-All">Hide All Solutions</span>
+<div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">a</span> \(Q\left( t \right) = \sec \left( {5t} \right)\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Here’s the first derivative.</p>
+
+          
+
+              \[Q'\left( t \right) = 5\sec \left( {5t} \right)\tan \left( {5t} \right)\]
+
+          
+
+          <p>Notice that the second derivative will now require the product rule.</p>
+
+          
+
+            \[\begin{align*}Q''\left( t \right) &amp; = 25\sec \left( {5t} \right)\tan \left( {5t} \right)\tan \left( {5t} \right) + 25\sec \left( {5t} \right){\sec ^2}\left( {5t} \right)\\ &amp;  = 25\sec \left( {5t} \right){\tan ^2}\left( {5t} \right) + 25{\sec ^3}\left( {5t} \right)\end{align*}\]
+
+          
+
+          <p>Notice that each successive derivative will require a product and/or chain rule and that as noted above this will not end up returning back to just a secant after four (or another other number for that matter) derivatives as sine and cosine will.</p>
+</div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">b</span> \(g\left( w \right) = {{\bf{e}}^{1 - 2{w^3}}}\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Again, let’s start with the first derivative.</p>
+
+          
+
+              \[g'\left( w \right) =  - 6{w^2}{{\bf{e}}^{1 - 2{w^3}}}\]
+
+          
+
+          <p>As with the first example we will need the product rule for the second derivative.</p>
+
+          
+
+            \[\begin{align*}g''\left( w \right) &amp; =  - 12w{{\bf{e}}^{1 - 2{w^3}}} - 6{w^2}\left( { - 6{w^2}} \right){{\bf{e}}^{1 - 2{w^3}}}\\ &amp;  =  - 12w{{\bf{e}}^{1 - 2{w^3}}} + 36{w^4}{{\bf{e}}^{1 - 2{w^3}}}\end{align*}\]
+
+      </div>
+</details>
+<br/>
+<details class="sh">
+<summary class="sh-summary"><span class="soln-list-item soln-list-subitem">c</span> \(f\left( t \right) = \ln \left( {1 + {t^2}} \right)\) <span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Same thing here.</p>
+
+          
+
+              \[f'\left( t \right) = \frac{{2t}}{{1 + {t^2}}}\]
+
+          
+
+          <p>The second derivative this time will require the quotient rule.</p>
+
+          
+
+            \[\begin{align*}f''\left( t \right) &amp; = \frac{{2\left( {1 + {t^2}} \right) - \left( {2t} \right)\left( {2t} \right)}}{{{{\left( {1 + {t^2}} \right)}^2}}}\\ &amp;  = \frac{{2 - 2{t^2}}}{{{{\left( {1 + {t^2}} \right)}^2}}}\end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>As we saw in this last set of examples we will often need to use the product or quotient rule for the higher order derivatives, even when the first derivative didn’t require these rules.</p>
+<p>Let’s work one more example that will illustrate how to use implicit differentiation to find higher order derivatives.</p>
+<a class="anchor" href="6.186.html"></a>
+<div class="example">
+<span class="example-title">Example 3</span> Find \(y''\) for
+
+          
+
+              \[{x^2} + {y^4} = 10\]
+
+    <div class="example-content">
+<details class="sh">
+<summary class="sh-summary"><span class="sh-label">Show Solution</span></summary>
+<div class="soln-content">
+<p>Okay, we know that in order to get the second derivative we need the first derivative and in order to get that we’ll need to do implicit differentiation.  Here is the work for that.</p>
+
+          
+
+              \[\begin{align*}2x + 4{y^3}y' &amp; = 0\\ y' &amp; =  - \frac{x}{{2{y^3}}}\end{align*}\]
+
+
+
+          <p>Now, this is the first derivative.  We get the second derivative by differentiating this, which will require implicit differentiation again.</p>
+
+          
+
+            \[\begin{align*}y'' &amp; = {\left( { - \frac{x}{{2{y^3}}}} \right)^\prime }\\ &amp;  =  - \frac{{2{y^3} - x\left( {6{y^2}y'} \right)}}{{{{\left( {2{y^3}} \right)}^2}}}\\ &amp;  =  - \frac{{2{y^3} - 6x{y^2}y'}}{{4{y^6}}}\\ &amp;  =  - \frac{{y - 3xy'}}{{2{y^4}}}\end{align*}\]
+
+          
+
+          <p>This is fine as far as it goes.  However, we would like there to be no derivatives in the answer.  We don’t, generally, mind having \(x\)’s and/or \(y\)’s in the answer when doing implicit differentiation, but we really don’t like derivatives in the answer.  We can get rid of the derivative however by acknowledging that we know what the first derivative is and substituting this into the second derivative equation.  Doing this gives,</p>
+
+          
+
+            \[\begin{align*}y'' &amp; =  - \frac{{y - 3xy'}}{{2{y^4}}}\\ &amp;  =  - \frac{{y - 3x\left( { - \frac{x}{{2{y^3}}}} \right)}}{{2{y^4}}}\\ &amp;  =  - \frac{{y + \frac{3}{2}{x^2}{y^{ - 3}}}}{{2{y^4}}}\end{align*}\]
+
+      </div>
+</details>
+</div>
+</div>
+<p>Now that we’ve found some higher order derivatives we should probably talk about an interpretation of the second derivative.</p>
+<p>If the position of an object is given by \(s\left( t \right)\) we know that the velocity is the first derivative of the position.</p>
+
+    
+
+        \[v\left( t \right) = s'\left( t \right)\]
+
+    
+
+    <p>The acceleration of the object is the first derivative of the velocity, but since this is the first derivative of the position function we can also think of the acceleration as the second derivative of the position function.</p>
+
+    
+
+        \[a\left( t \right) = v'\left( t \right) = s''\left( t \right)\]
+
+    <a class="anchor" href="6.186.html"></a>
+<h4>Alternate Notation</h4>
+<p>There is some alternate notation for higher order derivatives as well.  Recall that there was a fractional notation for the first derivative.</p>
+
+    
+
+        \[f'\left( x \right) = \frac{{df}}{{dx}}\]
+
+    
+
+    <p>We can extend this to higher order derivatives.</p>
+
+    
+
+      \[f''\left( x \right) = \frac{{{d^2}f}}{{d{x^2}}}\hspace{0.25in}\hspace{0.25in}f'''\left( x \right) = \frac{{{d^3}f}}{{d{x^3}}}\hspace{0.25in}\hspace{0.25in}etc.\]
+
+
+
+
+
+  </div><hr><small>Personal study copy from tutorial.math.lamar.edu. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

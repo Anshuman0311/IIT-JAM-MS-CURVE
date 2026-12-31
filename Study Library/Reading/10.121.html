@@ -1,0 +1,407 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>8.4.3 Hypothesis Testing for the Mean</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter8/8_4_3_hypothesis_testing_for_mean.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>8.4.3 Hypothesis Testing for the Mean</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>8.4.3 Hypothesis Testing for the Mean</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+
+
+Here, we would like to discuss some common hypothesis testing problems. We assume that we have a random sample $X_1$,$X_2$,...,$X_n$ from a distribution and our goal is to make inference about the mean of the distribution $\mu$. We consider three hypothesis testing problems. The first one is a test to decide between the following hypotheses:
+<br/><br/>
+<p>
+  $\quad$ $H_0$: $\mu=\mu_0$, <br/><br/>
+  $\quad$ $H_1$: $\mu \neq \mu_0$.
+</p>
+
+In this case, the null hypothesis is a simple hypothesis and the alternative hypothesis is a <i>two-sided</i> hypothesis (i.e., it includes both $\mu \lt \mu_0$ and $\mu&gt;\mu_0$). We call this hypothesis test a <i>two-sided</i> test. The second and the third cases are <i>one-sided</i> tests. More specifically, the second case is
+<br/><br/>
+<p>
+  $\quad$ $H_0$: $\mu \leq \mu_0$,<br/><br/>
+  $\quad$ $H_1$: $\mu  &gt; \mu_0$.
+</p>
+Here, both $H_0$ and $H_1$ are one-sided, so we call this test a <i>one-sided</i> test. The third case is very similar to the second case. More specifically, the third scenario is
+<br/><br/>
+<p>
+  $\quad$ $H_0$: $\mu \geq \mu_0$,<br/><br/>
+  $\quad$ $H_1$: $\mu  \lt \mu_0$.
+</p>
+In all of the three cases, we use the sample mean
+\begin{align}%\label{}
+ \overline{X}=\frac{X_1+X_2+...+X_n}{n}
+\end{align}
+to define our statistic. In particular, if we know the variance of the $X_i$'s, $\textrm{Var}(X_i)=\sigma^2$, then we define our test statistic as the normalized sample mean (assuming $H_0$):
+\begin{align}%\label{}
+ W(X_1,X_2, \cdots,X_n)=\frac{\overline{X}-\mu_0}{\sigma / \sqrt{n}}.
+\end{align}
+If we do not know the variance of the $X_i$'s, we use
+\begin{align}%\label{}
+ W(X_1,X_2, \cdots,X_n)=\frac{\overline{X}-\mu_0}{S / \sqrt{n}},
+\end{align}
+where $S$ is the sample standard deviation,
+\begin{align}%\label{}
+  S=\sqrt{\frac{1}{n-1} \sum_{k=1}^n (X_k-\overline{X})^2}=\sqrt{\frac{1}{n-1} \left(\sum_{k=1}^n X^2_k-n\overline{X}^2\right)}.
+\end{align}
+In any case, we will be able to find the distribution of $W$, and thus we can design our tests by calculating error probabilities.
+Let us start with the first case.
+
+
+
+
+<h3>Two-sided Tests for the Mean:</h3>
+Here, we are given a random sample $X_1$,$X_2$,...,$X_n$ from a distribution. Let $\mu=EX_i$. Our goal is to decide between
+<br/><br/>
+<p>
+  $\quad$ $H_0$: $\mu=\mu_0$, <br/><br/>
+  $\quad$ $H_1$: $\mu \neq \mu_0$.
+</p>
+<a href="10.119.html#example8_22">Example 8.22</a>, which we saw previously is an instance of this case. If $H_0$ is true, we expect $\overline{X}$ to be close to $\mu_0$, and so we expect $W(X_1,X_2, \cdots,X_n)$ to be close to $0$  (see the definition of $W$ above).
+
+<p>Therefore, we can suggest the following test. Choose a threshold, and call it $c$. If $|W| \leq c$, accept $H_0$, and if $|W|&gt;c$, accept $H_1$. How do we choose $c$? If $\alpha$ is the required significance level, we must have</p>
+\begin{align}
+   P(\textrm{type I error}) &amp;= P(\textrm{Reject }H_0 \; | \; H_0) \\
+   &amp;= P(|W| &gt; c \; | \; H_0) \leq \alpha.
+\end{align}
+Thus, we can choose $c$ such that $P(|W| &gt; c \; | \; H_0) = \alpha$. Let us look at an example.
+
+<hr/><br/>
+<a></a>
+<span class="example">Example </span><br/>
+Let $X_1$,$X_2$,...,$X_n$ be a random sample from a $N(\mu,\sigma^2)$ distribution, where $\mu$ is unknown but $\sigma$ is known. Design a level $\alpha$ test to choose between
+<br/><br/>
+<p>
+  $\quad$ $H_0$: $\mu=\mu_0$,<br/><br/>
+  $\quad$ $H_1$: $\mu \neq \mu_0$.
+</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li> 
+As discussed above, we let
+\begin{align}%\label{}
+ W(X_1,X_2, \cdots,X_n)=\frac{\overline{X}-\mu_0}{\sigma / \sqrt{n}}.
+\end{align}
+Note that, assuming $H_0$, $W \sim N(0,1)$. We will choose a threshold, $c$. 
+If $|W| \leq c$, we accept $H_0$, and if $|W|&gt;c$, accept $H_1$. To choose $c$, we let
+\begin{align}
+   P(|W| &gt; c \; | \; H_0) =\alpha.
+\end{align}
+Since the standard normal PDF is symmetric around $0$, we have
+\begin{align}
+   P(|W| &gt; c \; | \; H_0) = 2 P(W&gt;c  | \; H_0).
+\end{align}
+Thus, we conclude $P(W&gt;c  | \; H_0)=\frac{\alpha}{2}$. Therefore,
+\begin{align}
+   c=z_{\frac{\alpha}{2}}.
+\end{align}
+Therefore, we accept $H_0$ if
+\begin{align}
+   \left|\frac{\overline{X}-\mu_0}{\sigma / \sqrt{n}} \right| \leq z_{\frac{\alpha}{2}},
+\end{align}
+and reject it otherwise.
+</li></ul></details></div><hr/><br/>
+<b>Relation to Confidence Intervals</b>: It is interesting to examine the above acceptance region. Here, we accept $H_0$ if
+\begin{align}
+   \left|\frac{\overline{X}-\mu_0}{\sigma / \sqrt{n}} \right| \leq z_{\frac{\alpha}{2}}.
+\end{align}
+We can rewrite the above condition as
+\begin{align}
+   \mu_0 \in \left[\overline{X}- z_{\frac{\alpha}{2}} \frac{\sigma}{\sqrt{n}} , \overline{X}+ z_{\frac{\alpha}{2}} \frac{\sigma}{\sqrt{n}}\right].
+\end{align}
+The above interval should look familiar to you. It is the $(1-\alpha)100\%$ confidence interval for $\mu_0$. This is not a coincidence as there is a general relationship between confidence interval problems and hypothesis testing problems.
+
+
+
+<hr/><br/>
+<a></a>
+<span class="example">Example </span><br/>
+For the above example (<a href="10.121.html#example8_24">Example 8.24</a>), find $\beta$, the probability of type II error, as a function of $\mu$.
+
+
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li> 
+We have
+\begin{align}
+   \beta (\mu) &amp;=P(\textrm{type II error}) = P(\textrm{accept }H_0 \; | \; \mu) \\
+   &amp;= P\left(\left|\frac{\overline{X}-\mu_0}{\sigma / \sqrt{n}} \right| \lt z_{\frac{\alpha}{2}}\; | \; \mu \right).
+\end{align}
+If $X_i \sim  N(\mu,\sigma^2)$, then $\overline{X} \sim N(\mu, \frac{\sigma^2}{n})$. Thus,
+\begin{align}
+   \beta (\mu)&amp;=P\left(\left|\frac{\overline{X}-\mu_0}{\sigma / \sqrt{n}} \right| \lt z_{\frac{\alpha}{2}}\; | \; \mu \right)\\
+   &amp;=P\left(\mu_0- z_{\frac{\alpha}{2}} \frac{\sigma}{\sqrt{n}} \leq \overline{X} \leq \mu_0+ z_{\frac{\alpha}{2}} \frac{\sigma}{\sqrt{n}}\right)\\
+   &amp;=\Phi\left(z_{\frac{\alpha}{2}}+\frac{\mu_0-\mu}{\sigma / \sqrt{n}}\right)-\Phi\left(-z_{\frac{\alpha}{2}}+\frac{\mu_0-\mu}{\sigma / \sqrt{n}}\right).
+\end{align}
+</li></ul></details></div><hr/><br/>
+<b>Unknown variance:</b> The above results (<a href="10.121.html#example8_25">Example 8.25</a>) can be extended to the case when we do not know the variance using the $t$-distribution. More specifically, consider the following example.
+
+<hr/><br/>
+<a></a>
+<span class="example">Example </span><br/>
+Let $X_1$,$X_2$,...,$X_n$ be a random sample from a $N(\mu,\sigma^2)$ distribution, where $\mu$ and $\sigma$  are unknown. Design a level $\alpha$ test to choose between
+<br/><br/>
+<p>
+  $\quad$ $H_0$: $\mu=\mu_0$,<br/><br/>
+  $\quad$ $H_1$: $\mu \neq \mu_0$.
+</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li> 
+Let $S^2$ be the sample variance for this random sample. Then, the random variable $W$ defined as
+\begin{equation}
+   W(X_1,X_2, \cdots, X_n)=\frac{\overline{X}-\mu_0}{S / \sqrt{n}}
+\end{equation}
+has a $t$-distribution with $n-1$ degrees of freedom, i.e., $W \sim T(n-1)$. Thus, we can repeat the analysis of <a href="10.121.html#example8_24">Example 8.24</a> here. The only difference is that we need to replace $\sigma$ by $S$ and  $z_{\frac{\alpha}{2}}$ by $t_{\frac{\alpha}{2},n-1}$. Therefore, we accept $H_0$ if
+\begin{align}
+   |W| \leq t_{\frac{\alpha}{2},n-1},
+\end{align}
+and reject it otherwise. Let us look at a numerical example of this case.
+</li></ul></details></div><hr/><br/>
+<br/>
+<a></a>
+<span class="example">Example </span><br/>
+The average adult male height in a certain country is $170$ cm. We suspect that the men in a certain city in that country might have a different average height due to some environmental factors. We pick a random sample of size $9$ from the adult males in the city and obtain the following values for their heights (in cm):
+\begin{equation}
+   176.2  \quad  157.9 \quad 160.1 \quad 180.9 \quad 165.1 \quad 167.2 \quad 162.9 \quad 155.7 \quad 166.2
+\end{equation}
+Assume that the height distribution in this population is normally distributed. Here, we need to decide between
+<br/><br/>
+<p>
+  $\quad$ $H_0$: $\mu=170$,<br/><br/>
+  $\quad$ $H_1$: $\mu \neq 170$.
+</p>
+Based on the observed data, is there enough evidence to reject $H_0$ at significance level $\alpha=0.05$?
+
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li> 
+Let's first compute the sample mean and the sample standard deviation. The sample mean is
+  \begin{align}%\label{}
+    \overline{X}&amp;=\frac{X_1+X_2+X_3+X_4+X_5+X_6+X_7+X_8+X_9}{9}\\
+   &amp;=165.8
+  \end{align}
+  The sample variance is given by
+  \begin{align}%\label{}
+    {S}^2=\frac{1}{9-1} \sum_{k=1}^9 (X_k-\overline{X})^2&amp;=68.01
+  \end{align}
+  The sample standard deviation is given by
+  \begin{align}%\label{}
+    S&amp;= \sqrt{S^2}=8.25
+  \end{align}
+  The following MATLAB code can be used to obtain these values:
+
+
+
+<div class="cbox">
+
+  x=[176.2,157.9,160.1,180.9,165.1,167.2,162.9,155.7,166.2]; <br/>
+  m=mean(x); <br/>
+  v=var(x); <br/>
+  s=std(x); <br/>
+</div>
+
+  Now, our test statistic is
+  \begin{align}
+   W(X_1,X_2, \cdots, X_9)&amp;=\frac{\overline{X}-\mu_0}{S / \sqrt{n}}\\
+   &amp;=\frac{165.8-170}{8.25 / 3}=-1.52
+  \end{align}
+  Thus, $|W|=1.52$. Also, we have
+  \begin{align}
+   t_{\frac{\alpha}{2},n-1} = t_{0.025,8} \approx 2.31
+  \end{align}
+  The above value can be obtained in MATLAB using the command  $\mathtt{tinv(0.975,8)}$. Thus, we conclude
+  \begin{align}
+    |W| \leq t_{\frac{\alpha}{2},n-1}.
+  \end{align}
+  Therefore, we accept $H_0$. In other words, we do not have enough evidence to conclude that the average height in the city is different from the average height in the country.
+
+</li></ul></details></div><hr/><br/>
+
+
+What if the sample is not from a normal distribution? In the case that $n$ is large, we can say that
+\begin{align}%\label{}
+ W(X_1,X_2, \cdots,X_n)=\frac{\overline{X}-\mu_0}{S / \sqrt{n}}
+\end{align}
+is approximately standard normal. Therefore, we accept $H_0: \mu=\mu_0$ if
+\begin{align}
+   \left|\frac{\overline{X}-\mu_0}{S / \sqrt{n}} \right| \leq z_{\frac{\alpha}{2}},
+\end{align}
+and reject it otherwise (i.e., accept $H_1: \mu \neq \mu_0$).
+
+<hr/><br/>
+<p>Let us summarize what we have obtained for the two-sided test for the mean.</p>
+<a></a>
+<div>Table 8.2: Two-sided hypothesis testing for the mean: $H_0: \mu=\mu_0$,  $H_1$: $\mu \neq \mu_0$.</div>
+<table>
+<tr>
+<th>Case</th>
+<th>Test Statistic</th>
+<th>Acceptance Region</th>
+</tr>
+<tr>
+<td>$X_i \sim N(\mu, \sigma^2)$,  $\sigma$ known</td>
+<td>$W=\frac{\overline{X}-\mu_0}{\sigma / \sqrt{n}}$</td>
+<td>$|W| \leq z_{\frac{\alpha}{2}}$</td>
+</tr>
+<tr>
+<td>$n$ large, $X_i$ non-normal</td>
+<td>$W=\frac{\overline{X}-\mu_0}{S / \sqrt{n}}$</td>
+<td>$|W| \leq z_{\frac{\alpha}{2}}$</td>
+</tr>
+<tr>
+<td>$X_i \sim N(\mu, \sigma^2)$, $\sigma$ unknown</td>
+<td>$W=\frac{\overline{X}-\mu_0}{S / \sqrt{n}}$</td>
+<td>$|W| \leq t_{\frac{\alpha}{2},n-1}$</td>
+</tr>
+</table>
+<h3>One-sided Tests for the Mean:</h3>
+
+
+
+We can provide a similar analysis when we have a one-sided test. Let's show this by an example.
+
+<hr/><br/>
+<a></a>
+<span class="example">Example </span><br/>
+Let $X_1$,$X_2$,...,$X_n$ be a random sample from a $N(\mu,\sigma^2)$ distribution, where $\mu$ is unknown and $\sigma$ is known. Design a level $\alpha$ test to choose between
+<br/><br/>
+<p>
+  $\quad$ $H_0$: $\mu \leq \mu_0$,<br/><br/>
+  $\quad$ $H_1$: $\mu &gt; \mu_0$.
+</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li> 
+As before, we define the test statistic as
+\begin{align}%\label{}
+ W(X_1,X_2, \cdots,X_n)=\frac{\overline{X}-\mu_0}{\sigma / \sqrt{n}}.
+\end{align}
+If $H_0$ is true (i.e., $\mu \leq \mu_0$), we expect $\overline{X}$ (and thus $W$) to be relatively small, while if $H_1$ is true, we expect $\overline{X}$ (and thus $W$) to be larger. This suggests the following test: Choose a threshold, and call it $c$. If $W \leq c$, accept $H_0$, and if $W&gt;c$, accept $H_1$. How do we choose $c$? If $\alpha$ is the required significance level, we must have
+\begin{align}
+   P(\textrm{type I error}) &amp;= P(\textrm{Reject }H_0 \; | \; H_0) \\
+   &amp;= P(W &gt; c \; | \; \mu \leq \mu_0) \leq \alpha.
+\end{align}
+Here, the probability of type I error depends on $\mu$. More specifically, for any $\mu \leq \mu_0$, we can write
+\begin{align}
+   P(\textrm{type I error} \; | \; \mu) &amp;= P(\textrm{Reject }H_0 \; | \; \mu) \\
+   &amp;= P(W &gt; c \; | \; \mu)\\
+   &amp;=P \left(\frac{\overline{X}-\mu_0}{\sigma / \sqrt{n}}&gt; c \; | \; \mu\right)\\
+   &amp;=P \left(\frac{\overline{X}-\mu}{\sigma / \sqrt{n}}+\frac{\mu-\mu_0}{\sigma / \sqrt{n}}&gt; c \; | \; \mu\right)\\
+   &amp;=P \left(\frac{\overline{X}-\mu}{\sigma / \sqrt{n}}&gt; c+\frac{\mu_0-\mu}{\sigma / \sqrt{n}} \; | \; \mu\right)\\
+   &amp;\leq P \left(\frac{\overline{X}-\mu}{\sigma / \sqrt{n}}&gt; c \; | \; \mu\right) \quad (\textrm{ since }\mu \leq \mu_0)\\
+   &amp;=1-\Phi(c)  \quad \big(\textrm{ since given }\mu, \frac{\overline{X}-\mu}{\sigma / \sqrt{n}} \sim N(0,1) \big).
+\end{align}
+Thus, we can choose $\alpha=1-\Phi(c)$, which results in
+\begin{align}
+   c=z_{\alpha}.
+\end{align}
+Therefore, we accept $H_0$ if
+\begin{align}
+ \frac{\overline{X}-\mu_0}{\sigma / \sqrt{n}} \leq z_{\alpha},
+\end{align}
+and reject it otherwise.
+
+</li></ul></details></div><hr/><br/>
+
+
+
+The above analysis can be repeated for other cases. More generally, suppose that we are given a random sample $X_1$,$X_2$,...,$X_n$ from a distribution. Let $\mu=EX_i$. Our goal is to decide between
+<br/><br/>
+<p>
+  $\quad$ $H_0$: $\mu \leq \mu_0$,<br/><br/>
+  $\quad$ $H_1$: $\mu &gt; \mu_0$.
+</p>
+We define the test statistic as before, i.e., we define $W$ as
+\begin{align}%\label{}
+ W(X_1,X_2, \cdots,X_n)=\frac{\overline{X}-\mu_0}{\sigma / \sqrt{n}},
+\end{align}
+if $\sigma=\sqrt{\textrm{Var}(X_i)}$ is known, and as
+\begin{align}%\label{}
+ W(X_1,X_2, \cdots,X_n)=\frac{\overline{X}-\mu_0}{S / \sqrt{n}},
+\end{align}
+if $\sigma$ is unknown. If $H_0$ is true (i.e., $\mu \leq \mu_0$), we expect that $\overline{X}$ (and thus $W$) to be relatively small, while if $H_1$ is true, we expect $\overline{X}$ (and thus $W$) to be larger. This suggests the following test: Choose a threshold $c$. If $W \leq c$, accept $H_0$, and if $W&gt;c$, accept $H_1$. To choose $c$, note that
+\begin{align}
+ P(\textrm{type I error}) &amp;= P(\textrm{Reject }H_0 \; | \; H_0) \\
+   &amp;= P(W &gt; c \; | \; \mu \leq \mu_0)\\
+   &amp;\leq P(W &gt; c \; | \; \mu=\mu_0).
+\end{align}
+Note that the last inequality resulted because if we make $\mu$ larger, the probability of $W&gt;c$ can only increase. In other words, we assumed the worst case scenario, i.e, $\mu=\mu_0$ for the probability of error. Thus, we can choose $c$ such that $P(W &gt; c \; | \; \mu=\mu_0)=\alpha$. By doing this procedure, we obtain the acceptance regions reflected in Table 8.3.
+
+<br/><br/>
+<a></a>
+<div>Table 8.3: One-sided hypothesis testing for the mean: $H_0: \mu \leq \mu_0$,  $H_1$: $\mu &gt; \mu_0$.</div>
+<table>
+<tr>
+<th>Case</th>
+<th>Test Statistic</th>
+<th>Acceptance Region</th>
+</tr>
+<tr>
+<td>$X_i \sim N(\mu, \sigma^2)$,  $\sigma$ known</td>
+<td>$W=\frac{\overline{X}-\mu_0}{\sigma / \sqrt{n}}$</td>
+<td>$W \leq z_{\alpha}$</td>
+</tr>
+<tr>
+<td>$n$ large, $X_i$ non-normal</td>
+<td>$W=\frac{\overline{X}-\mu_0}{S / \sqrt{n}}$</td>
+<td>$W \leq z_{\alpha}$</td>
+</tr>
+<tr>
+<td>$X_i \sim N(\mu, \sigma^2)$, $\sigma$ unknown</td>
+<td>$W=\frac{\overline{X}-\mu_0}{S / \sqrt{n}}$</td>
+<td>$W \leq t_{\alpha,n-1}$</td>
+</tr>
+</table>
+<br/><br/>
+
+
+Note that the tests mentioned in Table 8.3 remain valid if we replace the null hypothesis by $\mu=\mu_0$. The reason for this is that in choosing the threshold $c$, we assumed the worst case scenario, i.e, $\mu=\mu_0$.
+
+Finally, if we need to decide between
+<br/><br/>
+<p>
+  $\quad$ $H_0$: $\mu \geq \mu_0$, <br/><br/>
+  $\quad$ $H_1$: $\mu \lt \mu_0$,
+</p>
+we can again repeat the above analysis and we obtain the acceptance regions reflected in Table 8.4.
+
+
+<br/><br/>
+<a></a>
+<div>Table 8.4: One-sided hypothesis testing for the mean: $H_0: \mu \geq \mu_0$,  $H_1$: $\mu \lt \mu_0$.</div>
+<table>
+<tr>
+<th>Case</th>
+<th>Test Statistic</th>
+<th>Acceptance Region</th>
+</tr>
+<tr>
+<td>$X_i \sim N(\mu, \sigma^2)$,  $\sigma$ known</td>
+<td>$W=\frac{\overline{X}-\mu_0}{\sigma / \sqrt{n}}$</td>
+<td>$W \geq -z_{\alpha}$</td>
+</tr>
+<tr>
+<td>$n$ large, $X_i$ non-normal</td>
+<td>$W=\frac{\overline{X}-\mu_0}{S / \sqrt{n}}$</td>
+<td>$W \geq -z_{\alpha}$</td>
+</tr>
+<tr>
+<td>$X_i \sim N(\mu, \sigma^2)$, $\sigma$ unknown</td>
+<td>$W=\frac{\overline{X}-\mu_0}{S / \sqrt{n}}$</td>
+<td>$W \geq -t_{\alpha,n-1}$</td>
+</tr>
+</table>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.120.html" id="previous">previous</a></div>
+<div class="right"><a href="10.122.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

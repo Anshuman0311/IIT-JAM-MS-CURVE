@@ -1,0 +1,170 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>11.2.4 Classification of States</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter11/11_2_4_classification_of_states.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>11.2.4 Classification of States</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>11.2.4 Classification of States</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+
+To better understand Markov chains, we need to introduce some definitions. The first definition concerns the accessibility of states from each other: If it is possible to go from state $i$ to state $j$, we say that state $j$ is <i>accessible</i> from state $i$. In particular, we can provide the following definitions.
+
+<div class="cbox">
+We say that state $j$ is <b>accessible</b> from state $i$, written as $i \rightarrow j$, if $p^{(n)}_{ij}&gt;0$ for some $n$. We assume every state is accessible from itself since $p^{(0)}_{ii}=1$.
+</div>
+<div class="cbox">
+Two states $i$ and $j$ are said to <b>communicate</b>, written as $i \leftrightarrow j$, if they are <b>accessible</b> from each other. In other words,
+\begin{align*}
+   i \leftrightarrow j  \;  \textrm{ means } \;  i \rightarrow j  \textrm{ and }  j \rightarrow i.
+\end{align*}
+</div>
+
+Communication is an <i>equivalence</i> relation. That means that
+<dl>
+<dd> $-$every state communicates with itself, $i\leftrightarrow i$; </dd>
+<dd> $-$if $i \leftrightarrow j$, then $j \leftrightarrow i$;</dd>
+<dd> $-$if $i \leftrightarrow j$ and $j \leftrightarrow k$, then $i \leftrightarrow k$.</dd>
+</dl>
+Therefore, the states of a Markov chain can be partitioned into communicating <i>classes</i> such that only members of the same class communicate with each other. That is, two states $i$ and $j$ belong to the same class if and only if $i \leftrightarrow j$.
+
+<hr/><br/>
+<a></a>
+<span class="example">Example</span><br/>
+Consider the Markov chain shown in Figure 11.9. It is assumed that when there is an arrow from state $i$ to state $j$, then $p_{ij}&gt;0$. Find the equivalence classes for this Markov chain.
+<center>
+<figure>
+<img alt="MC-diagram-3" src="fig/61614bb47a79d24a.png" title="MC-diagram-3"/>
+<figcaption>Figure 11.9 - A state transition diagram.</figcaption>
+</figure>
+</center>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+
+There are four communicating classes in this Markov chain. Looking at Figure 11.10, we notice that states $1$ and $2$ communicate with each other, but they do not communicate with any other nodes in the graph. Similarly, nodes $3$ and $4$ communicate with each other, but they do not communicate with any other nodes in the graph. State $5$ does not communicate with any other states, so it by itself is a class. Finally, states $6$, $7$, and $8$ construct another class. Thus, here are the classes:
+\begin{align*}
+  &amp;\textrm{Class 1}=\{\textrm{state } 1, \textrm{state } 2\},\\
+  &amp;\textrm{Class 2}=\{\textrm{state }3,\textrm{state }4\},\\
+  &amp;\textrm{Class 3}=\{\textrm{state } 5\},\\
+  &amp;\textrm{Class 4}=\{\textrm{state }6,\textrm{state }7,\textrm{state }8\}.
+\end{align*}
+
+<center>
+<figure>
+<img alt="MC-diagram-4" src="fig/50c38bb82c47c1f0.png" title="MC-diagram-4"/>
+<figcaption>Figure 11.10 - Equivalence classes.</figcaption>
+</figure>
+</center>
+</li></ul></details></div><hr/><br/>
+
+
+A Markov chain is said to be <i>irreducible</i> if it has only one communicating class. As we will see shortly, irreducibility is a desirable property in the sense that it can simplify analysis of the limiting behavior.
+
+<div class="cbox">
+A Markov chain is said to be <b>irreducible</b> if all states communicate with each other.
+</div>
+<p>Looking at Figure 11.10, we notice that there are two kinds of classes. In particular, if at any time the Markov chain enters Class $4$, it will always stay in that class. On the other hand, for other classes this is not true. For example, if $X_0=1$, then the Markov chain might stay in Class $1$ for a while, but at some point, it  will leave that class and it will never return to that class again. The states in Class $4$ are called <i>recurrent </i> states, while the other states in this chain are called <i>transient</i>.</p>
+<p>In general, a state is said to be recurrent if, any time that we leave that state, we will return to that state in the future with probability one. On the other hand, if the probability of returning is less than one, the state is called transient. Here, we provide a formal definition:</p>
+<div class="cbox">
+For any state $i$, we define
+\begin{align*}
+  f_{ii}=P(X_n=i, \textrm{ for some }n \geq 1 | X_0=i).
+\end{align*}
+State $i$ is <b>recurrent</b> if $f_{ii}=1$, and it is <b>transient</b> if $f_{ii}&lt;1$.
+</div>
+<p>It is relatively easy to show that if two states are in the same class, either both of them are recurrent, or both of them are transient. Thus, we can extend the above definitions to classes. A class is said to be recurrent if the states in that class are recurrent. If, on the other hand, the states are transient, the class is called transient. In general, a Markov chain might consist of several transient classes as well as several recurrent classes.</p>
+<p>Consider a Markov chain and assume $X_0=i$. If $i$ is a recurrent state, then the chain will return to state $i$ any time it leaves that state. Therefore, the chain will visit state $i$ an infinite number of times. On the other hand, if $i$ is a transient state, the chain will return to state $i$ with probability $f_{ii}&lt;1$. Thus, in that case, the total number of visits to state $i$ will be a Geometric random variable with parameter $1-f_{ii}$.</p>
+<div class="cbox">
+Consider a discrete-time Markov chain. Let $V$ be the total number of visits to state $i$.
+<ol type="a">
+<li> If $i$ is a recurrent state, then
+  $$P(V=\infty|X_0=i)=1.$$</li>
+<li> If $i$ is a transient state, then
+  $$V | X_0=i \; \sim \; Geometric(1-f_{ii}).$$</li>
+</ol></div>
+<hr/><br/>
+<a></a>
+<span class="example">Example </span><br/>
+Show that in a finite Markov chain, there is at least one recurrent class.
+
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+Consider a finite Markov chain with $r$ states, $S=\{1,2,\cdots, r\}$. Suppose that all states are transient. Then, starting from time $0$, the chain might visit state $1$ several times, but at some point the chain will leave state $1$ and will never return to it. That is, there exists an integer $M_1 &gt;0$ such that $X_n \neq 1$, for all $n \geq M_1$. Similarly, there exists an integer $M_2 &gt;0$ such that $X_n \neq 2$, for all $n \geq M_2$, and so on. Now, if you choose
+\begin{align*}
+  n \geq \max \{M_1, M_2, \cdots, M_r \},
+\end{align*}
+then $X_n$ cannot be equal to any of the states $1,2,\cdots, r$. This is a contradiction, so we conclude that there must be at least one recurrent state, which means that there must be at least one recurrent class.
+
+</li></ul></details></div><hr/><br/>
+<h3>Periodicity:</h3>
+Consider the Markov chain shown in Figure 11.11. There is a periodic pattern in this chain. Starting from state $0$, we only return to $0$ at times $n=3, 6, \cdots$. In other words,  $p^{(n)}_{00}=0$, if $n$ is not divisible by $3$. Such a state is called a <i>periodic</i> state with period $d(0)=3$.
+
+<center>
+<figure>
+<img alt="MC-diagram-periodic" src="fig/459e3161a10c821a.png" title="MC-diagram-periodic"/>
+<figcaption>Figure 11.11 - A state transition diagram.</figcaption>
+</figure>
+</center>
+<div class="cbox">
+The <b>period</b> of a state $i$ is the largest integer $d$ satisfying the following property: $p^{(n)}_{ii}=0$, whenever $n$ is not divisible by $d$. The period of $i$ is shown by $d(i)$. If  $p^{(n)}_{ii}=0$, for all $n&gt;0$, then we let $d(i)=\infty$.
+<dl>
+<dd> $-$If $d(i)&gt;1$, we say that state $i$ is <b>periodic</b>.</dd>
+<dd> $-$If $d(i)=1$, we say that state $i$ is <b>aperiodic</b>.</dd>
+</dl>
+</div>
+You can show that all states in the same communicating class have the same period. A class is said to be periodic if its states are periodic. Similarly, a class is said to be aperiodic if its states are aperiodic. Finally, a Markov chain is said to be aperiodic if all of its states are aperiodic.
+
+<div class="cbox">
+<center>
+ If $i \leftrightarrow j$, then $d(i)=d(j)$.
+</center>
+</div>
+<p>Why is periodicity important? As we will see shortly, it plays a role when we discuss limiting distributions. It turns out that in a typical problem, we are given an irreducible Markov chain, and we need to check if it is aperiodic.</p>
+<p>How do we check that a Markov chain is aperiodic? Here is a useful method. Remember that two numbers $m$ and $l$ are said to be <i>co-prime</i> if their greatest common divisor (gcd) is $1$, i.e., $\textrm{gcd}(l,m)=1$. Now, suppose that we can find two co-prime numbers $l$ and $m$ such that $p^{(l)}_{ii}&gt;0$ and $p^{(m)}_{ii}&gt;0$. That is, we can go from state $i$ to itself in $l$ steps, and also in $m$ steps. Then, we can conclude state $i$ is aperiodic. If we have an irreducible Markov chain, this means that the chain is aperiodic. Since the number $1$ is co-prime to every integer, any state with a self-transition is aperiodic.</p>
+<div class="cbox">
+Consider a finite <u>irreducible</u> Markov chain $X_n$:
+<ol type="a">
+<li>If there is a self-transition in the chain ($p_{ii}&gt;0$ for some $i$), then the chain is aperiodic.</li>
+<li>Suppose that you can go from state $i$ to state $i$ in $l$ steps, i.e., $p^{(l)}_{ii}&gt;0$. Also suppose that $p^{(m)}_{ii}&gt;0$. If $\textrm{gcd}(l,m)=1$, then state $i$ is aperiodic.</li>
+<li>The chain is aperiodic if and only if there exists a positive integer $n$ such that all elements of the matrix $P^n$ are strictly positive, i.e.,</li>
+  \begin{align*}
+    p^{(n)}_{ij}&gt;0, \; \textrm{ for all }i,j \in S.
+  \end{align*}
+</ol>
+</div>
+<hr/><br/>
+<span class="example">Example </span><br/>
+Consider the Markov chain in <a href="10.167.html#example11_6">Example 11.6</a>.
+<ol type="a">
+<li> Is $\textrm{Class 1}=\{\textrm{state } 1, \textrm{state } 2\}$ aperiodic?</li>
+<li> Is $\textrm{Class 2}=\{\textrm{state }3,\textrm{state }4\}$ aperiodic?</li>
+<li> Is $\textrm{Class 4}=\{\textrm{state }6,\textrm{state }7,\textrm{state }8\}$ aperiodic?</li>
+</ol>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+<ol type="a">
+<li> $\textrm{Class 1}=\{\textrm{state } 1, \textrm{state } 2\}$ is <u>aperiodic</u> since it has a self-transition, $p_{22}&gt;0$.</li>
+<li> $\textrm{Class 2}=\{\textrm{state }3,\textrm{state }4\}$  is <u>periodic</u> with period $2$.</li>
+<li> $\textrm{Class 4}=\{\textrm{state }6,\textrm{state }7,\textrm{state }8\}$ is <u>aperiodic</u>. For example, note that we can go from state $6$ to state $6$ in two steps ($6-7-6$) and in three steps ($6-7-8-6$). Since $\textrm{gcd}(2,3)=1$, we conclude state $6$ and its class are aperiodic.</li>
+</ol>
+</li></ul></details></div><hr/><br/>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.166.html" id="previous">previous</a></div>
+<div class="right"><a href="10.168.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

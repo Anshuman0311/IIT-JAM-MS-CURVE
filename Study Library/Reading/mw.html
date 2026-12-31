@@ -1,0 +1,1515 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Mann–Whitney U</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://stats.libretexts.org/Bookshelves/Introductory_Statistics/Mostly_Harmless_Statistics_%28Webb%29/13%3A_Nonparametric_Tests/13.05%3A__Mann-Whitney_U_Test" target="_blank" rel="noopener">stats.libretexts.org · original online ↗</a><br>Mann–Whitney U</small><div>
+<p class="lt-stats-34948">The Mann-Whitney U Test is the non-parametric alternative to the independent t-test. The test was expanded on Frank Wilcoxon’s Rank Sum test by Henry Mann and Donald Whitney.</p>
+<figure><img alt="Black and white portrait photograph of Henry Mann." class="internal" src="fig/bbdb8d11121c0305.jpg"/>
+<figcaption><a class="link-https" title="https://math.osu.edu/about-us/history/henry-berthold-mann">Henry Mann</a></figcaption>
+</figure>
+<p class="lt-stats-34948">The independent t-test assumes the populations are normally distributed. When these conditions are not met, the Mann-Whitney Test is an alternative method.</p>
+<p class="lt-stats-34948">If two groups come from the same distribution and were randomly assigned labels, then the two different groups should have values somewhat equally distributed between the two groups. The Mann-Whitney Test looks at all the possible rankings between the data points. For large sample sizes, a normal approximation of the distribution of ranks is used.</p>
+<section class="box-emphasis">
+<div class="mt-section"><span id="Small_Sample_Size_Case_.5C((n_.5Cleq_20).5C)"></span><h6 class="lt-stats-34948 editable">Small Sample Size Case \((n \leq 20)\)</h6>
+<p class="lt-stats-34948">Combine the data from both groups and sort from smallest to largest. Make sure to label the data values so you know which group they came from. Rank the data. Sum the ranks separately from each group. Let \(R_{1}\) = sum of ranks for group one and \(R_{2}\) = sum of ranks for group two.</p>
+<p class="mt-align-center lt-stats-34948">Find the \(U\) statistic for both groups: \(U_{1} = R_{1} - \frac{n_{1} \left(n_{1}+1\right)}{2}, U_{2} = R_{2} - \frac{n_{2} \left(n_{2}+1\right)}{2}\).</p>
+<p class="lt-stats-34948">The test statistic \(U = \text{Min} \left(U_{1}, U_{2}\right)\) is the smaller of \(U_{1}\) or \(U_{2}\). Critical values are found given in the tables in Figures 13-6 \((\alpha = 0.05)\) and 13-7 \((\alpha = 0.01)\).</p>
+</div></section>
+<table class="mt-responsive-table">
+<caption>Figure 13-8: Critical Values for 2-Tailed Mann-Whitney U Test for \(\alpha = 0.05\)</caption>
+<thead>
+<tr>
+<th> </th>
+<th colspan="2" rowspan="1">\(n_{2}\)</th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+</tr>
+<tr>
+<th class="mt-align-center">\(n_{1}\)</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th>13</th>
+<th>14</th>
+<th>15</th>
+<th>16</th>
+<th>17</th>
+<th>18</th>
+<th>19</th>
+<th>20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="mt-align-right">2</th>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+</tr>
+<tr>
+<th class="mt-align-right">3</th>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">4</td>
+<td class="mt-align-right lt-stats-34948">4</td>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">8</td>
+</tr>
+<tr>
+<th class="mt-align-right">4</th>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">4</td>
+<td class="mt-align-right lt-stats-34948">4</td>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">8</td>
+<td class="mt-align-right lt-stats-34948">9</td>
+<td class="mt-align-right lt-stats-34948">10</td>
+<td class="mt-align-right lt-stats-34948">11</td>
+<td class="mt-align-right lt-stats-34948">11</td>
+<td class="mt-align-right lt-stats-34948">12</td>
+<td class="mt-align-right lt-stats-34948">13</td>
+<td class="mt-align-right lt-stats-34948">13</td>
+</tr>
+<tr>
+<th class="mt-align-right">5</th>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">8</td>
+<td class="mt-align-right lt-stats-34948">9</td>
+<td class="mt-align-right lt-stats-34948">11</td>
+<td class="mt-align-right lt-stats-34948">12</td>
+<td class="mt-align-right lt-stats-34948">13</td>
+<td class="mt-align-right lt-stats-34948">14</td>
+<td class="mt-align-right lt-stats-34948">15</td>
+<td class="mt-align-right lt-stats-34948">17</td>
+<td class="mt-align-right lt-stats-34948">18</td>
+<td class="mt-align-right lt-stats-34948">19</td>
+<td class="mt-align-right lt-stats-34948">20</td>
+</tr>
+<tr>
+<th class="mt-align-right">6</th>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">8</td>
+<td class="mt-align-right lt-stats-34948">10</td>
+<td class="mt-align-right lt-stats-34948">11</td>
+<td class="mt-align-right lt-stats-34948">13</td>
+<td class="mt-align-right lt-stats-34948">14</td>
+<td class="mt-align-right lt-stats-34948">16</td>
+<td class="mt-align-right lt-stats-34948">17</td>
+<td class="mt-align-right lt-stats-34948">19</td>
+<td class="mt-align-right lt-stats-34948">21</td>
+<td class="mt-align-right lt-stats-34948">22</td>
+<td class="mt-align-right lt-stats-34948">24</td>
+<td class="mt-align-right lt-stats-34948">25</td>
+<td class="mt-align-right lt-stats-34948">27</td>
+</tr>
+<tr>
+<th class="mt-align-right">7</th>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">8</td>
+<td class="mt-align-right lt-stats-34948">10</td>
+<td class="mt-align-right lt-stats-34948">12</td>
+<td class="mt-align-right lt-stats-34948">14</td>
+<td class="mt-align-right lt-stats-34948">16</td>
+<td class="mt-align-right lt-stats-34948">18</td>
+<td class="mt-align-right lt-stats-34948">20</td>
+<td class="mt-align-right lt-stats-34948">22</td>
+<td class="mt-align-right lt-stats-34948">24</td>
+<td class="mt-align-right lt-stats-34948">26</td>
+<td class="mt-align-right lt-stats-34948">28</td>
+<td class="mt-align-right lt-stats-34948">30</td>
+<td class="mt-align-right lt-stats-34948">32</td>
+<td class="mt-align-right lt-stats-34948">34</td>
+</tr>
+<tr>
+<th class="mt-align-right">8</th>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">4</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">8</td>
+<td class="mt-align-right lt-stats-34948">10</td>
+<td class="mt-align-right lt-stats-34948">13</td>
+<td class="mt-align-right lt-stats-34948">15</td>
+<td class="mt-align-right lt-stats-34948">17</td>
+<td class="mt-align-right lt-stats-34948">19</td>
+<td class="mt-align-right lt-stats-34948">22</td>
+<td class="mt-align-right lt-stats-34948">24</td>
+<td class="mt-align-right lt-stats-34948">26</td>
+<td class="mt-align-right lt-stats-34948">29</td>
+<td class="mt-align-right lt-stats-34948">31</td>
+<td class="mt-align-right lt-stats-34948">34</td>
+<td class="mt-align-right lt-stats-34948">36</td>
+<td class="mt-align-right lt-stats-34948">38</td>
+<td class="mt-align-right lt-stats-34948">41</td>
+</tr>
+<tr>
+<th class="mt-align-right">9</th>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">4</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">10</td>
+<td class="mt-align-right lt-stats-34948">12</td>
+<td class="mt-align-right lt-stats-34948">15</td>
+<td class="mt-align-right lt-stats-34948">17</td>
+<td class="mt-align-right lt-stats-34948">21</td>
+<td class="mt-align-right lt-stats-34948">23</td>
+<td class="mt-align-right lt-stats-34948">26</td>
+<td class="mt-align-right lt-stats-34948">28</td>
+<td class="mt-align-right lt-stats-34948">31</td>
+<td class="mt-align-right lt-stats-34948">34</td>
+<td class="mt-align-right lt-stats-34948">37</td>
+<td class="mt-align-right lt-stats-34948">39</td>
+<td class="mt-align-right lt-stats-34948">42</td>
+<td class="mt-align-right lt-stats-34948">45</td>
+<td class="mt-align-right lt-stats-34948">48</td>
+</tr>
+<tr>
+<th class="mt-align-right">10</th>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="mt-align-right lt-stats-34948">8</td>
+<td class="mt-align-right lt-stats-34948">11</td>
+<td class="mt-align-right lt-stats-34948">14</td>
+<td class="mt-align-right lt-stats-34948">17</td>
+<td class="mt-align-right lt-stats-34948">20</td>
+<td class="mt-align-right lt-stats-34948">23</td>
+<td class="mt-align-right lt-stats-34948">26</td>
+<td class="mt-align-right lt-stats-34948">29</td>
+<td class="mt-align-right lt-stats-34948">33</td>
+<td class="mt-align-right lt-stats-34948">36</td>
+<td class="mt-align-right lt-stats-34948">39</td>
+<td class="mt-align-right lt-stats-34948">42</td>
+<td class="mt-align-right lt-stats-34948">45</td>
+<td class="mt-align-right lt-stats-34948">48</td>
+<td class="mt-align-right lt-stats-34948">52</td>
+<td class="mt-align-right lt-stats-34948">55</td>
+</tr>
+<tr>
+<th class="mt-align-right">11</th>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">9</td>
+<td class="mt-align-right lt-stats-34948">13</td>
+<td class="mt-align-right lt-stats-34948">16</td>
+<td class="mt-align-right lt-stats-34948">19</td>
+<td class="mt-align-right lt-stats-34948">23</td>
+<td class="mt-align-right lt-stats-34948">26</td>
+<td class="mt-align-right lt-stats-34948">30</td>
+<td class="mt-align-right lt-stats-34948">33</td>
+<td class="mt-align-right lt-stats-34948">37</td>
+<td class="mt-align-right lt-stats-34948">40</td>
+<td class="mt-align-right lt-stats-34948">44</td>
+<td class="mt-align-right lt-stats-34948">47</td>
+<td class="mt-align-right lt-stats-34948">51</td>
+<td class="mt-align-right lt-stats-34948">55</td>
+<td class="mt-align-right lt-stats-34948">58</td>
+<td class="mt-align-right lt-stats-34948">62</td>
+</tr>
+<tr>
+<th class="mt-align-right">12</th>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">4</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">11</td>
+<td class="mt-align-right lt-stats-34948">14</td>
+<td class="mt-align-right lt-stats-34948">18</td>
+<td class="mt-align-right lt-stats-34948">22</td>
+<td class="mt-align-right lt-stats-34948">26</td>
+<td class="mt-align-right lt-stats-34948">29</td>
+<td class="mt-align-right lt-stats-34948">33</td>
+<td class="mt-align-right lt-stats-34948">37</td>
+<td class="mt-align-right lt-stats-34948">41</td>
+<td class="mt-align-right lt-stats-34948">45</td>
+<td class="mt-align-right lt-stats-34948">49</td>
+<td class="mt-align-right lt-stats-34948">53</td>
+<td class="mt-align-right lt-stats-34948">57</td>
+<td class="mt-align-right lt-stats-34948">61</td>
+<td class="mt-align-right lt-stats-34948">65</td>
+<td class="mt-align-right lt-stats-34948">69</td>
+</tr>
+<tr>
+<th class="mt-align-right">13</th>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">4</td>
+<td class="mt-align-right lt-stats-34948">8</td>
+<td class="mt-align-right lt-stats-34948">12</td>
+<td class="mt-align-right lt-stats-34948">16</td>
+<td class="mt-align-right lt-stats-34948">20</td>
+<td class="mt-align-right lt-stats-34948">24</td>
+<td class="mt-align-right lt-stats-34948">28</td>
+<td class="mt-align-right lt-stats-34948">33</td>
+<td class="mt-align-right lt-stats-34948">37</td>
+<td class="mt-align-right lt-stats-34948">41</td>
+<td class="mt-align-right lt-stats-34948">45</td>
+<td class="mt-align-right lt-stats-34948">50</td>
+<td class="mt-align-right lt-stats-34948">54</td>
+<td class="mt-align-right lt-stats-34948">59</td>
+<td class="mt-align-right lt-stats-34948">63</td>
+<td class="mt-align-right lt-stats-34948">67</td>
+<td class="mt-align-right lt-stats-34948">72</td>
+<td class="mt-align-right lt-stats-34948">76</td>
+</tr>
+<tr>
+<th class="mt-align-right">14</th>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="mt-align-right lt-stats-34948">9</td>
+<td class="mt-align-right lt-stats-34948">13</td>
+<td class="mt-align-right lt-stats-34948">17</td>
+<td class="mt-align-right lt-stats-34948">22</td>
+<td class="mt-align-right lt-stats-34948">26</td>
+<td class="mt-align-right lt-stats-34948">31</td>
+<td class="mt-align-right lt-stats-34948">36</td>
+<td class="mt-align-right lt-stats-34948">40</td>
+<td class="mt-align-right lt-stats-34948">45</td>
+<td class="mt-align-right lt-stats-34948">50</td>
+<td class="mt-align-right lt-stats-34948">55</td>
+<td class="mt-align-right lt-stats-34948">59</td>
+<td class="mt-align-right lt-stats-34948">64</td>
+<td class="mt-align-right lt-stats-34948">67</td>
+<td class="mt-align-right lt-stats-34948">74</td>
+<td class="mt-align-right lt-stats-34948">78</td>
+<td class="mt-align-right lt-stats-34948">83</td>
+</tr>
+<tr>
+<th class="mt-align-right">15</th>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="mt-align-right lt-stats-34948">10</td>
+<td class="mt-align-right lt-stats-34948">14</td>
+<td class="mt-align-right lt-stats-34948">19</td>
+<td class="mt-align-right lt-stats-34948">24</td>
+<td class="mt-align-right lt-stats-34948">29</td>
+<td class="mt-align-right lt-stats-34948">34</td>
+<td class="mt-align-right lt-stats-34948">39</td>
+<td class="mt-align-right lt-stats-34948">44</td>
+<td class="mt-align-right lt-stats-34948">49</td>
+<td class="mt-align-right lt-stats-34948">54</td>
+<td class="mt-align-right lt-stats-34948">59</td>
+<td class="mt-align-right lt-stats-34948">64</td>
+<td class="mt-align-right lt-stats-34948">70</td>
+<td class="mt-align-right lt-stats-34948">75</td>
+<td class="mt-align-right lt-stats-34948">80</td>
+<td class="mt-align-right lt-stats-34948">85</td>
+<td class="mt-align-right lt-stats-34948">90</td>
+</tr>
+<tr>
+<th class="mt-align-right">16</th>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">11</td>
+<td class="mt-align-right lt-stats-34948">15</td>
+<td class="mt-align-right lt-stats-34948">21</td>
+<td class="mt-align-right lt-stats-34948">26</td>
+<td class="mt-align-right lt-stats-34948">31</td>
+<td class="mt-align-right lt-stats-34948">37</td>
+<td class="mt-align-right lt-stats-34948">42</td>
+<td class="mt-align-right lt-stats-34948">47</td>
+<td class="mt-align-right lt-stats-34948">53</td>
+<td class="mt-align-right lt-stats-34948">59</td>
+<td class="mt-align-right lt-stats-34948">64</td>
+<td class="mt-align-right lt-stats-34948">70</td>
+<td class="mt-align-right lt-stats-34948">75</td>
+<td class="mt-align-right lt-stats-34948">81</td>
+<td class="mt-align-right lt-stats-34948">86</td>
+<td class="mt-align-right lt-stats-34948">92</td>
+<td class="mt-align-right lt-stats-34948">98</td>
+</tr>
+<tr>
+<th class="mt-align-right">17</th>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">11</td>
+<td class="mt-align-right lt-stats-34948">17</td>
+<td class="mt-align-right lt-stats-34948">22</td>
+<td class="mt-align-right lt-stats-34948">28</td>
+<td class="mt-align-right lt-stats-34948">34</td>
+<td class="mt-align-right lt-stats-34948">39</td>
+<td class="mt-align-right lt-stats-34948">45</td>
+<td class="mt-align-right lt-stats-34948">51</td>
+<td class="mt-align-right lt-stats-34948">57</td>
+<td class="mt-align-right lt-stats-34948">63</td>
+<td class="mt-align-right lt-stats-34948">67</td>
+<td class="mt-align-right lt-stats-34948">75</td>
+<td class="mt-align-right lt-stats-34948">81</td>
+<td class="mt-align-right lt-stats-34948">87</td>
+<td class="mt-align-right lt-stats-34948">93</td>
+<td class="mt-align-right lt-stats-34948">99</td>
+<td class="mt-align-right lt-stats-34948">105</td>
+</tr>
+<tr>
+<th class="mt-align-right">18</th>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">12</td>
+<td class="mt-align-right lt-stats-34948">18</td>
+<td class="mt-align-right lt-stats-34948">24</td>
+<td class="mt-align-right lt-stats-34948">30</td>
+<td class="mt-align-right lt-stats-34948">36</td>
+<td class="mt-align-right lt-stats-34948">42</td>
+<td class="mt-align-right lt-stats-34948">48</td>
+<td class="mt-align-right lt-stats-34948">55</td>
+<td class="mt-align-right lt-stats-34948">61</td>
+<td class="mt-align-right lt-stats-34948">67</td>
+<td class="mt-align-right lt-stats-34948">74</td>
+<td class="mt-align-right lt-stats-34948">80</td>
+<td class="mt-align-right lt-stats-34948">86</td>
+<td class="mt-align-right lt-stats-34948">93</td>
+<td class="mt-align-right lt-stats-34948">99</td>
+<td class="mt-align-right lt-stats-34948">106</td>
+<td class="mt-align-right lt-stats-34948">112</td>
+</tr>
+<tr>
+<th class="mt-align-right">19</th>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">13</td>
+<td class="mt-align-right lt-stats-34948">19</td>
+<td class="mt-align-right lt-stats-34948">25</td>
+<td class="mt-align-right lt-stats-34948">32</td>
+<td class="mt-align-right lt-stats-34948">38</td>
+<td class="mt-align-right lt-stats-34948">45</td>
+<td class="mt-align-right lt-stats-34948">52</td>
+<td class="mt-align-right lt-stats-34948">58</td>
+<td class="mt-align-right lt-stats-34948">65</td>
+<td class="mt-align-right lt-stats-34948">72</td>
+<td class="mt-align-right lt-stats-34948">78</td>
+<td class="mt-align-right lt-stats-34948">85</td>
+<td class="mt-align-right lt-stats-34948">92</td>
+<td class="mt-align-right lt-stats-34948">99</td>
+<td class="mt-align-right lt-stats-34948">106</td>
+<td class="mt-align-right lt-stats-34948">113</td>
+<td class="mt-align-right lt-stats-34948">119</td>
+</tr>
+<tr>
+<th class="mt-align-right">20</th>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">8</td>
+<td class="mt-align-right lt-stats-34948">14</td>
+<td class="mt-align-right lt-stats-34948">20</td>
+<td class="mt-align-right lt-stats-34948">27</td>
+<td class="mt-align-right lt-stats-34948">34</td>
+<td class="mt-align-right lt-stats-34948">41</td>
+<td class="mt-align-right lt-stats-34948">48</td>
+<td class="mt-align-right lt-stats-34948">55</td>
+<td class="mt-align-right lt-stats-34948">62</td>
+<td class="mt-align-right lt-stats-34948">69</td>
+<td class="mt-align-right lt-stats-34948">76</td>
+<td class="mt-align-right lt-stats-34948">83</td>
+<td class="mt-align-right lt-stats-34948">90</td>
+<td class="mt-align-right lt-stats-34948">98</td>
+<td class="mt-align-right lt-stats-34948">105</td>
+<td class="mt-align-right lt-stats-34948">112</td>
+<td class="mt-align-right lt-stats-34948">119</td>
+<td class="mt-align-right lt-stats-34948">127</td>
+</tr>
+</tbody>
+</table>
+<table class="mt-responsive-table">
+<caption>Figure 13-9: Critical Values for 2-Tailed Mann-Whitney U Test for \(\alpha = 0.01\)</caption>
+<thead>
+<tr>
+<th> </th>
+<th colspan="2" rowspan="1">\(n_{2}\)</th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+<th> </th>
+</tr>
+<tr>
+<th class="mt-align-center">\(n_{1}\)</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th>13</th>
+<th>14</th>
+<th>15</th>
+<th>16</th>
+<th>17</th>
+<th>18</th>
+<th>19</th>
+<th>20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="mt-align-right">2</th>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+</tr>
+<tr>
+<th class="mt-align-right">3</th>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+</tr>
+<tr>
+<th class="mt-align-right">4</th>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">4</td>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">8</td>
+</tr>
+<tr>
+<th class="mt-align-right">5</th>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">4</td>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">8</td>
+<td class="mt-align-right lt-stats-34948">9</td>
+<td class="mt-align-right lt-stats-34948">10</td>
+<td class="mt-align-right lt-stats-34948">11</td>
+<td class="mt-align-right lt-stats-34948">12</td>
+<td class="mt-align-right lt-stats-34948">13</td>
+</tr>
+<tr>
+<th class="mt-align-right">6</th>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">4</td>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">9</td>
+<td class="mt-align-right lt-stats-34948">10</td>
+<td class="mt-align-right lt-stats-34948">11</td>
+<td class="mt-align-right lt-stats-34948">12</td>
+<td class="mt-align-right lt-stats-34948">13</td>
+<td class="mt-align-right lt-stats-34948">15</td>
+<td class="mt-align-right lt-stats-34948">16</td>
+<td class="mt-align-right lt-stats-34948">17</td>
+<td class="mt-align-right lt-stats-34948">18</td>
+</tr>
+<tr>
+<th class="mt-align-right">7</th>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">4</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">9</td>
+<td class="mt-align-right lt-stats-34948">10</td>
+<td class="mt-align-right lt-stats-34948">12</td>
+<td class="mt-align-right lt-stats-34948">13</td>
+<td class="mt-align-right lt-stats-34948">15</td>
+<td class="mt-align-right lt-stats-34948">16</td>
+<td class="mt-align-right lt-stats-34948">18</td>
+<td class="mt-align-right lt-stats-34948">19</td>
+<td class="mt-align-right lt-stats-34948">21</td>
+<td class="mt-align-right lt-stats-34948">22</td>
+<td class="mt-align-right lt-stats-34948">24</td>
+</tr>
+<tr>
+<th class="mt-align-right">8</th>
+<td class="lt-stats-34948">-</td>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">4</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">9</td>
+<td class="mt-align-right lt-stats-34948">11</td>
+<td class="mt-align-right lt-stats-34948">13</td>
+<td class="mt-align-right lt-stats-34948">15</td>
+<td class="mt-align-right lt-stats-34948">17</td>
+<td class="mt-align-right lt-stats-34948">18</td>
+<td class="mt-align-right lt-stats-34948">20</td>
+<td class="mt-align-right lt-stats-34948">22</td>
+<td class="mt-align-right lt-stats-34948">24</td>
+<td class="mt-align-right lt-stats-34948">26</td>
+<td class="mt-align-right lt-stats-34948">28</td>
+<td class="mt-align-right lt-stats-34948">30</td>
+</tr>
+<tr>
+<th class="mt-align-right">9</th>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">9</td>
+<td class="mt-align-right lt-stats-34948">11</td>
+<td class="mt-align-right lt-stats-34948">13</td>
+<td class="mt-align-right lt-stats-34948">16</td>
+<td class="mt-align-right lt-stats-34948">18</td>
+<td class="mt-align-right lt-stats-34948">20</td>
+<td class="mt-align-right lt-stats-34948">22</td>
+<td class="mt-align-right lt-stats-34948">24</td>
+<td class="mt-align-right lt-stats-34948">27</td>
+<td class="mt-align-right lt-stats-34948">29</td>
+<td class="mt-align-right lt-stats-34948">31</td>
+<td class="mt-align-right lt-stats-34948">33</td>
+<td class="mt-align-right lt-stats-34948">36</td>
+</tr>
+<tr>
+<th class="mt-align-right">10</th>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">4</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">9</td>
+<td class="mt-align-right lt-stats-34948">11</td>
+<td class="mt-align-right lt-stats-34948">13</td>
+<td class="mt-align-right lt-stats-34948">16</td>
+<td class="mt-align-right lt-stats-34948">18</td>
+<td class="mt-align-right lt-stats-34948">21</td>
+<td class="mt-align-right lt-stats-34948">24</td>
+<td class="mt-align-right lt-stats-34948">26</td>
+<td class="mt-align-right lt-stats-34948">29</td>
+<td class="mt-align-right lt-stats-34948">31</td>
+<td class="mt-align-right lt-stats-34948">34</td>
+<td class="mt-align-right lt-stats-34948">37</td>
+<td class="mt-align-right lt-stats-34948">39</td>
+<td class="mt-align-right lt-stats-34948">42</td>
+</tr>
+<tr>
+<th class="mt-align-right">11</th>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">10</td>
+<td class="mt-align-right lt-stats-34948">13</td>
+<td class="mt-align-right lt-stats-34948">16</td>
+<td class="mt-align-right lt-stats-34948">18</td>
+<td class="mt-align-right lt-stats-34948">21</td>
+<td class="mt-align-right lt-stats-34948">24</td>
+<td class="mt-align-right lt-stats-34948">27</td>
+<td class="mt-align-right lt-stats-34948">30</td>
+<td class="mt-align-right lt-stats-34948">33</td>
+<td class="mt-align-right lt-stats-34948">36</td>
+<td class="mt-align-right lt-stats-34948">39</td>
+<td class="mt-align-right lt-stats-34948">42</td>
+<td class="mt-align-right lt-stats-34948">45</td>
+<td class="mt-align-right lt-stats-34948">46</td>
+</tr>
+<tr>
+<th class="mt-align-right">12</th>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">9</td>
+<td class="mt-align-right lt-stats-34948">12</td>
+<td class="mt-align-right lt-stats-34948">15</td>
+<td class="mt-align-right lt-stats-34948">18</td>
+<td class="mt-align-right lt-stats-34948">21</td>
+<td class="mt-align-right lt-stats-34948">24</td>
+<td class="mt-align-right lt-stats-34948">27</td>
+<td class="mt-align-right lt-stats-34948">31</td>
+<td class="mt-align-right lt-stats-34948">34</td>
+<td class="mt-align-right lt-stats-34948">37</td>
+<td class="mt-align-right lt-stats-34948">41</td>
+<td class="mt-align-right lt-stats-34948">44</td>
+<td class="mt-align-right lt-stats-34948">47</td>
+<td class="mt-align-right lt-stats-34948">51</td>
+<td class="mt-align-right lt-stats-34948">54</td>
+</tr>
+<tr>
+<th class="mt-align-right">13</th>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">10</td>
+<td class="mt-align-right lt-stats-34948">13</td>
+<td class="mt-align-right lt-stats-34948">17</td>
+<td class="mt-align-right lt-stats-34948">20</td>
+<td class="mt-align-right lt-stats-34948">24</td>
+<td class="mt-align-right lt-stats-34948">27</td>
+<td class="mt-align-right lt-stats-34948">31</td>
+<td class="mt-align-right lt-stats-34948">34</td>
+<td class="mt-align-right lt-stats-34948">38</td>
+<td class="mt-align-right lt-stats-34948">42</td>
+<td class="mt-align-right lt-stats-34948">45</td>
+<td class="mt-align-right lt-stats-34948">49</td>
+<td class="mt-align-right lt-stats-34948">53</td>
+<td class="mt-align-right lt-stats-34948">56</td>
+<td class="mt-align-right lt-stats-34948">60</td>
+</tr>
+<tr>
+<th class="mt-align-right">14</th>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="mt-align-right lt-stats-34948">4</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">11</td>
+<td class="mt-align-right lt-stats-34948">15</td>
+<td class="mt-align-right lt-stats-34948">18</td>
+<td class="mt-align-right lt-stats-34948">22</td>
+<td class="mt-align-right lt-stats-34948">26</td>
+<td class="mt-align-right lt-stats-34948">30</td>
+<td class="mt-align-right lt-stats-34948">34</td>
+<td class="mt-align-right lt-stats-34948">38</td>
+<td class="mt-align-right lt-stats-34948">42</td>
+<td class="mt-align-right lt-stats-34948">46</td>
+<td class="mt-align-right lt-stats-34948">50</td>
+<td class="mt-align-right lt-stats-34948">54</td>
+<td class="mt-align-right lt-stats-34948">58</td>
+<td class="mt-align-right lt-stats-34948">63</td>
+<td class="mt-align-right lt-stats-34948">67</td>
+</tr>
+<tr>
+<th class="mt-align-right">15</th>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="mt-align-right lt-stats-34948">8</td>
+<td class="mt-align-right lt-stats-34948">12</td>
+<td class="mt-align-right lt-stats-34948">16</td>
+<td class="mt-align-right lt-stats-34948">20</td>
+<td class="mt-align-right lt-stats-34948">24</td>
+<td class="mt-align-right lt-stats-34948">29</td>
+<td class="mt-align-right lt-stats-34948">33</td>
+<td class="mt-align-right lt-stats-34948">37</td>
+<td class="mt-align-right lt-stats-34948">42</td>
+<td class="mt-align-right lt-stats-34948">46</td>
+<td class="mt-align-right lt-stats-34948">51</td>
+<td class="mt-align-right lt-stats-34948">55</td>
+<td class="mt-align-right lt-stats-34948">60</td>
+<td class="mt-align-right lt-stats-34948">64</td>
+<td class="mt-align-right lt-stats-34948">69</td>
+<td class="mt-align-right lt-stats-34948">73</td>
+</tr>
+<tr>
+<th class="mt-align-right">16</th>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="mt-align-right lt-stats-34948">9</td>
+<td class="mt-align-right lt-stats-34948">13</td>
+<td class="mt-align-right lt-stats-34948">18</td>
+<td class="mt-align-right lt-stats-34948">22</td>
+<td class="mt-align-right lt-stats-34948">27</td>
+<td class="mt-align-right lt-stats-34948">31</td>
+<td class="mt-align-right lt-stats-34948">36</td>
+<td class="mt-align-right lt-stats-34948">41</td>
+<td class="mt-align-right lt-stats-34948">45</td>
+<td class="mt-align-right lt-stats-34948">50</td>
+<td class="mt-align-right lt-stats-34948">55</td>
+<td class="mt-align-right lt-stats-34948">60</td>
+<td class="mt-align-right lt-stats-34948">65</td>
+<td class="mt-align-right lt-stats-34948">70</td>
+<td class="mt-align-right lt-stats-34948">74</td>
+<td class="mt-align-right lt-stats-34948">79</td>
+</tr>
+<tr>
+<th class="mt-align-right">17</th>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">10</td>
+<td class="mt-align-right lt-stats-34948">15</td>
+<td class="mt-align-right lt-stats-34948">19</td>
+<td class="mt-align-right lt-stats-34948">24</td>
+<td class="mt-align-right lt-stats-34948">29</td>
+<td class="mt-align-right lt-stats-34948">34</td>
+<td class="mt-align-right lt-stats-34948">39</td>
+<td class="mt-align-right lt-stats-34948">44</td>
+<td class="mt-align-right lt-stats-34948">49</td>
+<td class="mt-align-right lt-stats-34948">54</td>
+<td class="mt-align-right lt-stats-34948">60</td>
+<td class="mt-align-right lt-stats-34948">65</td>
+<td class="mt-align-right lt-stats-34948">70</td>
+<td class="mt-align-right lt-stats-34948">75</td>
+<td class="mt-align-right lt-stats-34948">81</td>
+<td class="mt-align-right lt-stats-34948">86</td>
+</tr>
+<tr>
+<th class="mt-align-right">18</th>
+<td class="lt-stats-34948">-</td>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="mt-align-right lt-stats-34948">11</td>
+<td class="mt-align-right lt-stats-34948">16</td>
+<td class="mt-align-right lt-stats-34948">21</td>
+<td class="mt-align-right lt-stats-34948">26</td>
+<td class="mt-align-right lt-stats-34948">31</td>
+<td class="mt-align-right lt-stats-34948">37</td>
+<td class="mt-align-right lt-stats-34948">42</td>
+<td class="mt-align-right lt-stats-34948">47</td>
+<td class="mt-align-right lt-stats-34948">53</td>
+<td class="mt-align-right lt-stats-34948">58</td>
+<td class="mt-align-right lt-stats-34948">64</td>
+<td class="mt-align-right lt-stats-34948">70</td>
+<td class="mt-align-right lt-stats-34948">75</td>
+<td class="mt-align-right lt-stats-34948">81</td>
+<td class="mt-align-right lt-stats-34948">87</td>
+<td class="mt-align-right lt-stats-34948">92</td>
+</tr>
+<tr>
+<th class="mt-align-right">19</th>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="mt-align-right lt-stats-34948">12</td>
+<td class="mt-align-right lt-stats-34948">17</td>
+<td class="mt-align-right lt-stats-34948">22</td>
+<td class="mt-align-right lt-stats-34948">28</td>
+<td class="mt-align-right lt-stats-34948">33</td>
+<td class="mt-align-right lt-stats-34948">39</td>
+<td class="mt-align-right lt-stats-34948">45</td>
+<td class="mt-align-right lt-stats-34948">51</td>
+<td class="mt-align-right lt-stats-34948">56</td>
+<td class="mt-align-right lt-stats-34948">63</td>
+<td class="mt-align-right lt-stats-34948">69</td>
+<td class="mt-align-right lt-stats-34948">74</td>
+<td class="mt-align-right lt-stats-34948">81</td>
+<td class="mt-align-right lt-stats-34948">87</td>
+<td class="mt-align-right lt-stats-34948">93</td>
+<td class="mt-align-right lt-stats-34948">99</td>
+</tr>
+<tr>
+<th class="mt-align-right">20</th>
+<td class="mt-align-right lt-stats-34948">0</td>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="mt-align-right lt-stats-34948">8</td>
+<td class="mt-align-right lt-stats-34948">13</td>
+<td class="mt-align-right lt-stats-34948">18</td>
+<td class="mt-align-right lt-stats-34948">24</td>
+<td class="mt-align-right lt-stats-34948">30</td>
+<td class="mt-align-right lt-stats-34948">36</td>
+<td class="mt-align-right lt-stats-34948">42</td>
+<td class="mt-align-right lt-stats-34948">46</td>
+<td class="mt-align-right lt-stats-34948">54</td>
+<td class="mt-align-right lt-stats-34948">60</td>
+<td class="mt-align-right lt-stats-34948">67</td>
+<td class="mt-align-right lt-stats-34948">73</td>
+<td class="mt-align-right lt-stats-34948">79</td>
+<td class="mt-align-right lt-stats-34948">86</td>
+<td class="mt-align-right lt-stats-34948">92</td>
+<td class="mt-align-right lt-stats-34948">99</td>
+<td class="mt-align-right lt-stats-34948">105</td>
+</tr>
+</tbody>
+</table>
+<p class="lt-stats-34948">If \(U\) is less than or equal to the critical value, then reject \(H_{0}\). Dashes indicate that the sample is too small to reject \(H_{0}\).</p>
+<p class="lt-stats-34948">If you have only sample size above 20, use the following online calculator to find the critical value: <a class="link-https" title="https://www.socscistatistics.com/tests/mannwhitney/default.aspx">https://www.socscistatistics.com/tests/mannwhitney/default.aspx</a>.</p>
+<section class="box-example">
+<div class="mt-section"><span id=""></span><h5 class="box-legend lt-stats-34948 editable"><span class="&lt;/span"></span></h5>
+<p>Student employees are a major part of most college campus employment. Two major departments that participate in student hiring are listed below with the number of hours worked by students for a month. At the 0.05 level of significance, is there sufficient evidence to conclude a difference in hours between the two departments?</p>
+<table class="mt-responsive-table">
+    
+        
+            Athletics
+            20
+            24
+            17
+            12
+            18
+            22
+            25
+            30
+            15
+            19
+             
+        
+        
+            Library
+            35
+            28
+            24
+            20
+            25
+            18
+            22
+            26
+            31
+            21
+            19
+        
+    
+
+
+<div class="mt-section"><span id="Solution"></span><h6 class="lt-stats-34948 editable">Solution</h6>
+<p class="lt-stats-34948">The hypotheses are:</p>
+<p class="mt-indent-1 lt-stats-34948">\(H_{0}\): There is no difference in the number of hours student employees work for the athletics department and the library.<br/>
+\(H_{1}\): There is a difference in the number of hours student employees work for the athletics department and the library.</p>
+<p class="lt-stats-34948">Since the sample sizes are small and the distributions are not assumed to be normally distributed, the t-test for independent groups should not be used. Instead, we will use the nonparametric Mann-Whitney Test. To start, combine the groups, sort the data from smallest to largest, and note which group the data point is from.</p>
+<p class="lt-stats-34948">Rank the data and look for the ties. Figure 13-10 shows the ranks for the combined data.</p>
+<table class="mt-responsive-table">
+<caption>Figure 13-10: Ranks for combined and ordered data.</caption>
+<thead>
+<tr>
+<th class="mt-align-center">Student</th>
+<th class="mt-align-center">Department</th>
+<th class="mt-align-center">Hours</th>
+<th class="mt-align-center">Rank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="lt-stats-34948">Athletics</td>
+<td class="lt-stats-34948">12</td>
+<td class="lt-stats-34948">1</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="lt-stats-34948">Athletics</td>
+<td class="lt-stats-34948">15</td>
+<td class="lt-stats-34948">2</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="lt-stats-34948">Athletics</td>
+<td class="lt-stats-34948">17</td>
+<td class="lt-stats-34948">3</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">4</td>
+<td class="lt-stats-34948">Athletics</td>
+<td class="lt-stats-34948">18</td>
+<td class="lt-stats-34948">4.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="lt-stats-34948">Library</td>
+<td class="lt-stats-34948">18</td>
+<td class="lt-stats-34948">4.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="lt-stats-34948">Athletics</td>
+<td class="lt-stats-34948">19</td>
+<td class="lt-stats-34948">6.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="lt-stats-34948">Library</td>
+<td class="lt-stats-34948">19</td>
+<td class="lt-stats-34948">6.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">8</td>
+<td class="lt-stats-34948">Athletics</td>
+<td class="lt-stats-34948">20</td>
+<td class="lt-stats-34948">8.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">9</td>
+<td class="lt-stats-34948">Library</td>
+<td class="lt-stats-34948">20</td>
+<td class="lt-stats-34948">8.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">10</td>
+<td class="lt-stats-34948">Library</td>
+<td class="lt-stats-34948">21</td>
+<td class="lt-stats-34948">10</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">11</td>
+<td class="lt-stats-34948">Athletics</td>
+<td class="lt-stats-34948">22</td>
+<td class="lt-stats-34948">11.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">12</td>
+<td class="lt-stats-34948">Library</td>
+<td class="lt-stats-34948">22</td>
+<td class="lt-stats-34948">11.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">13</td>
+<td class="lt-stats-34948">Athletics</td>
+<td class="lt-stats-34948">24</td>
+<td class="lt-stats-34948">13.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">14</td>
+<td class="lt-stats-34948">Library</td>
+<td class="lt-stats-34948">24</td>
+<td class="lt-stats-34948">13.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">15</td>
+<td class="lt-stats-34948">Athletics</td>
+<td class="lt-stats-34948">25</td>
+<td class="lt-stats-34948">15.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">16</td>
+<td class="lt-stats-34948">Library</td>
+<td class="lt-stats-34948">25</td>
+<td class="lt-stats-34948">15.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">17</td>
+<td class="lt-stats-34948">Library</td>
+<td class="lt-stats-34948">26</td>
+<td class="lt-stats-34948">17</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">18</td>
+<td class="lt-stats-34948">Library</td>
+<td class="lt-stats-34948">28</td>
+<td class="lt-stats-34948">18</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">19</td>
+<td class="lt-stats-34948">Athletics</td>
+<td class="lt-stats-34948">30</td>
+<td class="lt-stats-34948">19</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">20</td>
+<td class="lt-stats-34948">Library</td>
+<td class="lt-stats-34948">31</td>
+<td class="lt-stats-34948">20</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">21</td>
+<td class="lt-stats-34948">Library</td>
+<td class="lt-stats-34948">35</td>
+<td class="lt-stats-34948">21</td>
+</tr>
+</tbody>
+</table>
+<p class="lt-stats-34948">Sum the ranks for each group:</p>
+<p class="mt-indent-1 lt-stats-34948">\(R_{1} = 1 + 2 + 3 + 4.5 + 6.5 + 8.5 + 11.5 + 13.5 + 15.5 + 19 = 85\)</p>
+<p class="mt-indent-1 lt-stats-34948">\(R_{2} = 4.5 + 6.5 +8.5 + 10 + 11.5 + 13.5 + 15.5 + 17 + 18 + 20 + 21 = 146\)</p>
+<p class="lt-stats-34948">Compute the test statistic:</p>
+<p class="mt-indent-1 lt-stats-34948">\(U_{1} = R_{1} - \frac{n_{1} \left(n_{1}+1\right)}{2} = 85 - \frac{10 \cdot 11}{2} = 30\)</p>
+<p class="mt-indent-1 lt-stats-34948">\(U_{2} = R_{2} - \frac{n_{2} \left(n_{2}+1\right)}{2} = 146 - \frac{11 \cdot 12}{2} = 80\)</p>
+<p class="mt-indent-1 lt-stats-34948">\(U = 30\)</p>
+<p class="lt-stats-34948">Find the critical value using Figure 13-8, where \(n_{1} = 10\) and \(n_{2} = 11\). The critical value = 26.</p>
+<p class="lt-stats-34948">Do not reject \(H_{0}\), since \(U = 30 &gt; \text{CV} = 26\).</p>
+<p class="lt-stats-34948">There is not enough evidence to support the claim that there is a difference in the number of hours student employees work for the athletics department and the library.</p>
+</div></table></div></section>
+<section class="box-emphasis">
+<div class="mt-section"><span id="Large_Sample_Size_Case_(.5C(n_.7B1.7D_.3E_20.5C)_and_.5C(n_.7B2.7D_.3E_20.5C))"></span><h6 class="lt-stats-34948 editable">Large Sample Size Case (\(n_{1} &gt; 20\) and \(n_{2} &gt; 20\))</h6>
+<p class="lt-stats-34948">Find the \(U\) statistic for both groups: \(U_{1} = R_{1} - \frac{n_{1} \left(n_{1}+1\right)}{2}\), \(U_{2} = R_{2} - \frac{n_{2} \left(n_{2}+1\right)}{2}\).</p>
+<p class="lt-stats-34948">Let \(U = \text{Min} \left(U_{1}, U_{2}\right)\), the smaller of \(U_{1}\) or \(U_{2}\). The formula for the test statistic is: \[z = \frac{\left(U - \left( \dfrac{n_{1} \cdot n_{2}}{2} \right)\right)}{\sqrt{\dfrac{n_{1} \cdot n_{2} \left(n_{1} + n_{2} + 1\right)}{12}}} \nonumber\]</p>
+</div></section>
+<section class="box-example">
+<div class="mt-section"><span id="_2"></span><h5 class="box-legend lt-stats-34948 editable"><span class="&lt;/span"></span></h5>
+<p>A manager believes that the sales of coffee at their Portland store is more than the sales at their Cannon Beach store. They take a random sample of weekly sales from the two stores over the last year. Use the Mann-Whitney test to see if the manager’s claim could be true. Use the p-value method with \(\alpha = 0.05\).</p>
+<table class="mt-responsive-table">
+    
+        
+            Portland
+             
+            Cannon Beach
+        
+    
+    
+        
+            1510
+            1257
+             
+            3585
+            1510
+        
+        
+            4125
+            4677
+             
+            4399
+            5244
+        
+        
+            1510
+            3055
+             
+            1764
+            1510
+        
+        
+            5244
+            1764
+             
+            3853
+            4399
+        
+        
+            4125
+            6128
+             
+            5244
+            1510
+        
+        
+            6128
+            3319
+             
+            1510
+            5244
+        
+        
+            3319
+            6433
+             
+            2533
+            4125
+        
+        
+            3319
+            5244
+             
+            3585
+            2275
+        
+        
+            3055
+            6134
+             
+            2533
+            2275
+        
+        
+            4025
+            3015
+             
+            4399
+            3585
+        
+        
+             
+             
+             
+            4125
+            5244\
+        
+    
+
+
+<div class="mt-section"><span id="Solution_2"></span><h6 class="lt-stats-34948 editable">Solution</h6>
+<p class="lt-stats-34948">Always choose group 1 as the group with the smallest sample size: in this case, Portland. (If the sample sizes are equal, then whatever group comes first in the problem is group one.) If there are no ties at the end, the last rank should match the total of both sample sizes.</p>
+<p class="lt-stats-34948">Combine the data, keeping the group label, then rank the combined data.</p>
+<table class="mt-responsive-table">
+<thead>
+<tr>
+<th class="mt-align-center">Order</th>
+<th class="mt-align-center">Store</th>
+<th class="mt-align-center">Sales</th>
+<th class="mt-align-center">Rank</th>
+<th class="mt-align-center"> </th>
+<th class="mt-align-center">Order</th>
+<th class="mt-align-center">Store</th>
+<th class="mt-align-center">Sales</th>
+<th class="mt-align-center">Rank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="mt-align-right lt-stats-34948">1</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">1257</td>
+<td class="mt-align-center lt-stats-34948">1</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">22</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">3585</td>
+<td class="mt-align-center lt-stats-34948">21</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">2</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">1510</td>
+<td class="mt-align-center lt-stats-34948">4.5</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">23</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">3853</td>
+<td class="mt-align-center lt-stats-34948">23</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">3</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">1510</td>
+<td class="mt-align-center lt-stats-34948">4.5</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">24</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">4025</td>
+<td class="mt-align-center lt-stats-34948">24</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">4</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">1510</td>
+<td class="mt-align-center lt-stats-34948">4.5</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">25</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">4125</td>
+<td class="mt-align-center lt-stats-34948">26.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">5</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">1510</td>
+<td class="mt-align-center lt-stats-34948">4.5</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">26</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">4125</td>
+<td class="mt-align-center lt-stats-34948">26.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">6</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">1510</td>
+<td class="mt-align-center lt-stats-34948">4.5</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">27</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">4125</td>
+<td class="mt-align-center lt-stats-34948">26.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">7</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">1510</td>
+<td class="mt-align-center lt-stats-34948">4.5</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">28</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">4125</td>
+<td class="mt-align-center lt-stats-34948">26.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">8</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">1764</td>
+<td class="mt-align-center lt-stats-34948">8.5</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">29</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">4399</td>
+<td class="mt-align-center lt-stats-34948">30</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">9</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">1764</td>
+<td class="mt-align-center lt-stats-34948">8.5</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">30</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">4399</td>
+<td class="mt-align-center lt-stats-34948">30</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">10</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">2275</td>
+<td class="mt-align-center lt-stats-34948">10.5</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">31</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">4399</td>
+<td class="mt-align-center lt-stats-34948">30</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">11</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">2275</td>
+<td class="mt-align-center lt-stats-34948">10.5</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">32</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">4677</td>
+<td class="mt-align-center lt-stats-34948">32</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">12</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">2533</td>
+<td class="mt-align-center lt-stats-34948">12.5</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">33</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">5244</td>
+<td class="mt-align-center lt-stats-34948">35.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">13</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">2533</td>
+<td class="mt-align-center lt-stats-34948">12.5</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">34</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">5244</td>
+<td class="mt-align-center lt-stats-34948">35.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">14</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">3015</td>
+<td class="mt-align-center lt-stats-34948">14</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">35</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">5244</td>
+<td class="mt-align-center lt-stats-34948">35.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">15</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">3055</td>
+<td class="mt-align-center lt-stats-34948">15.5</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">36</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">5244</td>
+<td class="mt-align-center lt-stats-34948">35.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">16</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">3055</td>
+<td class="mt-align-center lt-stats-34948">15.5</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">37</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">5244</td>
+<td class="mt-align-center lt-stats-34948">35.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">17</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">3319</td>
+<td class="mt-align-center lt-stats-34948">18</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">38</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">5244</td>
+<td class="mt-align-center lt-stats-34948">35.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">18</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">3319</td>
+<td class="mt-align-center lt-stats-34948">18</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">39</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">6128</td>
+<td class="mt-align-center lt-stats-34948">39.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">19</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">3319</td>
+<td class="mt-align-center lt-stats-34948">18</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">40</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">6128</td>
+<td class="mt-align-center lt-stats-34948">39.5</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">20</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">3585</td>
+<td class="mt-align-center lt-stats-34948">21</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">41</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">6134</td>
+<td class="mt-align-center lt-stats-34948">41</td>
+</tr>
+<tr>
+<td class="mt-align-right lt-stats-34948">21</td>
+<td class="lt-stats-34948">Cannon Beach</td>
+<td class="mt-align-center lt-stats-34948">3585</td>
+<td class="mt-align-center lt-stats-34948">21</td>
+<td class="lt-stats-34948"> </td>
+<td class="mt-align-right lt-stats-34948">42</td>
+<td class="lt-stats-34948">Portland</td>
+<td class="mt-align-center lt-stats-34948">6433</td>
+<td class="mt-align-center lt-stats-34948">42</td>
+</tr>
+</tbody>
+</table>
+<p class="lt-stats-34948">The hypotheses are:</p>
+<p class="mt-indent-1 lt-stats-34948">\(H_{0}\): There is no difference in the coffee sales between the Portland and Cannon Beach stores.<br/>
+\(H_{1}\): There is a difference in the coffee sales between the Portland and Cannon Beach stores.</p>
+<p class="lt-stats-34948">Sum the ranks for each group. </p>
+<p class="mt-indent-1 lt-stats-34948">The sum for the Portland store’s ranks: \(R_{1} = 459.5\).<br/>
+The sum for the Cannon Beach store’s ranks: \(R_{2} = 443.5\).</p>
+<p class="lt-stats-34948">Compute the test statistic:</p>
+<p class="lt-stats-34948">\(U_{1} = R_{1} - \frac{n_{1} \left(n_{1}+1\right)}{2} = 459.5 - \frac{20 \cdot 21}{2} = 249.5\)</p>
+<p class="lt-stats-34948">\(U_{2} = R_{2} - \frac{n_{2} \left(n_{2}+1\right)}{2} = 443.5 - \frac{22 \cdot 23}{2} = 190.5\)</p>
+<p class="lt-stats-34948">\(U = 190.5\)</p>
+<p class="lt-stats-34948">\(z = \frac{190.5 - \left(\frac{20 \cdot 22}{2}\right)}{\sqrt{ \left(\frac{20 \cdot 22 (20 + 22 + 1)}{12}\right) }} = -0.7429\)</p>
+<p class="lt-stats-34948">This test uses the standard normal distribution with the same technique for finding a p-value or critical value as the z-test performed in previous chapters. Compute the p-value for a standard normal distribution for \(z = -0.7429\) for a two-tailed test using \(2 * \text{normalcdf}(-1E99,-0.7429,0,1) = 0.4575\).</p>
+<p class="lt-stats-34948"><img alt="Using a TI-84 calculator to find 2 times the normal cdf with parameters -1E99, -0.7429, 0, and 1, to get an answer of 0.45754." class="internal" src="fig/acccaaa52fc85170.png"/></p>
+<p class="lt-stats-34948">The p-value = \(0.4575 &gt; \alpha = 0.05\); therefore, do not reject \(H_{0}\).</p>
+<p class="lt-stats-34948">This is a two-tailed test with \(\alpha = 0.05\). Use the lower tail area of \(\alpha/2 = 0.05\) and you get critical values of \(z_{\alpha/2} = \pm 1.96\).</p>
+<p class="lt-stats-34948">There is not enough evidence to support the claim that there is a difference in coffee sales between the Portland and Cannon beach stores.</p>
+</div></table></div></section>
+<p class="lt-stats-34948"><strong>There are no shortcut keys on the TI calculators or Excel for this Nonparametric Test.</strong> Note that if your data has tied ranks, there are several methods not addressed in this text, to correct the standard deviation. Hence, the z-score in some software packages may not match your results calculated by hand. </p>
+
+</div><hr><small>Personal study copy from stats.libretexts.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

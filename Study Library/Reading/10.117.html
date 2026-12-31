@@ -1,0 +1,341 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>8.3.3 Confidence Intervals for Normal Samples</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter8/8_3_3_confidence_intervals_for_norm_samples.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>8.3.3 Confidence Intervals for Normal Samples</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>8.3.3 Confidence Intervals for Normal Samples</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+
+In the above discussion, we assumed $n$ to be large so that we could use the CLT. An interesting aspect of the confidence intervals that we obtained was that they often did not depend on the details of the distribution from which we obtained the random sample. That is, the confidence intervals only depended on statistics such as $\overline{X}$ and $S^2$.
+
+What if $n$ is not large? In this case, we cannot use the CLT, so we need to use the probability distribution from which the random sample is obtained. A very important case is when we have a sample $X_1$, $X_2$, $X_3$, $...$, $X_{n}$ from a normal distribution. Here, we would like to discuss how to find interval estimators for the mean and the variance of a normal distribution. Before doing so, we need to introduce two probability distributions that are related to the normal distribution. These distributions are useful when finding interval estimators for the mean and the variance of a normal distribution.
+
+<h3>Chi-Squared Distribution</h3>
+Let us remember the gamma distribution. A continuous random variable $X$ is said to have a <i>gamma</i> distribution with parameters $\alpha&gt;0$ and $\lambda&gt;0$, shown as $X \sim Gamma(\alpha, \lambda)$, if its PDF is given by
+\begin{equation}
+ \nonumber f_X(x) = \left\{
+  \begin{array}{l l}
+    \frac{\lambda^{\alpha} x^{\alpha-1} e^{-\lambda x}}{\Gamma(\alpha)}&amp; \quad  x&gt;0\\
+    0 &amp; \quad \textrm{otherwise}
+  \end{array} \right.
+\end{equation}
+Now, we would like to define a closely related distribution, called the chi-squared distribution. We know that if $Z_1$, $Z_2$, $\cdots$, $Z_n$ are independent standard normal random variables, then the random variable
+\begin{align}%\label{}
+  X=Z_1+Z_2+\cdots+Z_n
+\end{align}
+is also normal. More specifically, $X \sim N(0, n)$. Now, if we define a random variable $Y$ as
+\begin{align}%\label{}
+  Y=Z^2_1+Z^2_2+\cdots+Z^2_n,
+\end{align}
+then $Y$ is said to have a <b>chi-squared</b> distribution with <b>$n$ degrees of freedom</b> shown by
+\begin{align}%\label{}
+  Y \sim \chi^2(n).
+\end{align}
+It can be shown that the random variable $Y$ has, in fact, a gamma distribution with parameters $\alpha=\frac{n}{2}$ and $\lambda=\frac{1}{2}$,
+\begin{align}%\label{}
+  Y \sim Gamma\left(\frac{n}{2},\frac{1}{2}\right).
+\end{align}
+
+Figure 8.5 shows the PDF of $\chi^2(n)$ distribution for some values of $n$.
+
+<center>
+<figure>
+<img alt="alpha-color" id="chapter_image" src="fig/4ef0c952697b9b4f.png" title="alpha-color"/>
+<figcaption>Figure 8.5 - The PDF of $\chi^2(n)$ distribution for some values of $n$.</figcaption>
+</figure>
+</center>
+
+
+
+So, let us summarize the definition and some properties of the chi-squared distribution.
+
+
+<div class="cbox">
+<p><u>The Chi-Squared Distribution</u></p>
+<span class="definition">Definition </span>.
+If $Z_1$, $Z_2$, $\cdots$, $Z_n$ are independent standard normal random variables, the random variable $Y$ defined as
+\begin{align}%\label{}
+  Y=Z^2_1+Z^2_2+\cdots+Z^2_n
+\end{align}
+is said to have a <i>chi-squared</i> distribution with <i>$n$ degrees of freedom</i> shown by
+\begin{align}%\label{}
+  Y \sim \chi^2(n).
+\end{align}
+
+
+Properties:
+<ol>
+<li> The chi-squared distribution is a special case of the gamma distribution. More specifically,
+  \begin{align}%\label{}
+    Y \sim Gamma\left(\frac{n}{2},\frac{1}{2}\right).
+  \end{align}
+  Thus,
+  \begin{equation}
+  \nonumber f_Y(y) = \frac{1}{2^{\frac{n}{2}} \Gamma\left(\frac{n}{2}\right)} y^{\frac{n}{2}-1} e^{-\frac{y}{2}}, \quad   \textrm{for } y&gt;0.  \end{equation} </li>
+<li> $EY=n$, $\textrm{Var}(Y)=2n$. </li> <br/>
+<li> For any $p \in [0,1]$ and $n \in \mathbb{N}$, we define $\chi^2_{p,n}$ as the real value for which
+  \begin{align}%\label{}
+   P(Y &gt; \chi^2_{p,n})=p,
+  \end{align}
+  where $Y \sim \chi^2(n)$.  Figure 8.6 shows $\chi^2_{p,n}$. In MATLAB, to compute $\chi^2_{p,n}$ you can use the following command: $\mathtt{chi2inv(1-p,n)}$ </li>
+</ol>
+</div>
+<center>
+<figure>
+<img alt="alpha-color" id="chapter_image" src="fig/b7ee27178f16d125.png" title="alpha-color"/>
+<figcaption>Figure 8.6 - The definition of $\chi^2_{p,n}$.</figcaption>
+</figure>
+</center>
+
+
+Now, why do we need the chi-squared distribution? One reason is the following theorem, which we will use in estimating the variance of normal random variables.
+
+<a></a>
+<div class="cbox">
+<span class="theorem">Theorem </span>.
+Let $X_1$, $X_2$, $\cdots$, $X_n$ be i.i.d. $N(\mu, \sigma^2)$ random variables. Also, let $S^2$ be the sample variance for this random sample. Then, the random variable $Y$ defined as
+\begin{equation}
+   Y=\frac{(n-1)S^2}{\sigma^2}=\frac{1}{\sigma^2}\sum_{i=1}^{n} (X_i-\overline{X})^2
+\end{equation}
+has a chi-squared distribution with $n-1$ degrees of freedom, i.e., $Y \sim \chi^2(n-1)$. Moreover, $\overline{X}$ and $S^2$ are independent random variables.
+</div><br/>
+<h3>The $t$-Distribution</h3>
+
+The next distribution that we need is the <b>Student's t-distribution</b> (or simply the <b>t-distribution</b>). Here, we provide the definition and some properties of the $t$-distribution.
+
+
+$\\$
+
+<div class="cbox">
+<p><u>The t-Distribution</u></p>
+<span class="definition">Definition </span>.
+Let $Z \sim N(0,1)$, and $Y \sim \chi^2(n)$, where $n \in \mathbb{N}$. Also assume that $Z$ and $Y$ are independent. The random variable $T$ defined as
+\begin{align}%\label{}
+  T=\frac{Z}{\sqrt{Y / n}}
+\end{align}
+is said to have a $t$-distribution with <i>$n$ degrees of freedom</i> shown by
+\begin{align}%\label{}
+  T \sim T(n).
+\end{align}
+
+Properties:
+<ol>
+<li> The $t$-distribution has a bell-shaped PDF centered at $0$, but its PDF is more spread out than the normal PDF (Figure 8.7).</li>
+<li>$ET=0$, for $n&gt;0$. But $ET$, is undefined for $n=1$.</li>
+<li> $\textrm{Var}(T)=\frac{n}{n-2}$, for $n&gt;2$. But, $\textrm{Var}(T)$ is undefined for $n=1,2$.</li>
+<li> As $n$ becomes large, the $t$ density approaches the standard normal PDF. More formally, we can write</li>
+  \begin{align}%\label{eq:union-bound}
+    T(n) \ \xrightarrow{d}\ N(0,1).
+  \end{align}
+  <li> For any $p \in [0,1]$ and $n \in \mathbb{N}$, we define $t_{p,n}$ as the real value for which
+  \begin{align}%\label{}
+   P(T &gt; t_{p,n})=p.
+  \end{align}
+  Since the $t$-distribution has a symmetric PDF, we have
+  \begin{align}%\label{}
+   t_{1-p,n}=-t_{p,n}.
+  \end{align}
+  In MATLAB, to compute $t_{p,n}$ you can use the following command: $\mathtt{tinv(1-p,n)}$. </li>
+</ol></div>
+
+Figure 8.7 shows the PDF of $t$-distribution for some values of $n$ and compares them with the PDF of the standard normal distribution. As we see, the $t$ density is more spread out than the standard normal PDF. Figure 8.8 shows $t_{p,n}$.
+
+
+<center>
+<figure>
+<img alt="alpha-color" id="chapter_image" src="fig/ac9392acd8e0e235.png" title="alpha-color"/>
+<figcaption>Figure 8.7 - The PDF of $t$-distribution for some values of $n$ compared with the standard normal PDF.</figcaption>
+</figure>
+</center>
+<center>
+<figure>
+<img alt="alpha-color" id="chapter_image" src="fig/5ff61d2edaed214d.png" title="alpha-color"/>
+<figcaption>Figure 8.8 - The definition of $t_{p,n}$.</figcaption>
+</figure>
+</center>
+
+
+
+Why do we need the $t$-distribution? One reason is the following theorem which we will use in estimating the mean of normal random variables.
+
+<a></a>
+<div class="cbox">
+<span class="theorem">Theorem </span>.
+Let $X_1$, $X_2$, $\cdots$, $X_n$ be i.i.d. $N(\mu, \sigma^2)$ random variables. Also, let $S^2$ be the sample variance for this random sample. Then, the random variable $T$ defined as
+\begin{equation}
+   T=\frac{\overline{X}-\mu}{S / \sqrt{n}}
+\end{equation}
+has a $t$-distribution with $n-1$ degrees of freedom, i.e., $T \sim T(n-1)$.
+</div>
+<b>Proof: </b> <br/>
+Define the random variable $Z$ as
+\begin{equation}
+   Z=\frac{\overline{X}-\mu}{\sigma / \sqrt{n}}.
+\end{equation}
+Then, $Z \sim N(0,1)$. Also, define the random variable $Y$ as
+\begin{equation}
+   Y=\frac{(n-1)S^2}{\sigma^2}.
+\end{equation}
+Then by Theorem <a href="10.117.html#theorem8_3">Theorem 8.3</a>, $Y \sim \chi^2(n-1)$. We conclude that the random variable
+\begin{align}%\label{}
+  T=\frac{Z}{\sqrt{\frac{Y}{n-1}}}=\frac{\overline{X}-\mu}{S / \sqrt{n}}
+\end{align}
+has a $t$-distribution with $n-1$ degrees of freedom.
+
+
+<h3>Confidence Intervals for the Mean of Normal Random Variables</h3>
+Here, we assume that $X_1$, $X_2$, $X_3$, $...$, $X_n$  is a random sample from a normal distribution $N(\mu, \sigma^2)$, and our goal is to find an interval estimator for $\mu$. We no longer require $n$ to be large. Thus, $n$ could be any positive integer. There are two possible scenarios depending on whether $\sigma^2$ is known or not.
+
+
+If the value of $\sigma^2$ is known, we can easily find a confidence interval for $\mu$. This can be done using exactly the same method that we used to estimate $\mu$ for a general distribution for the case of large $n$. More specifically, we know that the random variable
+\begin{align}%\label{}
+ Q=\frac{\overline{X}-\mu}{\sigma/\sqrt{n}}
+\end{align}
+has $N(0,1)$ distribution. In particular, $Q$ is a function of the $X_i$'s and $\mu$, and its distribution does not depend on $\mu$. Thus, $Q$ is a pivotal quantity, and we conclude that $\left[\overline{X}- z_{\frac{\alpha}{2}} \frac{\sigma}{\sqrt{n}} , \overline{X}+ z_{\frac{\alpha}{2}} \frac{\sigma}{\sqrt{n}}\right]$ is $(1-\alpha)100\%$ confidence interval for $\mu$.
+
+
+<div class="cbox">
+Assumptions: A random sample $X_1$, $X_2$, $X_3$, $...$, $X_n$ is given from a $N(\mu, \sigma^2)$ distribution, where $\textrm{Var}(X_i)=\sigma^2$ <u>is known</u>. $\\$
+<br/><br/>
+Parameter to be Estimated: $\mu=EX_i$. $\\$
+<br/><br/>
+Confidence Interval: $\left[\overline{X}- z_{\frac{\alpha}{2}} \frac{\sigma}{\sqrt{n}} , \overline{X}+ z_{\frac{\alpha}{2}} \frac{\sigma}{\sqrt{n}}\right]$ is a $(1-\alpha)100\%$ confidence interval for $\mu$.
+</div>
+<hr/>
+
+
+The more interesting case is when we do not know the variance $\sigma^2$. More specifically, we are given $X_1$, $X_2$, $X_3$, $...$, $X_n$, which  is a random sample from a normal distribution $N(\mu, \sigma^2)$, and our goal is to find an interval estimator for $\mu$. However, $\sigma^2$ is also unknown. In this case, using <a href="10.117.html#theorem8_4">Theorem 8.4</a>, we conclude that the random variable $T$ defined as
+\begin{equation}
+   T=\frac{\overline{X}-\mu}{S / \sqrt{n}}
+\end{equation}
+has a $t$-distribution with $n-1$ degrees of freedom, i.e., $T \sim T(n-1)$. Here, the random variable $T$ is a pivotal quantity, since it is a function of the $X_i$'s and $\mu$, and its distribution does not depend on $\mu$ or any other unknown parameters. Now that we have a pivot,  the next step is to find a $(1-\alpha)$ interval for $T$. Using the definition of $t_{p,n}$, a $(1-\alpha)$ interval for $T$ can be stated as
+
+\begin{align}%\label{}
+  P\left(-t_{\frac{\alpha}{2},n-1} \leq T  \leq t_{\frac{\alpha}{2},n-1}  \right)= 1-\alpha.
+\end{align}
+Therefore,
+\begin{align}%\label{}
+  P\left(-t_{\frac{\alpha}{2},n-1} \leq \frac{\overline{X}-\mu}{S / \sqrt{n}} \leq t_{\frac{\alpha}{2},n-1}  \right)= 1-\alpha,
+\end{align}
+which is equivalent to
+\begin{align}%\label{}
+  P\left(\overline{X}- t_{\frac{\alpha}{2},n-1}\frac{S}{\sqrt{n}}   \leq \mu \leq  \overline{X}+ t_{\frac{\alpha}{2},n-1} \frac{S}{\sqrt{n}}  \right)= 1-\alpha.
+\end{align}
+We conclude that $\left[\overline{X}- t_{\frac{\alpha}{2},n-1}\frac{S}{\sqrt{n}} , \overline{X}+ t_{\frac{\alpha}{2},n-1} \frac{S}{\sqrt{n}}\right]$ is $(1-\alpha)100\%$ confidence interval for $\mu$.
+
+
+
+<div class="cbox">
+Assumptions:  A random sample $X_1$, $X_2$, $X_3$, $...$, $X_n$ is given from a $N(\mu, \sigma^2)$ distribution, where $\mu=EX_i$ and $\textrm{Var}(X_i)=\sigma^2$ <u>are unknown</u>. $\\$
+<br/><br/>
+Parameter to be Estimated: $\mu=EX_i$. $\\$
+<br/><br/>
+Confidence Interval: $\left[\overline{X}- t_{\frac{\alpha}{2},n-1}\frac{S}{\sqrt{n}} , \overline{X}+ t_{\frac{\alpha}{2},n-1} \frac{S}{\sqrt{n}}\right]$ is a $(1-\alpha)$ confidence interval for $\mu$.
+</div>
+<hr/>
+<a></a>
+<span class="example">Example </span><br/>
+A farmer weighs $10$ randomly chosen watermelons from his farm and he obtains the following values (in lbs):
+\begin{equation}
+  7.72  \quad    9.58 \quad   12.38  \quad  7.77 \quad  11.27 \quad   8.80 \quad  11.10 \quad   7.80 \quad  10.17 \quad   6.00
+\end{equation}
+Assuming that the weight is normally distributed with mean $\mu$ and variance $\sigma^2$, find a $95 \%$ confidence interval for $\mu$.
+
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li> 
+Using the data we obtain
+\begin{align}%\label{}
+  &amp;\overline{X}=9.26,\\
+  &amp;S^2=3.96
+\end{align}
+Here, $n=10$, $\alpha=0.05$, so we need
+\begin{align}%\label{}
+  t_{0.025,9} \approx 2.262
+\end{align}
+The above value can be obtained in MATLAB using the command  $\mathtt{tinv(0.975,9)}$. Thus, we can obtain a $95 \%$ confidence interval for $\mu$ as
+\begin{align}%\label{}
+ \left[\overline{X}- t_{\frac{\alpha}{2},n-1}\frac{S}{\sqrt{n}} , \overline{X}+ t_{\frac{\alpha}{2},n-1} \frac{S}{\sqrt{n}}\right] &amp;=\\
+ \hspace{-60pt}&amp;=\left [9.26-2.26 \cdot \frac{\sqrt{3.96}}{\sqrt{10}}, 9.26+2.26 \cdot \frac{\sqrt{3.96}}{\sqrt{10}}\right]\\
+ \hspace{-60pt}&amp;=[7.84, 10.68].
+\end{align}
+Therefore, $[7.84, 10.68]$ is a  $95 \%$ confidence interval for $\mu$.
+
+</li></ul></details></div><hr/><br/>
+<h3>Confidence Intervals for the Variance of Normal Random Variables</h3>
+
+Now, suppose that we would like to estimate the variance of a normal distribution. More specifically, assume that $X_1$, $X_2$, $X_3$, $...$, $X_n$  is a random sample from a normal distribution $N(\mu, \sigma^2)$, and our goal is to find an interval estimator for $\sigma^2$. We assume that $\mu$ is also unknown. Again, $n$ could be any positive integer.
+
+By <a href="10.117.html#theorem8_3">Theorem 8.3</a>, the random variable $Q$ defined as
+\begin{equation}
+   Q=\frac{(n-1)S^2}{\sigma^2}=\frac{1}{\sigma^2}\sum_{i=1}^{n} (X_i-\overline{X})^2
+\end{equation}
+has a chi-squared distribution with $n-1$ degrees of freedom, i.e., $Q \sim \chi^2(n-1)$. In particular, $Q$ is a pivotal quantity since it is a function of the $X_i$'s and $\sigma^2$, and its distribution does not depend on $\sigma^2$ or any other unknown parameters.  Using the definition of $\chi^2_{p,n}$, a $(1-\alpha)$ interval for $Q$ can be stated as
+
+\begin{align}%\label{}
+  P\left(\chi^2_{1-\frac{\alpha}{2},n-1} \leq Q  \leq \chi^2_{\frac{\alpha}{2},n-1}  \right)= 1-\alpha.
+\end{align}
+Therefore,
+\begin{align}%\label{}
+  P\left(\chi^2_{1-\frac{\alpha}{2},n-1} \leq \frac{(n-1)S^2}{\sigma^2}  \leq \chi^2_{\frac{\alpha}{2},n-1}  \right)= 1-\alpha.
+\end{align}
+which is equivalent to
+\begin{align}%\label{}
+  P\left(\frac{(n-1)S^2}{\chi^2_{\frac{\alpha}{2},n-1}}  \leq \sigma^2 \leq \frac{(n-1)S^2}{\chi^2_{1-\frac{\alpha}{2},n-1}}   \right)= 1-\alpha.
+\end{align}
+We conclude that $\left[\frac{(n-1)S^2}{\chi^2_{\frac{\alpha}{2},n-1}} , \frac{(n-1)S^2}{\chi^2_{1-\frac{\alpha}{2},n-1}} \right]$ is a $(1-\alpha)100\%$ confidence interval for $\sigma^2$.
+
+
+
+
+<div class="cbox">
+Assumptions: A random sample $X_1$, $X_2$, $X_3$, $...$, $X_n$ is given from a $N(\mu, \sigma^2)$ distribution, where $\mu=EX_i$ and $\textrm{Var}(X_i)=\sigma^2$ <u>are unknown</u>. $\\$
+<br/><br/>
+Parameter to be Estimated: $\textrm{Var}(X_i)=\sigma^2$. $\\$
+<br/><br/>
+Confidence Interval:  $\left[\frac{(n-1)S^2}{\chi^2_{\frac{\alpha}{2},n-1}} , \frac{(n-1)S^2}{\chi^2_{1-\frac{\alpha}{2},n-1}} \right]$ is a $(1-\alpha)100\%$ confidence interval for $\sigma^2$.
+</div>
+<hr/>
+<span class="example">Example </span><br/>
+For the data given in <a href="10.117.html#example8_20">Example 8.20</a>, find a $95 \%$ confidence interval for $\sigma^2$. Again, assume that the weight is normally distributed with mean $\mu$ and variance $\sigma^2$, where $\mu$ and $\sigma$ are unknown.
+
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li> 
+As before, using the data we obtain
+\begin{align}%\label{}
+  &amp;\overline{X}=9.26,\\
+  &amp;S^2=3.96
+\end{align}
+Here, $n=10$, $\alpha=0.05$, so we need
+\begin{align}%\label{}
+  \chi^2_{0.025,9}=19.02, \quad  \chi^2_{0.975,9}= 2.70
+\end{align}
+The above values can obtained in MATLAB using the commands $\mathtt{chi2inv(0.975,9)}$ and $\mathtt{chi2inv(0.025,9)}$, respectively.  Thus, we can obtain a $95 \%$ confidence interval for $\sigma^2$ as
+\begin{align}%\label{}
+ \left[\frac{(n-1)S^2}{\chi^2_{\frac{\alpha}{2},n-1}} , \frac{(n-1)S^2}{\chi^2_{1-\frac{\alpha}{2},n-1}} \right] &amp;=\left[\frac{9 \times 3.96}{19.02} , \frac{9 \times 3.96}{2.70}  \right]\\
+ &amp;=[1.87 , 13.20].
+\end{align}
+Therefore, $[1.87 , 13.20]$ is a  $95 \%$ confidence interval for $\sigma^2$.
+</li></ul></details></div><hr/><br/>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.116.html" id="previous">previous</a></div>
+<div class="right"><a href="10.118.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

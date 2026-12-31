@@ -1,0 +1,370 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>11.1.2 Basic Concepts of the Poisson Process</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter11/11_1_2_basic_concepts_of_the_poisson_process.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>11.1.2 Basic Concepts of the Poisson Process</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>11.1.2 Basic Concepts of the Poisson Process</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+
+The Poisson process is one of the most widely-used counting processes. It is usually used in scenarios where we are counting the occurrences of certain events that appear to happen at a certain rate, but completely at random (without a certain structure). For example, suppose that from historical data, we know that earthquakes occur in a certain area with a rate of $2$ per month. Other than this information, the timings of earthquakes seem to be completely random. Thus, we conclude that the Poisson process might be a good model for earthquakes. In practice, the Poisson process or its extensions have been used to model <a>[24]</a>
+<dl>
+<dd> $-$ the number of car accidents at a site or in an area;</dd>
+<dd> $-$ the location of users in a wireless network;</dd>
+<dd> $-$ the requests for individual documents on a web server;</dd>
+<dd> $-$ the outbreak of wars;</dd>
+<dd> $-$ photons landing on a photodiode.</dd>
+</dl>
+<br/><hr/>
+<b>Poisson random variable:</b>  Here, we briefly review some properties of the Poisson random variable that we have discussed in the previous chapters. Remember that a discrete random variable $X$ is said to be a <i>Poisson</i> random variable with parameter $\mu$, shown as $X \sim Poisson(\mu)$, if its range is $R_X=\{0,1,2,3,...\}$, and its PMF is given by
+\begin{equation}
+ \nonumber P_X(k) = \left\{
+  \begin{array}{l l}
+     \frac{e^{-\mu} \mu^k}{k!}&amp; \quad \text{for  } k \in R_X\\
+    0  &amp; \quad \text{ otherwise}
+  \end{array} \right.
+\end{equation}
+Here are some useful facts that we have seen before:
+<ol>
+<li> If $X \sim Poisson(\mu)$, then $EX=\mu$, and $\textrm{Var}(X)=\mu$.</li>
+<li> If $X_i \sim Poisson(\mu_i)$, for $i=1,2,\cdots, n$, and the $X_i$'s are independent, then
+  \begin{align*}
+    X_1+X_2+\cdots+X_n \sim Poisson(\mu_1+\mu_2+\cdots+\mu_n).
+  \end{align*}</li>
+<li> The Poisson distribution can be viewed as the limit of binomial distribution.</li>
+</ol>
+<br/> <hr/>
+<a></a>
+<span class="theorem">Theorem </span><br/>
+
+  Let $Y_n \sim Binomial\big(n,p=p(n)\big)$. Let $\mu&gt;0$ be a fixed real number, and $\lim_{n \rightarrow \infty} np=\mu$. Then, the PMF of $Y_n$ converges to a $Poisson(\mu)$ PMF, as $n \rightarrow \infty$. That is, for any $k \in \{0,1,2,...\}$, we have
+  \begin{equation}%\label{}
+  \nonumber \lim_{n \rightarrow \infty} P_{Y_n}(k)=\frac{e^{-\mu} \mu^k}{k!}.
+  \end{equation}
+
+<br/> <hr/>
+<h3>Poisson Process as the Limit of a Bernoulli Process:</h3>
+Suppose that we would like to model the arrival of events that happen completely at random at a rate $\lambda$ per unit time. Here is one way to do this. At time $t=0$, we have no arrivals yet, so $N(0)=0$. We now divide the half-line $[0, \infty)$ to tiny subintervals of length $\delta$ as shown in Figure 11.2.
+
+
+
+<a></a>
+<center>
+<figure>
+<img alt="Poisson-coinflip" src="fig/870e86931c52418f.png" title="Poisson-coinflip"/>
+<figcaption>Figure 11.2 - Dividing the half-line $[0, \infty)$ to tiny subintervals of length $\delta$.</figcaption>
+</figure>
+</center>
+
+
+Each subinterval corresponds to a time slot of length $\delta$. Thus, the intervals are $(0,\delta]$, $(\delta, 2\delta]$, $(2\delta, 3\delta]$, $\cdots$. More generally, the $k$th interval is $\big((k-1)\delta, k\delta \big]$. We assume that in each time slot, we toss a coin for which $P(H)=p=\lambda \delta$. If the coin lands heads up, we say that we have an arrival in that subinterval. Otherwise, we say that we have no arrival in that interval. Figure 11.3 shows this process. Here, we have an arrival at time $t=k \delta$, if the $k$th coin flip results in a heads.
+
+
+<a></a>
+<center>
+<figure>
+<img alt="Poisson-coinflip-2" src="fig/b313fff12bcc14a8.png" title="Poisson-coinflip-2"/>
+<figcaption>Figure 11.3 - Poisson process as a limit of a Bernoulli process.</figcaption>
+</figure>
+</center>
+
+
+Now, let $N(t)$ be defined as the number of arrivals (number of heads) from time $0$ to time $t$. There are $n \approx \frac{t}{\delta}$ time slots in the interval $(0,t]$.  Thus, $N(t)$ is the number of heads in $n$ coin flips. We conclude that $N(t) \sim Binomial(n,p)$. Note that here $p=\lambda \delta$, so
+\begin{align*}
+  np &amp;= n \lambda \delta\\
+  &amp;=\frac{t}{\delta} \cdot \lambda \delta\\
+  &amp;=\lambda t.
+\end{align*}
+<p>Thus, by <a href="10.160.html#theorem11_1">Theorem 11.1</a>, as $\delta \rightarrow 0$, the PMF of $N(t)$ converges to a Poisson distribution with rate $\lambda t$. More generally, we can argue that the number of arrivals in any interval of length $\tau$ follows a $Poisson(\lambda \tau)$ distribution as $\delta \rightarrow 0$.</p>
+<p>Consider several non-overlapping intervals. The number of arrivals in each interval is determined by the results of the coin flips for that interval. Since different coin flips are independent, we conclude that the above counting process has independent increments.</p>
+<h3>Definition of the Poisson Process:</h3>
+
+The above construction can be made mathematically rigorous. The resulting random process is called a Poisson process with rate (or intensity) $\lambda$. Here is a formal definition of the Poisson process.
+
+<div class="cbox">
+<center><u>The Poisson Process</u></center><br/>
+
+Let $\lambda&gt;0$ be fixed. The counting process $\{N(t), t \in [0, \infty)\}$ is called a <b>Poisson process</b> with <b>rate</b>s $\lambda$ if all the following conditions hold:
+<ol>
+<li> $N(0)=0$; </li>
+<li> $N(t)$ has independent increments; </li>
+<li> the number of arrivals in any interval of length $\tau&gt;0$ has $Poisson(\lambda \tau)$ distribution.</li>
+</ol>
+</div>
+
+Note that from the above definition, we conclude that in a Poisson process, the distribution of the number of arrivals in any interval depends only on the length of the interval, and not on the exact location of the interval on the real line. Therefore the <i>Poisson process has stationary increments</i>.
+
+
+
+
+<hr/><br/>
+<a></a>
+<span class="example">Example </span><br/>
+ The number of customers arriving at a grocery store can be modeled by a Poisson process with intensity $\lambda=10$ customers per hour.
+<ol>
+<li> Find the probability that there are $2$ customers between 10:00 and 10:20. </li>
+<li> Find the probability that there are $3$ customers between 10:00 and 10:20 and $7$ customers between 10:20 and 11. </li>
+</ol>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+<ol>
+<li> Here, $\lambda=10$ and the interval between 10:00 and 10:20 has length $\tau=\frac{1}{3}$ hours. Thus, if $X$ is the number of arrivals in that interval, we can write $X \sim Poisson(10/3)$. Therefore,
+        \begin{align*}
+          P(X=2)&amp;=\frac{e^{-\frac{10}{3}} \left(\frac{10}{3}\right)^2}{2!}\\
+          &amp;\approx 0.2
+        \end{align*} </li>
+<li> <p>Here, we have two non-overlapping intervals $I_1 =$(10:00 a.m., 10:20 a.m.] and $I_2=$ (10:20 a.m., 11 a.m.]. Thus, we can write</p>
+    \begin{align*}
+    P\bigg(\textrm{$3$ arrivals in $I_1$  $\;$ and  $\;$ $7$ arrivals in $I_2$}\bigg)&amp;=\\
+    &amp;  P\bigg(\textrm{$3$ arrivals in $I_1$}\bigg) \cdot  P\bigg(\textrm{$7$ arrivals in $I_2$}\bigg).
+    \end{align*}
+    Since the lengths of the intervals are $\tau_1=1/3$ and $\tau_2=2/3$ respectively, we obtain $\lambda \tau_1=10/3$ and $\lambda \tau_2=20/3$. Thus, we have
+    \begin{align*}
+    P\bigg(\textrm{$3$ arrivals in $I_1$  $\;$ and  $\;$ $7$ arrivals in $I_2$}\bigg)&amp;=\frac{e^{-\frac{10}{3}} \left(\frac{10}{3}\right)^3}{3!} \cdot \frac{e^{-\frac{20}{3}} \left(\frac{20}{3}\right)^7}{7!} \\
+    &amp;\approx  0.0325
+    \end{align*}</li>
+</ol>
+</li></ul></details></div><hr/><br/>
+<h3>Second Definition of the Poisson Process:</h3>
+Let $N(t)$ be a Poisson process with rate $\lambda$. Consider a very short interval of length $\Delta$. Then, the number of arrivals in this interval has the same distribution as $N(\Delta)$. In particular, we can write
+\begin{align*}
+  P(N(\Delta)=0) &amp;=e^{-\lambda \Delta} \\
+  &amp;=1-\lambda \Delta+ \frac{\lambda^2}{2} \Delta^2-\cdots \; (\textrm{Taylor Series}).
+\end{align*}
+Note that if $\Delta$ is small, the terms that include second or higher powers of $\Delta$ are negligible compared to $\Delta$. We write this as
+<a></a>
+\begin{align}
+  P(N(\Delta)=0) =1-\lambda \Delta+ o(\Delta)
+  \hspace{30pt} (11.1)
+\end{align}
+Here $o(\Delta)$ shows a function that is negligible compared to $\Delta$, as $\Delta \rightarrow 0$. More precisely, $g(\Delta)=o(\Delta)$ means that
+\begin{align*}
+  \lim_{\Delta \rightarrow 0} \frac{g(\Delta)}{\Delta}=0.
+\end{align*}
+Now, let us look at the probability of having one arrival in an interval of length $\Delta$.
+\begin{align*}
+  P(N(\Delta)=1) &amp;=e^{-\lambda \Delta} \lambda \Delta \\
+  &amp;=\lambda \Delta \left(1-\lambda \Delta+ \frac{\lambda^2}{2} \Delta^2-\cdots \right) \; (\textrm{Taylor Series})\\
+   &amp;=\lambda \Delta+\left(-\lambda^2 \Delta^2+ \frac{\lambda^3}{2} \Delta^3\cdots \right)\\
+  &amp;=\lambda \Delta+o(\Delta).
+\end{align*}
+We conclude that
+<a></a>
+\begin{align}
+  P(N(\Delta)=1)=\lambda \Delta+o(\Delta)
+  \hspace{30pt} (11.2)
+\end{align}
+Similarly, we can show that
+<a></a>
+\begin{align}
+  P(N(\Delta) \geq 2)=o(\Delta)
+  \hspace{30pt} (11.3)
+\end{align}
+
+In fact, equations <a href="10.160.html#equation11_1">11.1</a>, <a href="10.160.html#equation11_2">11.2</a>, and <a href="10.160.html#equation11_3">11.3</a> give us another way to define a Poisson process.
+
+<div class="cbox">
+<center><u>The Second Definition of the Poisson Process</u></center><br/>
+
+Let $\lambda&gt;0$ be fixed. The counting process $\{N(t), t \in [0, \infty)\}$ is called a <b>Poisson process</b> with <b>rate</b> $\lambda$ if all the following conditions hold:
+<ol>
+<li> $N(0)=0$;</li>
+<li> $N(t)$ has <u>independent</u> and <u>stationary</u> increments</li>
+<li> we have
+  \begin{align*}
+  &amp;P(N(\Delta)=0) =1-\lambda \Delta+ o(\Delta),\\
+  &amp;P(N(\Delta)=1)=\lambda \Delta+o(\Delta),\\
+  &amp;P(N(\Delta) \geq 2)=o(\Delta).
+  \end{align*}</li>
+</ol>
+</div>
+
+We have already shown that any Poisson process satisfies the above definition. To show that the above definition is equivalent to our original definition, we also need to show that any process that satisfies the above definition also satisfies the original definition. A method to show this is outlined in the End of Chapter Problems.
+
+
+
+<h3>Arrival and Interarrival Times:</h3>
+Let $N(t)$ be a Poisson process with rate $\lambda$. Let $X_1$ be the time of the first arrival. Then,
+\begin{align*}
+  P(X_1&gt;t)&amp;=P\big(\textrm{no arrival in }(0,t] \big) \\
+   &amp;=e^{-\lambda t}.
+\end{align*}
+We conclude that
+\begin{align}
+ \nonumber F_{X_1}(t) = \left\{
+  \begin{array}{l l}
+    1-e^{-\lambda t}  &amp;  \quad  t&gt;0 \\
+      &amp;  \quad   \\
+    0 &amp;  \quad \text{otherwise}
+  \end{array} \right.
+\end{align}
+Therefore, $X_1 \sim Exponential(\lambda)$. Let $X_2$ be the time elapsed between the first and the second arrival (Figure 11.4).
+
+
+<a></a>
+<center>
+<figure>
+<img alt="Poisson-interarrival" src="fig/68e828f21c02945f.png" title="Poisson-interarrival"/>
+<figcaption>Figure 11.4 - The random variables $X_1$, $X_2$, $\cdots$ are called the interarrival times of the counting process $N(t)$.</figcaption>
+</figure>
+</center>
+
+
+Let $s&gt;0$ and $t&gt;0$. Note that the two intervals $(0,s]$ and $(s,s+t]$ are disjoint. We can write
+\begin{align*}
+  P(X_2&gt;t |X_1=s)&amp;=P\big(\textrm{no arrival in }(s,s+t] | X_1=s\big) \\
+   &amp;=P\big(\textrm{no arrivals in }(s,s+t]\big) \; (\textrm{independent increments})\\
+   &amp;=e^{-\lambda t}.
+\end{align*}
+We conclude that $X_2 \sim Exponential(\lambda)$, and that $X_1$ and $X_2$ are independent. The random variables $X_1$, $X_2$, $\cdots$ are called the <b>interarrival times</b> of the counting process $N(t)$. Similarly, we can argue that all $X_i$'s are independent and  $X_i \sim Exponential(\lambda)$ for $i=1,2,3, \cdots$.
+
+<div class="cbox">
+<center><u>Interarrival Times for Poisson Processes</u></center><br/>
+If $N(t)$ is a Poisson process with rate $\lambda$, then the interarrival times $X_1$, $X_2$, $\cdots$ are independent and
+\begin{align*}
+  X_i \sim Exponential(\lambda), \; \textrm{ for }i=1,2,3, \cdots.
+\end{align*}
+</div>
+
+Remember that if $X$ is exponential with parameter $\lambda&gt;0$, then $X$ is a <i>memoryless</i> random variable, that is
+\begin{align}%\label{}
+\nonumber  P(X&gt;x+a |X&gt;a)=P(X&gt;x),  \; \textrm{ for }a,x \geq 0.
+\end{align}
+Thinking of the Poisson process, the memoryless property of the interarrival times is consistent with the independent increment property of the Poisson distribution. In some sense, both are implying that the number of arrivals in non-overlapping intervals are independent. To better understand this issue, let's look at an example.
+
+<hr/><br/>
+<a></a>
+<span class="example">Example </span><br/>
+Let $N(t)$ be a Poisson process with intensity $\lambda=2$, and let $X_1$, $X_2$, $\cdots$ be the corresponding interarrival times.
+<ol type="a">
+<li> Find the probability that the first arrival occurs after $t=0.5$, i.e., $P(X_1&gt;0.5)$.</li>
+<li> Given that we have had no arrivals before $t=1$, find $P(X_1&gt;3)$.</li>
+<li> Given that the third arrival occurred at time $t=2$, find the probability that the fourth arrival occurs after $t=4$.</li>
+<li> I start watching the process at time $t=10$. Let $T$ be the time of the first arrival that I see. In other words, $T$ is the first arrival after $t=10$. Find $ET$ and $\textrm{Var}(T)$.</li>
+<li> I start watching the process at time $t=10$. Let $T$ be the time of the first arrival that I see. Find the conditional expectation and the conditional variance of $T$ given that I am informed that the last arrival occurred at time $t=9$.</li>
+</ol>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+<ol type="a">
+<li> Since $X_1 \sim Exponential(2)$, we can write
+  \begin{align*}
+    P(X_1&gt;0.5) &amp;=e^{-(2 \times 0.5)} \\
+    &amp;\approx 0.37
+  \end{align*}
+  Another way to solve this is to note that
+  \begin{align*}
+    P(X_1&gt;0.5) &amp;=P(\textrm{no arrivals in }(0,0.5])=e^{-(2 \times 0.5)}\approx 0.37
+  \end{align*}</li>
+<li> We can write
+  \begin{align*}
+    P(X_1&gt;3|X_1&gt;1) &amp;=P(X_1&gt;2) \; (\textrm{memoryless property})\\
+    &amp;=e^{-2 \times 2}\\
+    &amp;\approx 0.0183
+  \end{align*}
+  Another way to solve this is to note that the number of arrivals in $(1,3]$ is independent of the arrivals before $t=1$. Thus,
+  \begin{align*}
+    P(X_1&gt;3|X_1&gt;1) &amp;=P\big(\textrm{no arrivals in }(1,3] \; | \; \textrm{no arrivals in }(0,1]\big)\\
+    &amp;=P\big(\textrm{no arrivals in }(1,3]\big)\; (\textrm{independent increments})\\
+    &amp;=e^{-2 \times 2}\\
+    &amp;\approx 0.0183
+  \end{align*}</li>
+<li> The time between the third and the fourth arrival is $X_4 \sim Exponential(2)$. Thus, the desired conditional probability is equal to
+  \begin{align*}
+    P(X_4&gt;2|X_1+X_2+X_3=2)&amp;=P(X_4&gt;2) \; (\textrm{independence of the $X_i$'s})\\
+    &amp;=e^{-2 \times 2}\\
+    &amp;\approx 0.0183
+  \end{align*}</li>
+<li> When I start watching the process at time $t=10$, I will see a Poisson process. Thus, the time of the first arrival from $t=10$ is $Exponential(2)$. In other words, we can write
+      \begin{align*}
+      T=10+X,
+      \end{align*}
+      where $X \sim Exponential(2)$. Thus,
+      \begin{align*}
+        ET&amp;=10+EX\\
+        &amp;=10+\frac{1}{2}=\frac{21}{2},
+      \end{align*}
+      \begin{align*}
+        \textrm{Var}(T)&amp;=\textrm{Var}(X)\\
+        &amp;=\frac{1}{4}.
+      \end{align*}</li>
+<li> Arrivals before $t=10$ are independent of arrivals after $t=10$. Thus, knowing that the last arrival occurred at time $t=9$ does not impact the distribution of the first arrival after $t=10$. Thus, if $A$ is the event that the last arrival occurred at $t=9$, we can write
+      \begin{align*}
+        E[T|A]&amp;=E[T]\\
+        &amp;=\frac{21}{2},
+      \end{align*}
+      \begin{align*}
+        \textrm{Var}(T|A)&amp;=\textrm{Var}(T)\\
+        &amp;=\frac{1}{4}.
+      \end{align*}</li>
+</ol>
+</li></ul></details></div><hr/><br/>
+
+
+Now that we know the distribution of the interarrival times, we can find the distribution of arrival times
+\begin{align*}
+  &amp;T_1=X_1,\\
+  &amp;T_2=X_1+X_2,\\
+  &amp;T_3=X_1+X_2+X_3,\\
+  &amp; \hspace{30pt} \vdots
+\end{align*}
+More specifically, $T_n$ is the sum of $n$ independent $Exponential (\lambda)$ random variables. In previous chapters we have seen that if $T_n=X_1+X_2+\cdots+X_n$, where the $X_i$'s are independent $Exponential(\lambda)$ random variables, then  $T_n \sim Gamma(n, \lambda)$. This has been shown using MGFs. Note that here $n \in \mathbb{N}$. The $Gamma(n, \lambda)$ is also called <b>Erlang</b> distribution, i.e, we can write
+\begin{align*}
+  T_n \sim Erlang(n,\lambda)=Gamma(n, \lambda), \; \textrm{ for }n=1,2,3, \cdots.
+\end{align*}
+The PDF of $T_n$, for $n=1,2,3,\cdots$, is given by
+\begin{align*}
+  f_{T_n}(t)=\frac{\lambda^n t^{n-1}e^{-\lambda t}}{(n-1)!}, \; \textrm{ for }t&gt;0.
+\end{align*}
+Remember that if $X \sim Exponential(\lambda)$, then
+\begin{align*}
+  &amp;E[X]=\frac{1}{\lambda},\\
+  &amp;\textrm{Var}(X)=\frac{1}{\lambda^2}.
+\end{align*}
+Since $T_n=X_1+X_2+\cdots+X_n$, we conclude that
+\begin{align*}
+  &amp;E[T_n]=n EX_1=\frac{n}{\lambda},\\
+  &amp;\textrm{Var}(T_n)=n \textrm{Var}(X_n)=\frac{n}{\lambda^2}.
+\end{align*}
+Note that the arrival times are not independent. In particular, we must have $T_1 \leq T_2 \leq T_3 \leq \cdots$.
+
+<div class="cbox">
+<center><u>Arrival Times for Poisson Processes</u></center>
+
+If $N(t)$ is a Poisson process with rate $\lambda$, then the arrival times $T_1$, $T_2$, $\cdots$ have  $Gamma(n, \lambda)$ distribution. In particular, for $n=1,2,3,\cdots$, we have
+\begin{align*}
+  E[T_n]=\frac{n}{\lambda}, \; \textrm{and} \; \textrm{Var}(T_n)=\frac{n}{\lambda^2}.
+\end{align*}
+</div>
+
+
+The above discussion suggests a way to simulate (generate) a Poisson process with rate $\lambda$. We first generate i.i.d. random variables $X_1$, $X_2$, $X_3$, $\cdots$, where $X_i \sim Exponential(\lambda)$. Then the arrival times are given by
+\begin{align*}
+  &amp;T_1=X_1,\\
+  &amp;T_2=X_1+X_2,\\
+  &amp;T_3=X_1+X_2+X_3,\\
+  &amp; \hspace{30pt} \vdots
+\end{align*}
+
+
+			<div class="thinblock">
+<div class="left"><a>← </a><a href="10.159.html" id="previous">previous</a></div>
+<div class="right"><a href="10.161.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

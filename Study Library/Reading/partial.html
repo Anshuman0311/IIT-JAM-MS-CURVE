@@ -1,0 +1,1316 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>16.2: Causation and partial correlation - Statistics LibreTexts</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://stats.libretexts.org/Bookshelves/Applied_Statistics/Mikes_Biostatistics_Book_%28Dohm%29/16%3A_Correlation_Similarity_and_Distance/16.2%3A_Causation_and_partial_correlation" target="_blank" rel="noopener">stats.libretexts.org · original online ↗</a><br>16.2: Causation and partial correlation - Statistics LibreTexts</small><div>
+<div class="mt-section" id="section_1"><span id="Introduction"></span><h3 class="lt-stats-45242 editable" id="ch162h1">Introduction</h3>
+<p class="lt-stats-45242">Science driven by statistical inference and model building is largely motivated by the the drive to identify pathways of <strong>cause and effect</strong> linking events and phenomena observed all around us. (We first defined cause and effect in <a title="2.4: Experimental Design and rise of statistics in medical research">Chapter 2.4</a>) The history of philosophy, from the works of Ancient Greece, China, Middle East and so on is rich in the language of cause and effect. From these traditions we have a number of ways to think of cause and effect, but for us it will be enough to review the logical distinction among three kinds of cause-effect associations:</p>
+<ul>
+<li class="lt-stats-45242">Necessary cause</li>
+<li class="lt-stats-45242">Sufficient cause</li>
+<li class="lt-stats-45242">Contributory cause</li>
+</ul>
+<p class="lt-stats-45242">Here’s how the logic works. If <strong><i>A</i></strong> is a <strong>necessary cause</strong> of <strong><i>B</i></strong>, then the mere fact that <em><em><strong>B</strong></em></em> is present implies that <em><em><strong>A</strong></em></em> must also be present. Note, however, that the presence of <strong><i>A</i></strong> does not imply that <strong><i>B</i></strong> will occur. If <strong><i>A</i></strong> is a <strong>sufficient cause</strong> of <strong><i>B</i></strong>, then the presence of <strong><i>A</i></strong> necessarily implies the presence of <strong><i>B</i></strong>. However, another cause <strong><i>C</i></strong> may alternatively cause <strong><i>B</i></strong>. Enter the contributory or related cause: A cause may be <strong>contributory</strong> if the presumed cause <em><em><strong>A</strong></em></em> (1) occurs before the effect <em><em><strong>B</strong></em></em>, and (2) changing <em><em><strong>A</strong></em></em> also changes <em><em><strong>B</strong></em></em>. Note that a contributory cause does not need to be necessary nor must it be sufficient; contributory causes play a role in cause and effect.</p>
+<p class="lt-stats-45242">Thus, following this long tradition of thinking about causality, we have the mantra “Correlation does not imply causation.” The exact phrase was written as early as the late 1800s, when it was emphasized by Karl Pearson, who invented the correlation statistic. This well-worn slogan deserves to be on T-shirts and bumper stickers*, and perhaps to be viewed as the single most important concept you can take from a course in philosophy/statistics. But in practice, we will always be tempted to stray from this guidance. The developments in genome-wide-association studies, or GWAS, are designed to look for correlations, as evidenced by statistical linkage analysis, between variation at one DNA base pair and presence/absence of disease or condition in humans and animal models. These are costly studies to do and in the end, the results are just that, evidence of associations (correlations), not proof of genetic cause and effect. We are less likely to be swayed by a correlation that is weak, but what about correlations that are large, even close to one? Is not the implication of high, statistically significant correlation evidence of causation? No, necessary, but not sufficient.</p>
+<section class="box-definition">
+<div class="mt-section"><span id="Note:"></span><h5 class="box-legend lt-stats-45242 editable"><span class="lt-icon-default">Note:</span></h5>
+<p class="lt-stats-45242">A helpful review on causation in epidemiology is available from Parascandola and Weed (2001); see also Kleinberg and Hripcsak (2011). For more on “correlation does not imply causation”, try the <a>Wikipedia entry</a>. Obviously, researchers who engage in genome wide association studies are aware of these issues: see for example discussion by Hu et al (2018) on <strong>causal inference</strong> and GWAS.</p>
+<p class="lt-stats-45242">Causal inference (Pearl 2009; Pearl and Mackenzie 2018), in brief, employs a model to explain the association between dependent and multiple, likely interrelated candidate causal variable, which is then subject to testing — is the model stable when the predictor variables are manipulated, when additional connections are considered (e.g., predictor variable 1 covaries with one or more other predictor variables in the model). Wright’s path analysis, now included as one approach to <strong>Structural Equation Modeling</strong>, is used to relate equations (models) of variation in observed variables attributed to direct and indirect effects from predictor variables.</p>
+<p class="lt-stats-45242">* And yes, a quick Google search reveals lots of bumper stickers and T-shirts available with the causation \(\neq\) sentiment. </p>
+</div></section>
+</div><div class="mt-section" id="section_2"><span id="Spurious_correlations"></span><h3 class="lt-stats-45242 editable" id="ch162h2">Spurious correlations</h3>
+<p class="lt-stats-45242">Correlation estimates should be viewed as hypotheses in the scientific sense of the meaning of hypotheses for putative cause-effect pairings. To drive the point home, explore the web site “Spurious Correlations” at <a class="link-https">https://www.tylervigen.com/spurious-correlations</a> , which allows you to generate X-Y plots and estimate correlations among many different variables. Some of my favorite correlations from “Spurious Correlations” include (Table \(1\)):</p>
+<table class="mt-responsive-table">
+<caption>Table \(1\). Spurious correlations, <a class="link-https" title="https://www.tylervigen.com/spurious-correlations">https://www.tylervigen.com/spurious-correlations</a></caption>
+<thead>
+<tr>
+<td class="lt-stats-45242"><strong>First variable</strong></td>
+<td class="lt-stats-45242"><strong>Second variable</strong></td>
+<td class="lt-stats-45242"><strong>Correlation</strong></td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="lt-stats-45242">Divorce rate in Maine, USA</td>
+<td class="lt-stats-45242">Per capita USA consumption of margarine</td>
+<td class="lt-stats-45242">+0.993</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Honey producing bee colonies USA</td>
+<td class="lt-stats-45242">Juvenile arrests for marijuana possession</td>
+<td class="lt-stats-45242">-0.933</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Per capita USA consumption of mozzarella cheese</td>
+<td class="lt-stats-45242">Civil engineering PhD awarded USA</td>
+<td class="lt-stats-45242">+0.959</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Total number of ABA lawyers USA</td>
+<td class="lt-stats-45242">Cost of red delicious apples</td>
+<td class="lt-stats-45242">+0.879</td>
+</tr>
+</tbody>
+</table>
+<p class="lt-stats-45242">These are some pretty strong correlations (cf. effect size discussion, <a title="11.4: Two-sample effect size">Ch. 11.4</a>), about as close to \(+1\) as you can get. But really, do you think the amount of cheese that is consumed in the USA has anything to do with the number of PhD degrees awarded in engineering or that apple prices are largely set by the number of lawyers in the USA? Cause and effect implies there must also be some plausible mechanism, not just a strong correlation.</p>
+<p class="lt-stats-45242">But that does NOT ALSO mean that a high correlation is meaningless. The primary reason a correlation cannot tell about causation is because of the problem (potentially) of an UNMEASURED variable (a <strong><b>confounding variable</b></strong>) being the real driving force (Fig. \(1\)).</p>
+<figure><img alt="Diagram showing that an independent variable may or may not exert causation on a dependent variable, but a confounding variable can exert causation on both the independent and dependent variables." class="internal" src="fig/38f579b7f4e41305.png"/>
+<figcaption>Figure \(1\): Unmeasured confounding variables influence association between independent and dependent variables, the characters or traits we are interested in.</figcaption>
+</figure>
+<p class="lt-stats-45242">Here’s a plot of running times for the fastest men and women runners for the 100-meter sprint, since the 1920s. The data are collated for you and presented at end of this page (scroll or <a class="mt-self-link" href="#Data_used_in_this_page.2C_100_meter_running_times_since_1900." title="16.2: Causation and partial correlation">click here</a>).</p>
+<p class="lt-stats-45242">Here’s a scatterplot (Fig. \(2\)).</p>
+<figure><img alt="Scatter plot of top men's and women's times in the 100-meter sprint by year, starting from the early 20th century. Running times for both groups show negative correlation with the year." class="internal" src="fig/533a0c11e007b29c.png"/>
+<figcaption>Figure \(2\): Running times over 100 meters of top athletes since the 1920s.</figcaption>
+</figure>
+<p class="lt-stats-45242">There’s clearly a negative correlation between years and running times. Is the rate of improvement in running times the same for men and women? Is the improvement linear? What, if any, are the possible confounding variables? Height? Weight? Biomechanical differences? Society? Training? Genetics? … Performance enhancing drugs…?</p>
+<p class="lt-stats-45242">If we measure potential confounding factors, we may be able to determine the strength of correlation between two variables that share variation with a third variable.</p>
+</div><div class="mt-section" id="section_3"><span id="The_partial_correlation"></span><h3 class="lt-stats-45242 editable" id="ch162h3">The partial correlation</h3>
+<p class="lt-stats-45242">There are several ways to work this problem. The partial correlation is a useful way to handle this problem, i.e., where a measured third variable is positively correlated with the two variable you are interested in.</p>
+<p class="lt-stats-45242">\[r_{12.3} = \frac{r_{12} - r_{13} \cdot r_{23}}{\sqrt{1 - r_{13}^{2}} \cdot \sqrt{1 - r_{23}^{2}}} \nonumber\]</p>
+<p class="lt-stats-45242">Without formal mathematical proof presented, \(r_{12.3\) is the correlation between variables 1 and 2 INDEPENDENT of any covariation with variable 3.</p>
+<p class="lt-stats-45242">For our running data set, we have the correlation between women’s time for 100 m over 9 decades, \((r_{13} = -0.876)\), between men’s time for 100 m over 9 decades \((r_{23} = -0.952)\), and finally, the correlation we’re interested in, whether men’s and women’s times are correlated \((r_{12} = +0.71)\). When we use the partial correlation, however, I get \(r_{12.3} = -0.819\)… much less than 0 and significantly different from zero. In other words, men’s and women’s times are not positively correlated independent of the correlation both share with the passage of time (decades)! The interpretation is that men are getting faster at a rate faster than women.</p>
+<p class="lt-stats-45242">In conclusion, keep your head about you when you are doing analyses. You may not have the skills or knowledge to handle some problems (partial correlation), but you can think simply — why are two variables correlated? One causes the other to increase (or decrease) OR the two are both correlated with another variable.</p>
+<div class="mt-section" id="section_4"><span id="Testing_the_partial_correlation"></span><h4 class="lt-stats-45242 editable"><strong>Testing the partial correlation</strong></h4>
+<p class="lt-stats-45242">Like our simple correlation, the partial correlation may be tested by a \(t\)-test, although modified to account for the number of pairwise correlations (Wetzels and Wagenmakers 2012). The equation for the \(t\) test statistic is now</p>
+<p class="lt-stats-45242">\[t = r_{12.3} \sqrt{\frac{n - 2 - k}{1 - r_{12.3}^{2}}} \nonumber\]</p>
+<p class="lt-stats-45242">with \(k\) equal to the number of pairwise correlations and \(n - 2 - k\) degrees of freedom.</p>
+</div></div><div class="mt-section" id="section_5"><span id="Examples"></span><h3 class="lt-stats-45242 editable" id="ch162h4">Examples</h3>
+<p class="lt-stats-45242"><strong>Lead exposure and low birth weight</strong>. The data set is numbers of low birth weight births (&lt; 2,500 g regardless of gestational age) and numbers of children with high levels of lead (10 or more micrograms of lead in a deciliter of blood) measured from their blood. Data used for 42 cities and towns of Rhode Island, United States of America (data at end of this page, scroll or <a class="mt-self-link" href="#Data_used_in_this_page.2C_birth_weight_by_lead_exposure" title="16.2: Causation and partial correlation">click here</a> to access the data).</p>
+<p class="lt-stats-45242">A scatterplot of number of children with high lead is shown below (Fig. \(3\)).</p>
+<figure><img alt="Scatter plot of number of low birthweight infants in a location vs. number of infants with high lead levels in the same location." class="internal" src="fig/4c0b78fc7936872d.png"/>
+<figcaption>Figure \(3\): Scatterplot birth weight by lead exposure.</figcaption>
+</figure>
+<p class="lt-stats-45242">The product moment correlation was \(r = 0.961\), \(t = 21.862\), \(df = 40\), \(p &lt; 2.2 \times 10^{-16}\). So, at first blush looking at the scatterplot and the correlation coefficient, we conclude that there is a significant relationship between lead and low birth weight, right?</p>
+<p class="lt-stats-45242">However, by the description of the data you should note that counts were reported, not rates (e.g., per 100,000 people). Clearly, population size varies among the cities and towns of Rhode Island. West Greenwich had 5085 people whereas Providence had 173,618. We should suspect that there is also a positive correlation between number of children born with low birth weight and numbers of children with high levels of lead. Indeed there are.</p>
+<p class="lt-stats-45242">Correlation between Low Birth Weight and Population, \(r = 0.982\)</p>
+<p class="lt-stats-45242">Correlation between High Lead levels and Population, \(r = 0.891\)</p>
+<p class="lt-stats-45242">The question becomes, after removing the covariation with population size is there a linear association between high lead and low birth weight? One option is to calculate the partial correlation. To get partial correlations in <code>Rcmdr</code>, select</p>
+<p class="lt-stats-45242"><strong>Statistics → Summaries → Correlation matrix</strong></p>
+<p class="lt-stats-45242">then select “partial” and select all three variables (Ctrl key) (Fig. \(4\))</p>
+<figure><img alt='Correlation Matrix popup menu in R Commander. The selected variables are HiLead, LowBirthWeight, and Population. The selected type of correlation is partial, the observations to use are pairwise-complete observations, and the "Pairwise p-values" checkbox is checked.' class="internal" src="fig/ee1d261efa54e4d3.png"/>
+<figcaption>Figure \(4\): Screenshot of Rcmdr partial correlation menu.</figcaption>
+</figure>
+<p class="lt-stats-45242">Results are shown below.</p>
+<pre>partial.cor(leadBirthWeight[,c("HiLead","LowBirthWeight","Population")], tests=TRUE, use="complete")
+
+Partial correlations:
+                 HiLead LowBirthWeight Population
+HiLead          <span class="mt-color-2ecc71">0.00000</span>        <span class="mt-color-e74c3c">0.99181   -0.97804</span>
+LowBirthWeight  <span class="mt-color-3498db">0.99181</span>        <span class="mt-color-2ecc71">0.00000</span>    <span class="mt-color-e74c3c">0.99616</span>
+Population     <span class="mt-color-3498db">-0.97804        0.99616</span>    <span class="mt-color-2ecc71">0.00000</span></pre>
+<p class="lt-stats-45242">Thus, after removing the covariation we conclude there is indeed a strong correlation between lead and low birth weights.</p>
+<section class="box-definition">
+<div class="mt-section"><span id="Note:_2"></span><h5 class="box-legend lt-stats-45242 editable"><span class="lt-icon-default">Note:</span></h5>
+<p class="lt-stats-45242">A little bit of verbiage about correlation tables (matrices). Note that the matrix is symmetric and the information is repeated. I highlighted the diagonal in <span class="mt-color-2ecc71">green</span>.  The upper triangle (<span class="mt-color-e74c3c">red</span>) is identical to the lower triangle (<span class="mt-color-3498db">blue</span>). When you publish such matrices, don’t publish both the upper and lower triangles; it’s also not necessary to publish the on-diagonal numbers, which are generally not of interest. Thus, the publishable matrix would be</p>
+<pre>Partial correlations:
+                LowBirthWeight Population
+HiLead                 0.99181   -0.97804
+LowBirthWeight                    0.99616
+</pre>
+</div></section>
+</div><div class="mt-section" id="section_6"><span id="Another_example"></span><h3 class="lt-stats-45242 editable" id="ch162h5">Another example</h3>
+<p class="lt-stats-45242">Do Democrats prefer cats? The question I was interested in, Do liberals really prefer cats?, was inspired by a <a class="link-https"><em><em>Time</em></em> magazine 18 February 2014 article</a>. I collated data on a separate but related question: Do states with more registered Democrats have more cat owners? The data set was compiled from three sources: 2010 USA Census, a 2011 Gallup poll about religious preferences, and from a data book on survey results of USA pet owners (data at end of this page, scroll or <a class="link-https">click here</a> to access the data).</p>
+<section class="box-definition">
+<div class="mt-section"><span id="Note:_3"></span><h5 class="box-legend lt-stats-45242 editable"><span class="lt-icon-default">Note:</span></h5>
+<p class="lt-stats-45242">This type of data set involves questions about groups, not individuals. We have access to aggregate statistics for groups (city, county, state, region), but not individuals. Thus, our conclusions are about groups and cannot be used to predict individual behavior, e.g., knowing a person votes Green Party does not mean they necessarily share their home with a cat). See <a title="16.3: Data aggregation and correlation">ecological fallacy</a>.</p>
+</div></section>
+<p class="lt-stats-45242">This data set also demonstrates use of <strong>transformations of the data</strong> to improve fit of the data to statistical assumptions (<strong>normality</strong>, <strong>homoscedacity</strong>).</p>
+<p class="lt-stats-45242">The variables, and their definitions, were:</p>
+<p class="mt-indent-1 lt-stats-45242">ASDEMS = DEMOCRATS. Democrat advantage: the difference in registered Democrats compared to registered Republicans as a percentage; to improve the distribution qualities the arcsine transform was applied..</p>
+<p class="mt-indent-1 lt-stats-45242">ASRELIG = RELIGION. Percent Religous from a Gallup poll who reported that Religion was “Very Important” to them. Also arcsine-transformed to improve normality and <strong>homoescedasticity</strong> (there you go, throwing $3 words around 🤠 ).</p>
+<p class="mt-indent-1 lt-stats-45242">LGCAT = Number of pet cats, log<sub>10</sub>-transformed, estimated for USA states by survey, except Alaska and Hawaii (not included in the survey by the American Veterinary Association).</p>
+<p class="mt-indent-1 lt-stats-45242">LGDOG = Estimated number of pet dogs, log<sub>10</sub>-transformed for states, except Alaska and Hawaii (not included in the survey by the American Veterinary Association).</p>
+<p class="mt-indent-1 lt-stats-45242">LGIPC = Per capita income, log<sub>10</sub>-transformed.</p>
+<p class="mt-indent-1 lt-stats-45242">LGPOP = Population size of each state, log<sub>10</sub> transformed.</p>
+<p class="lt-stats-45242">As always, begin with <a title="3: Exploring Data">data exploration</a>. All of the variables were right-skewed, so I applied data transformation functions as appropriate: log<sub>10</sub> for the quantitative data and arcsine transform for the frequency variables. Because Democrat Advantage and Percent Religious variables were in percentages, the values were first divided by 100 to make frequencies, then the R function <code>asin()</code> was applied. All analyses were conducted on the transformed data, therefore conclusions apply to the transformed data. To relate the results to the original scales, back transformations would need to be run on any predictions. Back transformation for log<sub>10</sub> would be power of ten; for the arcsine-transform the inverse of the arcsine would be used.</p>
+<p class="lt-stats-45242">A scatter plot matrix (<code>KMggplo2</code>) plus histograms of the variables along the diagonals shows the results of the transforms and hints at the associations among the variables. A graphic like this one is called a trellis plot; a layout of smaller plots in a grid with the same (preferred) or at least similar axes. <strong>Trellis plots</strong> (Fig. \(5\)) are useful for finding the structure and patterns in complex data. Scanning across a row shows relationships between one variable with all of the others. For example, the first row Y-axis is for the ASDEMS variable; from left to right along the row we have, after the histogram, what look to be weak associations between ASDEMS and ASRELIG, LGCAT, LGDOG, and LGDOG.</p>
+<figure><img alt="Trellis plot showing the correlations among the variables for the pet preference data set." class="internal" src="fig/abb141d0f764d655.png"/>
+<figcaption>Figure \(5\): Trellis plot, correlations among variables.</figcaption>
+</figure>
+<p class="lt-stats-45242">A matrix of partial correlations was produced from the <code>Rcmdr</code> correlation call. Thus, to pick just one partial correlation, the association between DEMOCRATS and RELIGION (reported as “very important”) is negative \((r = -0.45)\) and from the second matrix we retrieve the approximate p-value, unadjusted for the multiple comparisons problem, of \(p = 0.0024\). We quickly move past this matrix to the adjusted p-values and confirm that this particular correlation is statistically significant even after correcting for multiple comparisons. Thus, there is a moderately strong negative correlation between those who reported that religion was very important to them and the difference between registered Democrats and Republicans in the 48 states. Because it is a partial correlation, we can conclude that this correlation is independent of all of the other included variables.</p>
+<p class="lt-stats-45242">And what about our original question: Do Democrats prefer cats over dogs? The partial correlation after adjusting for all of the other correlated variables is small \((r = 0.05)\) and not statistically different from zero (p-value greater than 5%).</p>
+<p class="lt-stats-45242">Are there any interesting associations involving pet ownership in this data set? See if you can find it (hint: the correlation you are looking for is also in red).</p>
+<pre>Partial correlations:
+         ASDEMS  ASRELIG LGCAT   LGDOG   LGIPC   LGPOP
+ASDEMS   0.0000 -0.4460  0.0487  0.0605  0.1231 -0.0044
+ASRELIG <span class="mt-color-e74c3c">-0.4460</span>  0.0000 -0.2291 -0.0132 -0.4685  0.2659
+LGCAT    <span class="mt-color-e74c3c">0.0487</span> -0.2291  0.0000  0.2225 -0.1451  0.6348
+LGDOG    0.0605 -0.0132  0.2225  0.0000 -0.6299  0.5953
+LGIPC    0.1231 -0.4685 -0.1451 -0.6299  0.0000  0.6270
+LGPOP   -0.0044  0.2659  0.6348  0.5953  <span class="mt-color-e74c3c">0.6270</span>  0.0000</pre>
+<p class="lt-stats-45242">Raw P-values, Pairwise two-sided p-values:</p>
+<pre>         ASDEMS ASRELIG  LGCAT   LGDOG   LGIPC   LGPOP
+ASDEMS           0.0024  0.7534  0.6965  0.4259  0.9772
+ASRELIG  <span class="mt-color-e74c3c">0.0024</span>          0.1347  0.9325  0.0013  0.0810
+LGCAT    <span class="mt-color-e74c3c">0.7534</span>  0.1347          0.1465  0.3473  &lt;.0001
+LGDOG    0.6965  0.9325  0.1465          &lt;.0001  &lt;.0001
+LGIPC    0.4259  0.0013  0.3473  <span class="mt-color-e74c3c">&lt;.0001</span>          &lt;.0001
+LGPOP    0.9772  0.0810  &lt;.0001  &lt;.0001  &lt;.0001</pre>
+<p class="lt-stats-45242">Adjusted P-values, Holm’s method (Benjamini and Hochberg 1995)</p>
+<pre>         ASDEMS ASRELIG  LGCAT   LGDOG   LGIPC   LGPOP
+ASDEMS           0.0241  1.0000  1.0000  1.0000  1.0000
+ASRELIG  <span class="mt-color-e74c3c">0.0241</span>          1.0000  1.0000  0.0147  0.7293
+LGCAT    <span class="mt-color-e74c3c">1.0000</span>  1.0000          1.0000  1.0000  &lt;.0001
+LGDOG    1.0000  1.0000  1.0000          &lt;.0001  0.0002
+LGIPC    1.0000  0.0147  1.0000  <span class="mt-color-e74c3c">&lt;.0001</span>          &lt;.0001
+LGPOP    1.0000  0.7293  &lt;.0001  0.0002  &lt;.0001</pre>
+<p class="lt-stats-45242">A graph (Fig. \(6\)) to summarize the partial correlations: green lines indicate positive correlation, red lines show negative correlations. Strength of association is indicated by the line thickness, with thicker lines corresponding to greater correlation.</p>
+<figure><img alt="Diagram of partial correlations among all the variables in the pet preference data set." class="internal" src="fig/75739376b89e2ebe.png"/>
+<figcaption>Figure \(6\): Causal paths among variables.</figcaption>
+</figure>
+<p class="lt-stats-45242">As you can see, partial correlation analysis is good for a few variables, but as the numbers increase it is difficult to make heads or tails out of the analysis. Better methods for working with these highly correlated data in what we call multivariate data analysis, for example <strong>Structural Equation Modeling</strong> or <strong>Path Analysis</strong>.</p>
+<hr/>
+</div><div class="mt-section" id="section_7"><span id="Questions"></span><h3 class="lt-stats-45242 editable" id="ch162h6">Questions</h3>
+<ol>
+<li class="lt-stats-45242">True of False. We know that correlations should not be interpreted as “cause and effect.” However, it is safe to assume that a correlation very close to the limits (r = 1 or r = -1) is likely to mean that one of the variables causes the other to vary.</li>
+<li class="lt-stats-45242">Spurious correlations can be challenging to recognize, and, sometimes, they become part of a challenge to medicine to explain away. A classic spurious correlation is the correlation between rates of MMR vaccination and autism prevalence. Here’s a table of numbers for you.</li>
+</ol>
+<table class="mt-responsive-table">
+<caption>Table \(2\). Autism rates and additional “causal” variables.</caption>
+<tbody>
+<tr>
+<td class="mt-noheading lt-stats-45242">Year</td>
+<td class="mt-noheading lt-stats-45242">Herb Supplement Revenue, Millions</td>
+<td class="mt-noheading lt-stats-45242">Fertility rate per 1000 births, women aged 35 and over</td>
+<td class="mt-noheading lt-stats-45242">MMR per 100K children age 0-5</td>
+<td class="mt-noheading lt-stats-45242">UFC revenue, millions</td>
+<td class="mt-noheading lt-stats-45242">Autism prevalence per 1000</td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2000</td>
+<td class="mt-noheading lt-stats-45242">4225</td>
+<td class="mt-noheading lt-stats-45242">47.7</td>
+<td class="mt-noheading lt-stats-45242">179</td>
+<td class="mt-noheading lt-stats-45242"> </td>
+<td class="mt-noheading lt-stats-45242">6.7</td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2001</td>
+<td class="mt-noheading lt-stats-45242">4361</td>
+<td class="mt-noheading lt-stats-45242">48.6</td>
+<td class="mt-noheading lt-stats-45242">183</td>
+<td class="mt-noheading lt-stats-45242">4.5</td>
+<td class="mt-noheading lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2002</td>
+<td class="mt-noheading lt-stats-45242">4275</td>
+<td class="mt-noheading lt-stats-45242">49.9</td>
+<td class="mt-noheading lt-stats-45242">190</td>
+<td class="mt-noheading lt-stats-45242">8.7</td>
+<td class="mt-noheading lt-stats-45242">6.6</td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2003</td>
+<td class="mt-noheading lt-stats-45242">4146</td>
+<td class="mt-noheading lt-stats-45242">52.6</td>
+<td class="mt-noheading lt-stats-45242">196</td>
+<td class="mt-noheading lt-stats-45242">7.5</td>
+<td class="mt-noheading lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2004</td>
+<td class="mt-noheading lt-stats-45242">4288</td>
+<td class="mt-noheading lt-stats-45242">54.5</td>
+<td class="mt-noheading lt-stats-45242">199</td>
+<td class="mt-noheading lt-stats-45242">14.3</td>
+<td class="mt-noheading lt-stats-45242">8</td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2005</td>
+<td class="mt-noheading lt-stats-45242">4378</td>
+<td class="mt-noheading lt-stats-45242">55.5</td>
+<td class="mt-noheading lt-stats-45242">197</td>
+<td class="mt-noheading lt-stats-45242">48.3</td>
+<td class="mt-noheading lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2006</td>
+<td class="mt-noheading lt-stats-45242">4558</td>
+<td class="mt-noheading lt-stats-45242">56.9</td>
+<td class="mt-noheading lt-stats-45242">198</td>
+<td class="mt-noheading lt-stats-45242">180</td>
+<td class="mt-noheading lt-stats-45242">9</td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2007</td>
+<td class="mt-noheading lt-stats-45242">4756</td>
+<td class="mt-noheading lt-stats-45242">57.6</td>
+<td class="mt-noheading lt-stats-45242">204</td>
+<td class="mt-noheading lt-stats-45242">226</td>
+<td class="mt-noheading lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2008</td>
+<td class="mt-noheading lt-stats-45242">4800</td>
+<td class="mt-noheading lt-stats-45242">56.7</td>
+<td class="mt-noheading lt-stats-45242">202</td>
+<td class="mt-noheading lt-stats-45242">275</td>
+<td class="mt-noheading lt-stats-45242">11.3</td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2009</td>
+<td class="mt-noheading lt-stats-45242">5037</td>
+<td class="mt-noheading lt-stats-45242">56.1</td>
+<td class="mt-noheading lt-stats-45242">201</td>
+<td class="mt-noheading lt-stats-45242">336</td>
+<td class="mt-noheading lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2010</td>
+<td class="mt-noheading lt-stats-45242">5049</td>
+<td class="mt-noheading lt-stats-45242">56.1</td>
+<td class="mt-noheading lt-stats-45242">209</td>
+<td class="mt-noheading lt-stats-45242">441</td>
+<td class="mt-noheading lt-stats-45242">14.4</td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2011</td>
+<td class="mt-noheading lt-stats-45242">5302</td>
+<td class="mt-noheading lt-stats-45242">57.5</td>
+<td class="mt-noheading lt-stats-45242">212</td>
+<td class="mt-noheading lt-stats-45242">437</td>
+<td class="mt-noheading lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2012</td>
+<td class="mt-noheading lt-stats-45242">5593</td>
+<td class="mt-noheading lt-stats-45242">58.7</td>
+<td class="mt-noheading lt-stats-45242">216</td>
+<td class="mt-noheading lt-stats-45242">446</td>
+<td class="mt-noheading lt-stats-45242">14.5</td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2013</td>
+<td class="mt-noheading lt-stats-45242">6033</td>
+<td class="mt-noheading lt-stats-45242">59.7</td>
+<td class="mt-noheading lt-stats-45242">220</td>
+<td class="mt-noheading lt-stats-45242">516</td>
+<td class="mt-noheading lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2014</td>
+<td class="mt-noheading lt-stats-45242">6441</td>
+<td class="mt-noheading lt-stats-45242">61.6</td>
+<td class="mt-noheading lt-stats-45242">224</td>
+<td class="mt-noheading lt-stats-45242">450</td>
+<td class="mt-noheading lt-stats-45242">16.8</td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2015</td>
+<td class="mt-noheading lt-stats-45242">6922</td>
+<td class="mt-noheading lt-stats-45242">62.8</td>
+<td class="mt-noheading lt-stats-45242">222</td>
+<td class="mt-noheading lt-stats-45242">609</td>
+<td class="mt-noheading lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2016</td>
+<td class="mt-noheading lt-stats-45242">7452</td>
+<td class="mt-noheading lt-stats-45242">64.1</td>
+<td class="mt-noheading lt-stats-45242">219</td>
+<td class="mt-noheading lt-stats-45242">666</td>
+<td class="mt-noheading lt-stats-45242">18.5</td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2017</td>
+<td class="mt-noheading lt-stats-45242">8085</td>
+<td class="mt-noheading lt-stats-45242">63.9</td>
+<td class="mt-noheading lt-stats-45242">213</td>
+<td class="mt-noheading lt-stats-45242">735</td>
+<td class="mt-noheading lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="mt-noheading lt-stats-45242">2018</td>
+<td class="mt-noheading lt-stats-45242"> </td>
+<td class="mt-noheading lt-stats-45242">65.3</td>
+<td class="mt-noheading lt-stats-45242">220</td>
+<td class="mt-noheading lt-stats-45242">800</td>
+<td class="mt-noheading lt-stats-45242">25</td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li class="lt-stats-45242">Make scatterplots of autism prevalence vs
+    <ul>
+<li class="lt-stats-45242">Herb supplement revenue</li>
+<li class="lt-stats-45242">Fertility rate</li>
+<li class="lt-stats-45242">MMR vaccination</li>
+<li class="lt-stats-45242">UFC revenue</li>
+</ul>
+</li>
+<li class="lt-stats-45242">Calculate and test correlations between autism prevalence vs
+    <ul>
+<li class="lt-stats-45242">Herb supplement revenue</li>
+<li class="lt-stats-45242">Fertility rate</li>
+<li class="lt-stats-45242">MMR vaccination</li>
+<li class="lt-stats-45242">UFC revenue</li>
+</ul>
+</li>
+<li class="lt-stats-45242">Interpret the correlations — is there any clear case for autism vs MMR?</li>
+<li class="lt-stats-45242">What additional information is missing from Table 2? Add that missing variable and calculate partial correlations for autism prevalence vs
+    <ul>
+<li class="lt-stats-45242">Herb supplement revenue</li>
+<li class="lt-stats-45242">Fertility rate</li>
+<li class="lt-stats-45242">MMR vaccination</li>
+<li class="lt-stats-45242">UFC revenue</li>
+</ul>
+</li>
+<li class="lt-stats-45242">Do a little research: What are some reasons for increase in autism prevalence? What is the consensus view about MMR vaccine and risk of autism?</li>
+</ol>
+<hr/>
+<div class="mt-section" id="section_8"><span id="Data_used_in_this_page.2C_100_meter_running_times_since_1900."></span><h4 class="lt-stats-45242 editable"><strong>Data used in this page, 100 meter running times since 1900.</strong></h4>
+<table class="mt-responsive-table">
+<colgroup>
+</colgroup>
+<tbody>
+<tr>
+<td class="lt-stats-45242">Year</td>
+<td class="lt-stats-45242">Men</td>
+<td class="lt-stats-45242">Women</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1912</td>
+<td class="lt-stats-45242">10.6</td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1913</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1914</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1915</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1916</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1917</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1918</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1919</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1920</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1921</td>
+<td class="lt-stats-45242">10.4</td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1922</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">13.6</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1923</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">12.7</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1924</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1925</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">12.4</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1926</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">12.2</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1927</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">12.1</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1928</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">12</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1929</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1930</td>
+<td class="lt-stats-45242">10.3</td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1931</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">12</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1932</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">11.9</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1933</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">11.8</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1934</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">11.9</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1935</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">11.9</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1936</td>
+<td class="lt-stats-45242">10.2</td>
+<td class="lt-stats-45242">11.5</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1937</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">11.6</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1938</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1939</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">11.5</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1940</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1941</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1942</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1943</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">11.5</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1944</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1945</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1946</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1947</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1948</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">11.5</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1949</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1950</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1951</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1952</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">11.4</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1953</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1954</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1955</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">11.3</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1956</td>
+<td class="lt-stats-45242">10.1</td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1957</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1958</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">11.3</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1959</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1960</td>
+<td class="lt-stats-45242">10</td>
+<td class="lt-stats-45242">11.3</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1961</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">11.2</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1962</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1963</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1964</td>
+<td class="lt-stats-45242">10.06</td>
+<td class="lt-stats-45242">11.2</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1965</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">11.1</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1966</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1967</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">11.1</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1968</td>
+<td class="lt-stats-45242">9.9</td>
+<td class="lt-stats-45242">11</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1969</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242"> </td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1970</td>
+<td class="lt-stats-45242"> </td>
+<td class="lt-stats-45242">11</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1972</td>
+<td class="lt-stats-45242">10.07</td>
+<td class="lt-stats-45242">11</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1973</td>
+<td class="lt-stats-45242">10.15</td>
+<td class="lt-stats-45242">10.9</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1976</td>
+<td class="lt-stats-45242">10.06</td>
+<td class="lt-stats-45242">11.01</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1977</td>
+<td class="lt-stats-45242">9.98</td>
+<td class="lt-stats-45242">10.88</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1978</td>
+<td class="lt-stats-45242">10.07</td>
+<td class="lt-stats-45242">10.94</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1979</td>
+<td class="lt-stats-45242">10.01</td>
+<td class="lt-stats-45242">10.97</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1980</td>
+<td class="lt-stats-45242">10.02</td>
+<td class="lt-stats-45242">10.93</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1981</td>
+<td class="lt-stats-45242">10</td>
+<td class="lt-stats-45242">10.9</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1982</td>
+<td class="lt-stats-45242">10</td>
+<td class="lt-stats-45242">10.88</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1983</td>
+<td class="lt-stats-45242">9.93</td>
+<td class="lt-stats-45242">10.79</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1984</td>
+<td class="lt-stats-45242">9.96</td>
+<td class="lt-stats-45242">10.76</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1987</td>
+<td class="lt-stats-45242">9.83</td>
+<td class="lt-stats-45242">10.86</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1988</td>
+<td class="lt-stats-45242">9.92</td>
+<td class="lt-stats-45242">10.49</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1989</td>
+<td class="lt-stats-45242">9.94</td>
+<td class="lt-stats-45242">10.78</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1990</td>
+<td class="lt-stats-45242">9.96</td>
+<td class="lt-stats-45242">10.82</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1991</td>
+<td class="lt-stats-45242">9.86</td>
+<td class="lt-stats-45242">10.79</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1992</td>
+<td class="lt-stats-45242">9.93</td>
+<td class="lt-stats-45242">10.82</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1993</td>
+<td class="lt-stats-45242">9.87</td>
+<td class="lt-stats-45242">10.82</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1994</td>
+<td class="lt-stats-45242">9.85</td>
+<td class="lt-stats-45242">10.77</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1995</td>
+<td class="lt-stats-45242">9.91</td>
+<td class="lt-stats-45242">10.84</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1996</td>
+<td class="lt-stats-45242">9.84</td>
+<td class="lt-stats-45242">10.82</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1997</td>
+<td class="lt-stats-45242">9.86</td>
+<td class="lt-stats-45242">10.76</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1998</td>
+<td class="lt-stats-45242">9.86</td>
+<td class="lt-stats-45242">10.65</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">1999</td>
+<td class="lt-stats-45242">9.79</td>
+<td class="lt-stats-45242">10.7</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2000</td>
+<td class="lt-stats-45242">9.86</td>
+<td class="lt-stats-45242">10.78</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2001</td>
+<td class="lt-stats-45242">9.88</td>
+<td class="lt-stats-45242">10.82</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2002</td>
+<td class="lt-stats-45242">9.78</td>
+<td class="lt-stats-45242">10.91</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2003</td>
+<td class="lt-stats-45242">9.93</td>
+<td class="lt-stats-45242">10.86</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2004</td>
+<td class="lt-stats-45242">9.85</td>
+<td class="lt-stats-45242">10.77</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2005</td>
+<td class="lt-stats-45242">9.77</td>
+<td class="lt-stats-45242">10.84</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2006</td>
+<td class="lt-stats-45242">9.77</td>
+<td class="lt-stats-45242">10.82</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2007</td>
+<td class="lt-stats-45242">9.74</td>
+<td class="lt-stats-45242">10.89</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2008</td>
+<td class="lt-stats-45242">9.69</td>
+<td class="lt-stats-45242">10.78</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2009</td>
+<td class="lt-stats-45242">9.58</td>
+<td class="lt-stats-45242">10.64</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2010</td>
+<td class="lt-stats-45242">9.78</td>
+<td class="lt-stats-45242">10.78</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2011</td>
+<td class="lt-stats-45242">9.76</td>
+<td class="lt-stats-45242">10.7</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2012</td>
+<td class="lt-stats-45242">9.63</td>
+<td class="lt-stats-45242">10.7</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2013</td>
+<td class="lt-stats-45242">9.77</td>
+<td class="lt-stats-45242">10.71</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2014</td>
+<td class="lt-stats-45242">9.77</td>
+<td class="lt-stats-45242">10.8</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2015</td>
+<td class="lt-stats-45242">9.74</td>
+<td class="lt-stats-45242">10.74</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2016</td>
+<td class="lt-stats-45242">9.8</td>
+<td class="lt-stats-45242">10.7</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2017</td>
+<td class="lt-stats-45242">9.82</td>
+<td class="lt-stats-45242">10.71</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2018</td>
+<td class="lt-stats-45242">9.79</td>
+<td class="lt-stats-45242">10.85</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2019</td>
+<td class="lt-stats-45242">9.76</td>
+<td class="lt-stats-45242">10.71</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">2020</td>
+<td class="lt-stats-45242">9.86</td>
+<td class="lt-stats-45242">10.85</td>
+</tr>
+</tbody>
+</table>
+</div></div><div class="mt-section" id="section_9"><span id="Data_used_in_this_page.2C_birth_weight_by_lead_exposure"></span><h3 class="lt-stats-45242 editable" id="ch162h7">Data used in this page, birth weight by lead exposure</h3>
+<table class="mt-responsive-table">
+<thead>
+<tr>
+<td class="lt-stats-45242"><strong>CityTown</strong></td>
+<td class="lt-stats-45242"><strong>Core</strong></td>
+<td class="lt-stats-45242"><strong>Population</strong></td>
+<td class="lt-stats-45242"><strong>NTested</strong></td>
+<td class="lt-stats-45242"><strong>HiLead</strong></td>
+<td class="lt-stats-45242"><strong>Births</strong></td>
+<td class="lt-stats-45242"><strong>LowBirthWeight</strong></td>
+<td class="lt-stats-45242"><strong>InfantDeaths</strong></td>
+</tr>
+</thead>
+<colgroup>
+</colgroup>
+<colgroup>
+</colgroup>
+<colgroup>
+</colgroup>
+<colgroup>
+</colgroup>
+<colgroup>
+</colgroup>
+<colgroup>
+</colgroup>
+<tbody>
+<tr>
+<td class="lt-stats-45242">Barrington</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">16819</td>
+<td class="lt-stats-45242">237</td>
+<td class="lt-stats-45242">13</td>
+<td class="lt-stats-45242">785</td>
+<td class="lt-stats-45242">54</td>
+<td class="lt-stats-45242">1</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Bristol</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">22649</td>
+<td class="lt-stats-45242">308</td>
+<td class="lt-stats-45242">24</td>
+<td class="lt-stats-45242">1180</td>
+<td class="lt-stats-45242">77</td>
+<td class="lt-stats-45242">5</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Burrillville</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">15796</td>
+<td class="lt-stats-45242">177</td>
+<td class="lt-stats-45242">29</td>
+<td class="lt-stats-45242">824</td>
+<td class="lt-stats-45242">44</td>
+<td class="lt-stats-45242">8</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Central Falls</td>
+<td class="lt-stats-45242">y</td>
+<td class="lt-stats-45242">18928</td>
+<td class="lt-stats-45242">416</td>
+<td class="lt-stats-45242">109</td>
+<td class="lt-stats-45242">1641</td>
+<td class="lt-stats-45242">141</td>
+<td class="lt-stats-45242">11</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Charlestown</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">7859</td>
+<td class="lt-stats-45242">93</td>
+<td class="lt-stats-45242">7</td>
+<td class="lt-stats-45242">408</td>
+<td class="lt-stats-45242">22</td>
+<td class="lt-stats-45242">1</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Coventry</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">33668</td>
+<td class="lt-stats-45242">387</td>
+<td class="lt-stats-45242">20</td>
+<td class="lt-stats-45242">1946</td>
+<td class="lt-stats-45242">111</td>
+<td class="lt-stats-45242">7</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Cranston</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">79269</td>
+<td class="lt-stats-45242">891</td>
+<td class="lt-stats-45242">82</td>
+<td class="lt-stats-45242">4203</td>
+<td class="lt-stats-45242">298</td>
+<td class="lt-stats-45242">20</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Cumberland</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">31840</td>
+<td class="lt-stats-45242">381</td>
+<td class="lt-stats-45242">16</td>
+<td class="lt-stats-45242">1669</td>
+<td class="lt-stats-45242">98</td>
+<td class="lt-stats-45242">8</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">East Greenwich</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">12948</td>
+<td class="lt-stats-45242">158</td>
+<td class="lt-stats-45242">3</td>
+<td class="lt-stats-45242">598</td>
+<td class="lt-stats-45242">41</td>
+<td class="lt-stats-45242">3</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">East Providence</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">48688</td>
+<td class="lt-stats-45242">583</td>
+<td class="lt-stats-45242">51</td>
+<td class="lt-stats-45242">2688</td>
+<td class="lt-stats-45242">183</td>
+<td class="lt-stats-45242">11</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Exeter</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">6045</td>
+<td class="lt-stats-45242">73</td>
+<td class="lt-stats-45242">2</td>
+<td class="lt-stats-45242">362</td>
+<td class="lt-stats-45242">6</td>
+<td class="lt-stats-45242">1</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Foster</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">4274</td>
+<td class="lt-stats-45242">55</td>
+<td class="lt-stats-45242">1</td>
+<td class="lt-stats-45242">208</td>
+<td class="lt-stats-45242">9</td>
+<td class="lt-stats-45242">0</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Glocester</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">9948</td>
+<td class="lt-stats-45242">80</td>
+<td class="lt-stats-45242">3</td>
+<td class="lt-stats-45242">508</td>
+<td class="lt-stats-45242">32</td>
+<td class="lt-stats-45242">5</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Hopkintown</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">7836</td>
+<td class="lt-stats-45242">82</td>
+<td class="lt-stats-45242">5</td>
+<td class="lt-stats-45242">484</td>
+<td class="lt-stats-45242">34</td>
+<td class="lt-stats-45242">3</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Jamestown</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">5622</td>
+<td class="lt-stats-45242">51</td>
+<td class="lt-stats-45242">14</td>
+<td class="lt-stats-45242">215</td>
+<td class="lt-stats-45242">13</td>
+<td class="lt-stats-45242">0</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Johnston</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">28195</td>
+<td class="lt-stats-45242">333</td>
+<td class="lt-stats-45242">15</td>
+<td class="lt-stats-45242">1582</td>
+<td class="lt-stats-45242">102</td>
+<td class="lt-stats-45242">6</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Lincoln</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">20898</td>
+<td class="lt-stats-45242">238</td>
+<td class="lt-stats-45242">20</td>
+<td class="lt-stats-45242">962</td>
+<td class="lt-stats-45242">52</td>
+<td class="lt-stats-45242">4</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Little Compton</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">3593</td>
+<td class="lt-stats-45242">48</td>
+<td class="lt-stats-45242">3</td>
+<td class="lt-stats-45242">134</td>
+<td class="lt-stats-45242">7</td>
+<td class="lt-stats-45242">0</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Middletown</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">17334</td>
+<td class="lt-stats-45242">204</td>
+<td class="lt-stats-45242">12</td>
+<td class="lt-stats-45242">1147</td>
+<td class="lt-stats-45242">52</td>
+<td class="lt-stats-45242">7</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Narragansett</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">16361</td>
+<td class="lt-stats-45242">173</td>
+<td class="lt-stats-45242">10</td>
+<td class="lt-stats-45242">728</td>
+<td class="lt-stats-45242">42</td>
+<td class="lt-stats-45242">3</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Newport</td>
+<td class="lt-stats-45242">y</td>
+<td class="lt-stats-45242">26475</td>
+<td class="lt-stats-45242">356</td>
+<td class="lt-stats-45242">49</td>
+<td class="lt-stats-45242">1713</td>
+<td class="lt-stats-45242">113</td>
+<td class="lt-stats-45242">7</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">New Shoreham</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">1010</td>
+<td class="lt-stats-45242">11</td>
+<td class="lt-stats-45242">0</td>
+<td class="lt-stats-45242">69</td>
+<td class="lt-stats-45242">4</td>
+<td class="lt-stats-45242">1</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">North Kingstown</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">26326</td>
+<td class="lt-stats-45242">378</td>
+<td class="lt-stats-45242">20</td>
+<td class="lt-stats-45242">1486</td>
+<td class="lt-stats-45242">76</td>
+<td class="lt-stats-45242">7</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">North Providence</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">32411</td>
+<td class="lt-stats-45242">311</td>
+<td class="lt-stats-45242">18</td>
+<td class="lt-stats-45242">1679</td>
+<td class="lt-stats-45242">145</td>
+<td class="lt-stats-45242">13</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">North Smithfield</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">10618</td>
+<td class="lt-stats-45242">106</td>
+<td class="lt-stats-45242">5</td>
+<td class="lt-stats-45242">472</td>
+<td class="lt-stats-45242">37</td>
+<td class="lt-stats-45242">3</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Pawtucket</td>
+<td class="lt-stats-45242">y</td>
+<td class="lt-stats-45242">72958</td>
+<td class="lt-stats-45242">1125</td>
+<td class="lt-stats-45242">165</td>
+<td class="lt-stats-45242">5086</td>
+<td class="lt-stats-45242">398</td>
+<td class="lt-stats-45242">36</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Portsmouth</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">17149</td>
+<td class="lt-stats-45242">206</td>
+<td class="lt-stats-45242">9</td>
+<td class="lt-stats-45242">940</td>
+<td class="lt-stats-45242">41</td>
+<td class="lt-stats-45242">6</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Providence</td>
+<td class="lt-stats-45242">y</td>
+<td class="lt-stats-45242">173618</td>
+<td class="lt-stats-45242">3082</td>
+<td class="lt-stats-45242">770</td>
+<td class="lt-stats-45242">13439</td>
+<td class="lt-stats-45242">1160</td>
+<td class="lt-stats-45242">128</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Richmond</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">7222</td>
+<td class="lt-stats-45242">102</td>
+<td class="lt-stats-45242">6</td>
+<td class="lt-stats-45242">480</td>
+<td class="lt-stats-45242">19</td>
+<td class="lt-stats-45242">2</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Scituate</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">10324</td>
+<td class="lt-stats-45242">133</td>
+<td class="lt-stats-45242">6</td>
+<td class="lt-stats-45242">508</td>
+<td class="lt-stats-45242">39</td>
+<td class="lt-stats-45242">2</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Smithfield</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">20613</td>
+<td class="lt-stats-45242">211</td>
+<td class="lt-stats-45242">5</td>
+<td class="lt-stats-45242">865</td>
+<td class="lt-stats-45242">40</td>
+<td class="lt-stats-45242">4</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">South Kingstown</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">27921</td>
+<td class="lt-stats-45242">379</td>
+<td class="lt-stats-45242">35</td>
+<td class="lt-stats-45242">1330</td>
+<td class="lt-stats-45242">72</td>
+<td class="lt-stats-45242">10</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Tiverton</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">15260</td>
+<td class="lt-stats-45242">174</td>
+<td class="lt-stats-45242">14</td>
+<td class="lt-stats-45242">516</td>
+<td class="lt-stats-45242">29</td>
+<td class="lt-stats-45242">3</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Warren</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">11360</td>
+<td class="lt-stats-45242">134</td>
+<td class="lt-stats-45242">17</td>
+<td class="lt-stats-45242">604</td>
+<td class="lt-stats-45242">42</td>
+<td class="lt-stats-45242">1</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Warwick</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">85808</td>
+<td class="lt-stats-45242">973</td>
+<td class="lt-stats-45242">60</td>
+<td class="lt-stats-45242">4671</td>
+<td class="lt-stats-45242">286</td>
+<td class="lt-stats-45242">26</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Westerly</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">22966</td>
+<td class="lt-stats-45242">140</td>
+<td class="lt-stats-45242">11</td>
+<td class="lt-stats-45242">1431</td>
+<td class="lt-stats-45242">85</td>
+<td class="lt-stats-45242">7</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">West Greenwich</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">5085</td>
+<td class="lt-stats-45242">68</td>
+<td class="lt-stats-45242">1</td>
+<td class="lt-stats-45242">316</td>
+<td class="lt-stats-45242">15</td>
+<td class="lt-stats-45242">0</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">West Warwick</td>
+<td class="lt-stats-45242">n</td>
+<td class="lt-stats-45242">29581</td>
+<td class="lt-stats-45242">426</td>
+<td class="lt-stats-45242">34</td>
+<td class="lt-stats-45242">2058</td>
+<td class="lt-stats-45242">162</td>
+<td class="lt-stats-45242">17</td>
+</tr>
+<tr>
+<td class="lt-stats-45242">Woonsoket</td>
+<td class="lt-stats-45242">y</td>
+<td class="lt-stats-45242">43224</td>
+<td class="lt-stats-45242">794</td>
+<td class="lt-stats-45242">119</td>
+<td class="lt-stats-45242">2872</td>
+<td class="lt-stats-45242">213</td>
+<td class="lt-stats-45242">22</td>
+</tr>
+</tbody>
+</table>
+<p class="lt-stats-45242">Data in this page, Do Democrats prefer cats?</p>
+</div>
+
+</div><hr><small>Personal study copy from stats.libretexts.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

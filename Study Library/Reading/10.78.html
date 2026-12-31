@@ -1,0 +1,220 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>6.1.1 Joint Distributions and Independence</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter6/6_1_1_joint_distributions_independence.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>6.1.1 Joint Distributions and Independence</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>6.1.1 Joint Distributions and Independence</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+<p>
+
+For three or more random variables, the joint PDF, joint PMF, and joint CDF are defined in a similar way to what we have already seen for the case of two random variables. Let $X_1$, $X_2$, $\cdots$, $X_n$ be $n$ discrete random variables. The joint PMF of  $X_1$, $X_2$, $\cdots$, $X_n$ is defined as
+
+\begin{align}%\label{}
+
+\nonumber  P_{X_1,X_2,...,X_n}(x_1,x_2,...,x_n)=P(X_1=x_1,X_2=x_2,...,X_n=x_n).
+
+\end{align}
+
+For $n$ jointly continuous random variables $X_1$, $X_2$, $\cdots$, $X_n$, the joint PDF is defined to be the function $f_{X_1X_2...X_n}(x_1,x_2,...,x_n)$ such that the probability of any set $A \subset \mathbb{R}^n$ is given by the integral of the PDF over the set $A$. In particular, for a set $A \in \mathbb{R}^n$, we can write
+
+\begin{align}%\label{}
+
+\nonumber  P\bigg((X_1,X_2,\cdots,X_n) \in A \bigg)=\int \cdots\int \limits_A\cdots  \int  f_{X_1X_2 \cdots X_n}(x_1,x_2, \cdots ,x_n) dx_1dx_2 \cdots dx_n.
+
+\end{align}
+
+The marginal PDF of $X_i$ can be obtained by integrating all other $X_j$'s. For example,
+
+\begin{align}%\label{}
+
+\nonumber  f_{X_1}(x_1)=\int_{-\infty}^{\infty} \cdots \int_{-\infty}^{\infty}   f_{X_1X_2...X_n}(x_1,x_2,...,x_n) dx_2 \cdots dx_n.
+
+\end{align}
+
+The joint CDF of $n$ random variables $X_1$, $X_2$,...,$X_n$ is defined as
+
+\begin{align}%\label{}
+
+\nonumber  F_{X_1,X_2,...,X_n}(x_1,x_2,...,x_n)=P(X_1 \leq x_1,X_2 \leq x_2,...,X_n \leq x_n).
+
+\end{align}
+
+</p>
+<!-- Begin Example -->
+<hr/><span class="example">Example </span><br/>
+
+Let $X, Y$ and $Z$ be three jointly continuous random variables with joint PDF
+
+\begin{equation}
+
+ \nonumber f_{XYZ}(x,y,z) = \left\{
+
+  \begin{array}{l l}
+
+     c(x+2y+3z) &amp;  \quad 0 \leq x,y,z \leq 1  \\
+
+      &amp;  \quad   \\
+
+    0 &amp;  \quad \text{otherwise}
+
+  \end{array} \right.
+
+\end{equation}
+
+<ol>
+<li> Find the constant $c$.</li>
+<li> Find the marginal PDF of $X$.</li>
+</ol>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+<ol><li><br/>
+
+   \begin{align}%\label{}
+
+  \nonumber  1&amp;=\int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} f_{XYZ}(x,y,z)dxdydz\\
+
+  \nonumber  &amp;=\int_{0}^{1} \int_{0}^{1} \int_{0}^{1} c(x+2y+3z) \hspace{5pt} dxdydz\\
+
+  \nonumber  &amp;=\int_{0}^{1} \int_{0}^{1} c\left(\frac{1}{2}+2y+3z\right)  \hspace{5pt} dydz\\
+
+  \nonumber  &amp;=\int_{0}^{1} c\left(\frac{3}{2}+3z\right)  \hspace{5pt} dz\\
+
+  \nonumber  &amp;=3c.
+
+  \end{align}
+
+  Thus, $c=\frac{1}{3}$.
+
+	</li>
+<li>
+
+  To find the marginal PDF of $X$, we note that $R_X=[0,1]$. For $0 \leq x \leq 1$, we can write
+
+  \begin{align}%\label{}
+
+  \nonumber  f_X(x)&amp;=\int_{-\infty}^{\infty} \int_{-\infty}^{\infty} f_{XYZ}(x,y,z)dydz\\
+
+  \nonumber  &amp;=\int_{0}^{1} \int_{0}^{1}  \frac{1}{3}(x+2y+3z) \hspace{5pt} dydz\\
+
+  \nonumber  &amp;=\int_{0}^{1} \frac{1}{3}(x+1+3z)  \hspace{5pt} dz\\
+
+  \nonumber  &amp;=\frac{1}{3}\left(x+\frac{5}{2}\right).
+
+  \end{align}
+
+  Thus,
+
+  \begin{equation}
+
+  \nonumber f_X(x) = \left\{
+
+  \begin{array}{l l}
+
+    \frac{1}{3}\left(x+\frac{5}{2}\right)  &amp;  \quad  0 \leq x \leq 1 \\
+
+      &amp;  \quad   \\
+
+    0 &amp;  \quad \text{otherwise}
+
+  \end{array} \right.
+
+  \end{equation}
+
+	</li></ol>
+</li></ul></details></div><hr/><br/>
+<br/>
+<!-- /End Example -->
+<b>Independence:</b> The idea of independence is exactly the same as what we have seen before. We restate it here in terms of the joint PMF, joint PDF, and joint CDF. Random variables $X_1$, $X_2$, $...$ , $X_n$ are independent, if for all $(x_1, x_2, ..., x_n) \in \mathbb{R}^n$,
+
+\begin{align}%\label{}
+
+\nonumber  F_{X_1, X_2, ..., X_n}(x_1, x_2, ..., x_n)= F_{X_1}(x_1)F_{X_2}(x_2) \cdots F_{X_n}(x_n).
+
+\end{align}
+
+Equivalently, if  $X_1$, $X_2$, ..., $X_n$ are discrete, then they are independent if for all $(x_1, x_2, ..., x_n) \in \mathbb{R}^n$, we have
+
+\begin{align}%\label{}
+
+\nonumber  P_{X_1, X_2, ..., X_n}(x_1, x_2, ..., x_n)= P_{X_1}(x_1)P_{X_2}(x_2) \cdots P_{X_n}(x_n).
+
+\end{align}
+
+If  $X_1$, $X_2$, ..., $X_n$ are continuous, then they are independent if for all $(x_1, x_2, ..., x_n) \in \mathbb{R}^n$, we have
+
+\begin{align}%\label{}
+
+\nonumber  f_{X_1,X_2, ..., X_n}(x_1, x_2, ..., x_n)= f_{X_1}(x_1)f_{X_2}(x_2) \cdots f_{X_n}(x_n).
+
+\end{align}
+
+If random variables $X_1$, $X_2$, ..., $X_n$ are independent, then we have
+
+\begin{align}%\label{}
+
+\nonumber  E[X_1 X_2 \cdots X_n]=E[X_1]E[X_2] \cdots E[X_n].
+
+\end{align}
+
+
+
+In some situations we are dealing with random variables that are independent and are also identically distributed, i.e, they have the same CDFs. It is usually easier to deal with such random variables, since independence and being identically distributed often simplify the analysis. We will see examples of such analyses shortly.
+
+
+
+<div class="cbox">
+<span class="definition">Definition </span>.
+
+Random variables $X_1$, $X_2$, ..., $X_n$ are said to be <b>independent and identically distributed (i.i.d.)</b> if they are <i>independent</i>, and they have the <i>same marginal distributions</i>:
+
+\begin{align}%\label{}
+
+\nonumber  F_{X_1}(x)=F_{X_2}(x)=...=F_{X_n}(x), \textrm{ for all }x \in \mathbb{R}.
+
+\end{align}
+
+</div><br/>
+
+
+
+For example, if random variables $X_1$, $X_2$, ..., $X_n$ are i.i.d., they will have the same means and variances, so we can write
+
+\begin{align}%\label{}
+
+\nonumber  E[X_1 X_2 \cdots X_n]&amp;=E[X_1]E[X_2] \cdots E[X_n] &amp;(\textrm{because the $X_i$'s are indepenednt})\\
+
+ &amp;= E[X_1]E[X_1] \cdots E[X_1]&amp;(\textrm{because the $X_i$'s are identically distributed})\\
+
+ &amp;=E[X_1]^n.
+
+\end{align}
+
+
+
+
+
+<!-- /Section Content -->
+<div class="thinblock">
+<div class="left"><a>← </a><a id="previous">previous</a></div>
+<div class="right"><a href="10.79.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

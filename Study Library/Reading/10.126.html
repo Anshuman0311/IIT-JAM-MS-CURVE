@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>8.5.1 Simple Linear Regression Model</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter8/8_5_1_simple_linear_regression_model.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>8.5.1 Simple Linear Regression Model</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>8.5.1 Simple Linear Regression Model</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+<p>Here, we provide a model that is called the <b>simple linear regression</b> model. Our model is
+
+\begin{align}
+
+   Y_i = \beta_0+\beta_1 x_i +\epsilon_i,
+
+\end{align}
+
+where we model $\epsilon_i$'s as independent and zero-mean normal random variables,
+
+\begin{align}
+
+   \epsilon_i \sim N(0,\sigma^2).
+
+\end{align}
+
+The parameters $\beta_0$, $\beta_1$, and $\sigma^2$ are considered fixed but unknown. The assumption is that we have data points $(x_1,y_1)$, $(x_2,y_2)$, $\cdots$, $(x_n,y_n)$ and our goal is to find the "best" values for  $\beta_0$ and $\beta_1$ resulting in the line that provides the "best" fit for the data points. Here, $y_i$'s are the observed values of the random variables $Y_i$'s. To have a well-defined problem we add the following assumptions. We assume $n \geq 3$. We also assume that not all $x_i$'s are identical.
+
+</p>
+<p>There are several common methods for finding good values for $\beta_0$ and $\beta_1$. These methods will result in the same answers; however, they are philosophically based on different ideas. Here, we will provide two methods for estimating $\beta_0$ and $\beta_1$. A third method will be discussed in the Solved Problems section.
+
+</p>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.125.html" id="previous">previous</a></div>
+<div class="right"><a id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

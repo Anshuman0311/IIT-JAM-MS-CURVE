@@ -1,0 +1,319 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>16.4: Spearman and other correlations - Statistics LibreTexts</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://stats.libretexts.org/Bookshelves/Applied_Statistics/Mikes_Biostatistics_Book_%28Dohm%29/16%3A_Correlation_Similarity_and_Distance/16.4%3A_Spearman_and_other_correlations" target="_blank" rel="noopener">stats.libretexts.org · original online ↗</a><br>16.4: Spearman and other correlations - Statistics LibreTexts</small><div>
+<div class="mt-section" id="section_1"><span id="Introduction"></span><h3 class="lt-stats-45244 editable" id="ch164h1">Introduction</h3>
+<p class="lt-stats-45244">Pearson product moment <strong><b>correlation</b></strong> is used to describe the level of linear association between two variables. There are many types of correlation estimators in addition to the familiar <a title="16.1: Product-moment correlation">Product Moment Correlation, \(r\)</a>.</p>
+</div><div class="mt-section" id="section_2"><span id="Spearman_rank_correlation"></span><h3 class="lt-stats-45244 editable" id="ch164h2">Spearman rank correlation</h3>
+<p class="lt-stats-45244">If you take the ranks for \(X_{1}\) and the ranks for \(X_{2}\), the correlation of ranks is called <strong><b>Spearman rank correlation</b></strong>, \(r_{s}\). Spearman correlation is a nonparametric statistic. Like the product moment correlation, it can take values between \(-1\) and \(+1\).</p>
+<p class="lt-stats-45244">For variables \(X_{1}\) and \(X_{2}\), the rank order correlation may be calculated on the ranks as \[\rho = 1 - \frac{6 \sum d_{i}^{2}}{n \left(n^{2}-1\right)} \nonumber\]</p>
+<p class="lt-stats-45244">where \(d_{i}\) is the difference between the ranks of \(X_{1}\) and \(X_{2}\) for each experimental unit. This formula assumes that there are no tied ranks; if there are, use the equation for the product moment correlation instead (but on the ranks).</p>
+<p class="lt-stats-45244">R commander has an option to calculate the Spearman rank correlation simply by selecting the check box in the correlation sub menu. However, if the data set is small, it may be easier to just run the correlation in the script window.</p>
+<p class="lt-stats-45244">Our example for the product moment correlation was between <em><em>Drosophila</em></em> fly wing length and wing area (Table \(1\)).</p>
+<table class="mt-responsive-table">
+<caption>Table \(1\). Fly wing lengths and area, units mm and mm<sup>2</sup>, respectively (Dohm pers obs.)</caption>
+<colgroup>
+</colgroup>
+<tbody>
+<tr>
+<td class="lt-stats-45244">Obs</td>
+<td class="lt-stats-45244">Student</td>
+<td class="lt-stats-45244">Length</td>
+<td class="lt-stats-45244">Area</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">1</td>
+<td class="lt-stats-45244">S01</td>
+<td class="lt-stats-45244">1.524</td>
+<td class="lt-stats-45244">0.446</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">2</td>
+<td class="lt-stats-45244">S01</td>
+<td class="lt-stats-45244">2.202</td>
+<td class="lt-stats-45244">0.876</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">3</td>
+<td class="lt-stats-45244">S01</td>
+<td class="lt-stats-45244">1.52</td>
+<td class="lt-stats-45244">0.39</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">4</td>
+<td class="lt-stats-45244">S01</td>
+<td class="lt-stats-45244">1.62</td>
+<td class="lt-stats-45244">0.51</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">5</td>
+<td class="lt-stats-45244">S01</td>
+<td class="lt-stats-45244">1.71</td>
+<td class="lt-stats-45244">0.736</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">6</td>
+<td class="lt-stats-45244">S03</td>
+<td class="lt-stats-45244">1.551</td>
+<td class="lt-stats-45244">0.453</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">7</td>
+<td class="lt-stats-45244">S03</td>
+<td class="lt-stats-45244">2.228</td>
+<td class="lt-stats-45244">0.882</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">8</td>
+<td class="lt-stats-45244">S03</td>
+<td class="lt-stats-45244">1.46</td>
+<td class="lt-stats-45244">0.394</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">9</td>
+<td class="lt-stats-45244">S03</td>
+<td class="lt-stats-45244">1.659</td>
+<td class="lt-stats-45244">0.503</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">10</td>
+<td class="lt-stats-45244">S03</td>
+<td class="lt-stats-45244">1.719</td>
+<td class="lt-stats-45244">0.535</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">11</td>
+<td class="lt-stats-45244">S05</td>
+<td class="lt-stats-45244">1.534</td>
+<td class="lt-stats-45244">0.441</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">12</td>
+<td class="lt-stats-45244">S05</td>
+<td class="lt-stats-45244">2.223</td>
+<td class="lt-stats-45244">0.889</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">13</td>
+<td class="lt-stats-45244">S05</td>
+<td class="lt-stats-45244">1.49</td>
+<td class="lt-stats-45244">0.391</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">14</td>
+<td class="lt-stats-45244">S05</td>
+<td class="lt-stats-45244">1.633</td>
+<td class="lt-stats-45244">0.514</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">15</td>
+<td class="lt-stats-45244">S05</td>
+<td class="lt-stats-45244">1.704</td>
+<td class="lt-stats-45244">0.546</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">16</td>
+<td class="lt-stats-45244">S08</td>
+<td class="lt-stats-45244">1.551</td>
+<td class="lt-stats-45244">0.453</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">17</td>
+<td class="lt-stats-45244">S08</td>
+<td class="lt-stats-45244">2.228</td>
+<td class="lt-stats-45244">0.882</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">18</td>
+<td class="lt-stats-45244">S08</td>
+<td class="lt-stats-45244">1.468</td>
+<td class="lt-stats-45244">0.394</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">19</td>
+<td class="lt-stats-45244">S08</td>
+<td class="lt-stats-45244">1.659</td>
+<td class="lt-stats-45244">0.503</td>
+</tr>
+<tr>
+<td class="lt-stats-45244">20</td>
+<td class="lt-stats-45244">S08</td>
+<td class="lt-stats-45244">1.719</td>
+<td class="lt-stats-45244">0.535</td>
+</tr>
+</tbody>
+</table>
+<p class="lt-stats-45244">Data were collected by image analysis (ImageJ) of fixed wings to glass slides.</p>
+<p class="lt-stats-45244">Here’s the scatterplot of the ranks of fly wing length and fly wing area (Fig. \(1\)).</p>
+<figure><img alt="Scatter plot of wing area vs. wing length." class="internal" src="fig/e02ab8e0fb97c94c.png"/>
+<figcaption>Figure \(1\): Drosophila wing area (mm<sup>2</sup>) by wing length (mm).</figcaption>
+</figure>
+<p class="lt-stats-45244">A nonparametric alternative to the product moment correlation, the Spearman Rank correlation can be obtained directly. The Spearman correlation involves ranking the data, i.e., converting <a title="3.1: Data types">data types</a>, from ratio scale data to ordinal scale, then applying the same formula used for the Product moment correlation to the ranked data. The Spearman correlation would be the choice for testing linear association between two ordinal type variables. It is also appropriate in lieu of the parametric product moment correlation when the statistical assumptions are not met, e.g., <a title="13.3: Test assumption of normality">normality assumption</a>.</p>
+</div><div class="mt-section" id="section_3"><span id="R_code"></span><h3 class="lt-stats-45244 editable" id="ch164h3">R code</h3>
+<p class="lt-stats-45244">For the Spearman rank correlation, at the R prompt type</p>
+<pre>cor.test(Area, Length, alternative="two.sided", method="spearman")
+
+R returns with
+    Spearman's rank correlation rho
+
+data:  Area and Length
+S = 58.699, p-value = 5.139e-11
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+      rho 
+0.9558658</pre>
+<p class="lt-stats-45244">Alternatively, to calculate either correlation, use R Commander.</p>
+<p class="lt-stats-45244"><strong>Rcmdr: Statistics → Summaries→ Correlation test</strong></p>
+<div class="mt-section" id="section_4"><span id="Example"></span><h4 class="lt-stats-45244 editable"><strong>Example</strong></h4>
+<pre>BM=c(29,29,29,32,32,35,36,38,38,38,40)
+Matings=c(0,2,4,4,2,6,3,3,5,8,6)
+
+cor.test(BM,Matings, method="spearman")
+Warning in cor.test.default(BM, Matings, method = "spearman") :
+  Cannot compute exact p-value with ties
+
+        Spearman's rank correlation rho
+
+data:  BM and Matings
+S = 77.7888, p-value = 0.03163
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+      rho 
+0.6464143</pre>
+<pre>cor.test(BM,Matings, method="pearson")
+
+        Pearson's product-moment correlation
+
+data:  BM and Matings
+t = 2.6728, df = 9, p-value = 0.02551
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.1087245 0.9042515
+sample estimates:
+      cor 
+0.6652136</pre>
+</div></div><div class="mt-section" id="section_5"><span id="Other_correlations"></span><h3 class="lt-stats-45244 editable" id="ch164h4">Other correlations</h3>
+<div class="mt-section" id="section_6"><span id="Kendall.E2.80.99s_tau"></span><h4 class="lt-stats-45244 editable"><strong>Kendall’s tau</strong></h4>
+<p class="lt-stats-45244">Another nonparametric correlation is Kendall’s tau \((\tau)\). Rank the \(X_{1}\) values, then rank the \(X_{2}\) values. Count the number of \(X_{1}, X_{2}\) pairs that have the same rank (<strong>concordant pairs</strong>) and the number of \(X_{1}, X_{2}\) pairs that do not have the same rank (<strong>discordant pairs</strong>), Kendall’s tau is then</p>
+<p class="lt-stats-45244">\[\tau = \frac{(no. \ of \ concordant \ pairs) - (no. \ of \ discordant \ pairs)}{\frac{1}{2} (n-1)} \nonumber\]</p>
+<p class="lt-stats-45244">where \(n\) is the number of pairs.</p>
+<section class="box-definition">
+<div class="mt-section"><span id="Note:"></span><h5 class="box-legend lt-stats-45244 editable"><span class="lt-icon-default">Note:</span></h5>
+<p class="lt-stats-45244">The denominator for \(\tau\) is our familiar number of <strong>pairwise comparisons</strong> if we take \(k=n\)</p>
+</div></section>
+<p class="lt-stats-45244">We introduced concordant and discordant pairs when we presented  McNemar’s test and cross-classified experimental design in <a title="9.6: McNemar's test">Chapter 9.6</a>.</p>
+</div><div class="mt-section" id="section_7"><span id="Example:_Judging_of_Science_Fair_posters"></span><h4 class="lt-stats-45244 editable"><strong>Example: Judging of Science Fair posters</strong></h4>
+<p class="lt-stats-45244">What is the <strong>agreement</strong> between two judges, <strong>A</strong> and <strong>B</strong>, who evaluated the same science fair posters? Posters were evaluated on if the student’s project was hypothesis-based and judges used a <strong>Likert</strong>-like scale Strongly disagree (1), Somewhat disagree (2), Neutral (3), Somewhat agree (4), Strongly agree (5).</p>
+<table class="mt-responsive-table">
+<caption>Table \(2\). Two judges evaluated six posters for evidence of hypothesis-based project.</caption>
+<thead>
+<tr>
+<td class="mt-align-center lt-stats-45244"><strong>Poster</strong></td>
+<td class="mt-align-center lt-stats-45244"><strong>Judge.A</strong></td>
+<td class="mt-align-center lt-stats-45244"><strong>Judge.B</strong></td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="mt-align-center lt-stats-45244">1</td>
+<td class="mt-align-center lt-stats-45244">5</td>
+<td class="mt-align-center lt-stats-45244">4</td>
+</tr>
+<tr>
+<td class="mt-align-center lt-stats-45244">2</td>
+<td class="mt-align-center lt-stats-45244">2</td>
+<td class="mt-align-center lt-stats-45244">3</td>
+</tr>
+<tr>
+<td class="mt-align-center lt-stats-45244">3</td>
+<td class="mt-align-center lt-stats-45244">4</td>
+<td class="mt-align-center lt-stats-45244">2</td>
+</tr>
+<tr>
+<td class="mt-align-center lt-stats-45244">4</td>
+<td class="mt-align-center lt-stats-45244">3</td>
+<td class="mt-align-center lt-stats-45244">1</td>
+</tr>
+<tr>
+<td class="mt-align-center lt-stats-45244">5</td>
+<td class="mt-align-center lt-stats-45244">2</td>
+<td class="mt-align-center lt-stats-45244">1</td>
+</tr>
+<tr>
+<td class="mt-align-center lt-stats-45244">6</td>
+<td class="mt-align-center lt-stats-45244">4</td>
+<td class="mt-align-center lt-stats-45244">3</td>
+</tr>
+</tbody>
+</table>
+<p class="lt-stats-45244">A concordant pair represents a poster ranked higher by both judges, while a<strong> disconcordant pair</strong> is a poster ranked high by one judge but low by another judge. Poster 1 and poster 5 were concordant pairs.</p>
+<p class="lt-stats-45244">In R, it is simple to get this correlation directly by invoking the <code>cor.test</code> function and specifying the method equal to <code>kendall</code>. The <code>cor.test</code> assumes that the data are in a matrix, so use the <code>cbind</code> function to bind two vectors together – note the vectors need to have the same number of observations. If the data set is small, it is easier to just enter the data directly in the script window of R commander.</p>
+<pre>A = c(2,2,3,4,4,5)
+B = c(1,3,1,2,3,4)
+m = cbind(A,B)
+cor.test(A,B, method="kendall")
+  Cannot compute exact p-value with ties
+
+        Kendall's rank correlation tau
+
+data:  A and B
+z = 1.4113, p-value = 0.1581
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+      tau 
+0.5384615</pre>
+<p class="lt-stats-45244">End of R output</p>
+<p class="lt-stats-45244">There were no ties in this data set, but we can run the product moment correlation just for comparison:</p>
+<pre>cor.test(A,B, method="pearson")
+
+        Pearson's product-moment correlation
+
+data:  A and B
+t = 1.4649, df = 4, p-value = 0.2168
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.4239715  0.9478976
+sample estimates:
+      cor 
+0.5909091</pre>
+<p class="lt-stats-45244">End R output</p>
+</div><div class="mt-section" id="section_8"><span id="Tetrachoric_and_Polychoric_correlation"></span><h4 class="lt-stats-45244 editable"><strong>Tetrachoric and Polychoric correlation</strong></h4>
+<p class="lt-stats-45244"><strong>Tetrachoric correlations</strong> used for binomial outcomes (yes, no), <strong>polychoric correlation</strong> used for ordinal categorical data like the <a title="6.2: Ratios and probabilities">Likert scale</a>. Introduced by Karl Pearson, commonly applied correlation estimate for Item Analysis in psychometric research. Pyschometrics, a sub-discipline within psychology and now a significant part of education research, is about evaluating assessment tools.</p>
+<p class="lt-stats-45244">R package <code>psych</code>.</p>
+<div class="mt-section" id="section_9"><span id="R_code:_Tetrachoric_correlation"></span><h5 class="lt-stats-45244 editable"><strong>R code: Tetrachoric correlation</strong></h5>
+<pre>tetrachoric(x,y=NULL,correct=.5,smooth=TRUE,global=TRUE,weight=NULL,na.rm=TRUE,
+     delete=TRUE)</pre>
+</div><div class="mt-section" id="section_10"><span id="R_code:_Polychoric_correlation"></span><h5 class="lt-stats-45244 editable"><strong>R code: Polychoric correlation</strong></h5>
+<pre>polychoric(x,smooth=TRUE,global=TRUE,polycor=FALSE,ML=FALSE, std.err=FALSE, 
+     weight=NULL,correct=.5,progress=TRUE,na.rm=TRUE,  delete=TRUE)</pre>
+</div></div><div class="mt-section" id="section_11"><span id="Polyserial_correlation"></span><h4 class="lt-stats-45244 editable"><strong>Polyserial correlation</strong></h4>
+<p class="lt-stats-45244">R package <code>polychor</code>. Used to estimate linear association between a ratio scale variable and an ordinal variable.</p>
+<div class="mt-section" id="section_12"><span id="R_code:_Polyserial_correlation"></span><h5 class="lt-stats-45244 editable"><strong>R code: Polyserial correlation</strong></h5>
+<pre>polyserial(x,y)</pre>
+<p class="lt-stats-45244">Biserial correlation would be a special case of the polyserial correlation, where ordinal variable is replaced by a dichotomous (binomial) variable.</p>
+</div><div class="mt-section" id="section_13"><span id="R_code:_Polyserial_correlation_2"></span><h5 class="lt-stats-45244 editable"><strong>R code: Polyserial correlation</strong></h5>
+<pre>biserial(x,y)</pre>
+</div></div><div class="mt-section" id="section_14"><span id="Intra-class_correlation_coefficient"></span><h4 class="lt-stats-45244 editable" id="ICCch16">Intra-class correlation coefficient</h4>
+<p class="lt-stats-45244">Both the ICC and the product moment correlation, \(r\), which we introduced in <a title="16.1: Product-moment correlation">Chapter 16.1</a>, are measures of strength of linear association between two ratio scale variables (Jinyuan et al 2016). But ICC is more appropriate for association between <strong>repeat measures</strong> of the same thing, e.g., repeat measures of running speed. In contrast, the product moment correlation can be used to describe association between any two variables, e.g., between repeat measures of running speed, but also between say running speed and maximum jumping height. ICC is used when quantitative measures are organized into paired groups, e.g., before and after on same subjects, or cross-classified designs. ICC was introduced in <a title="12.3: Fixed effects, random effects, and ICC">Chapter 12.3</a> as part of discussion of repeated measures and random effects. ICC is used extensively to assess reliability of a measurement instrument (Shrout and Fleiss 1979; McGraw and Wong 1996).</p>
+<p class="lt-stats-45244">Example. Data from Table \(2\)</p>
+<pre>library(psych)
+ICC(myJudge, lmer=FALSE)</pre>
+<p class="lt-stats-45244">R output follows</p>
+<pre>Intraclass correlation coefficients 
+                         type  ICC   F df1 df2      p lower bound upper bound
+Single_raters_absolute   ICC1 0.40 2.3   5   6  0.166      -0.306        0.84
+Single_random_raters     ICC2 0.46 3.9   5   5  0.081      -0.093        0.85
+Single_fixed_raters      ICC3 0.59 3.9   5   5  0.081      -0.130        0.90
+Average_raters_absolute ICC1k 0.57 2.3   5   6  0.166      -0.880        0.91
+Average_random_raters   ICC2k 0.63 3.9   5   5  0.081      -0.205        0.92
+Average_fixed_raters    ICC3k 0.74 3.9   5   5  0.081      -0.299        0.95
+
+Number of subjects = 6 Number of Judges = 2
+See the help file for a discussion of the other 4 McGraw and Wong estimates</pre>
+<p class="lt-stats-45244">Lots of output, lots of “ICC”. However, rather than explaining each entry, reflect on the type and review the data. Were the posters evaluated repeatedly? Posters were evaluated twice, but only once per judge, so there is a repeated design with respect to the posters. Were judges randomly selected from a population of all possible judges? No evidence was provided to suggest this, so judges were a fixed factor (see <a title="12.3: Fixed effects, random effects, and ICC">Chapter 12.3</a> and <a title="14.3: Fixed effects, random effects">Chapter 14.3</a>). The six ICC estimates reported by R follow discussion in Shrout and Fliess (1979), and our description fits their Case 3: “Each target is rated by each of the same k judges, who are the only judges of interest (p. 421)” Thus, we find ICC for single fixed rater, ICC = 0.59. Note that we would fail to reject the hypothesis that the judges evaluations were associated.</p>
+</div></div><div class="mt-section" id="section_15"><span id="Questions"></span><h3 class="lt-stats-45244 editable" id="ch164h5">Questions</h3>
+<p class="lt-stats-45244">See <a class="link-https">Homework 9, Mike’s Workbook for biostatistics</a></p>
+</div>
+
+</div><hr><small>Personal study copy from stats.libretexts.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

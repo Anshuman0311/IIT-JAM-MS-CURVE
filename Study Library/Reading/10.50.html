@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>4.2.1 Uniform Distribution</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter4/4_2_1_uniform.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>4.2.1 Uniform Distribution</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+ <div class="left"><br/><h2>4.2.1 Uniform Distribution</h2></div>
+<div class="clear"></div>
+<p>We have already seen the uniform distribution. In particular, we have the following definition:</p>
+<div>
+<p>A continuous random variable $X$ is said to have a <i>Uniform</i> distribution over the interval $[a,b]$, 
+
+			shown as $X \sim Uniform(a,b)$, if its PDF is given by
+
+            \begin{equation}
+
+             \nonumber f_X(x) = \left\{
+
+              \begin{array}{l l}
+
+                \frac{1}{b-a} &amp; \quad  a &lt; x &lt; b\\
+
+                0 &amp; \quad x &lt; a \textrm{ or } x &gt; b
+
+              \end{array} \right.
+
+            \end{equation}
+
+			</p></div><br/>
+
+
+
+			We have already found the CDF and the expected value of the uniform distribution. In particular, we 
+
+			know that if $X \sim Uniform(a,b)$, then its CDF is given by 
+
+			<a href="10.45.html#ex64">equation 4.1 in example 4.1</a>, 
+
+			and its mean is given by
+
+			$$EX=\frac{a+b}{2}$$
+
+			To find the variance, we can find $EX^2$ using LOTUS:<br/><br/>
+<table>
+<tr>
+<td>$EX^2$</td>
+<td>$= \int_{-\infty}^{\infty} x^2f_X(x)dx$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\int_{a}^{b} x^2 \left(\frac{1}{b-a}\right) dx$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\frac{a^2+ab+b^2}{3}$.</td>
+</tr>
+</table><br/>
+
+			Therefore,
+
+			<table>
+<tr>
+<td>$\textrm{Var}(X)$</td>
+<td>$=EX^2-(EX)^2$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\frac{(b-a)^2}{12}$.</td>
+</tr>
+</table><br/>
+<hr/>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.49.html" id="previous">previous</a></div>
+<div class="right"><a href="10.51.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

@@ -1,0 +1,937 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>F distribution</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.statlect.com/probability-distributions/F-distribution" target="_blank" rel="noopener">www.statlect.com · original online ↗</a><br>F distribution</small><div>
+
+<div></div><h1 class="section" id="hid1">F distribution</h1>
+<p class="author">by <span><a class="author" id="article-author">Marco Taboga</a></span>, PhD</p>
+<p>
+
+   The F distribution is a univariate continuous distribution often used in
+
+    <a>hypothesis
+
+   testing</a>.
+
+</p>
+<p><img alt="Table of Contents" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB0AAAAYCAIAAACJPGHrAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABJSURBVEhLY/z//z8DDQATlKY2GGrmgsL3yJEjUB4Dg42NDZBEFiEeQPRCwGj4QsBQS7+j6QECRtMDBIymBwgYTQ8QMLTMZWAAAEw6JxXCQPIuAAAAAElFTkSuQmCC"/></p>
+<div class="clps" id="table-of-contents"><div class="tableOfContents">
+<p><span class="tocTitle">Table of contents</span></p>
+<ol><li><p><a href="#hid2">How it arises</a></p></li><li><p><a href="#hid3">Definition</a></p></li><li><p><a href="#hid4">Relation to the Gamma distribution</a></p></li><li><p><a href="#hid5">Relation to the Chi-square distribution</a></p></li><li><p><a href="#hid6">Expected value</a></p></li><li><p><a href="#hid7">Variance</a></p></li><li><p><a href="#hid8">Higher moments</a></p></li><li><p><a href="#hid9">Moment generating function</a></p></li><li><p><a href="#hid10">Characteristic function</a></p></li><li><p><a href="#hid11">Distribution function</a></p></li><li><p><a href="#hid12">Density plots</a></p><ol><li><p><a href="#hid13">Plot 1 - Increasing the first parameter</a></p></li><li><p><a href="#hid14">Plot 2 - Increasing the second parameter</a></p></li><li><p><a href="#hid15">Plot 3 - Increasing both parameters</a></p></li></ol></li><li><p><a href="#hid16">Solved exercises</a></p><ol><li><p><a href="#hid17">Exercise 1</a></p></li><li><p><a href="#hid18">Exercise 2</a></p></li></ol></li><li><p><a href="#hid19">References</a></p></li></ol>
+</div></div>
+<h2 class="subsection" id="hid2">How it arises</h2>
+<p>
+
+   A random variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has an F distribution if it can be written as a
+
+   ratio<span class="displayed"><img alt="[eq1]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>between
+
+   a  <a>Chi-square random variable</a>
+<span class="inm"><img alt="$Y_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   with
+
+   <span class="inm"><img alt="$n_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of freedom and a Chi-square random variable
+
+   <span class="inm"><img alt="$Y_{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   independent of
+
+   <span class="inm"><img alt="$Y_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   with
+
+   <span class="inm"><img alt="$n_{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of freedom (where each variable is divided by its degrees of freedom).
+
+</p>
+<p>
+
+   Ratios of this kind occur very often in statistics.
+
+</p>
+<h2 class="subsection" id="hid3">Definition</h2>
+<p>
+
+   F random variables are characterized as follows.
+
+</p>
+<div class="definition">
+<p><span class="titoletto">Definition</span>
+<a href="f.html" id="std"></a>Let
+
+      <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      be a  <a>continuous
+
+      random variable</a>. Let its
+
+       <a>support</a> be the set
+
+      of positive real
+
+      numbers:<span class="displayed"><img alt="[eq2]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>Let
+
+      <span class="inm"><img alt="[eq3]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+      We say that
+
+      <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      has an <strong>F distribution</strong> with
+
+      <span class="inm"><img alt="$n_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      and
+
+      <span class="inm"><img alt="$n_{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span> degrees
+
+      of freedom if and only if its
+
+       <a>probability density
+
+      function</a>
+
+      is<span class="displayed"><img alt="[eq4]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+      <span class="inm"><img alt="$c$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      is a
+
+      constant:<span class="displayed"><img alt="[eq5]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>and
+
+      <span class="inm"><img alt="$Bleft( {}
+ight) $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      is the  <a>Beta function</a>.
+
+   </p>
+</div>
+<p>
+
+   To better understand the F distribution, you can have a look at its
+
+    <a href="#DensityPlots">density plots</a>.
+
+</p>
+<h2 class="subsection" id="hid4">Relation to the Gamma distribution</h2>
+<p>
+
+   An F random variable can be written as a
+
+    <a>Gamma random variable</a> with parameters
+
+   <span class="inm"><img alt="$n_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$h_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   where the parameter
+
+   <span class="inm"><img alt="$h_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is equal to the reciprocal of another Gamma random variable, independent of
+
+   the first one, with parameters
+
+   <span class="inm"><img alt="$n_{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$h_{2}=1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+<div class="proposition">
+<p><span class="titoletto">Proposition</span>
+
+      The probability density function of
+
+      <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      can be written
+
+      as<span class="displayed"><img alt="[eq6]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where:
+
+   </p>
+<ol>
+<li>
+<p>
+<span class="inm"><img alt="[eq7]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+            is the probability density function of a Gamma random variable with parameters
+
+            <span class="inm"><img alt="$n_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+            and
+
+            <span class="inm"><img alt="$frac{1}{z}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>:<span class="displayed"><img alt="[eq8]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+</li>
+<li>
+<p>
+<span class="inm"><img alt="[eq9]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+            is the probability density function of a Gamma random variable with parameters
+
+            <span class="inm"><img alt="$n_{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+            and
+
+            <span class="inm"><img alt="$h_{2}=1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>:<span class="displayed"><img alt="[eq10]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+</li>
+</ol>
+</div>
+<p>
+<a href="f.html" id="intproof"></a></p>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn1"><div class="proofline">
+<p>We need to prove
+
+   that<span class="displayed"><img alt="[eq11]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where<span class="displayed"><img alt="[eq12]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>and<span class="displayed"><img alt="[eq13]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>Let
+
+   us start from the integrand function:
+
+   <span class="displayed"><img alt="[eq14]" class="sp2" src="fig/e475e137189420ef.png"/></span>where
+
+   <span class="displayed"><img alt="[eq15]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>and
+
+   <span class="inm"><img alt="[eq16]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is the probability density function of a random variable having a Gamma
+
+   distribution with parameters
+
+   <span class="inm"><img alt="$n_{1}+n_{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="[eq17]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Therefore,<span class="displayed"><img alt="[eq18]" class="sp2" src="fig/e1147b70eb26429b.png"/></span></p></div></div>
+<h2 class="subsection" id="hid5">Relation to the Chi-square distribution</h2>
+<p>
+
+   In the introduction, we have stated (without a proof) that a random variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has an F distribution with
+
+   <span class="inm"><img alt="$n_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$n_{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of freedom if it can be written as a
+
+   ratio<span class="displayed"><img alt="[eq19]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where:
+
+</p>
+<ol>
+<li>
+<p>
+<span class="inm"><img alt="$Y_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         is a Chi-square random variable with
+
+         <span class="inm"><img alt="$n_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         degrees of freedom;
+
+      </p>
+</li>
+<li>
+<p>
+<span class="inm"><img alt="$Y_{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         is a Chi-square random variable, independent of
+
+         <span class="inm"><img alt="$Y_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+         with
+
+         <span class="inm"><img alt="$n_{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         degrees of freedom.
+
+      </p>
+</li>
+</ol>
+<p>
+
+   The statement can be proved as follows.
+
+</p>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn2"><div class="proofline">
+<p>This statement is equivalent to the
+
+   statement proved above (relation to the Gamma distribution):
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   can be thought of as a Gamma random variable with parameters
+
+   <span class="inm"><img alt="$n_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$h_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   where the parameter
+
+   <span class="inm"><img alt="$h_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is equal to the reciprocal of another Gamma random variable
+
+   <span class="inm"><img alt="Z" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   independent of the first one, with parameters
+
+   <span class="inm"><img alt="$n_{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$h_{2}=1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   The equivalence can be proved as follows.
+
+</p>
+<p>
+
+   Since a Gamma random variable with parameters
+
+   <span class="inm"><img alt="$n_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$h_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is just the product between the ratio
+
+   <span class="inm"><img alt="$h_{1}/n_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and a Chi-square random variable with
+
+   <span class="inm"><img alt="$n_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of freedom (see the lecture entitled
+
+    <a>Gamma distribution</a>), we can write
+
+   <span class="displayed"><img alt="[eq20]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+   <span class="inm"><img alt="$Y_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is a Chi-square random variable with
+
+   <span class="inm"><img alt="$n_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of freedom. Now, we know that
+
+   <span class="inm"><img alt="$h_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is equal to the reciprocal of another Gamma random variable
+
+   <span class="inm"><img alt="Z" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   independent of
+
+   <span class="inm"><img alt="$Y_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   with parameters
+
+   <span class="inm"><img alt="$n_{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$h_{2}=1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Therefore,<span class="displayed"><img alt="[eq21]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>But
+
+   a Gamma random variable with parameters
+
+   <span class="inm"><img alt="$n_{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$h_{2}=1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is just the product between the ratio
+
+   <span class="inm"><img alt="$1/n_{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and a Chi-square random variable with
+
+   <span class="inm"><img alt="$n_{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of freedom. Therefore, we can write
+
+   <span class="displayed"><img alt="[eq22]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+</div></div>
+<h2 class="subsection" id="hid6"><a href="f.html" id="expval"></a>Expected value</h2>
+<p>
+
+   The  <a>expected value</a> of an F random variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is well-defined only for
+
+   <span class="inm"><img alt="$n_{2}&gt;2$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and it is equal
+
+   to<span class="displayed"><img alt="[eq23]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span></p>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn3"><div class="proofline">
+<p>It
+
+   can be derived thanks to the integral representation of the Beta
+
+   function:<span class="displayed"><img alt="[eq24]" class="sp2" src="fig/b47db08be0e965b6.png"/></span>
+</p>
+<p>
+
+   In the above derivation we have used the properties of the
+
+    <a>Gamma function</a> and the Beta function. It is
+
+   also clear that the expected value is well-defined only when
+
+   <span class="inm"><img alt="$n_{2}&gt;2$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>:
+
+   when
+
+   <span class="inm"><img alt="$n_{2}leq 2$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   the above improper integrals do not converge (both arguments of the Beta
+
+   function must be strictly positive).</p></div></div>
+<h2 class="subsection" id="hid7"><a href="f.html" id="var"></a>Variance</h2>
+<p>
+
+   The  <a>variance</a> of an F random variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is well-defined only for
+
+   <span class="inm"><img alt="$n_{2}&gt;4$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and it is equal
+
+   to<span class="displayed"><img alt="[eq25]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span></p>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn4"><div class="proofline">
+<p>It
+
+   can be derived thanks to the usual
+
+    <a>variance formula</a>
+
+   (<span class="inm"><img alt="[eq26]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>)
+
+   and to the integral representation of the Beta
+
+   function:<span class="displayed"><img alt="[eq27]" class="sp2" src="fig/ff48e4ad103d7b16.png"/></span>
+</p>
+<p>
+
+   In the above derivation we have used the properties of the Gamma function and
+
+   the Beta function. It is also clear that the expected value is well-defined
+
+   only when
+
+   <span class="inm"><img alt="$n_{2}&gt;4$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>:
+
+   when
+
+   <span class="inm"><img alt="$n_{2}leq 4$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   the above improper integrals do not converge (both arguments of the Beta
+
+   function must be strictly positive).</p></div></div>
+<h2 class="subsection" id="hid8"><a href="f.html" id="moments"></a>Higher moments</h2>
+<p>
+
+   The
+
+   <span class="inm"><img alt="k" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>-th
+
+    <a>moment</a> of an F random variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is well-defined only for
+
+   <span class="inm"><img alt="$n_{2}&gt;2k$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and it is equal
+
+   to<span class="displayed"><img alt="[eq28]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span></p>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn5"><div class="proofline">
+<p>It
+
+   is obtained by using the definition of
+
+   moment:<span class="displayed"><img alt="[eq29]" class="sp2" src="fig/1aecccd9bbe808c7.png"/></span>
+</p>
+<p>
+
+   In the above derivation we have used the properties of the Gamma function and
+
+   the Beta function. It is also clear that the expected value is well-defined
+
+   only when
+
+   <span class="inm"><img alt="$n_{2}&gt;2k$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>:
+
+   when
+
+   <span class="inm"><img alt="$n_{2}leq 2k$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   the above improper integrals do not converge (both arguments of the Beta
+
+   function must be strictly positive).</p></div></div>
+<h2 class="subsection" id="hid9"><a href="f.html" id="mgf"></a>Moment generating function</h2>
+<p>
+
+   An F random variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   does not possess a  <a>moment generating
+
+   function</a>.
+
+</p>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn6"><div class="proofline">
+<p>When a random variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   possesses a moment generating function, then the
+
+   <span class="inm"><img alt="k" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>-th
+
+   moment of
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   exists and is finite for any
+
+   <span class="inm"><img alt="$kin U{2115} $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   But we have proved above that the
+
+   <span class="inm"><img alt="k" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>-th
+
+   moment of
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   exists only for
+
+   <span class="inm"><img alt="$k&lt;n_{2}/2$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Therefore,
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   can not have a moment generating function.</p></div></div>
+<h2 class="subsection" id="hid10">Characteristic function</h2>
+<p>
+
+   There is no simple expression for the characteristic function of the F
+
+   distribution.
+
+</p>
+<p>
+
+   It can be expressed in terms of the
+
+    <a>Confluent
+
+   hypergeometric function of the second kind</a> (a solution of a certain
+
+   differential equation, called confluent hypergeometric differential equation).
+
+</p>
+<p>
+
+   The interested reader can consult  <a href="#Phillips1982">Phillips
+
+   (1982)</a>.
+
+</p>
+<h2 class="subsection" id="hid11"><a href="f.html" id="cdf"></a>Distribution function</h2>
+<p>
+
+   The  <a>distribution function</a>
+
+   of an F random variable
+
+   is<span class="displayed"><img alt="[eq30]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+   the
+
+   integral<span class="displayed"><img alt="[eq31]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>is
+
+   known as incomplete Beta function and is usually computed numerically with the
+
+   help of a computer algorithm.
+
+</p>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn7"><div class="proofline">
+<p>This is proved as
+
+   follows:<span class="displayed"><img alt="[eq32]" class="sp2" src="fig/3c7379d5d000c77f.png"/></span>
+</p>
+</div></div>
+<h2 class="subsection" id="hid12"><a href="f.html" id="DensityPlots"></a>Density plots</h2>
+<p>
+
+   The plots below illustrate how the shape of the density of an F distribution
+
+   changes when its parameters are changed.
+
+</p>
+<h3 class="subsubsection" id="hid13">Plot 1 - Increasing the first parameter</h3>
+<p>
+
+   The following plot shows two probability density functions (pdfs):
+
+</p>
+<ul>
+<li>
+<p>
+
+         the blue line is the pdf of an F random variable with parameters
+
+         <span class="inm"><img alt="$n_{1}=4$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         and
+
+         <span class="inm"><img alt="$n_{2}=4$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>;
+
+      </p>
+</li>
+<li>
+<p>
+
+         the orange line is the pdf of an F random variable with parameters
+
+         <span class="inm"><img alt="$n_{1}=20$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         and
+
+         <span class="inm"><img alt="$n_{2}=4$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+      </p>
+</li>
+</ul>
+<p>
+
+   By increasing the first parameter from
+
+   <span class="inm"><img alt="$n_{1}=4$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   to
+
+   <span class="inm"><img alt="$n_{1}=20$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   the mean of the distribution (vertical line) does not change.
+
+</p>
+<p>
+
+   However, part of the density is shifted from the tails to the center of the
+
+   distribution.
+
+</p>
+<div class="artContainer">
+<span class="displayed"><img alt="F density plot 1" class="statlectArt" src="fig/d9afaf46083b564e.png"/></span>
+</div>
+<h3 class="subsubsection" id="hid14">Plot 2 - Increasing the second parameter</h3>
+<p>
+
+   In the following plot:
+
+</p>
+<ul>
+<li>
+<p>
+
+         the blue line is the density of an F distribution with parameters
+
+         <span class="inm"><img alt="$n_{1}=4$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         and
+
+         <span class="inm"><img alt="$n_{2}=4$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>;
+
+      </p>
+</li>
+<li>
+<p>
+
+         the orange line is the density of an F distribution with parameters
+
+         <span class="inm"><img alt="$n_{1}=4$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         and
+
+         <span class="inm"><img alt="$n_{2}=20$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+      </p>
+</li>
+</ul>
+<p>
+
+   By increasing the second parameter from
+
+   <span class="inm"><img alt="$n_{2}=4$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   to
+
+   <span class="inm"><img alt="$n_{2}=20$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   the mean of the distribution (vertical line) decreases (from
+
+   <span class="inm"><img alt="$2$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   to
+
+   <span class="inm"><img alt="$frac{10}{9}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>)
+
+   and some density is shifted from the tails (mostly from the right tail) to the
+
+   center of the distribution.
+
+</p>
+<div class="artContainer">
+<span class="displayed"><img alt="F density plot 2" class="statlectArt" src="fig/b01fe7df007afe59.png"/></span>
+</div>
+<h3 class="subsubsection" id="hid15">Plot 3 - Increasing both parameters</h3>
+<p>
+
+   In the next plot:
+
+</p>
+<ul>
+<li>
+<p>
+
+         the blue line is the density of an F random variable with parameters
+
+         <span class="inm"><img alt="$n_{1}=4$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         and
+
+         <span class="inm"><img alt="$n_{2}=4$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>;
+
+      </p>
+</li>
+<li>
+<p>
+
+         the orange line is the density of an F random variable with parameters
+
+         <span class="inm"><img alt="$n_{1}=20$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         and
+
+         <span class="inm"><img alt="$n_{2}=20$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+      </p>
+</li>
+</ul>
+<p>
+
+   By increasing the two parameters, the mean of the distribution decreases (from
+
+   <span class="inm"><img alt="$2$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   to
+
+   <span class="inm"><img alt="$frac{10}{9}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>)
+
+   and density is shifted from the tails to the center of the distribution. As a
+
+   result, the distribution has a bell shape similar to the shape of the
+
+    <a>normal distribution</a>.
+
+</p>
+<div class="artContainer">
+<span class="displayed"><img alt="F density plot 3" class="statlectArt" src="fig/20dd24d2f696cb80.png"/></span>
+</div>
+<h2 class="subsection" id="hid16"><a href="f.html" id="exercise"></a><a href="f.html" id="Problems"></a>Solved exercises</h2>
+<p>
+
+   Below you can find some exercises with explained solutions.
+
+</p>
+<h3 class="subsubsection" id="hid17">Exercise 1</h3>
+<p>
+
+   Let
+
+   <span class="inm"><img alt="X_1" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   be a Gamma random variable with parameters
+
+   <span class="inm"><img alt="$n_{1}=3$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$h_{1}=2 $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+<p>
+
+   Let
+
+   <span class="inm"><img alt="X_2" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   be another Gamma random variable, independent of
+
+   <span class="inm"><img alt="X_1" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   with parameters
+
+   <span class="inm"><img alt="$n_{2}=5$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$h_{1}=6$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+<p>
+
+   Find the expected value of the
+
+   ratio<span class="displayed"><img alt="[eq33]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+<div class="bproof"><span class="bproof">Solution</span></div>
+<div class="clps" id="idns1">
+<p>We can
+
+   write<span class="displayed"><img alt="[eq34]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+   <span class="inm"><img alt="$Z_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$Z_{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   are two independent Gamma random variables, the parameters of
+
+   <span class="inm"><img alt="$Z_{1}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   are
+
+   <span class="inm"><img alt="$overline{n}_{1}=3$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$overline{h}_{1}=1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and the parameters of
+
+   <span class="inm"><img alt="$Z_{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   are
+
+   <span class="inm"><img alt="$overline{n}_{2}=5$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$overline{h}_{2}=1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   (see the lecture entitled  <a>Gamma
+
+   distribution</a>). By using this fact, the ratio can be written
+
+   as<span class="displayed"><img alt="[eq35]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+   <span class="inm"><img alt="$Z_{1}/Z_{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has an F distribution with parameters
+
+   <span class="inm"><img alt="$n_{1}=3$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$n_{2}=5$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Therefore,<span class="displayed"><img alt="[eq36]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+</div>
+<h3 class="subsubsection" id="hid18">Exercise 2</h3>
+<p>
+
+   Find the third moment of an F random variable with parameters
+
+   <span class="inm"><img alt="$n_{1}=6$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$n_{2}=18$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+<div class="bproof"><span class="bproof">Solution</span></div>
+<div class="clps" id="idns2">
+<p>We need to use the formula for the
+
+   <span class="inm"><img alt="k" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>-th
+
+   moment of an F random
+
+   variable:<span class="displayed"><img alt="[eq37]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+<p>
+
+   Plugging in the parameter values, we
+
+   obtain<span class="displayed"><img alt="[eq38]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+   we have used the relation between the  <a>Gamma
+
+   function</a> and the factorial function.
+
+</p>
+</div>
+<h2 class="subsection" id="hid19">References</h2>
+<p>
+<a href="f.html" id="Phillips1982"></a>Phillips, P. C. B. (1982)
+
+    <a>The true characteristic
+
+   function of the F distribution</a>, Biometrika, 69, 261-264.
+
+</p>
+<h2 class="subsection" id="hid99">How to cite</h2>
+<p>Please cite as:</p>
+<p>Taboga, Marco (2021). "F distribution", Lectures on probability theory and mathematical statistics. Kindle Direct Publishing. Online appendix. https://www.statlect.com/probability-distributions/F-distribution.</p>
+<div class="comics1"><div class="comics2"><a id="comics"></a></div></div>
+</div><hr><small>Personal study copy from www.statlect.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

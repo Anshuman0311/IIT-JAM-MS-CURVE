@@ -1,0 +1,235 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>8.5.5 Solved Problems</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter8/8_5_5_solved_probs.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>8.5.5 Solved Problems</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>8.5.5 Solved Problems</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+<span class="problem">Problem </span>
+<p>Consider the following observed values of $(x_i,y_i)$: </p>
+  \begin{equation}
+    (-1,6), \quad (0,3), \quad (1,2), \quad (2,-1)
+  \end{equation}
+  <ol type="a">
+<li> Find the estimated regression line
+  \begin{align}
+    \hat{y} = \hat{\beta_0}+\hat{\beta_1} x,
+  \end{align}
+  based on the observed data. </li>
+<li> For each $x_i$, compute the fitted value of $y_i$ using
+  \begin{align}
+    \hat{y}_i = \hat{\beta_0}+\hat{\beta_1} x_i.
+  \end{align} </li>
+<li> Compute the residuals, $e_i=y_i-\hat{y}_i$. </li>
+<li> Find $R$-squared (the coefficient of determination). </li>
+</ol>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+<ol type="a">
+<li>  We have
+  \begin{align}
+    &amp;\overline{x}=\frac{-1+0+1+2}{4}=0.5,\\
+    &amp;\overline{y}=\frac{6+3+2+(-1)}{4}=2.5,\\
+    &amp;s_{xx}=(-1-0.5)^2+(0-0.5)^2+(1-0.5)^2+(2-0.5)^2=5,\\
+    &amp;s_{xy}=(-1-0.5)(6-2.5)+(0-0.5)(3-2.5)\\
+    &amp; \quad +(1-0.5)(2-2.5)+(2-0.5)(-1-2.5)=-11.
+  \end{align}
+  Therefore, we obtain
+  \begin{align}
+    &amp;\hat{\beta_1}=\frac{s_{xy}}{s_{xx}}=\frac{-11}{5}=-2.2,\\
+    &amp;\hat{\beta_0}=2.5-(-2.2) (0.5)=3.6
+  \end{align}
+
+  The following MATLAB code can be used to obtain the estimated regression line
+
+
+	<div class="cbox">
+	  x=[-1;0;1;2]; <br/>
+	  x0=ones(size(x)); <br/>
+	  y=[6;3;2;-1]; <br/>
+	  beta = regress(y,[x0,x]);
+	</div>
+</li>
+<li> The fitted values are given by
+  \begin{align}
+    \hat{y}_i = 3.6-2.2 x_i,
+  \end{align}
+  so we obtain
+  \begin{align}
+    \hat{y}_1 =5.8, \quad \hat{y}_2 =3.6, \quad \hat{y}_3 =1.4, \quad \hat{y}_4 =-0.8
+  \end{align}</li>
+<li> We have
+  \begin{align}
+    &amp;e_1=y_1-\hat{y}_1=6-5.8=0.2,\\
+    &amp;e_2=y_2-\hat{y}_2=3-3.6=-0.6,\\
+    &amp;e_3=y_3-\hat{y}_3=2-1.4=0.6,\\
+    &amp;e_4=y_4-\hat{y}_4=-1-(-0.8)=-0.2
+  \end{align}</li>
+<li>We  have
+  \begin{align}
+    &amp;s_{yy}=(6-2.5)^2+(3-2.5)^2+(2-2.5)^2+(-1-2.5)^2=25.
+  \end{align}
+  We conclude
+  \begin{align}
+     r^2=\frac{(-11)^2}{5 \times 25} \approx 0.968
+  \end{align}</li>
+</ol></li></ul></details></div><hr/><br/>
+<span class="problem">Problem </span>
+<p>Consider the model</p>
+  \begin{align}
+    Y = \beta_0+\beta_1 X +\epsilon,
+  \end{align}
+  where $\epsilon$ is a $N(0,\sigma^2)$ random variable independent of $X$. Let also
+  \begin{align}
+    \hat{Y} = \beta_0+\beta_1 X.
+  \end{align}
+  Show that
+  \begin{align}
+    E[(Y-EY)^2] = E[(\hat{Y}-EY)^2]+E[(Y-\hat{Y})^2].
+  \end{align}
+
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+Since $X$ and $\epsilon$ are independent, we can write
+<a></a>
+  \begin{align} 
+   \textrm{Var}(Y) = \beta_1^2 \textrm{Var}(X) +\textrm{Var}(\epsilon)
+   \hspace{50pt} (8.10)
+  \end{align}
+  Note that,
+  \begin{align}
+    \hat{Y}-EY &amp;= (\beta_0+\beta_1 X)-(\beta_0+\beta_1 EX)\\
+    &amp;=\beta_1(X-EX).
+  \end{align}
+  Therefore,
+  \begin{align}
+    E[(\hat{Y}-EY)^2]=\beta_1^2 \textrm{Var}(X).
+  \end{align}
+  Also,
+  \begin{align}
+    E[(Y-EY)^2] = \textrm{Var}(Y), \quad E[(Y-\hat{Y})^2]=\textrm{Var}(\epsilon).
+  \end{align}
+  Combining with <a href="10.130.html#equation8_10">Equation 8.10</a>, we conclude
+  \begin{align}
+    E[(Y-EY)^2] = E[(\hat{Y}-EY)^2]+E[(Y-\hat{Y})^2].
+  \end{align}
+</li></ul></details></div><hr/><br/>
+<span class="problem">Problem </span>
+<p>Show that, in a simple linear regression, the estimated coefficients $\hat{\beta_0}$ and $\hat{\beta_1}$ (least squares estimates of $\beta_0$ and $\beta_1$) satisfy the following equations<p>
+  \begin{align}
+    \sum_{i=1}^{n} e_i=0, \quad \sum_{i=1}^{n} e_i x_i =0, \quad \sum_{i=1}^{n} e_i \hat{y_i}=0,
+   \end{align}
+  where $e_i=y_i-\hat{y_i}=y_i-\hat{\beta_0}-\hat{\beta_1} x$.
+
+  <i>Hint:</i> $\hat{\beta_0}$ and $\hat{\beta_1}$ satisfy <a href="10.128.html#equation8_8">Equation 8.8</a> and <a href="10.128.html#equation8_9">Equation 8.9</a>. 
+  By cancelling the $(-2)$ factor, you can write
+  \begin{align}
+    \sum_{i=1}^{n} (y_i-\hat{\beta_0}-\hat{\beta_1} x_i)=0,\\
+    \sum_{i=1}^{n} (y_i-\hat{\beta_0}-\hat{\beta_1} x_i)x_i=0.
+  \end{align}
+  Use the above equations to show the desired equations.
+
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+We have
+  \begin{align}
+    \sum_{i=1}^{n} (y_i-\hat{\beta_0}-\hat{\beta_1} x_i)=0,\\
+    \sum_{i=1}^{n} (y_i-\hat{\beta_0}-\hat{\beta_1} x_i)x_i=0.
+  \end{align}
+  Since $e_i=y_i-\hat{\beta_0}-\hat{\beta_1} x$, we conclude
+  \begin{align}
+    \sum_{i=1}^{n} e_i=0,\\
+    \sum_{i=1}^{n} e_i x_i =0.
+  \end{align}
+  Moreover,
+  \begin{align}
+    \sum_{i=1}^{n} e_i \hat{y_i} &amp;=\sum_{i=1}^n e_i (\hat{\beta_0}+\hat{\beta_1}x_i)\\
+    &amp;=\hat{\beta_0} \sum_{i=1}^{n} e_i + \hat{\beta_1} \sum_{i=1}^{n} e_i x_i \\
+    &amp;=0+0=0.
+  \end{align}
+</li></ul></details></div><hr/><br/>
+<span class="problem">Problem </span>
+<p>Show that the coefficient of determination can also be obtained as</p>
+  \begin{align}
+    r^2=\frac{\sum_{i=1}^n(\hat{y_i}-\overline{y})^2}{\sum_{i=1}^n(y_i-\overline{y})^2}.
+  \end{align}
+
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+We know
+  \begin{align}
+    &amp;\hat{y_i}=\beta_0+\beta_1 x_i,\\
+    &amp;\overline{y}=\beta_0+\beta_1 \overline{x}.
+  \end{align}
+  Therefore,
+  \begin{align}
+    \sum_{i=1}^n(\hat{y_i}-\overline{y})^2 &amp;=\sum_{i=1}^n(\beta_1 x_i-\beta_1 \overline{x})^2\\
+    &amp;=\beta_1^2\sum_{i=1}^n( x_i-\overline{x})^2\\
+    &amp;= \beta_1^2 s_{xx}.
+  \end{align}
+  Therefore,
+  \begin{align}
+    \frac{\sum_{i=1}^n(\hat{y_i}-\overline{y})^2}{\sum_{i=1}^n(y_i-\overline{y})^2}&amp;=\frac{\beta_1^2 s_{xx}}{s_{yy}}\\
+    &amp;=\frac{s^2_{xy}}{s_{xx}s_{yy}} \quad (\textrm{since } \beta_1=\frac{s_{xy}}{s_{xx}})\\
+    &amp;=r^2.
+  \end{align}
+</li></ul></details></div><hr/><br/>
+<span class="problem">Problem </span>
+<p>(<b>The Method of Maximum Likelihood</b>) This problem assumes that you are familiar with the maximum likelihood method discussed in <a href="10.111.html">Section 8.2.3</a>. Consider the model</p>
+  \begin{align}
+    Y_i = \beta_0+\beta_1 x_i +\epsilon_i,
+  \end{align}
+  where $\epsilon_i$'s are independent $N(0,\sigma^2)$ random variables. Our goal is to estimate $\beta_0$ and $\beta_1$. We have the observed data pairs  $(x_1,y_1)$, $(x_2,y_2)$, $\cdots$, $(x_n,y_n)$.
+  <ol type="a">
+<li> Argue that, for given values of $\beta_0$, $\beta_1$, and $x_i$, $Y_i$ is a normal random variable with mean $\beta_0+\beta_1 x_i$ and variance $\sigma^2$. Moreover, show that the $Y_i$'s are independent.</li>
+<li> Find the likelihood function
+    \begin{align}
+    \nonumber L(y_1, y_2, \cdots, y_n; \beta_0, \beta_1)=f_{Y_1 Y_2 \cdots Y_n}(y_1, y_2, \cdots, y_n; \beta_0, \beta_1).
+    \end{align}</li>
+<li> Show that the maximum likelihood estimates of $\beta_0$ and $\beta_1$ are the same as the ones we obtained using the least squares method.</li>
+</ol>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+<ol type="a">
+<li> Given values of $\beta_0$, $\beta_1$, and $x_i$, $c=\beta_0+\beta_1 x_i$ is a constant. Therefore, $Y_i=c+\epsilon_i$ is a normal random variable with mean $c$ and variance $\sigma^2$. Also, since the $\epsilon_i$'s are independent, we conclude that $Y_i$'s are also independent random variables.</li>
+<li> By the previous part, for given values of $\beta_0$, $\beta_1$, and $x_i$,
+    \begin{align}
+      f_{Y_i}(y; \beta_0, \beta_1)=\frac{1}{\sqrt{2 \pi \sigma^2}} \exp\left\{-\frac{1}{2\sigma^2}(y-\beta_0-\beta_1 x_i)^2\right\}.
+    \end{align}
+    Therefore, the likelihood function is given by
+    \begin{align}
+      L(y_1, y_2, \cdots, y_n; \beta_0, \beta_1)&amp;=f_{Y_1 Y_2 \cdots Y_n}(y_1, y_2, \cdots, y_n; \beta_0, \beta_1)\\
+      &amp;=f_{Y_1}(y_1; \beta_0, \beta_1) f_{Y_2}(y_2; \beta_0, \beta_1) \cdots f_{Y_n}(y_n; \beta_0, \beta_1)\\
+      &amp;=\frac{1}{(2 \pi \sigma^2)^{\frac{n}{2}}} \exp\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^{n}(y-\beta_0-\beta_1 x_i)^2\right\}.
+    \end{align}</li>
+<li> To find the maximum likelihood estimates (MLE) of $\beta_0$ and $\beta_1$, we need to find $\hat{\beta_0}$ and $\hat{\beta_1}$ such that the likelihood function
+        \begin{align}
+          L(y_1, y_2, \cdots, y_n; \beta_0, \beta_1)=\frac{1}{(2 \pi \sigma^2)^{\frac{n}{2}}} \exp\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^{n}(y-\beta_0-\beta_1 x_i)^2\right\}
+        \end{align}
+        is maximized. This is equivalent to minimizing
+        \begin{align}
+          \sum_{i=1}^{n}(y-\beta_0-\beta_1 x_i)^2.
+        \end{align}
+        The above expression is the sum of the squared errors, $g(\beta_0, \beta_1)$ (<a href="10.128.html#equation8_7">Equation 8.7</a>). Therefore, the maximum likelihood estimation for this model is the same as the least squares method.</li>
+</ol>
+</li></ul></details></div><hr/><br/>
+<div class="thinblock">
+<div class="left"><a>← </a><a id="previous">previous</a></div>
+<div class="right"><a href="10.131.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</p></p></div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

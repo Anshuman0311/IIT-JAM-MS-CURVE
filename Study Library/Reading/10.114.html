@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>8.3.0 Interval Estimation (Confidence Intervals)</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter8/8_3_0_interval_estimation.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>8.3.0 Interval Estimation (Confidence Intervals)</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>8.3.0 Interval Estimation (Confidence Intervals)</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+<p>Let $X_1$, $X_2$, $X_3$, $...$, $X_n$  be a random sample from a distribution with a parameter $\theta$ that is to be estimated. Suppose that we have observed $X_1=x_1$, $X_2=x_2$, $\cdots$, $X_n=x_n$. So far, we have discussed point estimation for $\theta$. The point estimate $\hat{\theta}$ alone does not give much information about $\theta$. In particular, without additional information, we do not know how close $\hat{\theta}$ is to the real $\theta$.
+
+
+
+Here, we will introduce the concept of <b>interval estimation</b>. In this approach, instead of giving just one value $\hat{\theta}$ as the estimate for $\theta$, we will produce an interval that is likely to include the true value of $\theta$. Thus, instead of saying <p>
+
+\begin{align}%\label{}
+
+  \hat{\theta}=34.25,
+
+\end{align}
+
+we might report the interval
+
+\begin{align}%\label{}
+
+  [\hat{\theta}_l, \hat{\theta}_h]=[30.69, 37.81],
+
+\end{align}
+
+<p>which we hope includes the real value of $\theta$. That is, we produce two estimates for $\theta$, a <i>high estimate</i> $\hat{\theta}_h$ and a low estimate $\hat{\theta}_l$.
+
+
+
+In interval estimation, there are two important concepts. One is the <b>length</b> of the reported interval, $\hat{\theta}_h-\hat{\theta}_l$. The length of the interval shows the precision with which we can estimate $\theta$. The smaller the interval, the higher the precision with which we can estimate $\theta$. The second important factor is the <b>confidence level</b> that shows how confident we are about the interval. The confidence level is the probability that the interval that we construct includes the real value of $\theta$. Therefore, high confidence levels are desirable. We will discuss these concepts in this section.</p>
+<hr/>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.113.html" id="previous">previous</a></div>
+<div class="right"><a href="10.115.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</p></p></div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

@@ -1,0 +1,699 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>The Geometric Distribution</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/bernoulli/Geometric.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>The Geometric Distribution</small><div>
+<div class="latex">
+	\(\newcommand{\P}{\mathbb{P}}\)
+	\(\newcommand{\E}{\mathbb{E}}\) 
+	\(\newcommand{\R}{\mathbb{R}}\) 
+	\(\newcommand{\N}{\mathbb{N}}\)
+	\(\newcommand{\bs}{\boldsymbol}\)
+	\(\newcommand{\var}{\text{var}}\) 
+	\(\newcommand{\skw}{\text{skew}}\) 
+	\(\newcommand{\kur}{\text{kurt}}\) 
+</div>
+<header>
+
+<h2>3. The Geometric Distribution</h2>
+</header>
+<h3 id="the">Basic Theory</h3>
+<h4 id="dfn">Definitions</h4>
+<p>Suppose again that our <a>random experiment</a> is to perform a sequence of <a>Bernoulli trials</a> \(\bs{X} = (X_1, X_2, \ldots)\) with success parameter \(p \in (0, 1)\). In this section we will study the <a>random variable</a> \(N\) that gives the <dfn>trial number of the first success</dfn> and the random variable \( M \) that gives the number of failures before the first success.</p>
+<div class="unit" id="dfn1">
+<p class="dfn">Let \( N = \min\{n \in \N_+: X_n = 1\} \), the trial number of the first success, and let \( M = N - 1 \), the number of failures before the first success. The distribution of \( N \) is the <dfn>geometric distribution on \( \N_+ \)</dfn> and the distribution of \( M \) is the <dfn>geometric distribution on \( \N \)</dfn>. In both cases, \( p \) is the <dfn>success parameter</dfn> of the distribution.</p>
+</div>
+<p>Since \( N \) and \( M \) differ by a constant, the properties of their distributions are very similar. Nonetheless, there are applications where it more natural to use one rather than the other, and in the literature, the term <em>geometric distribution</em> can refer to either. In this section, we will concentrate on the distribution of \( N \), pausing occasionally to summarize the corresponding results for \( M \). Throughout this text, we use the term <em>geometric distribution \(\N_+\)</em> and <em>geometric distribution on \(\N\)</em> to distinguish the two, as in <a class="ref" href="#dfn1">linked result</a>.</p>
+<h4 id="pdf">The Probability Density Function</h4>
+<div class="unit" id="pdf1">
+<p class="math">\( N \) has probability density function \( f \) given by \(f(n) = p (1 - p)^{n-1}\) for \(n \in \N_+\).</p>
+<details>
+<summary>Details:</summary>
+<p>Note first that \(\{N = n\} = \{X_1 = 0, \ldots, X_{n-1} = 0, X_n = 1\}\). By independence, the probability of this event is \((1 - p)^{n-1} p\).</p>
+<p>To check that \(f\) is a valid PDF, we use standard results for geometric series
+		\[\sum_{n=1}^\infty \P(N = n) = \sum_{n=1}^\infty (1 - p)^{n-1} p = \frac{p}{1 - (1 - p)} = 1\]</p>
+</details>
+</div>
+<p><em>A priori</em>, we might have thought it possible to have \(N = \infty\) with positive probability; that is, we might have thought that we could run Bernoulli trials forever without ever seeing a success. However, we now know this cannot happen when the success parameter \(p\) is positive.</p>
+<div class="unit" id="pdf2">
+<p class="math">The probability density function of \(M\) is given by \(\P(M = n) = p (1 - p)^n\) for \( n \in \N\).</p>
+</div>
+<div class="unit" id="pdf3">
+<p class="app">In the <a class="ancillary">negative binomial experiment</a>, set \(k = 1\) to get the geometric distribution on \(\N_+\). Vary \(p\) with the scrollbar and note the shape and location of the probability density function. For selected values of \(p\), run the simulation 1000 times and compare the relative frequency function to the probability density function.</p>
+</div>
+<p>Note that the probability density functions of \( N \) and \( M \) are decreasing, and hence have modes at 1 and 0, respectively. The geometric form of the probability density functions also explains the term <em>geometric distribution</em>.</p>
+<h4 id="mem">Distribution Functions and the Memoryless Property</h4>
+<p>Suppose that \( T \) is a random variable in \( \N_+ \). Recall that the ordinary <a href="book225.html">distribution function</a> of \( T \) is the function \(F\) defined by \( F(n) = \P(T \le n) \) for \(n \in \N_+\). In this section, the complementary function \(F^c\) defined by  \( F^c(n) \P(T \gt n) \) for \(n \in \N_+\) will play a fundamental role. We will refer to \(F^x\) as the <dfn>right distribution function</dfn> of \( T \). Of course both functions completely determine the distribution of \( T \). Suppose again that \( N \) has the geometric distribution on \( \N_+ \) with success parameter \( p \in (0, 1) \).</p>
+<div class="unit" id="mem1">
+<p class="math">\( N \) has right distribution function \( F^c \) given by \(F^c(n) = (1 - p)^n\) for \(n \in \N\).</p>
+<details>
+<summary>Details:</summary>
+<p>For a proof using the Bernoulli trials formulation, note that \(\{N \gt n\} = \{X_1 = 0, \ldots, X_n = 0\}\). By independence, the probability of this event is \((1 - p)^n\).</p>
+<p>For a direct proof, we use geometric series:
+		\[ \P(N \gt n) = \sum_{k = n + 1}^\infty \P(N = k) = \sum_{k = n + 1}^\infty (1 - p)^{k - 1} p = \frac{p (1 - p)^n}{1 - (1 - p)} = (1 - p)^n \]</p>
+</details>
+</div>
+<p>From <a class="ref" href="#mem1">linked result</a>, it follows that the ordinary (left) distribution function \(F\) of \(N\)  is given by
+\[ F(n) = 1 - (1 - p)^n, \quad n \in \N \]
+ We will now explore another characterization known as the <dfn>memoryless property</dfn>.</p>
+<div class="unit" id="mem2">
+<p class="math">For \( m \in \N \), the conditional distribution of \(N - m\) given \(N \gt m\) is the same as the distribution of \(N\). That is, 
+	\[\P(N \gt n + m \mid N \gt m) = \P(N \gt n); \quad m, \, n \in \N\]</p>
+<details>
+<summary>Details:</summary>
+<p>From <a class="ref" href="#mem1">linked result</a> and the definition of <a href="book157.html">conditional probability</a>,
+	\[ \P(N \gt n + m \mid N \gt m) = \frac{\P(N \gt n + m)}{\P(N \gt m)} = \frac{(1 - p)^{n+m}}{(1 - p)^m} = (1 - p)^n = \P(N \gt n)\]</p>
+</details>
+</div>
+<p>So if the first success has not occurred by trial number \(m\), then the remaining number of trials needed to achieve the first success has the same distribution as the trial number of the first success in a fresh sequence of Bernoulli trials. In short, Bernoulli trials have no memory. This fact has implications for a gambler betting on Bernoulli trials (such as in the casino games <a>roulette</a> or <a>craps</a>). No betting strategy based on observations of past outcomes of the trials can possibly help the gambler.</p>
+<div class="unit" id="mem3">
+<p class="math">Conversely, if \(T\) is a random variable taking values in \(\N_+\) that satisfies the memoryless property in <a class="ref" href="#mem">linked result</a>, then \(T\) has a geometric distribution.</p>
+<details>
+<summary>Details:</summary>
+<p>Let \(G(n) = \P(T \gt n)\) for \(n \in \N\). The memoryless property and the definition of conditional probability imply that \(G(m + n) = G(m) G(n)\) for \(m, \; n \in \N\). Note that this is the <dfn>law of exponents</dfn> for \(G\). It follows that \(G(n) = G^n(1)\) for \(n \in \N\). Hence \(T\) has the geometric distribution with parameter \(p = 1 - G(1)\).</p>
+</details>
+</div>
+<h4 id="mom">Moments</h4>
+<p>Suppose again that \(N\) is the trial number of the first success in a sequence of Bernoulli trials, so that \(N\) has the geometric distribution on \(\N_+\) with parameter \(p \in (0, 1)\). The <a href="book86.html">mean</a> and <a>variance</a> of \(N\) can be computed in several different ways.</p>
+<div class="unit" id="mom1">
+<p class="math">\(\E(N) = \frac{1}{p}\)</p>
+<details>
+<summary>Details:</summary>
+<p>Our first proof uses the probability density function in <a class="ref" href="#pdf1">linked result</a>. Using the derivative of the geometric series,
+		\begin{align} \E(N) &amp;= \sum_{n=1}^\infty n p (1 - p)^{n-1} = p \sum_{n=1}^\infty n (1 - p)^{n-1} \\
+			&amp; = p \sum_{n=1}^\infty - \frac{d}{dp}(1 - p)^n = - p \frac{d}{d p} \sum_{n=0}^\infty (1 - p)^n \\
+			&amp;= -p \frac{d}{dp} \frac{1}{p} = -p \left(-\frac{1}{p^2}\right) = \frac{1}{p}
+		\end{align}</p>
+<p>For our second proof, recall that since \( N \) takes positive integer values, its <a>expected value</a> can be computed as the sum of the right distribution function. Hence
+		\[ \E(N) = \sum_{n=0}^\infty \P(N \gt n) = \sum_{n=0}^\infty (1 - p)^n = \frac{1}{p} \]</p>
+<p>For our third proof, we condition on the first trial \( X_1 \):
+		If \( X_1 = 1 \) then \( N = 1 \) and hence \( \E(N \mid X_1 = 1) = 1 \). If \( X_1 = 0 \) (equivalently \( N \gt 1) \) then by the memoryless property, \( N - 1 \) has the same distribution as \( N \). Hence \( \E(N \mid X_1 = 0) = 1 + \E(N) \). In short
+		\[ \E(N \mid X_1) = 1 + (1 - X_1) \E(N) \]
+		It follows that
+		\[ \E(N) = \E\left[\E(N \mid X_1)\right] = 1 + (1 - p) \E(N)\]
+		Solving gives \( \E(N) = \frac{1}{p}\).</p>
+</details>
+</div>
+<p>Exercise <a class="ref" href="#mom1">linked result</a> makes intuitive sense. In a sequence of Bernoulli trials with success parameter \( p \) we would <q>expect</q> to wait \( 1/p \) trials for the first success.</p>
+<div class="unit" id="var">
+<p class="math">\( \var(N) = \frac{1 - p}{p^2} \)</p>
+<details>
+<summary>Details:</summary>
+<p>Our first proof uses the probability density function in <a class="ref" href="#pdf1">linked result</a> tp compute \( \E\left[N(N - 1)\right] \). This is an example of a factorial moment, and we will compute the general factorial moments in <a class="ref" href="#mom3">linked result</a>. Using derivatives of the geometric series again,
+		\begin{align} 
+			\E\left[N(N - 1)\right] &amp; = \sum_{n=2}^\infty n (n - 1) p (1 - p)^{n-1} = p (1 - p) \sum_{n=2}^\infty n(n - 1) (1 - p)^{n-2} \\
+			&amp; = p (1 - p) \frac{d^2}{d p^2} \sum_{n=0}^\infty (1 - p)^n = p (1 - p) \frac{d^2}{dp^2} \frac{1}{p} = p (1 - p) \frac{2}{p^3} = 2 \frac{1 - p}{p^2} 
+		\end{align}
+		Since \( \E(N) = \frac{1}{p} \), it follows that \( \E\left(N^2\right) = \frac{2 - p}{p^2} \) and hence \( \var(N) = \frac{1 - p}{p^2} \)</p>
+<p>Our second proof uses a conditioning argument. From the proof of <a href="#mom1"></a>, 
+		\[ \E(N \mid X_1) = 1 + (1 - X_1) \E(N) = 1 + \frac{1}{p} (1 - X_1) \]
+		and by the same reasoning, \( \var(N \mid X_1) = (1 - X_1) \var(N) \). Hence
+		\[ \var(N) = \var\left[\E(N \mid X_1)\right] + \E\left[\var(N \mid X_1)\right] = \frac{1}{p^2} p(1 - p) + (1 - p) \var(N) \]
+		Solving gives \( \var(N) = \frac{1 - p}{p^2} \).</p>
+</details>
+</div>
+<p>Note that \( \var(N) \to 0 \) as \( p \to 1 \), hardly surprising since \(p = 1\) corresponds to \( N \) deterministic (taking just the value 1). At the other extreme, \( \var(N) \uparrow \infty \) as \( p \downarrow 0 \).</p>
+<div class="unit" id="mom5">
+<p class="app">In the <a class="ancillary">negative binomial experiment</a>, set \(k = 1\) to get the geometric distribution. Vary \(p\) with the scrollbar and note the location and size of the mean\(\pm\)standard deviation bar. For selected values of \(p\), run the simulation 1000 times and compare the sample mean and standard deviation to the distribution mean and standard deviation.</p>
+</div>
+<div class="unit" id="mom2">
+<p class="math">The <a href="book91.html#pgf">probability generating function</a> \( P \) of \(N\) is given by
+	\[ P(t) = \E\left(t^N\right) = \frac{p t}{1 - (1 - p) t}, \quad \left|t\right| \lt \frac{1}{1 - p} \]</p>
+<details>
+<summary>Details:</summary>
+<p>This result follows from yet another application of geometric series:
+		\[ \E\left(t^N\right) = \sum_{n=1}^\infty t^n p (1 - p)^{n-1} = p t \sum_{n=1}^\infty \left[t (1 - p)\right]^{n-1} = \frac{p t}{1 - (1 - p) t}, \quad \left|(1 - p) t\right| \lt 1 \]</p>
+</details>
+</div>
+<p>Recall again that for \( x \in \R \) and \( k \in \N \), the <dfn>falling power</dfn> of \( x \) of order \( k \) is \( x^{(k)} = x (x - 1) \cdots (x - k + 1) \). If \( X \) is a random variable, then \( \E\left[X^{(k)}\right] \) is the <dfn>factorial moment</dfn> of \( X \) of order \( k \).</p>
+<div class="unit" id="mom3">
+<p class="math">The factorial moments of \(N\) are given by
+	\[ \E\left[N^{(k)}\right] = k! \frac{(1 - p)^{k-1}}{p^k}, \quad k \in \N_+ \]</p>
+<details>
+<summary>Details:</summary>
+<p>Our first proof uses the probability density function in <a class="ref" href="#pdf1">linked result</a>. Using derivatives of geometric series again,
+		\begin{align}
+			\E\left[N^{(k)}\right] &amp; = \sum_{n=k}^\infty n^{(k)} p (1 - p)^{n-1} = p (1 - p)^{k-1} \sum_{n=k}^\infty n^{(k)} (1 - p)^{n-k} \\
+			&amp; = p (1 - p)^{k-1} (-1)^k \frac{d^k}{dp^k} \sum_{n=0}^\infty (1 - p)^n = p (1 - p)^{k-1} (-1)^k \frac{d^k}{dp^k} \frac{1}{p} = k! \frac{(1 - p)^{k-1}}{p^k} 
+		\end{align}
+		<p>Our second proof uses the probability generating function \(P\) in <a class="ref" href="#mom2">linked result</a> Recall that \(\E\left[N^{(k)}\right] = P^{(k)}(1)\). So the result follows from standard calculus.</p>
+</p></details>
+</div>
+<div class="unit" id="mom4">
+<p class="math">Suppose that \( p \in (0, 1) \). The <a href="book89.html#skw">skewness</a> and <a href="book89.html#kur">kurtosis</a> of \(N\) are</p>
+<ol class="sub">
+<li>\(\skw(N) = \frac{2 - p}{\sqrt{1 - p}}\)</li>
+<li>\(\kur(N) = \frac{p^2}{1 - p}\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The factorial moments in <a class="ref" href="#mom3">linked result</a> can be used to find the moments of \(N\) about 0. The results then follow from the standard computational formulas for skewness and kurtosis.</p>
+</details>
+</div>
+<p>Note that the geometric distribution is always positively skewed. Moreover, \( \skw(N) \to \infty \) and \( \kur(N) \to \infty \) as \( p \uparrow 1 \).</p>
+<div class="unit" id="mom6">
+<p class="math">Suppose now that \(M = N - 1\), so that \(M\) (the number of failures before the first success) has the geometric distribution on \(\N\). Then</p>
+<ol class="sub">
+<li>\(\E(M) = \frac{1 - p}{p}\)</li>
+<li>\(\var(M) = \frac{1 - p}{p^2}\)</li>
+<li>\(\skw(M) = \frac{2 - p}{\sqrt{1 - p}}\)</li>
+<li>\(\kur(M) = \frac{p^2}{1 - p}\)</li>
+<li>\(\E\left(t^M\right) = \frac{p}{1 - (1 - p) \, t}\) for \(\left|t\right| \lt \frac{1}{1 - p}\)</li>
+</ol>
+</div>
+<p>Of course, the fact that the variance, skewness, and kurtosis are unchanged follows easily, since \(N\) and \(M\) differ by a constant.</p>
+<h4 id="qnt">The Quantile Function</h4>
+<p>Let \(F\) denote the distribution function of \(N\), so that \(F(n) = 1 - (1 - p)^n\) for \(n \in \N\).  Recall that \(F^{-1}(r) = \min \{n \in \N_+: F(n) \ge r\}\) for \(r \in (0, 1)\) is the <a href="book225.html#qnt">quantile function</a> of \(N\).</p>
+<div class="unit" id="qnt1">
+<p class="math">The quantile function of \(N\) is
+	\[ F^{-1}(r) = \left\lceil \frac{\ln(1 - r)}{\ln(1 - p)}\right\rceil, \quad r \in (0, 1) \]</p>
+</div>
+<p>Of course, the quantile function, like the probability density function and the distribution function, completely determines the distribution of \(N\). Moreover, we can compute the median and quartiles to get measures of center and spread.</p>
+<div class="unit" id="qnt2">
+<p class="math">The first quartile, the median (or second quartile), and the third quartile are</p>
+<ol class="sub">
+<li>\(F^{-1}\left(\frac{1}{4}\right) = \left\lceil \ln(3/4) \big/ \ln(1 - p)\right\rceil \approx \left\lceil-0.2877 \big/ \ln(1 - p)\right\rceil\)</li>
+<li>\(F^{-1}\left(\frac{1}{2}\right) = \left\lceil \ln(1/2) \big/ \ln(1 - p)\right\rceil \approx \left\lceil-0.6931 \big/ \ln(1 - p)\right\rceil\)</li>
+<li>\(F^{-1}\left(\frac{3}{4}\right) = \left\lceil \ln(1/4) \big/ \ln(1 - p)\right\rceil \approx \left\lceil-1.3863 \big/ \ln(1 - p)\right\rceil\)</li>
+</ol>
+</div>
+<div class="unit" id="qnt3">
+<p class="app">Open the <a class="ancillary">quantile app</a>, and select the geometric distribution and CDF view. Vary \( p \) and note the shape and location of the CDF/quantile function. For various values of \( p \), compute the median and the first and third quartiles.</p>
+</div>
+<h4 id="rat">The Constant Rate Property</h4>
+<p>Suppose that \(T\) is a random variable taking values in \(\N_+\), which we interpret as the first time that some event of interest occurs.</p>
+<div class="unit" id="rat1">
+<p class="math">The function \( h \) given by
+	\[ h(n) = \P(T = n \mid T \ge n) = \frac{\P(T = n)}{\P(T \ge n)}, \quad n \in \N_+ \]
+	is the <dfn>rate function</dfn> of \(T\).</p>
+</div>
+<p>If \(T\) is interpreted as the (discrete) lifetime of a device, then  \(h\) is a discrete version of the <dfn>failure rate function</dfn> studied in <a href="book225.html#rel">reliability theory</a>. However, in our usual formulation of Bernoulli trials, the event of interest is success rather than failure (or death), so we will simply use the term <em>rate function</em> to avoid confusion. The constant rate property characterizes the geometric distribution. As usual, let \(N\) denote the trial number of the first success in a sequence of Bernoulli trials with success parameter \(p \in (0, 1)\), so that \(N\) has the geometric distribution on \(\N_+\) with parameter \(p\).</p>
+<div class="unit" id="rat2">
+<p class="math">\(N\) has constant rate \(p\).</p>
+<details>
+<summary>Details:</summary>
+<p>From the results above, \( \P(N = n) = p (1 - p)^{n-1} \) and \( \P(N \ge n) = \P(N \gt n - 1) = (1 - p)^{n-1} \), so \( \P(N = n) \big/ \P(N \ge n) = p \) for \( n \in \N_+ \).</p>
+</details>
+</div>
+<div class="unit" id="rat3">
+<p class="math">Conversely, if \(T\) has constant rate \(p \in (0, 1)\) then \(T\) has the geometric distrbution on \(\N_+\) with success parameter \(p\).</p>
+<details>
+<summary>Details:</summary>
+<p>Let \(H(n) = \P(T \ge n)\) for \(n \in \N_+\).  From the constant rate property, \(\P(T = n) = p \, H(n)\) for \(n \in \N_+\). Next note that \(\P(T = n) = H(n) - H(n + 1)\) for \(n \in \N_+\). Thus, \(H\) satisfies the recurrence relation \(H(n + 1) = (1 - p) \, H(n)\) for \(n \in \N_+\). Also \(H\) satisfies the initial condition \(H(1) = 1\). Solving the recurrence relation gives \(H(n) = (1 - p)^{n-1}\) for \(n \in \N_+\).</p>
+</details>
+</div>
+<h4 id="min">Minimums</h4>
+<p>The geoemetric distribution is closed under the formation of minimums of independent variables. For \(x, \, y \in \R\), recall that \(x \wedge y = \min\{x, y\}\).</p>
+<div class="unit" id="min1">
+<p class="math">Suppose that \(X\) and \(Y\) have geometric distributions on \(\N_+\) with success parameters \(p, \, q \in (0, 1)\), respectively and are independent. Then \(X \wedge Y\) has the geometric distribution on \(\N_+\) with success parameter \(p + q - p q\).</p>
+<details>
+<summary>Details:</summary>
+<p>The simplest proof uses the complementary distribution function. Note that \(X \wedge Y \gt n\) if and only if \(X \gt n\) and \(Y \gt n\), for \(n \in \N_+\). Hence
+		\[\P(X \wedge Y \gt n) = \P(X \gt n, Y \gt n) = \P(X \gt n) \P(Y \gt n) = (1 - p)^n (1 - q)^n = [(1 - p)(1 - q)]^n, \quad n \in \N_+\]
+		Hence \(X \wedge Y\) has the geometric distribution on \(\N_+\) with success parameter \(1 - (1 - p)(1 - q) = p + q - p q\).</p>
+</details>
+</div>
+<p>The same result holds for geometric distributions on \(\N\), and the extension to the minimum of a finite number of independent, geometric variables is straightforward.</p>
+<h4 id="uni">Relation to the Uniform Distribution</h4>
+<p>Suppose again that \( \bs{X} = (X_1, X_2, \ldots) \) is a sequence of Bernoulli trials with success parameter \( p \in (0, 1) \). For \( n \in \N_+ \), recall that \(Y_n = \sum_{i=1}^n X_i\), the number of successes in the first \(n\) trials, has the <a href="book61.html">binomial distribution</a> with parameters \(n\) and \(p\). As before, \( N \) denotes the trial number of the first success.</p>
+<div class="unit" id="uni1">
+<p class="math">Suppose that \( n \in \N_+ \). The conditional distribution of \(N\) given \(Y_n = 1\) is uniform on \(\{1, 2, \ldots, n\}\).</p>
+<details>
+<summary>Details:</summary>
+<p>Our first proof is a sampling argument. We showed in the last section that given \( Y_n = k \), the trial numbers of the successes form a random sample of size \( k \) chosen without replacement from \( \{1, 2, \ldots, n\} \). This result is a simple corollary with \( k = 1 \)</p>
+<p>For a direct proof, let \( j \in \{1, 2, \ldots, n\} \). Then
+		\[ \P(N = j \mid Y_n = 1) = \frac{\P(N = j, Y_n = 1)}{\P(Y_n = 1)} = \frac{\P\left(Y_{j-1} = 0, X_j = 1, Y_{n} - Y_j = 0\right)}{\P(Y_n = 1)} \]
+		In words, the events in the numerator of the last fraction are that there are no successes in the first \( j - 1 \) trials, a success on trial \( j \), and no successes in trials \( j + 1 \) to \( n \). These events are independent so
+		\[ \P(N = j \mid Y_n = 1) = \frac{(1 - p)^{j-1} p (1 - p)^{n-j}}{n p (1 - p)^{n - 1}} = \frac{1}{n}\]</p>
+</details>
+</div>
+<p>Note that the conditional distribution does not depend on the success parameter \(p\). If we know that there is exactly one success in the first \(n\) trials, then the trial number of that success is equally likely to be any of the \(n\) possibilities. Another connection between the geometric distribution and the uniform distribution is given for the alternating coin tossing game in <a class="ref" href="#act7">linked result</a>: the conditional distribution of \( N \) given \( N \le n \) converges to the uniform distribution on \( \{1, 2, \ldots, n\} \) as \( p \downarrow 0 \).</p>
+<h4 id="exp">Relation to the Exponential Distribution</h4>
+<p>The <a>Poisson process</a> on \( [0, \infty) \), named for <a class="ancillary">Simeon Poisson</a>, is a model for random points in continuous time. There are many deep and interesting connections between the Bernoulli trials process (which can be thought of as a model for random points in <em>discrete</em> time) and the Poisson process. These connections are explored in detail in the chapter referenced above. In this section we just give the most famous and important result—the <a href="book227.html">convergence</a> of the geometric distribution to the <a href="book73.html">exponential distribution</a>. The geometric distribution, as we know, governs the time of the first <q>random point</q> in the Bernoulli trials process, while the exponential distribution governs the time of the first random point in the Poisson process.</p>
+<p>The exponential distribution with rate parameter \( r \in (0, \infty) \) has distribution function \( F(x) = 1 - e^{-r x} \) for \( x \in [0, \infty) \). The mean of the exponential distribution is \( 1 / r \) and the variance is \( 1 / r^2 \). In addition, the moment generating function is \( s \mapsto \frac{1}{s - r} \) for \( s \gt r \).</p>
+<div class="unit" id="exp1">
+<p class="math">For \( n \in \N_+ \), suppose that \( U_n \) has the geometric distribution on \( \N_+ \) with success parameter \( p_n \in (0, 1) \), where \( n p_n \to r \gt 0 \) as \( n \to \infty \). Then the distribution of \( U_n / n \) converges to the exponential distribution with parameter \( r \) as \( n \to \infty \). </p>
+<details>
+<summary>Details:</summary>
+<p>Let \( F_n \) denote the CDF of \( U_n / n \). Then for \( x \in [0, \infty) \)
+		\[ F_n(x) = \P\left(\frac{U_n}{n} \le x\right) = \P(U_n \le n x) = \P\left(U_n \le \lfloor n x \rfloor\right) = 1 - \left(1 - p_n\right)^{\lfloor n x \rfloor} \]
+		But by a famous limit from calculus, \( \left(1 - p_n\right)^n = \left(1 - \frac{n p_n}{n}\right)^n \to e^{-r} \) as \( n \to \infty \), and hence \( \left(1 - p_n\right)^{n x} \to e^{-r x} \) as \( n \to \infty \). But by definition, \( \lfloor n x \rfloor \le n x \lt \lfloor n x \rfloor + 1\) or equivalently, \( n x - 1 \lt \lfloor n x \rfloor \le n x \) so it follows that \( \left(1 - p_n \right)^{\lfloor n x \rfloor} \to e^{- r x} \) as \( n \to \infty \). Hence \( F_n(x) \to 1 - e^{-r x} \) as \( n \to \infty \), which is the CDF of the exponential distribution.</p>
+</details>
+</div>
+<p>Note that the condition \( n p_n \to r \) as \( n \to \infty \) in <a class="ref" href="#exp1">linked result</a> is the same condition required for the <a href="book61.html#poi">convergence of the binomial distribution to the Poisson</a>.</p>
+<h4 id="bin">Relation to the Binomial Distribution</h4>
+<p>The following result explores a connection between the <a href="book61.html">binomial distribution</a> studied in the last section and the geometric distribution studied in this section.</p>
+<div class="unit" id="bin1">
+<p class="math">Suppose that \(\bs X = (X_1, X_2, \ldots)\) is a sequence of Bernoulli trials with success parameter \(p \in (0, 1)\), so that \(Y_n = \sum_{i = 1}^n X_i\) has the binomial distribution with parameters \(n\) and \(p\) for each \(n \in \N\). Now suppose that \(N\) has the geometric distribution on \(\N\) with success parameter \(q \in (0, 1)\) and that \(N\) is independent of \(\bs X\). Then \(Y_N\) has the geometric distribution on \(\N\) with success parameter \(q / (p + q - p q)\).</p>
+<details>
+<summary>Details:</summary>
+<p>As is often the case, there are both analytic and probabilistic proofs. We start with the analytic proof, which of course involves conditioning on \(N\):
+		\[\P(Y_N = k) = \sum_{n = k}^\infty \P(Y_N = k \mid N = n) \P(N = n) = \sum_{n = k}^\infty \binom{n}{k} p^k (1 - p)^{n - k} (1 - q)^n q = [p (1 - q)]^k q \sum_{n = k}^\infty \binom{n}{k} [(1 - p)(1 - q)]^{n - k}, \quad k \in \N\]
+		Using derivatives of the geometic series for the last sum we have
+		\[\P(Y_N = k) = [p (1 - q)]^k q \frac{1}{[1 - (1 - p)(1 - q)]^{k + 1}} = \frac{q}{p + q - p q} \left(\frac{p - p q}{p + q - p q}\right)^k, \quad k \in \N\]
+		</p>
+<p>For the probabilistic proof, suppose that \(\bs W = (W_1, W_2, \ldots)\) is a sequence of Bernoulli trials with success probability \(q\), and independent of \(\bs X\). Of course, for \(n \in \N\) we can interpret \(Y_n\) as the number of successes in the \(\bs X\) sequence in the first \(n\) trials. But now, we can also interpret \(N\) as the number of failures before the first success in the \(\bs W\) sequence. So \(Y_N\) is the number of successes in the \(\bs X\) sequence before the first success in the \(\bs W\) sequence. Equivalently, \(Y_N\) is the number of failures before the first success in a sequence of Bernoulli trials where success on trial \(j \in \N_+\) is 
+		\[\P(W_j = 1 \mid X_j = 1 \text{ or } W_j = 1) = \frac{q}{p + q - p q}\]
+		</p>
+</details>
+</div>
+<p>We will see a similar relationship between the <a href="book73.html">exponential distribution</a> and the <a href="book75.html">Poisson distribution</a> in the chapter on <a>Poisson process</a>.</p>
+<h4 id="sum">Sums</h4>
+<p>The next section on the <a href="book63.html">negative binomial distribution</a> is specifically about sums of indpendent, identically distributed geometric variables. In this subsection, we just consider the sum of two independent geometric variables where the parameters may be different.</p>
+<div class="unit" id="sum1">
+<p class="math">Suppose that \(M\) and \(N\) are independent variables, each with the geometric distribution on \(\N\), with sucess parameters \(p, \, q \in (0, 1)\) respectively. Then \(M + N\) has density function \(h\) given as follows:</p>
+<ol class="sub">
+<li>If \(p = q\) then \[h(n) = (n + 1) p^2 (1 - p)^n, \quad n \in \N\]</li>
+<li>If \(p \ne q\) then
+		\[h(n) = \frac{p q} {p - q} \left[(1 - q)^{n + 1} - (1 - p)^{n + 1}\right], \quad n \in \N\]
+		</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Let \(f\) and \(g\) denote the probability density functions of \(M\) and \(N\) respectively, so that \(f(n) = p (1 - p)^n\) and \(g(n) = q (1 - q)^n\) for \(n \in \N\). The density function \(h\) of \(M + N\) is the convolution of \(f\) and \(g\):
+		\[h(n) = \sum_{k = 0}^n f(k) g(n - k), \quad n \in \N\]
+		</p>
+<ol class="sub">
+<li>If \(p = q\) then
+			\[h(n) = \sum_{k = 0}^n p (1 - p)^k p (1 - p)^{n - k} = p^2 (1 - p)^n \sum_{k = 0}^n 1 = (n + 1) p^2 (1 - p)^n, \quad n \in \N\]
+			</li>
+<li>If \(p \ne q\) then
+			\begin{align*}
+				h(n) &amp; = \sum_{k = 0}^n p (1 - p)^k q (1 - q)^{n - k} = p q (1 - q)^n \sum_{k = 0}^n \left(\frac{1 - p}{1 - q}\right)^k \\
+				&amp; = p q (1 - q)^n \frac{1 - \left(\frac{1 - p}{1 - q}\right)^{n + 1}}{1 - \frac{1 - p}{1 - q}} = p q (1 - q)^{n + 1} \frac{1 - \left(\frac{1 - p}{1 - q}\right)^{n + 1}}{(1 - q) - (1 - p)} \\
+				&amp; = \frac{p q} {p - q} \left[(1 - q)^{n + 1} - (1 - p)^{n + 1}\right], \quad n \in \N
+			\end{align*}
+			</li>
+</ol>
+</details>
+</div>
+<p>In part (a), when \(p = q\), the distribution of \(M + N\) is the <dfn>negative binomial distribution</dfn> on \(\N\) with parameters 2 and \(p\). Again, this family of distributions will be studied in much more generality and detail in the next section.</p>
+<div class="unit" id="sum2">
+<p class="math">In the context of <a class="ref" href="#sum1">linked result</a>,</p>
+<ol class="sub">
+<li>\(\E(M + N) = (1 - p) / p + (1 - q) / q\).</li>
+<li>\(\var(M + N) = (1 - p) / p^2 + (1 - q) / q^2\).</li>
+<li>The probability generating function \(P\) of \(M + N\) is given by
+		\[P(t) = \frac{p q}{\left[1 - (1 - p)^t\right] \left[1 - (1 - q)^t\right]}, \quad |t| \lt \min\left\{\frac{1}{1 - p}, \frac{1}{1 - q}\right\} \]
+		</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The results follow from <a class="ref" href="#mom6">linked result</a> and basic properties for the sum of two independent variables.</p>
+</details>
+</div>
+<h4 id="spc">Special Families</h4>
+<p>The geometric distribution on \( \N \) is an <a>infinitely divisible distribution</a> and is a <a>compound Poisson distribution</a>. For the details, visit these individual sections and see the next section on the <a href="book63.html">negative binomial distribution</a>.</p>
+<h3 id="exa">Examples and Applications</h3>
+<h4 id="sim">Simple Exercises</h4>
+<div class="unit" id="sim1">
+<p class="math">A standard, fair die is thrown until an ace occurs. Let \(N\) denote the number of throws. Find each of the following:</p>
+<ol class="sub">
+<li>The probability density function of \(N\).</li>
+<li>The mean of \(N\).</li>
+<li>The variance of \(N\).</li>
+<li>The probability that the die will have to be thrown at least 5 times.</li>
+<li>The quantile function of \(N\).</li>
+<li>The median and the first and third quartiles.</li>
+</ol>
+<details>
+<summary>Answwer:</summary>
+<ol class="sub">
+<li>\(\P(N = n) = \left(\frac{5}{6}\right)^{n-1} \frac{1}{6}\) for \( n \in \N_+\)</li>
+<li>\(\E(N) = 6\)</li>
+<li>\(\var(N) = 30\)</li>
+<li>\(\P(N \ge 5) = 525 / 1296\)</li>
+<li>\(F^{-1}(r) = \lceil \ln(1 - r) / \ln(5 / 6)\rceil\) for \( r \in (0, 1)\)</li>
+<li>Quartiles \(q_1 = 2\), \(q_2 = 4\), \(q_3 = 8\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="sim2">
+<p class="math">A type of missile has failure probability 0.02. Let \(N\) denote the number of launches before the first failure. Find each of the following:</p>
+<ol class="sub">
+<li>The probability density function of \(N\).</li>
+<li>The mean of \(N\).</li>
+<li>The variance of \(N\).</li>
+<li>The probability of 20 consecutive successful launches.</li>
+<li>The quantile function of \(N\).</li>
+<li>The median and the first and third quartiles.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\P(N = n) \ \left(\frac{49}{50}\right)^{n-1} \frac{1}{50}\) for \( n \in \N_+\)</li>
+<li>\(\E(N) = 50\)</li>
+<li>\(\var(N) = 2450\)</li>
+<li>\(\P(N \gt 20) = 0.6676\)</li>
+<li>\(F^{-1}(r) = \lceil \ln(1 - r) / \ln(0.98)\rceil\) for \( r \in (0, 1)\)</li>
+<li>Quartiles \(q_1 = 15\), \(q_2 = 35\), \(q_3 = 69\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="sim3">
+<p class="math">A student takes a multiple choice test with 10 questions, each with 5 choices (only one correct). The student blindly guesses and gets one question correct. Find the probability that the correct question was one of the first 4.</p>
+<details>
+<summary>Details:</summary>
+<p>0.4</p>
+</details>
+</div>
+<div class="unit" id="sim4">
+<p class="math">Recall that an American roulette wheel has 38 slots: 18 are red, 18 are black, and 2 are green. Suppose that you observe red or green on 10 consecutive spins. Give the conditional distribution of the number of additional spins needed for black to occur. </p>
+<details>
+<summary>Details:</summary>
+<p>Geometric on \(\N_+\) with \(p = \frac{18}{38}\)</p>
+</details>
+</div>
+<p>The game of <a>roulette</a> is studied in more detail in the chapter on <a>games of chance</a>.</p>
+<div class="unit" id="sim5">
+<p class="app">In the <a class="ancillary">negative binomial experiment</a>, set \(k = 1\) to get the geometric distribution and set \(p = 0.3\). Run the experiment 1000 times. Compute the appropriate relative frequencies and empirically investigate the memoryless property
+	\[ \P(V \gt 5 \mid V \gt 2) = \P(V \gt 3) \]</p>
+</div>
+<h4 id="pet">The Petersburg Problem</h4>
+<p>We will now explore a gambling situation, known as the <dfn>Petersburg problem</dfn>, which leads to some famous and surprising results.</p>
+<div class="unit">
+<p class="dfn">Suppose that we are betting on a sequence of Bernoulli trials with success parameter \(p \in (0, 1)\). We can bet any amount of money on a trial at <dfn>even stakes</dfn>: if the trial results in success, we receive that amount, and if the trial results in failure, we must pay that amount. We will use the following strategy, known as a <dfn>martingale strategy</dfn>:</p>
+<ol class="sub">
+<li>We bet \(c\) units on the first trial.</li>
+<li>Whenever we lose a trial, we double the bet for the next trial.</li>
+<li>We stop as soon as we win a trial.</li>
+</ol>
+</div>
+<p>Let \( N \) denote the number of trials played, so that \( N \) has the geometric distribution on \(\N_+\) with parameter \( p \), and let \( W \) denote our net winnings when we stop.</p>
+<div class="unit" id="pet1">
+<p class="math">\(W = c\)</p>
+<details>
+<summary>Details:</summary>
+<p>The first win occurs on trial \(N\), so the initial bet was doubled \(N - 1\) times. The net winnings are
+		\[W = -c \sum_{i=0}^{N-2} 2^i + c 2^{N-1} = c\left(1 - 2^{N-1} + 2^{N-1}\right) = c\]</p>
+</details>
+</div>
+<p>So \(W\) is not random and \(W\) is independent of \(p\)! Since \(c\) is an arbitrary constant, it would appear that we have an ideal strategy. However, let us study the amount of money \(Z\) needed to play the strategy.</p>
+<div class="unit" id="pet2">
+<p class="math">\(Z = c (2^N - 1)\)</p>
+</div>
+<div class="unit" id="pet3">
+<p class="math">The expected amount of money needed for the martingale strategy is
+	\[ \E(Z) = \begin{cases} \frac{c}{2 p - 1}, &amp; p \gt \frac{1}{2} \\ \infty, &amp; p \le \frac{1}{2} \end{cases} \]</p>
+</div>
+<p>So the strategy is fatally flawed when the trials are unfavorable and even when they are fair, since we need infinite expected capital to make the strategy work in these cases. </p>
+<div class="unit" id="pet4">
+<p class="math">Compute \(\E(Z)\) explicitly if \(c = 100\) and \(p = 0.55\).</p>
+<details>
+<summary>Details:</summary>
+<p>$1000</p>
+</details>
+</div>
+<div class="unit" id="pet5">
+<p class="app">In the <a class="ancillary">negative binomial experiment</a>, set \(k = 1\). For each of the following values of \(p\), run the experiment 100 times. For each run compute \(Z\) (with \(c = 1\)). Find the average value of \(Z\) over the 100 runs:</p>
+<ol class="sub">
+<li>\(p = 0.2\)</li>
+<li>\(p = 0.5\)</li>
+<li>\(p = 0.8\)</li>
+</ol>
+</div>
+<p>For more information about gambling strategies, see the section on <a>red and black</a> and the chpater on <a>martingales</a>.</p>
+<h4 id="act">The Alternating Coin-Tossing Game</h4>
+<p>A coin has probability of heads \(p \in (0, 1)\). There are \(n \in \N_+\) players who take turns tossing the coin in round-robin style: player 1 first, then player 2, continuing until player \(n\), then player 1 again, and so forth. The first player to toss heads wins the game.</p>
+<p>Let \(N\) denote the number of the first toss that results in heads. Of course, \(N\) has the geometric distribution on \(\N_+\) with parameter \(p\). Additionally, let \(R\) denote the number of complete tail rounds played (all \(n\) players toss tails) and let \(W\) denote the winner of the game. So \(R\) takes values in \(\N\) and \(W\) in the set \(\{1, 2, \ldots, n\}\). We are interested in the joint distribution of \((R, W)\).</p>
+<div class="unit" id="act1">
+<p class="math">Random variables \(N\), \(R\) and \(W\) are related by \(N = n R + W\) and so \((R, W)\) has joint probability density function given by
+	\[\P(R = k, W = i) = (1 - p)^{n k + i - 1} p, \quad k \in \N_+, \, i \in \{1, 2, \ldots, n\}\]
+	</p>
+<details>
+<summary>Details:</summary>
+<p>Clearly if there are \(k \in \N\) complete tail rounds and then player \(i \in \{1, 2, \ldots, n\}\) tosses heads, then the trial number of the first head is \(k n + i\). Conversely if the trial number of the first head is \(m \in \N_+\) then there are \(m - 1\) initial tails and so the number of complete tail rounds is \(k = \lfloor (m - 1) / n \rfloor\) and then the winning player is \(i = m - k n\). That is, \(R = \lfloor (N - 1) / n \rfloor\) and \(W = N - R n\). The result then follows since \(N\) has the geoemtric distribution with parameter \(p\).</p>
+</details>
+</div>
+<div class="unit" id="act2">
+<p class="math">Random variables \(R\) and \(W\) are <a href="book158.html">independent</a>.</p>
+<ol class="sub">
+<li>\(R\) has the geometric distribuion on \(\N\) with parameter \(1 - (1 - p)^n\).</li>
+<li>\(W\) has probability density function given by
+		\[\P(W = i) = \frac{(1 - p)^{i - 1}p}{1 - (1 - p)^n}, \quad i \in \{1, 2, \ldots, n\}\]
+		</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The independence of \(R\) and \(W\) follows from <a class="ref" href="#act1">linked result</a> and the <a href="book223.html#fac">factoring theorem</a> since the joint density is a product of a function of \(k\) and a function of \(i\). Explicitly, we can rewrite the joint density function in <a class="ref" href="#act1">linked result</a> in the form
+		\[\P(R = k, W = i) = [(1 - p)^n]^k [1 - (1 - p)^n] \frac{(1 - p)^{i - 1} p}{1 - (1 - p)^n}, \quad k \in \N_+, i \in \{1, 2, \ldots, n\}\]
+		</p>
+</details>
+</div>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">alternating  coin experiment</a>. Vary the parameters and note the shape and location of the probability density functions. For selected values of the parameters, run the simulation 1000 times and compare the relative frequency functions to the probability density functions.</p>
+</div>
+<div class="unit" id="act3">
+<p class="math">Describe the distributions of \(R\) and \(W\) when the coin is fair so that \(p = 1 / 2\).</p>
+<details>
+<summary>Details:</summary>
+<p>The number of rounds \(R\) has the geometric distribution on \(\N\) with parameter \(1 - (1 / 2)^n\). The winning player \(W\) has probability density function given by
+		\[\P(W = i) = \frac{2^{n - i}}{2^n - 1}, \quad i \in \{1, 2, \ldots, n\}\]</p>
+</details>
+</div>
+<div class="unit" id="act3b">
+<p class="math">Describe the distributions of \(R\) and \(W\) with two players, so that \(n = 2\).</p>
+<details>
+<summary>Details:</summary>
+<p>The number of rounds \(R\) has the geometric distribution on \(\N\) with parameter \(p (2 - p)\). The winning player \(W\) has probability density function given by
+		\[\P(W = 1) = \frac{1}{2 - p}, \quad \P(W = 2) = \frac{1 - p}{2 - p}\]</p>
+</details>
+</div>
+<p>Combining <a class="ref" href="#act3">linked result</a> and <a class="ref" href="#act3b">linked result</a>, we have two players with a fair coin. The number of rounds \(R\) has the geometric distribution on \(\N\) with parameter \(3 / 4\). Player 1 wins with probability \(2 / 3\) while player 2 wins with probability \(1 / 3\).</p>
+<p>Let's return to the case of general \(n \in \N_+\) and \(p \in (0, 1)\). Since \(R\) has a geometric distribution on \(\N\), all of the basic theory above applies, with \(p\) replaced by \(1 - (1 - p)^n\). So for most of the remainder of this subsection, we will concentrate on random variable \(W\), the winning player.</p>
+<div class="unit" id="act4">
+<p class="math">\(\P(W = i) = (1 - p)^{i - 1} \P(W = 1)\) for \(i \in \{1, 2, \ldots, n\}\).</p>
+<details>
+<summary>Details:</summary>
+<p>This result can be argued directly, using the memoryless property of the geometric distribution in <a class="ref" href="#mem2">linked result</a>. In order for player \(i\) to win, the previous \(i - 1\) players must first all toss tails. Then, player \(i\) effectively becomes the first player in a new sequence of tosses. This result can be used to give another derivation of the probability density function in <a class="ref" href="#act2">linked result</a>.</p>
+</details>
+</div>
+<p>Note that \(\P(W = i)\) is a decreasing function of \(i \in \{1, 2, \ldots, n\}\). Not surprisingly, the lower the toss order the better for the player. Note also from <a class="ref" href="#act2">linked result</a> that \(W\) itself has a <dfn>truncated geometric distribution</dfn>.</p>
+<div class="unit" id="act5">
+<p class="math">The distribution of \(W\) is the same as the conditional distribution of \(N\) given \(N \le n\):
+	\[ \P(W = i) = \P(N = i \mid N \le n), \quad i \in \{1, 2, \ldots, n\} \]</p>
+<details>
+<summary>Details:</summary>
+<p>This follows from the same probabilistic argument as in the details of <a class="ref" href="#act4">linked result</a>. For a direct proof,
+		\[\P(N = i \mid N \le n) = \frac{\P(N = i)}{\P(N \le n)} = \frac{(1 - p)^{i - 1} p}{1 - (1 - p)^n}, \quad i \in \{1, 2, \ldots, n\}\]</p>
+</details>
+</div>
+<p>Our next results concern the moments of \(W\).</p>
+<div class="unit" id="act6">
+<p class="math">The <a href="book91.html">probability generating function</a> of \(W\) is given by
+	\[ \E\left(t^W\right) = \frac{p t}{1 - t (1 - p)} \frac{1 - [t (1 - p)]^n}{1 - (1 - p)^n}, \quad |t| \lt \frac{1}{1 - p}\]
+	</p>
+<details>
+<summary>Details:</summary>
+<p>The result can be obtained by direct computation and standard results for geometric series. But an easier and better method is to use <a class="ref" href="#act1">linked result</a>, the independence of \(R\) and \(W\), and the moment generating functions of \(N\) and \(R\):
+		\[E\left(t^N\right) = \E\left(t^{n R + W}\right) = \E\left[\left(t^n\right)^R\right] \E\left(t^W\right)\]
+		But
+		\begin{align*}
+			\E\left(t^N\right) &amp; = \frac{p t}{1 - (1 - p) t}, \quad |t| \lt \frac{1}{1 - p} \\
+			\E\left[\left(t^n\right)^R\right] &amp; = \frac{1 - (1 - p)^n}{1 - (1 - p)^n t^n}, \quad |t| \lt \frac{1}{(1 - p)^n}
+		\end{align*}
+		</p>
+</details>
+</div>
+<div class="unit" id="act7">
+<p class="math">The <a href="book86.html">mean</a> and <a>variance</a> of \(W\) are</p>
+<ol class="sub">
+<li>\[\E(W) = \frac{1}{p} - n \frac{(1 - p)^n}{1 - (1 - p)^n}\]</li>
+<li>\[\var(W) = \frac{1 - p}{p^2} - n^2 \frac{(1 - p)^n}{[1 - (1 - p)^n]^2}\]</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The results can be obtained from the definitions of mean and variance and derivatives of geometric series. The results can also be obtained by taking derivatives of the probability generating function in <a class="ref" href="#act6">linked result</a>. For both methods the computations are extremely tedious. But the computations are easy using <a class="ref" href="#act1">linked result</a>, the independence of \(R\) and \(W\), and the corresponding moments of \(R\) and \(N\). </p>
+<ol class="sub">
+<li>\(\E(N) = n\E(R) + \E(W)\). But \(\E(N) = 1 / p\) and \(E(R) = (1 - p)^n / [1 - (1 - p)^n]\).</li>
+<li>\(\var(N) = n^2 \var(R) + \var(W)\). But \(\var(N) = (1 - p) / p^2\) and \(\var(R) = (1 - p)^n / [1 - (1 - p)^n]^2\).</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">alternating  coin experiment</a>. Vary the parameters and note the shape and location of the mean\(\pm\)standard deviation bars. For selected values of the parameters, run the simulation 1000 times and compare the empirical means and standard deviations to the corresponding distribution values.</p>
+</div>
+<p>The following result explore some <a href="book227.html">limiting distributions</a> related to the alternating coin-tossing game.</p>
+<div class="unit" id="act8">
+<p class="math">Limiting distributions:</p>
+<ol class="sub">
+<li>As \(n \uparrow \infty\) for fixed \(p \in (0, 1)\), the distribution of \(R\) converges to point mass at 0 and the distribution of \(W\) converges to the geometric distribution on \(\N_+\) with parameter \(p\).</li>
+<li>As \(p \downarrow 0\) for fixed \(n \in \N_+\), the distribution of \(R\) converges to point mass at \(\infty\) and the distribution of \(W\) converges to the uniform distribution on \(\{1, 2, \ldots, n\}\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Fix \(p \in (0, 1)\) and let \(n \uparrow \infty\). Then \(1 - (1 - p)^n \to 1\) and so the geometric distribution of \(R\) converges to point mass at 0. From <a class="ref" href="#act2">linked result</a>, \(\P(W = i) \to (1 - p)^{i - 1} p\) for \(i \in \N_+\). Alternately, from <a class="ref" href="#act5">linked result</a>, \(\P(W = i) \to \P(N = i)\).</li>
+<li>Fix \(n \in \N_+\) and let \(p \downarrow 0\). Then \(1 - (1 - p)^n \to 0\) and so the geometric distribution of \(R\) converges to point mass at \(\infty\). From <a class="ref" href="#act2">linked result</a> again and L'Hospital's rule, \(\P(W = i) \to 1 / n\) for \(i \in \{1, 2, \ldots, n\}\). The probability generating function in <a class="ref" href="#act6">linked result</a> could also be used.</li>
+</ol>
+</details>
+</div>
+<p>Players at the end of the tossing order should hope for a coin biased towards tails.</p>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">alternating  coin experiment</a>. Although the parameter values are limited, you can beginn to see the convergence results in <a class="ref" href="#act8">linked result</a>.</p>
+<ol class="sub">
+<li>Set \(p = 0.5\) and increase \(n\) from 2 to 10. Note how the density function of \(W\) begins to resemble the density function of \(N\).</li>
+<li>Set \(n = 5\) and decrease \(p\) from 0.95 to 0.05. Note how the density function of \(W\) becomes increasingly uniform.</li>
+</ol>
+</div>
+<h4 id="odd">Odd Man Out</h4>
+<p>In the game of <dfn>odd man out</dfn>, we start with a specified number of players, each with a coin that has the same probability of heads.  The players toss their coins at the same time. If there is an <dfn>odd man</dfn>, that is a player with an outcome different than all of the other players, then the odd player is eliminated; otherwise no player is eliminated.  In any event, the remaining players continue the game in the same manner. A slight technical problem arises with just two players, since different outcomes would make both players <q>odd</q>. So in this case, we might (arbitrarily) make the player with tails the odd man.</p>
+<div class="unit" id="odd1">
+<p class="math">Suppose there are \(k \in \{2, 3, \ldots\}\) players and \(p \in [0, 1]\). In a single round, the probability of an odd man is
+	\[r_k(p) = \begin{cases} 2 p (1 - p), &amp; k = 2 \\ k p (1 - p)^{k-1} + k p^{k-1} (1 - p), &amp; k \in \{3, 4, \ldots\} \end{cases}\]</p>
+<details>
+<summary>Details:</summary>
+<p>Let \(Y\) denote the number of heads. If \(k = 2\), the event that there is an odd man is \(\{Y = 1\}\). If \(k \ge 3\), the event that there is an odd man is \(\{Y \in \{1, k - 1\}\}\). The result now follows since \(Y\) has a <a href="book61.html">binomial distribution</a> with parameters \( k \) and \( p \).</p>
+</details>
+</div>
+<p>The graph of \(r_k\) is more interesting than you might think.</p>
+<figure>
+<figcaption>The graphs of \( r_k \) for \( k \in \{3, 4, 5, 6\} \)</figcaption>
+<img alt="Odd man out graph" src="fig/f58a341b4416beca.png"/>
+</figure>
+<div class="unit" id="odd2">
+<p class="math">For \( k \in \{2, 3, \ldots\} \), \(r_k\) has the following properties:</p>
+<ol class="sub">
+<li>\(r_k(0) = r_k(1) = 0\)</li>
+<li>\(r_k\) is symmetric about \(p = \frac{1}{2}\)</li>
+<li>For fixed \(p \in [0, 1]\), \(r_k(p) \to 0\) as \(k \to \infty\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>These properties are clear from the functional form of \( r_k(p) \). Note that \( r_k(p) = r_k(1 - p) \).</p>
+</details>
+</div>
+<div class="unit" id="odd3">
+<p class="math">For \( k \in \{2, 3, 4\} \), \(r_k\) has the following properties:</p>
+<ol class="sub">
+<li>\( r_k \) increases and then decreases, with maximum at \(p = \frac{1}{2}\).</li>
+<li>\( r_k \) is concave downward</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>This follows by computing the first derivatives: \(r_2^\prime(p) = 2 (1 - 2 p)\), \(r_3^\prime(p) = 3 (1 - 2 p)\), \(r_4^\prime(p) = 4 (1 - 2 p)^3\), and the second derivatives: \( r_2^{\prime\prime}(p) = -4 \), \( r_3^{\prime\prime}(p) = - 6 \), \( r_4^{\prime\prime}(p) = -24 (1 - 2 p)^2 \).</p>
+</details>
+</div>
+<div class="unit" id="odd4">
+<p class="math">For \( k \in \{5, 6, \ldots\} \), \(r_k\) has the following properties:</p>
+<ol class="sub">
+<li>The maximum occurs at two points of the form \(p_k\) and \(1 - p_k\) where \( p_k \in \left(0, \frac{1}{2}\right) \) and \(p_k \to 0\) as \(k \to \infty\).</li>
+<li>The maximum value \(r_k(p_k) \to 1/e \approx 0.3679\) as \(k \to \infty\).</li>
+<li>The graph has a local minimum at \(p = \frac{1}{2}\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Note that \(r_k(p) = s_k(p) + s_k(1 - p)\) where \(s_k(t) = k t^{k-1}(1 - t)\) for \(t \in [0, 1]\). Also, \(p \mapsto s_k(p)\) is the dominant term when \(p \gt \frac{1}{2}\) while \(p \mapsto s_k(1 - p)\) is the dominant term when \(p \lt \frac{1}{2}\). A simple analysis of the derivative shows that \(s_k\) increases and then decreases, reaching its maximum at \((k - 1) / k\). Moreover, the maximum value is \(s_k\left[(k - 1) / k\right] = (1 - 1 / k)^{k-1} \to e^{-1}\) as \(k \to \infty\). Also, \( s_k \) is concave upward and then downward, with inflection point at \( (k - 2) / k \).</p>
+</details>
+</div>
+<div class="unit" id="odd5">
+<p class="math">Suppose \(p \in (0, 1)\), and let \(N_k\) denote the number of rounds until an odd man is eliminated, starting with \(k\) players. Then \(N_k\) has the geometric distribution on \(\N_+\) with parameter \(r_k(p)\). The mean and variance are</p>
+<ol class="sub">
+<li>\(\mu_k(p) = 1 \big/ r_k(p)\)</li>
+<li>\(\sigma_k^2(p) = \left[1 - r_k(p)\right] \big/ r_k^2(p)\)</li>
+</ol>
+</div>
+<p>As we might expect, \(\mu_k(p) \to \infty\) and \(\sigma_k^2(p) \to \infty\) as \(k \to \infty\) for fixed \(p \in (0, 1)\). On the other hand, from <a class="ref" href="#odd4">linked result</a>, \(\mu_k(p_k) \to e\) and \(\sigma_k^2(p_k) \to e^2 - e\) as \(k \to \infty\).</p>
+<div class="unit" id="odd6">
+<p class="math">Suppose we start with \(k \in \{2, 3, \ldots\}\) players and \(p \in (0, 1)\). The number of rounds until a single player remains is \(M_k = \sum_{j = 2}^k N_j\) where \((N_2, N_3, \ldots, N_k)\) are independent and \(N_j\) has the geometric distribution on \(\N_+\) with parameter \(r_j(p)\). The mean and variance are</p>
+<ol class="sub">
+<li>\(\E(M_k) = \sum_{j=2}^k 1 \big/ r_j(p)\)</li>
+<li>\(\var(M_k) = \sum_{j=2}^k \left[1 - r_j(p)\right] \big/ r_j^2(p)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The form of \(M_k\) follows from <a class="ref" href="#odd5">linked result</a>: \(N_k\) is the number of rounds until the first player is eliminated. Then the game continues independently with \(k - 1\) players, so \(N_{k-1}\) is the number of additional rounds until the second player is eliminated, and so forth. Parts (a) and (b) follow from <a class="ref" href="#odd5">linked result</a> and standard properties of expected value and variance.</p>
+</details>
+</div>
+<div class="unit" id="odd7">
+<p class="math">Starting with \(k\) players and probability of heads \(p \in (0, 1)\), the total number of coin tosses is \(T_k = \sum_{j=2}^k j N_j\). The mean and variance are </p>
+<ol class="sub">
+<li>\(\E(T_k) = \sum_{j=2}^k j \big/ r_j(p)\)</li>
+<li>\(\var(T_k) = \sum_{j=2}^k j^2 \left[1 - r_j(p)\right] \big/ r_j^2(p)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>As before, the form of \(M_k\) follows from <a class="ref" href="#odd3">linked result</a>: \(N_k\) is the number of rounds until the first player is eliminated, and each these rounds has \(k\) tosses. Then the game continues independently with \(k - 1\) players, so \(N_{k-1}\) is the number of additional rounds until the second player is eliminated with each round having \(k - 1\) tosses, and so forth. Parts (a) and (b) also follow from <a class="ref" href="#odd3">linked result</a> and standard properties of expected value and variance.</p>
+</details>
+</div>
+<h4>Number of Trials Before a Pattern</h4>
+<p>Consider again a sequence of Bernoulli trials \( \bs X = (X_1, X_2, \ldots) \) with success parameter \( p \in (0, 1) \). Recall that the number of trials \( M \) before the first success (outcome 1) occurs has the geometric distribution on \( \N \) with parameter \( p \). A natural generalization is the random variable that gives the number of trials before a specific finite sequence of outcomes occurs for the first time. (Such a sequence is sometimes referred to as a <dfn>word</dfn> from the <dfn>alphabet</dfn> \( \{0, 1\} \) or simply a <dfn>bit string</dfn>). In general, finding the distribution of this variable is a difficult problem, with the difficulty depending very much on the nature of the word. The problem of finding just the <em>expected</em> number of trials before a word occurs can be solved using powerful tools from the theory of <a>renewal processes</a> and from the theory of <a>martingalges</a>.</p>
+<p>To set up the notation, let \( \bs x \) denote a finite bit string and let \( M_{\bs x} \) denote the number of trials before \( \bs x \) occurs for the first time. Finally, let \( q = 1 - p \). Note that \( M_{\bs x} \) takes values in \( \N \). In the following exercises, we will consider \( \bs x = 10 \), a success followed by a failure. As always, try to derive the results yourself before expanding the details.</p>
+<div class="unit" id="pat1">
+<p class="math">The probability density function \( f_{10} \) of \( M_{10} \) is given as follows:</p>
+<ol class="sub">
+<li>If \( p \ne \frac{1}{2} \) then
+		\[ f_{10}(n) = p q \frac{p^{n+1} - q^{n+1}}{p - q}, \quad n \in \N \]</li>
+<li>If \(p = \frac{1}{2}\) then \( f_{10}(n) = (n + 1) \left(\frac{1}{2}\right)^{n+2} \) for \( n \in \N \).
+		</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>For \( n \in \N \), the event \(\{M_{10} = n\}\) can only occur if there is an initial string of 0s of length \( k \in \{0, 1, \ldots, n\} \) followed by a string of 1s of length \( n - k \) and then 1 on trial \( n + 1 \) and 0 on trial \( n + 2 \). Hence
+		\[ f_{10}(n) = \P(M_{10} = n) = \sum_{k=0}^n q^k p^{n - k} p q, \quad n \in \N \]
+		The stated result then follows from standard results on geometric series.</p>
+</details>
+</div>
+<p>It's interesting to note that \( f \) is symmetric in \( p \) and \( q \), that is, symmetric about \( p = \frac{1}{2} \). It follows that the <a href="book225.html">distribution function</a>, <a href="book91.html#pgf">probability generating function</a>, <a href="book86.html">expected value</a>), and <a>variance</a>, which we consider below, are all also symmetric about \( p = \frac{1}{2} \). It's also interesting to note that \( f_{10}(0) = f_{10}(1) = p q \), and this is the largest value. So regardless of \( p \in (0, 1) \) the distribution is bimodal with modes 0 and 1.</p>
+<div class="unit" id="pat2">
+<p class="math">The distribution function \( F_{10} \) of \( M_{10} \) is given as follows:</p>
+<ol class="sub">
+<li>If \( p \ne \frac{1}{2} \) then
+		\[ F_{10}(n) = 1 - \frac{p^{n+3} - q^{n+3}}{p - q}, \quad n \in \N \]
+		</li>
+<li>If \( p = \frac{1}{2} \) then \( F_{10} = 1 - (n + 3) \left(\frac{1}{2}\right)^{n+2} \) for \( n \in \N \).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>By definition, \(F_{10}(n) = \sum_{k=0}^n f_{10}(k)\) for \( n \in \N \). The stated result then follows from <a class="ref" href="#pat1">linked result</a>, standard results on geometric series, and some algebra.</p>
+</details>
+</div>
+<div class="unit" id="pat3">
+<p class="math">The probability generating function \( P_{10} \) of \( M_{10} \) is given as follows:</p>
+<ol class="sub">
+<li>If \( p \ne \frac{1}{2} \) then
+		\[ P_{10}(t) = \frac{p q}{p - q} \left(\frac{p}{1 - t p} - \frac{q}{1 - t q}\right), \quad |t| \lt \min \{1 / p, 1 / q\} \]</li>
+<li>If \( p = \frac{1}{2} \) then \(P_{10}(t) = 1 / (t - 2)^2\) for \( |t| \lt 2 \)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>By definition,
+		\[ P_{10}(t) = \E\left(t^{M_{10}}\right) = \sum_{n=0}^\infty f_{10}(n) t^n \]
+		for all \( t \in \R \) for which the series converges absolutely. The stated result then follows from the theorem above, and once again, standard results on geometric series.</p>
+</details>
+</div>
+<div class="unit" id="pat4">
+<p class="math">The mean of \( M_{10} \) is given as follows:</p>
+<ol class="sub">
+<li>If \( p \ne \frac{1}{2} \) then
+		\[ \E(M_{10}) = \frac{p^4 - q^4}{p q (p - q)} \]
+		</li>
+<li>If \( p = \frac{1}{2} \) then \( \E(M_{10}) = 2 \).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Recall that \( \E(M_{10}) = P^\prime_{10}(1) \) so the stated result follows from calculus and <a class="ref" href="#pat3">linked result</a>. The mean can also be computed from the definition \( \E(M_{10}) = \sum_{n=0}^\infty n f_{10}(n) \) using standard results from geometric series, but this method is more tedious. </p>
+</details>
+</div>
+<p>The graph of \( \E(M_{10}) \) as a function of \( p \in (0, 1) \) is given below. It's not surprising that \( \E(M_{10}) \to \infty \) as \( p \downarrow 0 \) and as \( p \uparrow 1 \), and that the minimum value occurs when \( p = \frac{1}{2} \).</p>
+<figure>
+<figcaption>\( \E(M_{10}) \) as a function of \( p \)</figcaption>
+<img alt="Mean" src="fig/1b987f12eea2c19c.png"/>
+</figure>
+<div class="unit" id="pat5">
+<p class="math">The variance of \( M_{10} \) is given as follows:</p>
+<ol class="sub">
+<li>If \( p \ne \frac{1}{2} \) then 
+		\[ \var(M_{10}) = \frac{2}{p^2 q^2} \left(\frac{p^6 - q^6}{p - q}\right) + \frac{1}{p q} \left(\frac{p^4 - q^4}{p - q}\right) - \frac{1}{p^2 q^2}\left(\frac{p^4 - q^4}{p - q}\right)^2 \]</li>
+<li>If \( p = \frac{1}{2} \) then \( \var(M_{10}) = 4 \).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Let \(P\) denote the probability generating function in <a class="ref" href="#pat3">linked result</a>. Recall that \( P^{\prime \prime}_{10}(1) = \E[M_{10}(M_{10} - 1)] \), the second factorial moment, and so
+		\[ \var(M_{10}) = P^{\prime \prime}_{10}(1) + P^\prime_{10}(1) - [P^\prime_{10}(1)]^2 \]
+		The stated result then follows from calculus.</p>
+</details>
+</div>
+
+
+</div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

@@ -1,0 +1,594 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>The Negative Binomial Distribution</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/bernoulli/NegativeBinomial.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>The Negative Binomial Distribution</small><div>
+<div class="latex">
+	\(\newcommand{\P}{\mathbb{P}}\)
+	\(\newcommand{\E}{\mathbb{E}}\) 
+	\(\newcommand{\R}{\mathbb{R}}\) 
+	\(\newcommand{\N}{\mathbb{N}}\)
+	\(\newcommand{\bs}{\boldsymbol}\)
+	\(\newcommand{\var}{\text{var}}\) 
+	\(\newcommand{\skw}{\text{skew}}\) 
+	\(\newcommand{\kur}{\text{kurt}}\) 
+	\(\newcommand{\sd}{\text{sd}}\) 
+</div>
+<header>
+
+<h2>4. The Negative Binomial Distribution</h2>
+</header>
+<h3>Basic Theory</h3>
+<p>Suppose again that our <a>random experiment</a> is to perform a sequence of <a>Bernoulli trials</a> \(\bs{X} = (X_1, X_2, \ldots)\) with success parameter \(p \in (0, 1]\). Recall that for \(n \in \N+\), the number of successes in the first \(n\) trials
+\[ Y_n = \sum_{i=1}^n X_i \]
+has the <a href="book61.html">binomial distribution</a> with parameters \(n\) and \(p\), and the trial number of the first success \(N\) has the <a href="book62.html">geometric distribution</a> on \(\N_+\) with parameter \(p\). In this section we will study a sequence of <a>random variables</a> that have an inverse realtionship to the binoomial sequence in a certain way, and that generaize the geometric variable.</p>
+<div class="unit">
+<p class="dfn">For \(k \in \N_+\) let \(V_k\) denote the <dfn>trial number of the \(k\)th success</dfn>:
+	\[ V_k = \min\left\{n \in \N_+: Y_n = k\right\} \]</p>
+</div>
+<p>Note that \(V_1\) is the number of trials needed to get the first success, which we now know has the <a href="book62.html">geometric distribution</a> on \(\N_+\) with parameter \(p\).</p>
+<h4 id="pdf">The Probability Density Function</h4>
+<div class="unit" id="pdf1">
+<p class="math">The probability distribution of \(V_k\) is given by
+	\[ \P(V_k = n) = \binom{n - 1}{k - 1} p^k (1 - p)^{n - k}, \quad n \in \{k, k + 1, k + 2, \ldots\}\]</p>
+<details>
+<summary>Details:</summary>
+<p>Note that \(V_k = n\) if and only if \(X_n = 1\) and \(Y_{n-1} = k - 1\). Hence, from independence and the  <a href="book61.html">binomial distribution</a>,
+		\[ \P(V_k = n) = \P(Y_{n-1} = k - 1) \P(X_n = 1) = \binom{n - 1}{k - 1} p^{k - 1}(1 - p)^{(n - 1) - (k - 1)} \, p = \binom{n - 1}{k - 1} p^k (1 - p)^{n - k} \]</p>
+</details>
+</div>
+<p>The distribution defined by the density function in <a class="ref" href="#pdf1">linked result</a> is known as the <dfn>negative binomial distribution</dfn>; it has two parameters, the <dfn>stopping parameter</dfn> \(k\) and the <dfn>success probability</dfn> \(p\).</p>
+<div class="unit" id="pdf2">
+<p class="app">In the <a class="ancillary">negative binomial experiment</a>, vary \(k\) and \(p\) with the scrollbars and note the shape of the density function. For selected values of \(k\) and \(p\), run the experiment 1000 times and compare the relative frequency function to the probability density function.</p>
+</div>
+<p>The binomial and negative binomial sequences are inverse to each other in a certain sense.</p>
+<div class="unit" id="pdf3">
+<p class="math">For \( n \in \N_+ \) and \( k \in \{0, 1, \ldots, n\} \),</p>
+<ol class="sub">
+<li> \( Y_n \ge k \iff V_k \le n \) and hence \( \P(Y_n \ge k) = \P(V_k \le n) \)</li>
+<li>\(k \P\left(Y_n = k\right) = n \P\left(V_k = n\right)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>The events \( \left\{Y_n \ge k\right\} \) and \( \left\{V_k \le n\right\} \) both mean that there are at least \( k \) successes in the first \( n \) Bernoulli trials.</li>
+<li>From the formulas for the binomial and negative binomial PDFs, \( k \P(Y_n = k) \) and \( n \P(V_k = n) \) both simplify to \( \frac{n!}{(k - 1)! (n - k)!} p^k (1 - p)^{n - k} \).</li>
+</ol>
+</details>
+</div>
+<p>In particular, from part (a) of <a class="ref" href="#pdf3">linked result</a> it follows that any event that can be expressed in terms of the negative binomial variables can also be expressed in terms of the binomial variables.</p>
+<div class="unit" id="pdf4">
+<p class="math">The negative binomial distribution is unimodal. Let \(t = 1 + \frac{k - 1}{p}\). Then</p>
+<ol class="sub">
+<li>\(\P(V_k = n) \gt \P(V_k = n - 1)\) if and only if \(n \lt t\).</li>
+<li>The probability density function at first increases and then decreases, reaching its maximum value at \(\lfloor t  \rfloor\).</li>
+<li>There is a single mode at \( \lfloor t \rfloor\) if \(t\) is not an integers, and two consecutive modes at \(t - 1\) and \(t\) if \(t\) is an integer.</li>
+</ol>
+</div>
+<h4 id="tbs">Times Between Successes</h4>
+<p>Next we will define the random variables that give the <dfn>number of trials between successive successes</dfn>.</p>
+<div class="unit" id="tbs1">
+<p class="math">Let \(U_1 = V_1\) and \(U_k = V_k - V_{k-1}\) for \(k \in \{2, 3, \ldots\}\). Then \(\bs{U} = (U_1, U_2, \ldots)\) is a sequence of <a href="book158.html">independent random variables</a>, each having the geometric distribution on \(\N_+\) with parameter \(p\). Moreover,
+	\[ V_k = \sum_{i=1}^k U_i, \quad k \in \N_+ \]</p>
+</div>
+<p>In statistical terms, \(\bs{U}\) corresponds to <a href="book142.html">sampling</a> from the geometric distribution with parameter \(p\), so that for each \(k\), \((U_1, U_2, \ldots, U_k)\) is a random sample of size \(k\) from this distribution. The sample mean corresponding to this sample is \(V_k / k\); this random variable gives the average number of trials between the first \(k\) successes.  In probability terms, the sequence of negative binomial variables \(\bs{V}\) is the <a href="book145.html">partial sum process</a> corresponding to the sequence \(\bs{U}\).</p>
+<div class="unit" id="tbs2">
+<p class="math">The random process \(\bs{V} = (V_1, V_2, \ldots)\) has <dfn>stationary, independent increments</dfn>:</p>
+<ol class="sub">
+<li>If \(j \lt k\) then \(V_k - V_j\) has the same distribution as \(V_{k - j}\), namely negative binomial with parameters \(k - j\) and \(p\).</li>
+<li>If \(k_1 \lt k_2 \lt k_3 \lt \cdots\) then \((V_{k_1}, V_{k_2} - V_{k_1}, V_{k_3} - V_{k_2}, \ldots)\) is a sequence of independent random variables.</li>
+</ol>
+</div>
+<p>Actually, any partial sum process corresponding to an independent, identically distributed sequence will have stationary, independent increments.</p>
+<h4 id="prp">Basic Properties</h4>
+<p>The <a href="book86.html">mean</a>, <a>variance</a> and <a href="book91.html#pgf">probability generating function</a> of \(V_k\) can be computed in several ways. The method using the representation as a sum of independent, identically distributed geometrically distributed variables is the easiest.</p>
+<div class="unit" id="prp1">
+<p class="math">\(V_k\) has probability generating function \(P\) given by
+	\[ P(t) = \left( \frac{p \, t}{1 - (1 - p) t} \right)^k, \quad \left|t\right| \lt \frac{1}{1 - p} \]</p>
+<details>
+<summary>Details:</summary>
+<p>Recall that the probability generating function of a sum of independent variables is the product of the probability generating functions of the variables. Recall also, the probability generating function of the geometric distribution with parameter \(p\) is \(t \mapsto p \, t \big/ \left[1 - (1 - p) t\right]\). Thus, the result follows immediately from <a class="ref" href="#tbs1">linked result</a>. A derivation can also be given directly from the probability density function.</p>
+</details>
+</div>
+<div class="unit" id="prp2">
+<p class="math">The mean and variance of \( V_k \) are</p>
+<ol class="sub">
+<li>\(\E(V_k) = k \frac{1}{p}\).</li>
+<li>\(\var(V_k) = k \frac{1 - p}{p^2}\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The geometric distribution with parameter \(p\) has mean \(1 / p\) and variance \((1 - p) \big/ p^2\), so the results follows immediately from <a class="ref" href="#tbs1">linked result</a>. Recall that the mean of a sum is the sum of the means, and the variance of the sum of <em>independent</em> variables is the sum of the variances. These results can also be proven directly from the probability density function or from the probability generating function.</p>
+</details>
+</div>
+<div class="unit" id="prp3">
+<p class="app">In the <a class="ancillary">negative binomial experiment</a>, vary \(k\) and \(p\) with the scrollbars and note the location and size of the mean/standard deviation bar. For selected values of the parameters, run the experiment 1000 times and compare the sample mean and standard deviation to the distribution mean and standard deviation.</p>
+</div>
+<div class="unit" id="prp4">
+<p class="math">Suppose that \(V\) and \(W\) are independent random variables for an experiment, and that \(V\) has the negative binomial distribution with parameters \(j\) and \(p\), and \(W\) has the negative binomial distribution with parameters \(k\) and \(p\), where \(j, \, k \in \N_+\) and \(p \in (0, 1]\). Then \(V + W\) has the negative binomial distribution with parameters \(k + j\) and \(p\).</p>
+<details>
+<summary>Details:</summary>
+<p>Once again, the simplest proof is based on the representation as a sum of independent geometric variables. In the context <a class="ref" href="#tbs1">linked result</a>, we can take \(V = V_j\) and \(W = V_{k+j} - V_j\), so that \(V + W = V_{k + j}\). Another simple proof uses probability generating functions. Recall again that the PGF of the sum of independent variables is the product of the PGFs. Finally, a difficult proof can be constructed using probability density functions. Recall that the PDF of a sum of independent variables is the convolution of the PDFs.</p>
+</details>
+</div>
+<h4 id="nor">Normal Approximation</h4>
+<div class="unit" id="nor1">
+<p class="app">In the <a class="ancillary">negative binomial experiment</a>, start with various values of \(p\) and \(k = 1\). Successively increase \(k\) by 1, noting the shape of the probability density function each time.</p>
+</div>
+<p>Even though you are limited to \(k = 5\) in the app, you can still see the characteristic bell shape. This is a consequence of the <a href="book145.html">central limit theorem</a> because the negative binomial variable can be written as a sum of \(k\) independent, identically distributed (geometric) random variables.</p>
+<div class="unit" id="nor2">
+<p class="math">The standard score of \(V_k\) is
+	\[ Z_k = \frac{p \, V_k - k}{\sqrt{k (1 - p)}} \]
+	The distribution of \(Z_k\) <a href="book227.html">converges</a> to the standard <a href="book24.html">normal distribution</a> as \(k \to \infty\).</p>
+</div>
+<p>From a practical point of view, this result means that if \(k\) is <q>large</q>, the distribution of \(V_k\) is approximately normal with mean \(k \frac{1}{p}\) and variance \(k \frac{1 - p}{p^2}\). Just how large \(k\) needs to be for the approximation to work well depends on \(p\). Also, when using the normal approximation, we should remember to use the <a href="book145.html#cor">continuity correction</a>, since the negative binomial is a discrete distribution.</p>
+<h4 id="ord">Relation to Order Statistics</h4>
+<div class="unit" id="ord1">
+<p class="math">Suppose that \(n \in \N_+\) and \(k \in \{1, 2, \ldots, n\}\), and let \(L = \left\{ (n_1, n_2, \ldots, n_k) \in \{1, 2, \ldots, n\}^k: n_1 \lt n_2 \lt \cdots \lt n_k \right\}\). Then
+	\[ \P\left(V_1 = n_1, V_2 = n_2, \ldots, V_k = n_k \mid Y_n = k\right) = \frac{1}{\binom{n}{k}}, \quad	(n_1, n_2, \ldots, n_k) \in L \]</p>
+<details>
+<summary>Details:</summary>
+<p>\[ \P\left(V_1 = n_1, V_2 = n_2, \ldots, V_k = n_k \mid Y_n = k\right) = \frac{\P\left(V_1 = n_1, V_2 = n_2, \ldots, V_k = n_k, Y_n = k\right)}{\P(Y_n = k)} = \frac{p^k (1 - p)^{n - k}}{\binom{n}{k} p^k (1 - p)^{n - k}} = \frac{1}{\binom{n}{k}}\]
+		Note that the event in the numerator of the first fraction means that in the first \( n \) trials, successes occurred at trials \( n_1, n_2, \ldots, n_k \) and failures occurred at all other trials.</p>
+</details>
+</div>
+<p>So given exactly \(k\) successes in the first \(n\) trials, the vector of success trial numbers is uniformly distributed on the set of possibilities \(L\), regardless of the value of the success parameter \( p \). Equivalently, the vector of success trial numbers is distributed as the vector of <a>order statistics</a> corresponding to a sample of size \(k\) chosen at random and without replacement from \(\{1, 2, \ldots, n\}\).</p>
+<div class="unit" id="ord2">
+<p class="math">Suppose that \(n \in \N_+\), \(k \in \{1, 2, \ldots, n\}\), and \(j \in \{1, 2, \ldots, k\}\). Then
+	\[ \P\left(V_j = m \mid Y_n = k\right) = \frac{\binom{m - 1}{j - 1} \binom{n - m}{k - j}}{\binom{n}{k}}, \quad m \in \{j, j + 1, \ldots, n + k - j\} \]</p>
+<details>
+<summary>Details:</summary>
+<p>This follows immediately from <a class="ref" href="#ord1">linked result</a> and a theorem in the section on <a>order statistics</a>. However, a direct proof is also easy. Note that the event \( \{V_j = m, Y_n = k\} \) means that there were \( j - 1 \) successes in the first \( m - 1 \) trials, a success on trial \( m \) and \( k - j \) success in trials \( m + 1 \) to \( n \). Hence using the binomial distribution and independence,
+		\begin{align}
+			\P\left(V_j = m \mid Y_n = k\right) &amp; = \frac{\P(V_j = m, Y_n = k)}{\P(Y_n = k)} = \frac{\binom{m - 1}{j - 1} p^{j - 1}(1 - p)^{(m - 1) - (j - 1)} p \binom{n - m}{k - j} p^{k - j}(1 - p)^{(n - m) - (k - j)}}{\binom{n}{k} p^k (1 - p)^{n - k}} \\ &amp; = \frac{\binom{m - 1}{j - 1} \binom{n - m}{k - j} p^k(1 - p)^{n - k}}{\binom{n}{k} p^k (1 - p)^{n - k}} = \frac{\binom{m - 1}{j - 1} \binom{n - m}{k - j}}{\binom{n}{k}}
+		 \end{align}</p>
+</details>
+</div>
+<p>So given exactly \(k\) successes in the first \(n\) trials, the trial number of the \(j\)th success has the same distribution as the \(j\)th <a>order statistic</a> when a sample of size \(k\) is selected at random and without replacement from the population \(\{1, 2, \ldots, n\}\). Again, this result does not depend on the value of the success parameter \( p \). The following theorem gives the mean and variance of the conditional distribution.</p>
+<div class="unit" id="ord3">
+<p class="math">Suppose again that \(n \in \N_+\), \(k \in \{1, 2, \ldots, n\}\), and \(j \in \{1, 2, \ldots, k\}\). Then</p>
+<ol class="sub">
+<li>\( \E\left(V_j \mid Y_n = k\right) = j \frac{n + 1}{k + 1} \)</li>
+<li>\( \var\left(V_j \mid Y_n = k\right) = j (k - j + 1) \frac{(n + 1)(n - k)}{(k + 1)^2 (k + 2)}\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>These moment results follow immediately from <a class="ref" href="#ord2">linked result</a> and a theorem in the section on <a>order statistics</a>. However, there is also a nice heuristic argument for (a) using indicator variables.  Given \( Y_n = k \), the \( k \) successes divide the set of indices where the failures occur into \( k + 1 \) disjoint sets (some may be empty, of course, if there are adjacent successes).</p>
+<figure>
+<figcaption>The red dots are successes and the green dots failures.  The 8 successes in the 50 trials divide the set of failures into 9 disjoint sets.</figcaption>
+<img alt="Timeline.png" src="fig/5f1bd841bc5c2cd1.png"/>
+</figure>
+<p>Let \( I_i \) take the value 1 if the \( i \)th failure occurs before the \( j \)th success, and 0 otherwise, for \( i \in \{1, 2, \ldots, n - k\} \). Then given \( Y_n = k \),
+		\[ V_j = j + \sum_{i=1}^{n - k} I_i \]
+		Given \( Y_n = k \), we know that the \( k \) successes and \( n - k \) failures are randomly placed in \( \{1, 2, \ldots, n\} \), with each possible configuration having the same probability.  Thus,
+		\[ \E(I_i \mid Y_n = k) = \P(I_i = 1 \mid Y_n = k) = \frac{j}{k + 1}, \quad i \in \{1, 2, \ldots n - k\} \]
+		Hence 
+		\[ \E(V_j \mid Y_n = k) = j + (n - k) \frac{j}{k + 1} = j \frac{n + 1}{k + 1} \]</p>
+</details>
+</div>
+<h3>Examples and Applications</h3>
+<h4 id="coi">Coins, Dice and Other Gadgets</h4>
+<div class="unit" id="coi1">
+<p class="math">A standard, fair die is thrown until 3 aces occur. Let \(V\) denote the number of throws. Find each of the following:</p>
+<ol class="sub">
+<li>The probability density function of \(V\).</li>
+<li>The mean of \(V\).</li>
+<li>The variance of \(V\).</li>
+<li>The probability that at least 20 throws will needed.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\P(V = n) = \binom{n - 1}{2} \left(\frac{1}{6}\right)^3 \left(\frac{5}{6}\right)^{n-3}, \quad n \in \{3, 4, \ldots\}\)</li>
+<li>\(\E(V) = 18\)</li>
+<li>\(\var(V) = 90\)</li>
+<li>\(\P(V \ge 20) = 0.3643\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="coi2">
+<p class="math">A coin is tossed repeatedly. The 10th head occurs on the 25th toss. Find each of the following:</p>
+<ol class="sub">
+<li>The probability density function of the trial number of the 5th head.</li>
+<li>The mean of the distribution in (a).</li>
+<li>The variance of the distribution in (a).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\P(V_5 = m \mid V_{10} = 25) = \frac{\binom{m - 1}{4} \binom{24 - m}{4}}{\binom{24}{9}}, \quad m \in \{5, 6, \ldots, 2\}\)</li>
+<li>\(\E(V_5 \mid V_{10} = 25) = \frac{25}{2}\)</li>
+<li>\(\var(V_5 \mid V_{10} = 25) = \frac{375}{44}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="coi3">
+<p class="math">A certain type of missile has failure probability 0.02. Let \(N\) denote the launch number of the fourth failure. Find each of the following:</p>
+<ol class="sub">
+<li>The probability density function of \(N\).</li>
+<li>The mean of \(N\).</li>
+<li>The variance of \(N\).</li>
+<li>The probability that there will be at least 4 failures in the first 200 launches.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\P(N = n) = \frac{n - 1}{2} \left(\frac{1}{50}\right)^4 \left(\frac{49}{50}\right)^{n-4}, \quad n \in \{4, 5, \ldots\}\)</li>
+<li>\(\E(N) = 200\)</li>
+<li>\(\var(N) = 9800\)</li>
+<li>\(\P(N \le 200) = 0.5685\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="coi4">
+<p class="app">In the <a class="ancillary">negative binomial experiment</a>, set \(p = 0.5\) and \(k = 5\). Run the experiment 1000 times. Compute and compare each of the following: </p>
+<ol class="sub">
+<li>\(\P(8 \le V_5 \le 15)\)</li>
+<li>The relative frequency of the event \(\{8 \le V_5 \le 15\}\) in the simulation</li>
+<li>The normal approximation to \(\P(8 \le V_5 \le 15)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\P(8 \le V_5 \le 15) = 0.7142\)</li>
+<li>\(\P(8 \le V_5 \le 15) \approx 0.7445\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="coi5">
+<p class="math">A coin is tossed until the 50th head occurs. </p>
+<ol class="sub">
+<li>Assuming that the coin is fair, find the normal approximation of the probability that the coin is tossed at least 125 times.</li>
+<li>Suppose that you perform this experiment, and 125 tosses are required. Do you believe that the coin is fair?</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>0.0072</li>
+<li>No.</li>
+</ol>
+</details>
+</div>
+<h4 id="ban">The Banach Match Problem</h4>
+<p>Suppose that an absent-minded professor (is there any other kind?) has \(m\) matches in his right pocket and \(m\) matches in his left pocket, where \(m, \, n \in \N_+\). When he needs a match to light his pipe, he is equally likely to choose a match from either pocket. We want to compute the probability density function of the random variable \(W\) that gives the number of matches remaining when the professor first discovers that one of the pockets is empty. This is known as the <dfn>Banach match problem</dfn>, named for the mathematician <a class="ancillary">Stefan Banach</a>, who evidently behaved in the manner described.</p>
+<p>We can recast the problem in terms of the negative binomial distribution. Clearly the match choices form a sequence of Bernoulli trials with parameter \(p = \frac{1}{2}\). Specifically, we can consider a match from the right pocket as a win for player \(R\), and a match from the left pocket as a win for player \(L\). In a hypothetical infinite sequence of trials, let \(U\) denote the number of trials necessary for \(R\) to win \(m + 1\) trials, and \(V\) the number of trials necessary for \(L\) to win \(m + 1\) trials. Note that \(U\) and \(V\) each have the negative binomial distribution with parameters \(m + 1\) and \(p\).</p>
+<div class="unit" id="ban1">
+<p class="math">For \(k \in \{0, 1, \ldots, m\}\),</p>
+<ol class="sub">
+<li>\(L\) has \(m - k\) wins at the moment when \(R\) wins \(m + 1\) games if and only if \(U = 2 m - k + 1\).</li>
+<li>\(\{U = 2 m - k + 1\}\) is equivalent to the event that the professor first discovers that the right pocket is empty and that the left pocket has \(k\) matches</li>
+<li>\(\P(U = 2 m - k + 1) = \binom{2 m - k}{m} \left(\frac{1}{2}\right)^{2 m - k + 1}\)</li>
+</ol>
+</div>
+<div class="unit" id="ban2">
+<p class="math">For \(k \in \{0, 1, \ldots, m\}\),</p>
+<ol class="sub">
+<li>\(R\) has \(m - k\) wins at the moment when \(L\) wins \(m + 1\) games if and only if \(V = 2 m - k + 1\).</li>
+<li>\(\{V = 2 m - k + 1\}\) is equivalent to the event that the professor first discovers that the right pocket is empty and that the left pocket has \(k\) matches</li>
+<li>\(\P(V = 2 m - k + 1) = \binom{2 \, m - k}{m} \left(\frac{1}{2}\right)^{2 m - k + 1}\).</li>
+</ol>
+</div>
+<div class="unit" id="ban3">
+<p class="math">\(W\) has probability density function
+	\[ \P(W = k) = \binom{2 m - k}{m} \left(\frac{1}{2}\right)^{2 m - k}, \quad k \in \{0, 1, \ldots, m\} \]</p>
+<details>
+<summary>Details:</summary>
+<p>This result follows from <a class="ref" href="#ban1">linked result</a> and <a class="ref" href="#ban2">linked result</a>, since \(\P(W = k) = \P(U = 2  m - k + 1) + \P(V = 2 m - k + 1)\).</p>
+</details>
+</div>
+<p>We can also solve the <dfn>non-symmetric Banach match problem</dfn>, using the same methods as above. Thus, suppose that the professor reaches for a match in his right pocket with probability \(p\) and in his left pocket with probability \(1 - p\), where \(0 \lt p \lt 1\). The essential change in the analysis is that \(U\) has the negative binomial distribution with parameters \(m + 1\) and \(p\), while \(V\) has the negative binomial distribution with parameters \(m + 1\) and \(1 - p\).</p>
+<div class="unit" id="ban4">
+<p class="math">For the Banach match problem with parameter \(p\), \(W\) has probability density function
+	\[ \P(W = k) = \binom{2 m - k}{m} \left[ p^{m+1} (1 - p)^{m-k} + (1 - p)^{m+1} p^{m-k} \right], \quad k \in \{0, 1, \ldots, m\} \]</p>
+</div>
+<h4 id="pts">The Problem of Points</h4>
+<p>Suppose that two teams (or individuals) \(A\) and \(B\) play a sequence of Bernoulli trials (which we will also call <dfn>points</dfn>), where \(p \in (0, 1)\) is the probability that player \(A\) wins a point. For \(m, \, n \in \N_+\), let \(A_{n,m}(p)\) denote the probability that \(A\) wins \(n\) points before \(B\) wins \(m\) points. Computing \(A_{n,m}(p)\) is an historically famous problem, known as <dfn>the problem of points</dfn>, that was solved by <a class="ancillary">Pierre de Fermat</a> and by <a class="ancillary">Blaise Pascal</a>.</p>
+<div class="unit" id="pts1">
+<p class="math">Comment on the validity of the Bernoulli trial assumptions (independence of trials and constant probability of success) for games of sport that have a <em>skill</em> component as well as a <em>random</em> component.</p>
+</div>
+<p>There is an easy solution to the problem of points using the binomial distribution; this was essentially Pascal's solution. There is also an easy solution to the problem of points using the negative binomial distribution In a sense, this has to be the case, given the equivalence between the binomial and negative binomial processes in <a class="ref" href="#pdf3">linked result</a>. First, let us pretend that the trials go on forever, regardless of the outcomes. Let \(Y_{n+m-1}\) denote the number of wins by player \(A\) in the first \( n + m - 1 \) points, and let \(V_n\) denote the number of trials needed for \(A\) to win \(n\) points. By definition, \( Y_{n+m-1} \) has the binomial distribution with parameters \(n + m - 1\) and \(p\), and \( V_n \) has the negative binomial distribution with parameters \( n \) and \( p \).</p>
+<div class="unit" id="pts2">
+<p class="math">Player \(A\) wins \(n\) points before \(B\) wins \(m\) points if and only if \(Y_{n + m - 1} \ge n\) if and only if \(V_n \le m + n - 1\). Hence
+	\[ A_{n,m}(p) = \sum_{k=n}^{n + m - 1} \binom{n + m - 1}{k} p^k (1 - p)^{n + m - 1 - k}  = \sum_{j=n}^{n+m-1} \binom{j - 1}{n - 1} p^n (1 - p)^{j - n}  \]</p>
+</div>
+<div class="unit" id="pts3">
+<p class="math">\(A_{n,m}(p)\) satisfies the following properties:</p>
+<ol class="sub">
+<li>\(A_{n,m}(p)\) increases from 0 to 1 as \(p\) increases from 0 to 1 for fixed \(n\) and \(m\).</li>
+<li>\(A_{n,m}(p)\) decreases as \(n\) increases for fixed \(m\) and \(p\).</li>
+<li>\(A_{n,m}(p)\) increases as \(m\) increases for fixed \(n\) and \(p\).</li>
+</ol>
+</div>
+<div class="unit" id="pts4">
+<p class="math">\(1 - A_{n,m}(p) = A_{m,n}(1 - p)\) for any \(m, \; n \in \N_+\) and \(p \in (0, 1)\).</p>
+<details>
+<summary>Details:</summary>
+<p>A simple probabilistic proof is to note that both sides can be interpreted as the probability that a player with point probability \(1 - p\) wins \(m\) points before the opponent wins \(n\) points.  An analytic proof can also be constructed using <a class="ref" href="#pts2">linked result</a>.</p>
+</details>
+</div>
+<div class="unit" id="pts6">
+<p class="app">In the <a class="ancillary">problem of points experiments</a>, vary the parameters \(n\), \(m\), and \(p\), and note how the probability changes. For selected values of the parameters, run the simulation 1000 times and note the apparent convergence of the relative frequency to the probability.</p>
+</div>
+<div class="unit" id="pts7">
+<p class="math">The win probability function for player \(A\) satisfies the following recurrence relation and boundary conditions (this was essentially Fermat's solution):</p>
+<ol class="sub">
+<li>\(A_{m,n}(p) = p \, A_{n-1,m}(p) + (1 - p) \, A_{n,m-1}(p), \quad n, \; m \in \N_+\)</li>
+<li>\(A_{n,0}(p) = 0\), \(A_{0,m}(p) = 1\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Condition on the outcome of the first trial.</p>
+</details>
+</div>
+<p>Next let \(N_{n,m}\) denote the number of trials needed until either \(A\) wins \(n\) points or \(B\) wins \(m\) points, whichever occurs first—the length of the problem of points experiment. Exercise <a class="ref" href="#pts8">linked result</a> gives the probability density function of \( N_{n,m} \).</p>
+<div class="unit" id="pts8">
+<p class="math">For \(k \in \left\{\min\{m, n\}, \ldots, n + m - 1\right\}\)
+	\[ \P\left(N_{n,m} = k\right) = \binom{k - 1}{n - 1} p^n (1 - p)^{k - n} + \binom{k - 1}{m - 1} (1 - p)^m p^{k - m} \]</p>
+<details>
+<summary>Details:</summary>
+<p>Again, imagine that we continue the trials indefinitely. Let \(V_n\) denote the number of trials needed for \(A\) to win \(n\) points, and let \(W\) denote the number of trials needed for \(B\) to win \(m\) points. Then \(\P\left(N_{n,m} = k\right) = \P(V_n = k) + \P(W_m = k)\) for \( k \) in the indicated range.</p>
+</details>
+</div>
+<h4 id="ser">Series of Games</h4>
+<p>The special case of the problem of points experiment with \(m = n \in \N_+\) is important, because it corresponds to \(A\) and \(B\) playing a <dfn>best of \(2 n - 1\) game series</dfn>. That is, the first player to win \(n\) games wins the series. Such series, especially when \(n \in \{2, 3, 4\}\), are frequently used in championship tournaments.</p>
+<div class="unit" id="ser1">
+<p class="math">Let \(A_n(p)\) denote the probability that player \(A\) wins the series. Then
+	\[ A_n(p) = \sum_{k=n}^{2 n - 1}  \binom{2 n - 1}{k} p^k (1 - p)^{2 n - 1 - k} = \sum_{j=n}^{2 n - 1} \binom{j - 1}{n - 1} p^n (1 - p)^{j - n} \]</p>
+<details>
+<summary>Details:</summary>
+<p>This follows directly from <a class="ref" href="#pts2">linked result</a>, since \(A_n(p) = A_{n,n}(p)\).</p>
+</details>
+</div>
+<div class="unit" id="ser2">
+<p class="math">Suppose that \(p = 0.6\). Explicitly find the probability that team \(A\) wins in each of the following cases: </p>
+<ol class="sub">
+<li>A best of 5 game series.</li>
+<li>A best of 7 game series.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>0.6825.</li>
+<li>0.7102</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="ser3">
+<p class="app">In the <a class="ancillary">problem of points experiments</a>, vary the parameters \(n\), \(m\), and \(p\) (keeping \(n = m\)), and note how the probability changes. Now simulate a best of 5 series by selecting \(n = m = 3\), \(p = 0.6\). Run the experiment 1000 times and compare the relative frequency to the true probability.</p>
+</div>
+<div class="unit" id="ser4">
+<p class="math">\(A_n(1 - p) = 1 - A_n(p)\) for any \(n \in \N_+\) and \(p \in [0, 1]\). Therefore</p>
+<ol class="sub">
+<li>The graph of \(A_n\) is symmetric with respect to \(p = \frac{1}{2}\).</li>
+<li>\(A_n\left(\frac{1}{2}\right) = \frac{1}{2}\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Again, there is a simple probabilistic argument for the equation: both sides represent the probabiltiy that a player with game probability \(1 - p\) will win the series.</p>
+</details>
+</div>
+<div class="unit" id="ser5">
+<p class="app">In the <a class="ancillary">problem of points experiments</a>, vary the parameters \(n\), \(m\), and \(p\) (keeping \(n = m\)), and note how the probability changes. Now simulate a best 7 series by selecting \(n = m = 4\), \(p = 0.45\). Run the experiment 1000 times and compare the relative frequency to the true probability.</p>
+</div>
+<div class="unit" id="ser6">
+<p class="math">If \(n \gt m\) then</p>
+<ol class="sub">
+<li>\(A_n(p) \lt A_m(p)\) if \(0 \lt p \lt \frac{1}{2}\)</li>
+<li>\(A_n(p) \gt A_m(p)\) if \(\frac{1}{2} \lt p \lt 1\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The greater the number of games in the series, the more the series favors the stronger player (the one with the larger game probability).</p>
+</details>
+</div>
+<div class="unit" id="ser7">
+<p class="math">Let \(N_n\) denote the number of trials in the series. Then \(N_n\) has probability density function
+	\[ \P(N_n = k) = \binom{k - 1}{n - 1} \left[p^n (1 - p)^{k-n} + (1 - p)^n p^{k-n} \right], \quad k \in \{n, n + 1, \ldots, 2 \, n - 1\} \]</p>
+<details>
+<summary>Details:</summary>
+<p>This result follows directly from the corresponding problem of points result in <a class="ref" href="#pts7">linked result</a> with \(n = m\).</p>
+</details>
+</div>
+<div class="unit" id="ser8">
+<p class="math">Explicitly compute the probability density function, expected value, and standard deviation for the number of games in a best of 7 series with the following values of \(p\):</p>
+<ol class="sub">
+<li>0.5</li>
+<li>0.7</li>
+<li>0.9</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(f(k) = \binom{k - 1}{3} \left(\frac{1}{2}\right)^{k-1}, \quad k \in \{4, 5, 6, 7\}\), \(\E(N) = 5.8125\), \(\sd(N) = 1.0136\)</li>
+<li>\(f(k) = \binom{k - 1}{3} \left[(0.7)^4 (0.3)^{k-4} + (0.3)^4 (0.7)^{k-4}\right], \quad k \in \{4, 5, 6, 7\}\), \(\E(N) = 5.3780\), \(\sd(N) = 1.0497\)</li>
+<li>\(f(k) = \binom{k - 1}{3} \left[(0.9)^4 (0.1)^{k-4} + (0.1)^4 (0.9)^{k-4}\right], \quad k \in \{4, 5, 6, 7\}\), \(\E(N) = 4.4394\), \(\sd(N) = 0.6831\)</li>
+</ol>
+</details>
+</div>
+<h4 id="div">Division of Stakes</h4>
+<p>The problem of points originated from a question posed by <a class="ancillary"> Chevalier de Mere</a>, who was interested in the fair division of stakes when a game is interrupted. Specifically, suppose that players \(A\) and \(B\) each put up \(c \in (0, \infty)\) monetary units, and then play Bernoulli trials until one of them wins a specified number of trials. The winner then takes the entire \(2 c\) fortune.</p>
+<div class="unit" id="div1">
+<p class="math">If the game is interrupted when \(A\) needs to win \(n\) more trials and \(B\) needs to win \(m\) more trials, then the fortune should be divided between \(A\) and \(B\), respectively, as follows:</p>
+<ol class="sub">
+<li>\(2 c A_{n,m}(p)\) for \(A\)</li>
+<li>\(2 c \left[1 - A_{n,m}(p)\right] = 2 c A_{m,n}(1 - p)\) for \(B\).</li>
+</ol>
+</div>
+<div class="unit" id="div2">
+<p class="math">Suppose that players \(A\) and \(B\) bet $50 each. The players toss a fair coin until one of them has 10 wins; the winner takes the entire fortune. Suppose that the game is interrupted by the gambling police when \(A\) has 5 wins and \(B\) has 3 wins.  How should the stakes be divided? </p>
+<details>
+<summary>Details:</summary>
+<p>\(A\) gets $72.56, \(B\) gets $27.44</p>
+</details>
+</div>
+<h3 id="alt">Alternate and General Versions</h3>
+<p>Let's return to the formulation at the beginning of this section.  Thus, suppose that we have a sequence of Bernoulli trials \(\bs{X}\) with success parameter \(p \in (0, 1]\), and for \(k \in \N_+\), we let \(V_k\) denote the trial number of the \(k\)th success. Thus, \(V_k\) has the negative binomial distribution with parameters \(k\) and \(p\) as we studied above. The random variable \(W_k = V_k - k\) is the number of failures before the \(k\)th success. Let \(N_1 = W_1\), the number of failures before the first success, and let \(N_k = W_k - W_{k-1}\), the number of failures between the \((k - 1)\)st success and the \(k\)th success, for \(k \in \{2, 3, \ldots\}\).</p>
+<div class="unit" id="alt1">
+<p class="math">\(\bs{N} = (N_1, N_2, \ldots)\) is a sequence of independent random variables, each having the geometric distribution on \(\N\) with parameter \(p\). Moreover,</p>
+	\[ W_k = \sum_{i=1}^k N_i \]
+</div>
+<p>So \(\bs{W} = (W_1, W_2, \ldots)\) is the partial sum process associated with \(\bs{N}\). In particular, \(\bs{W}\) has stationary, independent increments.</p>
+<h4 id="altpdf">Probability Density Functions</h4>
+<div class="unit" id="altpdf1">
+<p class="math">The probability density function of \(W_k\) is given by</p>
+	\[ \P(W_k = n) = \binom{n + k - 1}{k - 1} p^k (1 - p)^n = \binom{n + k - 1}{n} p^k (1 - p)^n, \quad n \in \N \]
+	<details>
+<summary>Details:</summary>
+<p>This result follows directly from the PDF of \(V_k\) in <a class="ref" href="#pdf1">linked result</a>, since \(\P(W_k = n) = \P(V_k = k + n)\) for \(n \in \N\).</p>
+</details>
+</div>
+<p>The distribution of \(W_k\) is also referred to as the <dfn>negative binomial distribution</dfn> with parameters \(k\) and \(p\).  Thus, the term <em>negative binomial distribution</em> can refer either to the distribution of the trial number of the \(k\)th success or the distribution of the number of failures before the \(k\)th success, depending on the author and the context. The two random variables differ by a constant, so it's not a particularly important issue as long as we know which version is intended. In this text, we will refer to the alternate version as the negative binomial distribution <dfn>on \( \N \)</dfn>, to distinguish it from the original version, which has support set \( \{k, k + 1, \ldots\} \)</p>
+<p>More interestingly, however, the probability density function in exercuse <a class="ref" href="#altpdf1">linked result</a> makes sense for any \(k \in (0, \infty)\), not just integers. To see this, first recall the definition of the <a> general binomial coefficient</a>: if \( a \in \R \) and \( n \in \N \), we define 
+\[ \binom{a}{n} = \frac{a^{(n)}}{n!} = \frac{a (a - 1) \cdots (a - n + 1)}{n!} \]</p>
+<div class="unit" id="altpdf2">
+<p class="math">The function \(f\) given below defines a probability density function for every \(p \in (0, 1)\) and \(k \in (0, \infty)\):</p>
+	\[ f(n) = \binom{n + k - 1}{n} p^k (1 - p)^n, \quad n \in \N \]
+	<details>
+<summary>Details:</summary>
+<p>Recall from the <a>binomial coefficient identity </a> \(\binom{n + k - 1}{n} = (-1)^n \binom{-k}{n}\). From the general binomial theorem,</p>
+		\[ \sum_{n=0}^\infty f(n) = p^k \sum_{n=0}^\infty \binom{-k}{n} (-1)^n (1 - p)^n = p^k \left[1 - (1 - p)\right]^{-k} = 1\]
+	</details>
+</div>
+<p>Once again, the distribution defined by the probability density function in <a class="ref" href="#altpdf2">linked result</a> is  the <dfn>negative binomial distribution on \( \N \)</dfn>, with parameters \(k\) and \(p\). The special case when \(k\) is a positive integer is sometimes referred to as the <dfn>Pascal distribution</dfn>, in honor of <a class="ancillary">Blaise Pascal</a>.</p>
+<div class="unit" id="altpdf3">
+<p class="math">The distribution is unimodal. Let \(t = \left|k - 1\right| \frac{1 - p}{p}\).</p>
+<ol class="sub">
+<li>\(f(n - 1) \lt f(n)\) if and only if \(n \lt t\).</li>
+<li>The distribution has a single mode at \(\lfloor t \rfloor\) if \(t\) is not an integer.</li>
+<li>The distribution has two consecutive modes at \(t - 1\) and \(t\) if \(t\) is a positive integer.</li>
+</ol>
+</div>
+<h4 id="altprp">Basic Properties</h4>
+<p>Suppose that \(W\) has the negative binomial distribution on \( \N \) with parameters \(k \in (0, \infty)\) and \(p \in (0, 1)\). To establish basic properties, we can no longer use the decomposition of \(W\) as a sum of independent geometric variables. Instead, the best approach is to derive the probability generating function and then use the generating function to obtain other basic properties.</p>
+<div class="unit" id="altprp1">
+<p class="math">\(W\) has probability generating function \(P\) given by</p>
+	\[ P(t) = \E\left(t^W\right) = \left( \frac{p}{1 - (1 - p) \, t} \right)^k, \quad \left|t\right| \lt \frac{1}{1 - p} \]
+	<details>
+<summary>Details:</summary>
+<p>This follows from the general <a>binomial theorem</a>: for \(\left|t\right| \lt 1 / (1 - p)\),
+	\[ \E\left(t^W\right) = \sum_{n=0}^\infty f(n) t^n = p^k \sum_{n=0}^\infty \binom{-k}{n} (-1)^n (1 - p)^n t^n = p^k \left[1 - (1 - p) t\right]^{-k}\ \]</p>
+</details>
+</div>
+<p>The moments of \(W\) can be obtained from the derivatives of the probability generating funciton.</p>
+<div class="unit" id="altprp2">
+<p class="math">\(W\) has the following moments:</p>
+<ol class="sub">
+<li>\(\E(W) = k \frac{1 - p}{p}\)</li>
+<li>\(\var(W) = k \frac{1 - p}{p^2}\)</li>
+<li>\(\skw(W) = \frac{2 - p}{\sqrt{k (1 - p)}}\)</li>
+<li>\(\kur(W) = \frac{3 \, (k + 2) (1 - p) + p^2}{k \, (1 - p)}\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>Recall that the factorial moments of \(W\) can be obtained from the derivatives of the probability generating function: \(\E\left[W^{(k)}\right] = P^{(k)}(1)\). So the various moments above can be obtained from <a class="ref" href="#altprp1">linked result</a> and standard formulas. </p>
+</details>
+</div>
+<p>The negative binomial distribution on \( \N \) is preserved under sums of independent variables.</p>
+<div class="unit" id="altprp3">
+<p class="math">Suppose that \(V\) has the negative binomial distribution on \( \N \) with parameters \(a \in(0, \infty)\) and \(p \in (0, 1)\), and that \(W\)  has the negative binomial distribution on \( \N \) with parameters \(b \in (0, \infty)\) and \(p \in (0, 1)\), and that \(V\) and \(W\) are independent. Then \(V + W\) has the negative binomial on \( \N \) distribution with parameters \(a + b\) and \(p\).</p>
+<details>
+<summary>Details:</summary>
+<p>This result follows from the probability generating function in <a class="ref" href="#altprp1">linked result</a>. Recall that the PGF of \(V + W\) is the product of the PGFs of \(V\) and \(W\).</p>
+</details>
+</div>
+<p>In <a class="ref" href="#altprp3">linked result</a>, note that the success parameter \(p\) must be the same for both variables.</p>
+<h4 id="altnor">Normal Approximation</h4>
+<p>Because of the representation of \(W\) as a sum when the parameter \(k\) is a positive integer in <a class="ref" href="#alt1">linked result</a>, it's not surprising that a <a href="book145.html">central limit theorm</a> holds for the general negative binomial distribution.</p>
+<div class="unit" id="altnor1">
+<p class="math">Suppose that \(W\) has the negative binomial distibtion with parameters \(k \in (0, \infty)\) and \(p \in (0, 1)\). The standard score of \(W\) is
+	\[ Z = \frac{p \, W - k \, (1 - p)}{\sqrt{k \, (1 - p)}} \]
+	The distribution of \(Z\) <a href="book227.html">converges</a> to the standard <a href="book24.html">normal distribution</a> as \(k \to \infty\).</p>
+</div>
+<p>So if \(k\) is large (and not necessarily an integer), then the distribution of \(W\) is approximately normal with mean \(k \frac{1 - p}{p}\) and variance \(k \frac{1 - p}{p^2}\).</p>
+<h4 id="altspc">Special Families</h4>
+<p>The negative binomial distribution on \( \N \) belongs to several special families of distributions.  First, It follows from <a class="ref" href="#altprp3">linked result</a> that we can decompose a negative binomial variable on \( \N \) into the sum of an arbitrary number of independent, identically distributed variables. This special property is known as <a>infinite divisibility</a>.</p>
+<div class="unit" id="altspc1">
+<p class="math">The negative binomial distribution on \( \N \) is infinitely divisible.</p>
+<details>
+<summary>Details:</summary>
+<p>Suppose that \( V \) has the negative binomial distribution on \( \N \) with parameters \( k \in (0, \infty) \) and \( p \in (0, 1) \). It follows from <a class="ref" href="#altprp3">linked result</a> that for any \( n \in \N_+ \), \( V \) can be represented as \( V = \sum_{i=1}^n V_i \) where \( (V_1, V_2, \ldots, V_n) \) are independent, and each has the negative binomial distribution on \( \N \) with parameters \( k / n \) and \( p \).</p>
+</details>
+</div>
+<p>A Poisson-distributed random sum of independent, identically distributed random variables is said to have a <a>compound Poisson distributions</a>; these distributions are studied in more detail in the chapter on <a>the Poisson process</a>. A <a>theorem of William Feller</a> states that an <a>infinite divisible distribution</a> on \( \N \) must be compound Poisson. Hence it follows from <a class="ref" href="#altspc1">linked result</a> that the negative binomial distribution on \( \N \) belongs to this family. Here is the explicit result:</p>
+<div class="unit" id="altspc2">
+<p class="math">Let \( p, \, k \in (0, \infty) \). Suppose that \( \bs{X} = (X_1, X_2, \ldots) \) is a sequence of independent variables, each having the <a>logarithmic series distribution</a> with shape parameter \( 1 - p \). Suppose also that \( N \) is independent of \( \bs{X} \) and has the Poisson distribution with parameter \( - k \ln(p) \). Then \( W = \sum_{i=1}^N X_i \) has the negative binomial distribution on \( \N \) with parameters \( k \) and \( p \).</p>
+<details>
+<summary>Details:</summary>
+<p>From the general theory of compound Poisson distributions, the probability generating function of \( W \) is \( P(t) = \exp\left( \lambda [Q(t) - 1]\right) \) where \( \lambda \) is the parameter of the Poisson variable \( N \) and \( Q(t) \) is the common PGF of the the terms in the sum. Using the PGF of the logarithmic series distribution, and the particular values of the parameters, we have
+		\[ P(t) = \exp \left[-k \ln(p) \left(\frac{\ln[1 - (1 - p)t]}{\ln(p)} - 1\right)\right], \quad \left|t\right| \lt \frac{1}{1 - p} \]
+		Using properties of logarithms and simple algebra, this reduces to
+		\[ P(t) = \left(\frac{p}{1 - (1 - p)t}\right)^k, \quad \left|t\right| \lt \frac{1}{1 - p} \]
+		which is the PGF of the negative binomial distribution with parameters \( k \) and \( p \).</p>
+</details>
+</div>
+<p>As a special case (\( k = 1 \)), it follows that the <a href="book62.html">geometric distribution</a> on \( \N \) is infinitely divisible and compound Poisson.</p>
+<p>Next, the negative binomial distribution on \( \N \) belongs to the <a>general exponential family</a>, a family of distributions that is important in inferential statistics.</p>
+<div class="unit" id="altspc3">
+<p class="math">Suppose that \( W \) has the negative binomial distribution on \( \N \) with parameters \( k \in (0, \infty) \) and \( p \in (0, 1) \). For fixed \( k \), \( W \) has a one-parameter exponential distribution with natural statistic \( W \) and natural parameter \( \ln(1 - p) \). </p>
+<details>
+<summary>Details:</summary>
+<p>The PDF of \( W \) can be written as
+		\[ f(n) = \binom{n + k - 1}{n} p^k \exp\left[n \ln(1 - p)\right], \quad n \in \N \]
+		so the result follows from the definition of the general exponential family.</p>
+</details>
+</div>
+<p>Finally, the negative binomial distribution on \( \N \) is a <a>power series distribution</a>, a family of distributions that includes many important discrete distributions.</p>
+<div class="unit" id="altspc4">
+<p class="math">For fixed \( k \in (0, \infty) \), the negative binomial distribution on \( \N \) with parameters \( k \) and \( p \in (0, 1) \) is a power series distribution corresponding to the function \( g(\theta) = 1 \big/ (1 - \theta)^k \) for \( \theta \in (0, 1) \), where \( \theta = 1 - p \).</p>
+<details>
+<summary>Details:</summary>
+<p>In terms of the new parameter \( \theta \), the negative binomial pdf has the form \( f(n) = \frac{1}{g(\theta)} \binom{n + k - 1}{n} \theta^n\) for \( n \in \N \), and \( \sum_{n=0}^\infty \binom{n + k - 1}{n} \theta^n = g(\theta) \). </p>
+</details>
+</div>
+<h4 id="altexe">Computational Exercises</h4>
+<div class="unit" id="altexe1">
+<p class="math">Suppose that \(W\) has the negative binomial distribution with parameters \(k = \frac{15}{2}\) and \(p = \frac{3}{4}\). Compute each of the following:</p>
+<ol class="sub">
+<li>\(\P(W = 3)\)</li>
+<li>\(\E(W)\)</li>
+<li>\(\var(W)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\P(W = 3) = 0.1823\)</li>
+<li>\(\E(W) = \frac{5}{2}\)</li>
+<li>\(\var(W) = \frac{10}{3}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="altexe2">
+<p class="math">Suppose that \(W\) has the negative binomial distribution with parameters \(k = \frac{1}{3}\) and \(p = \frac{1}{4}\). Compute each of the following:</p>
+<ol class="sub">
+<li>\(\P(W \le 2)\)</li>
+<li>\(\E(W)\)</li>
+<li>\(\var(W)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\P(W \le 2) = \frac{11}{8 \sqrt[3]{4}}\)</li>
+<li>\(\E(W) = 1\)</li>
+<li>\(\var(W) = 4\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="altexe3">
+<p class="math">Suppose that \(W\) has the negative binomial distribution with parameters \(k = 10 \, \pi\) and \(p = \frac{1}{3}\). Compute each of the following:</p>
+<ol class="sub">
+<li>\(\E(W)\)</li>
+<li>\(\var(W)\)</li>
+<li>The normal approximation to \(\P(50 \le W \le 70)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\E(W) = 20 \, \pi\)</li>
+<li>\(\var(W) = 60 \, \pi\)</li>
+<li>\(\P(50 \le W \le 70) \approx 0.5461\)</li>
+</ol>
+</details>
+</div>
+
+
+</div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

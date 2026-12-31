@@ -1,0 +1,235 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>4.1.2 Expected Value and Variance</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter4/4_1_2_expected_val_variance.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>4.1.2 Expected Value and Variance</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+ <div class="left"><br/><h2>4.1.2 Expected Value and Variance</h2></div>
+<div class="clear"></div>
+<p>As we mentioned earlier, the theory of continuous random variables is very similar to the theory of discrete 
+			random variables. In particular, usually summations are replaced by integrals and PMFs are replaced by PDFs. 
+			The proofs and ideas are very analogous to the discrete case, so sometimes we state the results without 
+			mathematical derivations for the purpose of brevity.</p>
+<p>Remember that the expected value of a discrete random variable can be obtained as
+			$$EX=\sum_{x_k \in R_X} x_k P_X(x_k).$$
+			Now, by replacing the sum by an integral and PMF by PDF, we can write the definition of expected value of 
+			a continuous random variable as</p>
+<div>
+			$$EX= \int_{-\infty}^{\infty} xf_X(x)dx$$
+			</div><br/>
+<hr/><br/>
+<span class="example">Example </span><br/>
+<p>Let $X \sim Uniform(a,b)$. Find $EX$.</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+						 As we saw, the PDF of $X$ is given by
+                          \begin{equation}
+                           \nonumber f_X(x) = \left\{
+                            \begin{array}{l l}
+                              \frac{1}{b-a} &amp; \quad  a &lt; x &lt; b\\
+                              0 &amp; \quad x &lt; a \textrm{ or } x &gt; b
+                            \end{array} \right.
+                          \end{equation}
+						  so to find its expected value, we can write
+						  <table>
+<tr>
+<td>$EX$</td>
+<td>$= \int_{-\infty}^{\infty} xf_X(x)dx$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\int_{a}^{b} x (\frac{1}{b-a}) dx$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\frac{1}{b-a} \bigg[ \frac{1}{2}x^2 \bigg]_{a}^{b} $</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\frac{a+b}{2}.$</td>
+</tr>
+</table><br/>
+							This result is intuitively reasonable: since $X$ is uniformly distributed over the interval 
+							$[a,b]$, we expect its mean to be the middle point, i.e., $EX=\frac{a+b}{2}$.
+						 </li>
+</ul></details></div>
+<hr/><br/>
+<span class="example">Example </span><br/>
+<p>Let $X$ be a continuous random variable with PDF
+			\begin{equation}
+             \nonumber f_X(x) = \left\{
+              \begin{array}{l l}
+                2x &amp; \quad  0 \leq x \leq 1\\
+                0 &amp; \quad \text{otherwise}
+              \end{array} \right.
+            \end{equation}
+			Find the expected value of $X$.</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+						 We have
+						 <table>
+<tr>
+<td>$EX$</td>
+<td>$= \int_{-\infty}^{\infty} xf_X(x)dx$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\int_{0}^{1} x (2x) dx$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\int_{0}^{1} 2x^2 dx$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\frac{2}{3}.$</td>
+</tr>
+</table><br/>
+</li>
+</ul></details></div>
+<hr/><br/>
+<b><font>Expected Value of a Function of a Continuous Random Variable</font></b><br/>
+<p>Remember the law of the unconscious statistician (LOTUS) for discrete random variables:
+			$$\hspace{70pt} E[g(X)]=\sum_{x_k \in R_X} g(x_k)P_X(x_k) \hspace{70pt} (4.2)$$
+			Now, by changing the sum to integral and changing the PMF to PDF we will obtain the similar formula for 
+			continuous random variables.</p>
+<div>
+			Law of the unconscious statistician (LOTUS) for continuous random variables:
+			$$\hspace{70pt} E[g(X)]=\int_{-\infty}^{\infty} g(x) f_X(x) dx \hspace{70pt} (4.3)$$
+			</div><br/>
+<p>As we have seen before, expectation is a linear operation, thus we always have
+			<ul>
+<li>$E[aX+b]=aEX+b$, for all $a,b \in \mathbb{R}$, and</li>
+<li>$E[X_1+X_2+...+X_n]=EX_1+EX_2+...+EX_n$, for any set of random variables $X_1, X_2,...,X_n$.</li>
+</ul></p>
+<hr/><br/>
+<span class="example">Example </span><br/>
+			Let $X$ be a continuous random variable with PDF
+			\begin{equation}
+               \nonumber f_X(x) = \left\{
+                \begin{array}{l l}
+                  x+\frac{1}{2} &amp; \quad  0 \leq x \leq 1\\
+                  0 &amp; \quad \text{otherwise}
+                \end{array} \right.
+              \end{equation}
+			 Find $E(X^n)$, where $n \in \mathbb{N}$. 
+			<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+						 Using LOTUS we have
+						 <table>
+<tr>
+<td>$E[X^n]$</td>
+<td>$=\int_{-\infty}^{\infty} x^n f_X(x) dx$</td>
+</tr>
+<tr>
+<td></td>
+<td>$= \int_{0}^{1} x^n (x+\frac{1}{2}) dx$</td>
+</tr>
+<tr>
+<td></td>
+<td>$= \bigg[\frac{1}{n+2}x^{n+2}+\frac{1}{2(n+1)}x^{n+1} \bigg]_{0}^{1}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\frac{3n+4}{2(n+1)(n+2)}.$</td>
+</tr>
+</table><br/>
+</li>
+</ul></details></div>
+<hr/><br/>
+<b><font>Variance</font></b><br/>
+<p>Remember that the variance of any random variable is defined as
+			$$\textrm{Var}(X)=E\big[(X-\mu_X)^2\big]=EX^2-(EX)^2.$$
+			So for a continuous random variable, we can write</p>
+<div>
+<table>
+<tr>
+<td>$$\textrm{Var}(X)$$</td>
+<td>$$=E\big[(X-\mu_X)^2\big]=\int_{-\infty}^{\infty} (x-\mu_X)^2 f_X(x)dx$$</td>
+</tr>
+<tr>
+<td></td>
+<td>$$=EX^2-(EX)^2=\int_{-\infty}^{\infty} x^2 f_X(x)dx-\mu_X^2$$</td>
+</tr>
+</table><br/>
+</div><br/>
+<p>Also remember that for $a,b \in \mathbb{R}$, we always have
+			$$\textrm{Var}(aX+b)=a^2 \textrm{Var}(X).\hspace{70pt} (4.4)$$</p>
+<hr/><br/>
+<span class="example">Example </span><br/>
+			Let $X$ be a continuous random variable with PDF
+			\begin{equation}
+             \nonumber f_X(x) = \left\{
+              \begin{array}{l l}
+                \frac{3}{x^4} &amp; \quad   x \geq 1\\
+                0 &amp; \quad \text{otherwise}
+              \end{array} \right.
+            \end{equation}
+			Find the mean and variance of $X$.
+			<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+<table>
+<tr>
+<td>$E[X]$</td>
+<td>$=\int_{-\infty}^{\infty} x f_X(x) dx$</td>
+</tr>
+<tr>
+<td></td>
+<td>$= \int_{1}^{\infty} \frac{3}{x^3} dx$</td>
+</tr>
+<tr>
+<td></td>
+<td>$= \bigg[-\frac{3}{2}x^{-2} \bigg]_{1}^{\infty}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=\frac{3}{2}.$</td>
+</tr>
+</table><br/>
+						  Next, we find $EX^2$ using LOTUS,
+						  <table>
+<tr>
+<td>$E[X^2]$</td>
+<td>$=\int_{-\infty}^{\infty} x^2 f_X(x) dx$</td>
+</tr>
+<tr>
+<td></td>
+<td>$= \int_{1}^{\infty} \frac{3}{x^2} dx$</td>
+</tr>
+<tr>
+<td></td>
+<td>$= \bigg[-3x^{-1} \bigg]_{1}^{\infty}$</td>
+</tr>
+<tr>
+<td></td>
+<td>$=3.$</td>
+</tr>
+</table><br/>
+						  Thus, we have
+						  $$\textrm{Var}(X)=EX^2-(EX)^2=3-\frac{9}{4}=\frac{3}{4}.$$
+						 </li>
+</ul></details></div>
+<hr/>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.46.html" id="previous">previous</a></div>
+<div class="right"><a href="10.48.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

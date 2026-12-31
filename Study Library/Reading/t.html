@@ -1,0 +1,1603 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Student t</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.statlect.com/probability-distributions/student-t-distribution" target="_blank" rel="noopener">www.statlect.com · original online ↗</a><br>Student t</small><div>
+
+<div></div><h1 class="section" id="hid1">Student's t distribution</h1>
+<p class="author">by <span><a class="author" id="article-author">Marco Taboga</a></span>, PhD</p>
+<p>
+
+   The Student's t distribution is a continuous probability distribution that is
+
+   often encountered in statistics (e.g., in
+
+    <a>hypothesis tests about the mean</a>).
+
+</p>
+<p>
+
+   It arises when a normal random variable is divided by a Chi-square or a Gamma
+
+   random variable.
+
+</p>
+<p><img alt="Table of Contents" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB0AAAAYCAIAAACJPGHrAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABJSURBVEhLY/z//z8DDQATlKY2GGrmgsL3yJEjUB4Dg42NDZBEFiEeQPRCwGj4QsBQS7+j6QECRtMDBIymBwgYTQ8QMLTMZWAAAEw6JxXCQPIuAAAAAElFTkSuQmCC"/></p>
+<div class="clps" id="table-of-contents"><div class="tableOfContents">
+<p><span class="tocTitle">Table of contents</span></p>
+<ol><li><p><a href="#hid2">How it arises</a></p><ol><li><p><a href="#hid3">The standard case</a></p></li><li><p><a href="#hid4">The non-standard case</a></p></li></ol></li><li><p><a href="#hid5">The standard Student's t distribution</a></p><ol><li><p><a href="#hid6">Definition</a></p></li><li><p><a href="#hid7">Relation to the normal and to the Gamma distribution</a></p></li><li><p><a href="#hid8">Expected value</a></p></li><li><p><a href="#hid9">Variance</a></p></li><li><p><a href="#hid10">Higher moments</a></p></li><li><p><a href="#hid11">Moment generating function</a></p></li><li><p><a href="#hid12">Characteristic function</a></p></li><li><p><a href="#hid13">Distribution function</a></p></li></ol></li><li><p><a href="#hid14">Student's t distribution in general</a></p><ol><li><p><a href="#hid15">Definition</a></p></li><li><p><a href="#hid16">Relation between standard and general</a></p></li><li><p><a href="#hid17">Expected value</a></p></li><li><p><a href="#hid18">Variance</a></p></li><li><p><a href="#hid19">Moment generating function</a></p></li><li><p><a href="#hid20">Characteristic function</a></p></li><li><p><a href="#hid21">Distribution function</a></p></li></ol></li><li><p><a href="#hid22">More details</a></p><ol><li><p><a href="#hid23">Convergence to the normal distribution</a></p></li><li><p><a href="#hid24">Non-central t distribution</a></p></li></ol></li><li><p><a href="#hid25">Density plots</a></p><ol><li><p><a href="#hid26">Plot 1- Changing the mean</a></p></li><li><p><a href="#hid27">Plot 2 - Changing the scale</a></p></li><li><p><a href="#hid28">Plot 3 - Changing the degrees of freedom</a></p></li></ol></li><li><p><a href="#hid29">Solved exercises</a></p><ol><li><p><a href="#hid30">Exercise 1</a></p></li><li><p><a href="#hid31">Exercise 2</a></p></li><li><p><a href="#hid32">Exercise 3</a></p></li></ol></li><li><p><a href="#hid33">References</a></p></li></ol>
+</div></div>
+<h2 class="subsection" id="hid2">How it arises</h2>
+<p>
+
+   Before going into details, we provide an overview.
+
+</p>
+<h3 class="subsubsection" id="hid3">The standard case</h3>
+<p>
+
+   A variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has a <strong>standard Student's t distribution</strong> with
+
+   <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of freedom if it can be written as a ratio
+
+</p>
+<p>
+<span class="displayed"><img alt="[eq1]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where:
+
+</p>
+<ul>
+<li>
+<p>
+<span class="inm"><img alt="Z" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         has a  <a>standard normal distribution</a>;
+
+      </p>
+</li>
+<li>
+<p>
+<span class="inm"><img alt="$chi _{n}^{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         is a  <a>Chi-square random variable</a> with
+
+         <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         degrees of freedom;
+
+      </p>
+</li>
+<li>
+<p>
+<span class="inm"><img alt="Z" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         and
+
+         <span class="inm"><img alt="$chi _{n}^{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         are independent of each other.
+
+      </p>
+</li>
+</ul>
+<p>
+
+   A Chi-square variable with
+
+   <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of freedom divided by
+
+   <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has a  <a>Gamma distribution</a> (with parameters
+
+   <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$h=1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>).
+
+</p>
+<p>
+
+   As a consequence, we can also see a standard Student's t distribution with
+
+   <span class="inm"><img alt="$n $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of freedom as a ratio
+
+</p>
+<p>
+<span class="displayed"><img alt="[eq2]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>between
+
+   a standard normal variable and the square root of a Gamma variable
+
+   <span class="inm"><img alt="$G $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+<h3 class="subsubsection" id="hid4">The non-standard case</h3>
+<p>
+
+   A variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has a <strong>non-standard Student's t distribution</strong> if it can be
+
+   written as a linear transformation of a standard
+
+   one:<span class="displayed"><img alt="[eq3]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+   <span class="inm"><img alt="Z" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$chi _{n}^{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   are defined as before.
+
+</p>
+<p>
+
+   The distribution is characterized by three parameters:
+
+</p>
+<ul>
+<li>
+<p>
+
+         mean
+
+         <span class="inm"><img alt="mu" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>;
+
+      </p>
+</li>
+<li>
+<p>
+
+         scale
+
+         <span class="inm"><img alt="$sigma $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>;
+
+      </p>
+</li>
+<li>
+<p>
+
+         degrees of freedom
+
+         <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+      </p>
+</li>
+</ul>
+<h2 class="subsection" id="hid5">The standard Student's t distribution</h2>
+<p>
+
+   We start from the special case of the standard Student's t distribution.
+
+</p>
+<p>
+
+   By first explaining this special case, the exposition of the more general case
+
+   is greatly facilitated.
+
+</p>
+<h3 class="subsubsection" id="hid6">Definition</h3>
+<p>
+
+   The standard Student's t distribution is characterized as follows.
+
+</p>
+<div class="definition">
+<p><span class="titoletto">Definition</span>
+<a href="t.html" id="std"></a>Let
+
+      <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      be a  <a>continuous
+
+      random variable</a>. Let its
+
+       <a>support</a> be the whole
+
+      set of real
+
+      numbers:<span class="displayed"><img alt="[eq4]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>Let
+
+      <span class="inm"><img alt="[eq5]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+      We say that
+
+      <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      has a <strong>standard Student's t distribution</strong> with
+
+      <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span> degrees
+
+      of freedom if and only if its
+
+       <a>probability density
+
+      function</a>
+
+      is<span class="displayed"><img alt="[eq6]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+      <span class="inm"><img alt="$c$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      is a
+
+      constant:<span class="displayed"><img alt="[eq7]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>and
+
+      <span class="inm"><img alt="$Bleft( {}
+ight) $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      is the  <a>Beta function</a>.
+
+   </p>
+</div>
+<p>
+
+   Usually the number of degrees of freedom is integer
+
+   (<span class="inm"><img alt="$nin U{2115} $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>),
+
+   but it can also be real
+
+   (<span class="inm"><img alt="[eq5]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>).
+
+</p>
+<h3 class="subsubsection" id="hid7">Relation to the normal and to the Gamma distribution</h3>
+<p>
+
+   A standard Student's t random variable can be written as a normal random
+
+   variable whose variance is equal to the reciprocal of a Gamma random variable,
+
+   as shown by the following proposition.
+
+</p>
+<div class="proposition">
+<p><span class="titoletto">Proposition</span>
+
+      The probability density function of
+
+      <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      can be written
+
+      as<span class="displayed"><img alt="[eq9]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where:
+
+   </p>
+<ol>
+<li>
+<p>
+<span class="inm"><img alt="[eq10]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+            is the probability density function of a  <a>normal
+
+            distribution</a> with mean
+
+            <span class="inm"><img alt="0" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+            and variance
+
+            <span class="inm"><img alt="[eq11]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>:<span class="displayed"><img alt="[eq12]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+</li>
+<li>
+<p>
+<span class="inm"><img alt="[eq13]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+            is the probability density function of a Gamma random variable with parameters
+
+            <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+            and
+
+            <span class="inm"><img alt="$h=1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>:<span class="displayed"><img alt="[eq14]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where<span class="displayed"><img alt="[eq15]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+</li>
+</ol>
+</div>
+<p>
+<a href="t.html" id="intproof"></a></p>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn1"><div class="proofline">
+<p>We need to prove
+
+   that<span class="displayed"><img alt="[eq16]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where<span class="displayed"><img alt="[eq17]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>and<span class="displayed"><img alt="[eq18]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>Let
+
+   us start from the integrand function:
+
+   <span class="displayed"><img alt="[eq19]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+   <span class="displayed"><img alt="[eq20]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>and
+
+   <span class="inm"><img alt="[eq21]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is the probability density function of a random variable having a Gamma
+
+   distribution with parameters
+
+   <span class="inm"><img alt="$n+1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="[eq22]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Therefore:<span class="displayed"><img alt="[eq23]" class="sp2" src="fig/c6040cbf3aedc77e.png"/></span>
+</p>
+</div></div>
+<p>
+
+   If
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is a zero-mean normal random variable with variance
+
+   <span class="inm"><img alt="$1/g$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   conditional on
+
+   <span class="inm"><img alt="$G=g$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   then we can think of
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   as a
+
+   ratio<span class="displayed"><img alt="[eq24]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+   <span class="inm"><img alt="Z" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has a standard normal distribution,
+
+   <span class="inm"><img alt="$G$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has a Gamma distribution and
+
+   <span class="inm"><img alt="Z" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$G$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   are independent.
+
+</p>
+<h3 class="subsubsection" id="hid8"><a href="t.html" id="expval"></a>Expected value</h3>
+<p>
+
+   The  <a>expected value</a> of a standard Student's t random
+
+   variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is well-defined only for
+
+   <span class="inm"><img alt="$n&gt;1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and it is equal
+
+   to<span class="displayed"><img alt="[eq25]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn2"><div class="proofline">
+<p>It follows from the fact that the density
+
+   function is symmetric around
+
+   <span class="inm"><img alt="0" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>:<span class="displayed"><img alt="[eq26]" class="sp2" src="fig/0581ce713dda84d9.png"/></span>The
+
+   above integrals are finite (and so the expected value is well-defined) only if
+
+   <span class="inm"><img alt="$n&gt;1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   because<span class="displayed"><img alt="[eq27]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>and
+
+   the above limit is finite only if
+
+   <span class="inm"><img alt="$n&gt;1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+</div></div>
+<h3 class="subsubsection" id="hid9"><a href="t.html" id="var"></a>Variance</h3>
+<p>
+
+   The  <a>variance</a> of a standard Student's t random
+
+   variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is well-defined only for
+
+   <span class="inm"><img alt="$n&gt;2$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and it is equal
+
+   to<span class="displayed"><img alt="[eq28]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn3"><div class="proofline">
+<p>It can be derived thanks to the usual
+
+    <a>variance formula</a>
+
+   (<span class="inm"><img alt="[eq29]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>)
+
+   and to the integral representation of the Beta
+
+   function:<span class="displayed"><img alt="[eq30]" class="sp2" src="fig/82ac65b9f0636443.png"/></span>From
+
+   the above derivation, it should be clear that the variance is well-defined
+
+   only when
+
+   <span class="inm"><img alt="$n&gt;2$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Otherwise, if
+
+   <span class="inm"><img alt="$nleq 2$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   the above improper integrals do not converge (and the Beta function is not
+
+   well-defined).</p></div></div>
+<h3 class="subsubsection" id="hid10"><a href="t.html" id="moments"></a>Higher moments</h3>
+<p>
+
+   The
+
+   <span class="inm"><img alt="k" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>-th
+
+    <a>moment</a> of a standard Student's t random variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is well-defined only for
+
+   <span class="inm"><img alt="$k&lt;n$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and it is equal
+
+   to<span class="displayed"><img alt="[eq31]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn4"><div class="proofline">
+<p>By using the definition of moment, we
+
+   get<span class="displayed"><img alt="[eq32]" class="sp2" src="fig/a9ff1b622228d864.png"/></span>Therefore,
+
+   to compute the
+
+   <span class="inm"><img alt="k" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>-th
+
+   moment and to verify whether it exists and is finite, we need to study the
+
+   following
+
+   integral:<span class="displayed"><img alt="[eq33]" class="sp2" src="fig/0cf649bb246a5231.png"/></span>From
+
+   the above derivation, it should be clear that the
+
+   <span class="inm"><img alt="k" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>-th
+
+   moment is well-defined only when
+
+   <span class="inm"><img alt="$n&gt;k$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Otherwise, if
+
+   <span class="inm"><img alt="$nleq k$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   the above improper integrals do not converge (the integrals involve the Beta
+
+   function, which is well-defined and converges only when its arguments are
+
+   strictly positive - in this case only if
+
+   <span class="inm"><img alt="$frac{n-k}{2}&gt;0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>).
+
+   Therefore, the
+
+   <span class="inm"><img alt="k" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>-th
+
+   moment of
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is<span class="displayed"><img alt="[eq34]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+</div></div>
+<h3 class="subsubsection" id="hid11"><a href="t.html" id="mgf"></a>Moment generating function</h3>
+<p>
+
+   A standard Student's t random variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   does not possess a  <a>moment generating
+
+   function</a>.
+
+</p>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn5"><div class="proofline">
+<p>When a random variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   possesses a moment generating function, then the
+
+   <span class="inm"><img alt="k" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>-th
+
+   moment of
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   exists and is finite for any
+
+   <span class="inm"><img alt="$kin U{2115} $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   But we have proved above that the
+
+   <span class="inm"><img alt="k" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>-th
+
+   moment of
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   exists only for
+
+   <span class="inm"><img alt="$k&lt;n$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Therefore,
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   can not have a moment generating function.
+
+</p>
+</div></div>
+<h3 class="subsubsection" id="hid12">Characteristic function</h3>
+<p>
+
+   There is no simple expression for the characteristic function of the standard
+
+   Student's t distribution. It can be expressed in terms of a
+
+    <a>Modified
+
+   Bessel function of the second kind</a> (a solution of a certain differential
+
+   equation, called modified Bessel's differential equation).
+
+</p>
+<p>
+
+   The interested reader can consult  <a href="#Sutradhar1986">Sutradhar
+
+   (1986)</a>.
+
+</p>
+<h3 class="subsubsection" id="hid13"><a href="t.html" id="cdf"></a>Distribution function</h3>
+<p>
+
+   There is no simple formula for the
+
+    <a>distribution function</a>
+<span class="inm"><img alt="[eq35]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   of a standard Student's t random variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   because the
+
+   integral<span class="displayed"><img alt="[eq36]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>cannot
+
+   be expressed in terms of elementary functions.
+
+</p>
+<p>
+
+   Therefore, it is usually necessary to resort to computer algorithms to compute
+
+   the values of
+
+   <span class="inm"><img alt="[eq37]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+<p>
+
+   For example, the MATLAB
+
+   command:<span class="displayed"><img alt="[eq38]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>returns
+
+   the value of the distribution function at the point <code class="tt">x</code>
+
+   when the degrees of freedom parameter is equal to <code class="tt">n</code>.
+
+</p>
+<h2 class="subsection" id="hid14">Student's t distribution in general</h2>
+<p>
+
+   While in the previous section we restricted our attention to the Student's t
+
+   distribution with zero mean and unit scale, we now deal with the general case.
+
+</p>
+<h3 class="subsubsection" id="hid15">Definition</h3>
+<p>
+
+   The Student's t distribution is characterized as follows.
+
+</p>
+<div class="definition">
+<p><span class="titoletto">Definition</span>
+
+      Let
+
+      <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      be a continuous random variable. Let its support be the whole set of real
+
+      numbers:<span class="displayed"><img alt="[eq39]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>Let
+
+      <span class="inm"><img alt="$mu in U{211d} $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+      <span class="inm"><img alt="[eq40]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      and
+
+      <span class="inm"><img alt="[eq5]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+      We say that
+
+      <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      has a <strong>Student's t distribution</strong> with mean
+
+      <span class="inm"><img alt="mu" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+      scale
+
+      <span class="inm"><img alt="sigma^2" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      and
+
+      <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span> degrees
+
+      of freedom if and only if its probability density function
+
+      is<span class="displayed"><img alt="[eq42]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+      <span class="inm"><img alt="$c$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      is a
+
+      constant:<span class="displayed"><img alt="[eq7]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>and
+
+      <span class="inm"><img alt="$Bleft( {}
+ight) $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      is the Beta function.
+
+   </p>
+</div>
+<p>
+
+   We indicate that
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has a t distribution with mean
+
+   <span class="inm"><img alt="mu" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   scale parameter
+
+   <span class="inm"><img alt="sigma^2" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of freedom
+
+   by<span class="displayed"><img alt="[eq44]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+<p>
+
+   To better understand the Student's t distribution, you can have a look at its
+
+    <a href="#DensityPlots">density plots</a>.
+
+</p>
+<h3 class="subsubsection" id="hid16">Relation between standard and general</h3>
+<p>
+
+   A random variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has a t distribution with parameters
+
+   <span class="inm"><img alt="mu" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   <span class="inm"><img alt="sigma^2" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   if it is a linear transformation of a  <a href="#std">standard Student's t
+
+   random variable</a>.
+
+</p>
+<div class="proposition">
+<p><span class="titoletto">Proposition</span>
+
+      If
+
+      <span class="inm"><img alt="[eq45]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+      then<span class="displayed"><img alt="[eq46]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+      <span class="inm"><img alt="$S$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+      is a random variable having a <strong>standard</strong> t distribution.
+
+   </p>
+</div>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn6"><div class="proofline">
+<p>Since
+
+   <span class="inm"><img alt="$sigma $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is strictly positive,
+
+   <span class="displayed"><img alt="[eq47]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is a strictly increasing function of
+
+   <span class="inm"><img alt="$S$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Therefore, we can use the formula for the
+
+    <a>density of a function of a continuous
+
+   variable</a>:<span class="displayed"><img alt="[eq48]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+</div></div>
+<h3 class="subsubsection" id="hid17"><a href="t.html" id="expval2"></a>Expected value</h3>
+<p>
+
+   The expected value of a Student's t random variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is well-defined only for
+
+   <span class="inm"><img alt="$n&gt;1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and it is equal
+
+   to<span class="displayed"><img alt="[eq49]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn7"><div class="proofline">
+<p>It is an immediate consequence of the fact
+
+   that
+
+   <span class="inm"><img alt="$X=mu +sigma S$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   (where
+
+   <span class="inm"><img alt="$S$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has a standard t distribution) and the linearity of the expected
+
+   value:<span class="displayed"><img alt="[eq50]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>As
+
+   we have seen above,
+
+   <span class="inm"><img alt="[eq51]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is well-defined only for
+
+   <span class="inm"><img alt="$n&gt;1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and, as a consequence, also
+
+   <span class="inm"><img alt="[eq52]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is well-defined only for
+
+   <span class="inm"><img alt="$n&gt;1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+</div></div>
+<h3 class="subsubsection" id="hid18"><a href="t.html" id="var2"></a>Variance</h3>
+<p>
+
+   The variance of a Student's t random variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is well-defined only for
+
+   <span class="inm"><img alt="$n&gt;2$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and it is equal
+
+   to<span class="displayed"><img alt="[eq53]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn8"><div class="proofline">
+<p>It can be derived using the formula for the
+
+    <a>variance of affine transformations</a> on
+
+   <span class="inm"><img alt="$X=mu +sigma S$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   (where
+
+   <span class="inm"><img alt="$S$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has a standard t
+
+   distribution):<span class="displayed"><img alt="[eq54]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>As
+
+   we have seen above,
+
+   <span class="inm"><img alt="[eq55]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is well-defined only for
+
+   <span class="inm"><img alt="$n&gt;2$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and, as a consequence, also
+
+   <span class="inm"><img alt="[eq56]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is well-defined only for
+
+   <span class="inm"><img alt="$n&gt;2$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+</div></div>
+<h3 class="subsubsection" id="hid19"><a href="t.html" id="mgf2"></a>Moment generating function</h3>
+<p>
+
+   A Student's t random variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   does not possess a moment generating function.
+
+</p>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn9"><div class="proofline">
+<p>It is a consequence of the fact that
+
+   <span class="inm"><img alt="$X=mu +sigma S$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   (where
+
+   <span class="inm"><img alt="$S$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has a standard t distribution) and of the fact that a  <a href="#std">standard
+
+   Student's t random variable</a> does not possess a moment generating function
+
+   (see above).
+
+</p>
+</div></div>
+<h3 class="subsubsection" id="hid20">Characteristic function</h3>
+<p>
+
+   There is no simple expression for the characteristic function of the Student's
+
+   t distribution (see the comments above, for the standard case).
+
+</p>
+<h3 class="subsubsection" id="hid21"><a href="t.html" id="cdf2"></a>Distribution function</h3>
+<p>
+
+   As in the case of the standard t distribution (see above), there is no simple
+
+   formula for the distribution function
+
+   <span class="inm"><img alt="[eq37]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   of a Student's t random variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+<p>
+
+   As a consequence, it is usually necessary to resort to computer algorithms to
+
+   compute the values of
+
+   <span class="inm"><img alt="[eq37]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+<p>
+
+   Most computer programs provide only routines for the computation of the
+
+   standard t distribution function (denote it by
+
+   <span class="inm"><img alt="[eq59]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>).
+
+</p>
+<p>
+
+   In these cases we need to make a conversion, as
+
+   follows:<span class="displayed"><img alt="[eq60]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>For
+
+   example, the MATLAB
+
+   command:<span class="displayed"><img alt="[eq61]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>returns
+
+   the value at the point <code class="tt">x</code> of the distribution function
+
+   of a Student's t random variable with mean <code class="tt">mu</code>, scale
+
+   <code class="tt">sigma</code> and <code class="tt">n</code> degrees of
+
+   freedom.
+
+</p>
+<h2 class="subsection" id="hid22">More details</h2>
+<p>
+
+   The following sections contain more details about the t distribution.
+
+</p>
+<h3 class="subsubsection" id="hid23">Convergence to the normal distribution</h3>
+<p>
+
+   A Student's t distribution with mean
+
+   <span class="inm"><img alt="mu" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   scale parameter
+
+   <span class="inm"><img alt="sigma^2" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of freedom  <a>converges in distribution</a>
+
+   to a normal distribution with mean
+
+   <span class="inm"><img alt="mu" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and variance
+
+   <span class="inm"><img alt="sigma^2" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   when the number of degrees of freedom
+
+   <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   becomes large (converges to infinity).
+
+</p>
+<div class="bproof"><span class="bproof">Proof</span></div>
+<div class="clps" id="idn10"><div class="proofline">
+<p>As explained before, if
+
+   <span class="inm"><img alt="X_n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has a t distribution, it can be written
+
+   as<span class="displayed"><img alt="[eq62]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+   <span class="inm"><img alt="Z" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is a standard normal random variable, and
+
+   <span class="inm"><img alt="$chi _{n}^{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is a Chi-square random variable with
+
+   <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of freedom, independent of
+
+   <span class="inm"><img alt="Z" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Moreover, as explained in the lecture on the
+
+    <a>Chi-square distribution</a>,
+
+   <span class="inm"><img alt="$chi _{n}^{2}$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   can be written as a sum of squares of
+
+   <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   independent standard normal random variables
+
+   <span class="inm"><img alt="[eq63]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>:<span class="displayed"><img alt="[eq64]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>When
+
+   <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   tends to infinity, the
+
+   ratio<span class="displayed"><img alt="[eq65]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>converges
+
+   in probability to
+
+   <span class="inm"><img alt="[eq66]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   by the  <a>Law of Large Numbers</a>. As a consequence, by
+
+    <a>Slutsky's theorem</a>,
+
+   <span class="inm"><img alt="X_n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   converges in distribution to
+
+   <span class="displayed"><img alt="[eq67]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>which
+
+   is a normal random variable with mean
+
+   <span class="inm"><img alt="mu" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and variance
+
+   <span class="inm"><img alt="sigma^2" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+</div></div>
+<h3 class="subsubsection" id="hid24"><a href="t.html" id="NonCentral"></a>Non-central t distribution</h3>
+<p>
+
+   As discussed above, if
+
+   <span class="inm"><img alt="Z" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has a standard normal distribution,
+
+   <span class="inm"><img alt="$G$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has a Gamma distribution with parameters
+
+   <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$h=1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="Z" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$G$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   are independent, then the random variable
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   defined
+
+   as<span class="displayed"><img alt="[eq68]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>has
+
+   a standard Student's t distribution with
+
+   <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of freedom.
+
+</p>
+<p>
+
+   Given the same assumptions on
+
+   <span class="inm"><img alt="Z" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$G$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   define a random variable
+
+   <span class="inm"><img alt="$W$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   as
+
+   follows:<span class="displayed"><img alt="[eq69]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+   <span class="inm"><img alt="$cin U{211d} $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is a constant.
+
+</p>
+<p>
+
+   The variable
+
+   <span class="inm"><img alt="$W$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   is said to have a <strong>non-central standard Student's t
+
+   distribution</strong> with
+
+   <span class="inm"><img alt="n" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of freedom and non-centrality parameter
+
+   <span class="inm"><img alt="$c$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+<p>
+
+   We do not discuss the details of this distribution here, but be aware that
+
+   this distribution is sometimes used in statistical theory (also in elementary
+
+   problems) and that routines to compute its moments and its distribution
+
+   function can be found in most statistical software packages.
+
+</p>
+<h2 class="subsection" id="hid25"><a href="t.html" id="DensityPlots"></a>Density plots</h2>
+<p>
+
+   This section shows the plots of the densities of some random variables having
+
+   a t distribution.
+
+</p>
+<p>
+
+   The plots help us to understand how the shape of the t distribution changes by
+
+   changing its parameters.
+
+</p>
+<h3 class="subsubsection" id="hid26">Plot 1- Changing the mean</h3>
+<p>
+
+   The following plot shows two Student's t probability density functions:
+
+</p>
+<ul>
+<li>
+<p>
+
+         the blue line is the pdf of a Student's t random variable with parameters
+
+         <span class="inm"><img alt="$mu =0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+         <span class="inm"><img alt="$sigma =1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         and
+
+         <span class="inm"><img alt="$n=5$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>;
+
+      </p>
+</li>
+<li>
+<p>
+
+         the orange line is obtained by changing the parameters to
+
+         <span class="inm"><img alt="$mu =1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+         <span class="inm"><img alt="$sigma =1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         and
+
+         <span class="inm"><img alt="$n=5$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+      </p>
+</li>
+</ul>
+<p>
+
+   By changing only the mean, the shape of the density does not change, but the
+
+   density is translated to the right (its location changes).
+
+</p>
+<div class="artContainer">
+<span class="displayed"><img alt="Student's t density plot 1" class="statlectArt" src="fig/10c251b2839bea16.png"/></span>
+</div>
+<h3 class="subsubsection" id="hid27">Plot 2 - Changing the scale</h3>
+<p>
+
+   In the following plot:
+
+</p>
+<ul>
+<li>
+<p>
+
+         the blue line is the pdf of a Student's t random variable with parameters
+
+         <span class="inm"><img alt="$mu =0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+         <span class="inm"><img alt="$sigma =1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         and
+
+         <span class="inm"><img alt="$n=5$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>;
+
+      </p>
+</li>
+<li>
+<p>
+
+         the orange line is obtained by changing the parameters to
+
+         <span class="inm"><img alt="$mu =0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+         <span class="inm"><img alt="$sigma =2$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         and
+
+         <span class="inm"><img alt="$n=5$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+      </p>
+</li>
+</ul>
+<p>
+
+   By changing only the scale parameter, from
+
+   <span class="inm"><img alt="$sigma =1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   to
+
+   <span class="inm"><img alt="$sigma =2$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   the location of the graph does not change (it remains centered at
+
+   <span class="inm"><img alt="0" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>),
+
+   but the shape of the graph changes (there is less density in the center and
+
+   more density in the tails).
+
+</p>
+<div class="artContainer">
+<span class="displayed"><img alt="Student's t density plot 2" class="statlectArt" src="fig/922b94f8608f3f6c.png"/></span>
+</div>
+<h3 class="subsubsection" id="hid28">Plot 3 - Changing the degrees of freedom</h3>
+<p>
+
+   In the following plot:
+
+</p>
+<ul>
+<li>
+<p>
+
+         the blue line is the pdf of a Student's t random variable with parameters
+
+         <span class="inm"><img alt="$mu =0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+         <span class="inm"><img alt="$sigma =1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         and
+
+         <span class="inm"><img alt="$n=5$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>;
+
+      </p>
+</li>
+<li>
+<p>
+
+         the orange line is obtained by changing the parameters to
+
+         <span class="inm"><img alt="$mu =0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+         <span class="inm"><img alt="$sigma =1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+         and
+
+         <span class="inm"><img alt="$n=25$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+      </p>
+</li>
+</ul>
+<p>
+
+   By changing only the number of degrees of freedom, from
+
+   <span class="inm"><img alt="$n=5$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   to
+
+   <span class="inm"><img alt="$n=25$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   the location of the graph does not change (it remains centered at
+
+   <span class="inm"><img alt="0" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>)
+
+   and its shape changes only marginally (the tails become thinner).
+
+</p>
+<div class="artContainer">
+<span class="displayed"><img alt="Student's t density plot 3" class="statlectArt" src="fig/d14f227302922ac4.png"/></span>
+</div>
+<h2 class="subsection" id="hid29"><a href="t.html" id="exercise"></a><a href="t.html" id="Problems"></a>Solved exercises</h2>
+<p>
+
+   Below you can find some exercises with explained solutions.
+
+</p>
+<h3 class="subsubsection" id="hid30">Exercise 1</h3>
+<p>
+
+   Let
+
+   <span class="inm"><img alt="X_1" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   be a normal random variable with mean
+
+   <span class="inm"><img alt="$mu =0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and variance
+
+   <span class="inm"><img alt="$sigma ^{2}=4$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+<p>
+
+   Let
+
+   <span class="inm"><img alt="X_2" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   be a Gamma random variable with parameters
+
+   <span class="inm"><img alt="$n=10$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$h=3$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   independent of
+
+   <span class="inm"><img alt="X_1" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+<p>
+
+   Find the distribution of the
+
+   ratio<span class="displayed"><img alt="[eq70]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+<div class="bproof"><span class="bproof">Solution</span></div>
+<div class="clps" id="idns1">
+<p>We can
+
+   write<span class="displayed"><img alt="[eq71]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+   <span class="inm"><img alt="$Y=X_{1}/2$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has a standard normal distribution and
+
+   <span class="inm"><img alt="$Z=X_{2}/3$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has a Gamma distribution with parameters
+
+   <span class="inm"><img alt="$n=10$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$h=1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Therefore, the
+
+   ratio<span class="displayed"><img alt="[eq72]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>has
+
+   a standard Student's t distribution with
+
+   <span class="inm"><img alt="$n=10$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of freedom and
+
+   <span class="inm"><img alt="$X $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has a Student's t distribution with mean
+
+   <span class="inm"><img alt="$mu =0$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   scale
+
+   <span class="inm"><img alt="$sigma ^{2}=4/3 $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$n=10$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of freedom.
+
+</p>
+</div>
+<h3 class="subsubsection" id="hid31">Exercise 2</h3>
+<p>
+
+   Let
+
+   <span class="inm"><img alt="X_1" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   be a normal random variable with mean
+
+   <span class="inm"><img alt="$mu =3$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and variance
+
+   <span class="inm"><img alt="$sigma ^{2}=1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+<p>
+
+   Let
+
+   <span class="inm"><img alt="X_2" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   be a Gamma random variable with parameters
+
+   <span class="inm"><img alt="$n=15$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$h=2$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   independent of
+
+   <span class="inm"><img alt="X_1" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+</p>
+<p>
+
+   Find the distribution of the random
+
+   variable<span class="displayed"><img alt="[eq73]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+<div class="bproof"><span class="bproof">Solution</span></div>
+<div class="clps" id="idns2">
+<p>We can
+
+   write<span class="displayed"><img alt="[eq74]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+   <span class="inm"><img alt="$Y=X_{1}-3$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has a standard normal distribution and
+
+   <span class="inm"><img alt="$Z=X_{2}/2$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   has a Gamma distribution with parameters
+
+   <span class="inm"><img alt="$n=15$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$h=1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>.
+
+   Therefore, the
+
+   ratio<span class="displayed"><img alt="[eq75]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>has
+
+   a standard Stutent's t distribution with
+
+   <span class="inm"><img alt="$n=15$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of freedom.
+
+</p>
+</div>
+<h3 class="subsubsection" id="hid32">Exercise 3</h3>
+<p>
+
+   Let
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   be a Student's t random variable with mean
+
+   <span class="inm"><img alt="$mu =1$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>,
+
+   scale
+
+   <span class="inm"><img alt="$sigma ^{2}=4$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   and
+
+   <span class="inm"><img alt="$n=6$" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of freedom.
+
+</p>
+<p>
+
+   Compute<span class="displayed"><img alt="[eq76]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+</p>
+<div class="bproof"><span class="bproof">Solution</span></div>
+<div class="clps" id="idns3">
+<p>First of all, we need to write the
+
+   probability in terms of the
+
+    <a>distribution function</a> of
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>:<span class="displayed"><img alt="[eq77]" class="sp2" src="fig/b7c62c7c3519f884.png"/></span>Then,
+
+   we express the distribution function of
+
+   <span class="inm"><img alt="X" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   in terms of the distribution function of a standard Student's t random
+
+   variable
+
+   <span class="inm"><img alt="Z" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   with
+
+   <span class="inm"><img alt="$n=6 $" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   degrees of
+
+   freedom:<span class="displayed"><img alt="[eq78]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>so
+
+   that:<span class="displayed"><img alt="[eq79]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>where
+
+   the difference
+
+   <span class="inm"><img alt="[eq80]" class="sp" src="data:image/gif;base64,R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="/></span>
+
+   can be computed with a computer algorithm, for example using the MATLAB
+
+   command
+
+</p>
+<p class="center">
+<code class="tt">tcdf(0,6)-tcdf(-1/2,6)</code>
+</p>
+</div>
+<h2 class="subsection" id="hid33">References</h2>
+<p>
+<a href="t.html" id="Sutradhar1986"></a>Sutradhar, B. C. (1986)
+
+    <a>On the characteristic function
+
+   of multivariate Student t-distribution</a>, Canadian Journal of Statistics,
+
+   14, 329-337.
+
+</p>
+<h2 class="subsection" id="hid99">How to cite</h2>
+<p>Please cite as:</p>
+<p>Taboga, Marco (2021). "Student's t distribution", Lectures on probability theory and mathematical statistics. Kindle Direct Publishing. Online appendix. https://www.statlect.com/probability-distributions/student-t-distribution.</p>
+<div class="comics1"><div class="comics2"><a id="comics"></a></div></div>
+</div><hr><small>Personal study copy from www.statlect.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

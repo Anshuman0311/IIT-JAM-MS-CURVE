@@ -1,0 +1,877 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>Conditional Probability</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.randomservices.org/random/prob/Conditional.html" target="_blank" rel="noopener">www.randomservices.org · original online ↗</a><br>Conditional Probability</small><div>
+<div class="latex">
+	\( \newcommand{\P}{\mathbb{P}} \)
+	\( \newcommand{\N}{\mathbb{N}} \)
+	\( \newcommand{\bs}{\boldsymbol} \)
+	\( \newcommand{\ms}{\mathscr} \)
+</div>
+<header>
+
+<h2>4. Conditional Probability</h2>
+</header>
+<p>The purpose of this section is to study how probabilities are updated in light of new information, clearly an absolutely essential topic. As usual, If you are a new student of probability, you may want to skip the measure-theoretic details.</p>
+<h3>Definitions and Interpretations</h3>
+<h4>The Basic Definition</h4>
+<p>As usual, we start with a <a>ramdom experiment</a>, modeled by a <a href="book156.html">probability space</a> \((S, \ms S, \P)\). So to review, \( S \) is the set of outcomes, \( \ms S \) the collection of events, and \( \P \) the probability measure on the sample space \( (S, \ms S) \). Suppose now that we know that an event \(B\) has occurred. In general, this information should clearly modfiy the probabilities that we should assign to other events. In particular, if \(A\) is another event then \(A\) occurs if and only if \(A\) and \(B\) occur; effectively, the sample space has been reduced to \(B\). Thus, the probability of \(A\), given that we know \(B\) has occurred, should be proportional to \(\P(A \cap B)\).</p>
+<figure>
+<figcaption>Events \( A \) and \( B \)</figcaption>
+<img alt="Events A and B" src="fig/f9b57a12a8c21ae5.png" title="Events A and B"/>
+</figure>
+<p>However, conditional probability, given that \(B\) has occurred, should still be a probability measure, that is, it must satisfy the <a href="book156.html#prb">axioms of probability</a>. This forces the proportionality constant to be \(1 \big/ \P(B)\). Thus, we are led inexorably to the following definition:</p>
+<div class="unit" id="dfn">
+<p class="dfn">Let \(A\) and \(B\) be events with \(\P(B) \gt 0\). The <dfn>conditional probability</dfn> of \(A\) given \(B\) is defined to be
+	\[\P(A \mid B) = \frac{\P(A \cap B)}{\P(B)}\]</p>
+</div>
+<h4>The Law of Large Numbers</h4>
+<p>Definition <a class="ref" href="#dfn">linked result</a> is based on the axiomatic definition of probability. Let's explore the idea of conditional probability from the less formal and more intuitive notion of relative frequency (more precisely, the <a href="book144.html">law of large numbers</a>. Thus, suppose that we run the experiment repeatedly. For \( n \in \N_+ \) and an event \(E\), let \(N_n(E)\) denote the number of times \(E\) occurs (the frequency of \( E \)) in the first \(n\) runs. Note that \(N_n(E)\) is a random variable in the compound experiment that consists of replicating the original experiment. In particular, its value is unknown until we actually run the experiment \( n \) times.</p>
+<p>Now, if \(N_n(B)\) is large, the conditional probability that \(A\) has occurred, given that \(B\) has occurred, should be close to the <dfn>conditional relative frequency</dfn> of \(A\) given \(B\), namely the relative frequency of \(A\) for the runs on which \(B\) occurred: \(N_n(A \cap B) / N_n(B)\). But note that 
+\[\frac{N_n(A \cap B)}{N_n(B)} = \frac{N_n(A \cap B) / n}{N_n(B) / n}\]
+The numerator and denominator of the main fraction on the right are the relative frequencies of \( A \cap B \) and \( B \), respectively. So by the law of large numbers again, \( N_n(A \cap B) / n \to \P(A \cap B) \) as \( n \to \infty \) and \( N_n(B) \to \P(B) \) as \( n \to \infty \). Hence
+\[\frac{N_n(A \cap B)}{N_n(B)} \to \frac{\P(A \cap B)}{\P(B)} \text{ as } n \to \infty\]
+and we are led again to definition <a class="ref" href="#dfn">linked result</a>.</p>
+<p>In some cases, conditional probabilities can be computed <em>directly</em>, by effectively reducing the sample space to the given event. In other cases, the formula in the mathematical definition is better. In some cases, conditional probabilities are known from modeling assumptions, and then are used to compute other probabilities.  We will see examples of all of these cases in the computational exercises in <a class="ref" href="#exm">linked result</a> below.</p>
+<p>It's very important that you not confuse \(\P(A \mid B)\), the probability of \(A\) given \(B\), with \(\P(B \mid A)\), the probability of \(B\) given \(A\). Making that mistake is known as the <dfn>fallacy of the transposed conditional</dfn>. (How embarrassing!)</p>
+<h4>Conditional Distributions</h4>
+<p>Suppose now that \((T, \ms T)\) is another measurable space, so that \(T\) is a set and \(\ms T\) is a \(\sigma\)-algebra of subsets of \(T\) (the measurable subsets of \(T\)). Recall that \(X\) is a <a href="book155.html">random variable</a> for the experiment with values in \(T\) if \( X \) is a measurable function from \( S \) into \( T \). This means that \( \{X \in A\} = \{s \in S: X(s) \in A\} \in \ms S \) for every \(A \in \ms T \). Intuitively, \( X \) is a variable of interest in the experiment, and every meaningful statement about \( X \) defines an event. Recall that the <a href="book156.html">probability distribution</a> of \(X\) is the probability measure on \( (T, \ms T) \) given by
+\[A \mapsto \P(X \in A), \quad A \in \ms T\]
+This has a natural extension to a conditional distribution, given an event.</p>
+<div class="unit" id="dst">
+<p class="dfn">If \(B\) is an event with \( \P(B) \gt 0 \), then the <dfn>conditional distribution</dfn> of \(X\) given \(B\) is the probability measure on \( (T, \ms T) \) given by
+	\[A \mapsto \P(X \in A \mid B), \quad A \in \ms T\]</p>
+</div>
+<h3>Basic Theory</h3>
+<h4>Preliminary Results</h4>
+<p>Our first result is of fundamental importance, and indeed was a crucial part of the argument for the definition of conditional probability.</p>
+<div class="unit" id="prb">
+<p class="math">Suppose again that \( B \) is an event with \( \P(B) \gt 0 \). Then \(A \mapsto \P(A \mid B)\) is a probability measure on \( (S, \ms S) \).</p>
+<details>
+<summary>Details:</summary>
+<p>Clearly \( \P(A \mid B) \ge 0 \) for every event \( A \), and \( \P(S \mid B) = 1 \). Thus, suppose that \( \{A_i: i \in I\} \) is a countable collection of pairwise disjoint events. Then
+		\[ \P\left(\bigcup_{i \in I} A_i \biggm| B\right) = \frac{1}{\P(B)} \P\left[\left(\bigcup_{i \in I} A_i\right) \cap B\right] = \frac{1}{\P(B)} \P\left(\bigcup_{i \in I} (A_i \cap B)\right) \]
+		But the collection of events \( \{A_i \cap B: i \in I\} \) is also pairwise disjoint, so
+		\[ \P\left(\bigcup_{i \in I} A_i \biggm| B\right) = \frac{1}{\P(B)} \sum_{i \in I} \P(A_i \cap B) = \sum_{i \in I} \frac{\P(A_i \cap B)}{\P(B)} = \sum_{i \in I} \P(A_i \mid B) \]</p>
+</details>
+</div>
+<p>It's hard to overstate the importance of <a class="ref" href="#prb">linked result</a> because this theorem means that any result that holds for probability measures in general holds for conditional probability, as long as the conditioning event remains fixed. In particular the basic <a href="book156.html#rul">probability rules</a> have analogs for conditional probability. To give just two examples, suppose again that \(B\) is an event with \(\P(B) \gt 0\). 
+\begin{align}
+	\P\left(A^c \mid B\right) &amp; = 1 - \P(A \mid B), \quad A \in \ms S \\
+	\P\left(A_1 \cup A_2 \mid B\right) &amp; = \P\left(A_1 \mid B\right) + \P\left(A_2 \mid B\right) - \P\left(A_1 \cap A_2 \mid B\right), \quad A_1, \, A_2 \in \ms S
+\end{align}
+By the same token, it follows that the conditional distribution of a random variable with values in \( T \), given in <a class="ref" href="#dst">linked result</a>, really does define a probability distribution on \( (T, \ms T) \). No further proof is necessary. Our next results are very simple.</p>
+<div class="unit" id="ext">
+<p class="math">Suppose that \(A\) and \(B\) are events with \( \P(B) \gt 0 \).</p>
+<ol class="sub">
+<li>If \(B \subseteq A\) then \(\P(A \mid B) = 1\).</li>
+<li>If \(A \subseteq B\) then \(\P(A \mid B) = \P(A) / \P(B)\).</li>
+<li>If \(A\) and \(B\) are disjoint then \(\P(A \mid B) = 0\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>These results follow directly from definition <a class="ref" href="#dfn">linked result</a>. In part (a), note that \( A \cap B = B \). In part (b) note that \( A \cap B = A \). In part (c) note that \( A \cap B = \emptyset \).</p>
+</details>
+</div>
+<p>Parts (a) and (c) of <a class="ref" href="#ext">linked result</a> certainly make sense. Suppose that we know that event \( B \) has occurred. If \( B \subseteq A \) then \( A \) becomes a certain event. If \( A \cap B = \emptyset \) then \( A \) becomes an impossible event. A conditional probability can be computed relative to a probability measure that is itself a conditional probability measure. The following result is a <dfn>consitency condition</dfn>.</p>
+<div class="unit">
+<p class="math">Suppose that \(A\), \(B\), and \(C\) are events with \( \P(B \cap C) \gt 0 \). The probability of \(A\) given \(B\), relative to \(\P(\cdot \mid C)\), is the same as the probability of \(A\) given \(B\) and \(C\) (relative to \(\P\)). That is,
+	\[\frac{\P(A \cap B \mid C)}{\P(B \mid C)} = \P(A \mid B \cap C)\]</p>
+<details>
+<summary>Details:</summary>
+<p>From definition <a class="ref" href="#dfn">linked result</a>,
+		\[\frac{\P(A \cap B \mid C)}{\P(B \mid C)} = \frac{\P(A \cap B \cap C) \big/ \P(C)}{\P(B \cap C) \big/ \P(C)} = \frac{\P(A \cap B \cap C)}{\P(B \cap C)} = \P(A \mid B \cap C)\]</p>
+</details>
+</div>
+<h4 id="cor">Correlation</h4>
+<p>Our next discussion concerns an important concept that deals with how two events are related, in a probabilistic sense.</p>
+<div class="unit">
+<p class="math">Suppose that \(A\) and \(B\) are events with \( \P(A) \gt 0 \) and \( \P(B) \gt 0 \).</p>
+<ol class="sub">
+<li>\(\P(A \mid B) \gt \P(A)\) if and only if \(\P(B \mid A) \gt \P(B)\) if and only if \(\P(A \cap B) \gt \P(A) \P(B)\). In this case, \( A \) and \( B \) are <dfn>positively correlated</dfn>.</li>
+<li>\(\P(A \mid B) \lt \P(A)\) if and only if \(\P(B \mid A) \lt \P(B)\) if and only if \(\P(A \cap B) \lt \P(A) \P(B)\). In this case, \( A \) and \( B \) are <dfn>negatively correlated</dfn>.</li>
+<li>\(\P(A \mid B) = \P(A)\) if and only if \(\P(B \mid A) = \P(B)\) if and only if \(\P(A \cap B) = \P(A) \P(B)\). In this case, \( A \) and \( B \) are <dfn>uncorrelated</dfn> or <dfn>independent</dfn>.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>These properties following directly from definition <a class="ref" href="#dfn">linked result</a> and simple algebra. Recall that multiplying or dividing an inequality by a positive number preserves the inequality.</p>
+</details>
+</div>
+<p>Intuitively, if \( A \) and \( B \) are positively correlated, then the occurrence of either event means that the other event is more likely. If \(A\) and \(B\) are negatively correlated, then the occurrence of either event means that the other event is less likely. If \(A\) and \(B\) are uncorrelated, then the occurrence of either event does not change the probability of the other event. <a href="book158.html">Independence</a> is a fundamental concept that can be extended to more than two events and to random variables. <a>Correlation</a> can also be generalized to random variables.</p>
+<p>Suppose that \( A \) and \( B \) are events.  Note from <a class="ref" href="#ext">linked result</a> that if \( A \subseteq B \) or \( B \subseteq A \) then \( A \) and \( B \) are positively correlated. If \( A \) and \( B \) are disjoint then \( A \) and \( B \) are negatively correlated.</p>
+<div class="unit">
+<p class="math">Suppose that \(A\) and \(B\) are events in a random experiment.</p>
+<ol class="sub">
+<li>\(A\) and \(B\) have the same correlation (positive, negative, or zero) as \(A^c\) and \(B^c\).</li>
+<li>\(A\) and \(B\) have the opposite correlation as \(A\) and \(B^c\) (that is, positive-negative, negative-positive, or 0-0).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>Using <a href="book156.html#dem">De Morgan's law</a> and the <a href="book156.html#cmp">complement law</a>,
+			\[ \P(A^c \cap B^c) - \P(A^c) \P(B^c) = \P\left[(A \cup B)^c\right] - \P(A^c) \P(B^c) = \left[1 - \P(A \cup B)\right] - \left[1 - \P(A)\right]\left[1 - \P(B)\right] \]
+			Using the <a href="book156.html#inx">inclusion-exclusion law</a> and algebra,
+			\[ \P(A^c \cap B^c) - \P(A^c) \P(B^c) = \P(A \cap B) - \P(A) \P(B) \]
+			</li>
+<li>Using the <a href="book156.html#dif">difference rule</a> and the complement law:
+			\[ \P(A \cap B^c) - \P(A) \P(B^c) = \P(A) - \P(A \cap B) - \P(A) \left[1 - \P(B)\right] = -\left[\P(A \cap B) - \P(A) \P(B)\right]\]
+			</li>
+</ol>
+</details>
+</div>
+<h4 id="mul">The Multiplication Rule</h4>
+<p>Sometimes conditional probabilities are known and can be used to find the probabilities of other events. Note first that if \( A \) and \( B \) are events with positive probability, then by definition <a class="ref" href="#dfn">linked result</a>,
+\[ \P(A \cap B) = \P(A) \P(B \mid A) = \P(B) \P(A \mid B) \]
+The following generalization is known as the <dfn>multiplication rule</dfn> of probability. As usual, we assume that any event conditioned on has positive probability.</p>
+<div class="unit" id="mul1">
+<p class="math">Suppose that \(n \in \{2, 3, \ldots\}\) and that \((A_1, A_2, \ldots, A_n)\) is a sequence of events with \( \P(A_1 \cap A_2 \cap \cdots \cap A_{n-1}) \gt 0 \). Then
+	\[\P\left(A_1 \cap A_2 \cap \cdots \cap A_n\right) = \P\left(A_1\right) \P\left(A_2 \mid A_1\right) P\left(A_3 \mid A_1 \cap A_2\right) \cdots \P\left(A_n \mid A_1 \cap A_2 \cap \cdots \cap A_{n-1}\right)\]</p>
+<details>
+<summary>Details:</summary>
+<p>The product on the right a collapsing product in which only the probability of the intersection of all \(n\) events survives. The product of the first two factors is \( \P\left(A_1 \cap A_2\right) \), and hence the product of the first three factors is \( \P\left(A_1 \cap A_2 \cap A_3\right) \), and so forth. The proof can be made more rigorous by induction on \( n \).</p>
+</details>
+</div>
+<p>The multiplication rule is particularly useful for experiments that consist of dependent stages, where \(A_i\) is an event in stage \(i\). Compare the multiplication rule of probability with the <a>multiplication rule of combinatorics</a>. As with any other result, the multiplication rule can be applied to a conditional probability measure.</p>
+<div class="unit">
+<p class="math">In the context of <a class="ref" href="#mul1">linked result</a>, if \(E\) is another event, amd \( \P(A_1 \cap \cdots \cap A_{n-1} \cap E) \gt 0 \) then
+	\[\P\left(A_1 \cap A_2 \cap \cdots \cap A_n \mid E\right) = \P\left(A_1 \mid E\right) \P\left(A_2 \mid A_1 \cap E\right) P\left(A_3 \mid A_1 \cap A_2 \cap E\right) \cdots \P\left(A_n \mid A_1 \cap A_2 \cap \cdots \cap A_{n-1} \cap E\right)\]</p>
+</div>
+<h4>Conditioning and Bayes' Theorem</h4>
+<p>Suppose that \(\ms{A} = \{A_i: i \in I\}\) is a countable collection of events that <a>partition</a> the sample space \(S\) and that \( \P(A_i) \gt 0 \) for each \( i \in I \).</p>
+<figure>
+<figcaption>A partition of \( S \) induces a partition of \( B \).</figcaption>
+<img alt="Image: Total.png" src="fig/6f265e7592611be5.png" title="A partition"/>
+</figure>
+<p>Theorem <a class="ref" href="#tot">linked result</a> below is known as the <dfn>law of total probability</dfn>.</p>
+<div class="unit" id="tot">
+<p class="math">If \( B \) is an event then
+	\[\P(B) = \sum_{i \in I} \P(A_i) \P(B \mid A_i)\]</p>
+<details>
+<summary>Details:</summary>
+<p>Recall that \(\{A_i \cap B: i \in I\}\) is a partition of \(B\). Hence
+		\[ \P(B) = \sum_{i \in I} \P(A_i \cap B) = \sum_{i \in I} \P(A_i) \P(B \mid A_i) \]</p>
+</details>
+</div>
+<p>Theorem <a class="ref" href="#bay">linked result</a> next is known as <dfn>Bayes' Theorem</dfn>, named after <a class="ancillary">Thomas Bayes</a>:</p>
+<div class="unit" id="bay">
+<p class="math"> If \( B \) is an event then
+	\[\P(A_j \mid B) = \frac{\P(A_j) \P(B \mid A_j)}{\sum_{i \in I}\P(A_i) \P(B \mid A_i)}, \quad j \in I\]</p>
+<details>
+<summary>Details:</summary>
+<p>Again the numerator is \(\P(A_j \cap B)\) while the denominator is \(\P(B)\) by the law of total probability <a class="ref" href="#tot">linked result</a>.</p>
+</details>
+</div>
+<p>These two theorems are most useful, of course, when we know \(\P(A_i)\) and \(\P(B \mid A_i)\) for each \(i \in I\). When we compute the probability of \(\P(B)\) by the law of total probability <a class="ref" href="#tot">linked result</a>, we say that we are <dfn>conditioning</dfn> on the partition \(\ms{A}\). Note that we can think of the sum as a <dfn>weighted average</dfn> of the conditional probabilities \(\P(B \mid A_i)\) over \(i \in I\), where \(\P(A_i)\), \(i \in I\) are the weight factors. In the context of Bayes' theorem <a class="ref" href="#bay">linked result</a>, \(\P(A_j)\) is the <dfn>prior probability</dfn> of \(A_j\) and \(\P(A_j \mid B)\) is the <dfn>posterior probability</dfn> of \(A_j\) for \( j \in I \). We will study more general versions of conditioning and Bayes theorem for <a>discrete distributioons</a> and in terms of <a href="book92.html">conditional expected value</a>. Once again, the law of total probability and Bayes' theorem can be applied to a conditional probability measure.</p>
+<div class="unit">
+<p class="math">If \(E\) is another event with \( \P(A_i \cap E) \gt 0 \) for \( i \in I \) then
+	\begin{align}
+		\P(B \mid E) &amp; = \sum_{i \in I} \P(A_i \mid E) \P(B \mid A_i \cap E) \\
+		\P(A_j \mid B \cap E) &amp; = \frac{\P(A_j \mid E) \P(B \mid A_j \cap E)}{\sum_{i \in I}\P(A_i \cap E) \P(B \mid A_i \cap E)}, \quad j \in I
+	\end{align}</p>
+</div>
+<h3 id="exm">Examples and Applications</h3>
+<h4>Basic Rules</h4>
+<div class="unit">
+<p class="math">Suppose that \(A\) and \(B\) are events in an experiment with \(\P(A) = \frac{1}{3}\), \(\P(B) = \frac{1}{4}\), \(\P(A \cap B) = \frac{1}{10}\). Find each of the following: </p>
+<ol class="sub">
+<li>\(\P(A \mid B)\)</li>
+<li>\(\P(B \mid A)\)</li>
+<li>\(\P(A^c \mid B)\)</li>
+<li>\(\P(B^c \mid A)\)</li>
+<li>\(\P(A^c \mid B^c)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{2}{5}\)</li>
+<li>\(\frac{3}{10}\)</li>
+<li>\(\frac{3}{5}\)</li>
+<li>\(\frac{7}{10}\)</li>
+<li>\(\frac{31}{45}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \(A\), \(B\), and \(C\) are events in a random experiment with \(\P(A \mid C) = \frac{1}{2}\), \(\P(B \mid C) = \frac{1}{3}\), and \(\P(A \cap B \mid C) = \frac{1}{4}\). Find each of the following: </p>
+<ol class="sub">
+<li>\(\P(B \setminus A \mid C)\)</li>
+<li>\(\P(A \cup B \mid C)\)</li>
+<li>\(\P(A^c \cap B^c \mid C)\)</li>
+<li>\(\P(A^c \cup B^c \mid C)\)</li>
+<li>\(\P(A^c \cup B \ \mid C)\)</li>
+<li>\(\P(A \mid B \cap C)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{1}{12}\)</li>
+<li>\(\frac{7}{12}\)</li>
+<li>\(\frac{5}{12}\)</li>
+<li>\(\frac{3}{4}\)</li>
+<li>\(\frac{3}{4}\)</li>
+<li>\(\frac{3}{4}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \(A\) and \(B\) are events in a random experiment with \(\P(A) = \frac{1}{2}\), \(\P(B) = \frac{1}{3}\), and \(\P(A \mid B) =\frac{3}{4}\).</p>
+<ol class="sub">
+<li>Find \(\P(A \cap B)\)</li>
+<li>Find \(\P(A \cup B)\)</li>
+<li>Find \(\P(B \cup A^c)\)</li>
+<li>Find \(\P(B \mid A)\)</li>
+<li>Are \(A\) and \(B\) positively correlated, negatively correlated, or independent?</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{1}{4}\)</li>
+<li>\(\frac{7}{12}\)</li>
+<li>\(\frac{3}{4}\)</li>
+<li>\(\frac{1}{2}\)</li>
+<li>positively correlated.</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">Open the <a class="ancillary">conditional probability experiment</a>.</p>
+<ol class="sub">
+<li>Given \( \P(A) \), \( \P(B) \), and \( \P(A \cap B) \), in the table, verify all of the other probabilities in the table.</li>
+<li>Run the experiment 1000 times and compare the probabilities with the relative frequencies.</li>
+</ol>
+</div>
+<h4>Simple Populations</h4>
+<div class="unit">
+<p class="math">In a certain population, 30% of the persons smoke cigarettes and 8% have COPD (<dfn>Chronic Obstructive Pulmonary Disease</dfn>). Moreover, 12% of the persons who smoke have COPD. </p>
+<ol class="sub">
+<li>What percentage of the population smoke and have COPD?</li>
+<li>What percentage of the population with COPD also smoke?</li>
+<li>Are smoking and COPD positively correlated, negatively correlated, or independent?</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>3.6%</li>
+<li>45%</li>
+<li>positively correlated.</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">A company has 200 employees:  120 are women and 80 are men.  Of the 120 female employees, 30 are classified as managers, while 20 of the 80 male employees are managers.  Suppose that an employee is chosen at random.</p>
+<ol class="sub">
+<li>Find the probability that the employee is female.</li>
+<li>Find the probability that the employee is a manager.</li>
+<li>Find the conditional probability that the employee is a manager given that the employee is female.</li>
+<li>Find the conditional probability that the employee is female given that the employee is a manager.</li>
+<li>Are the events <em>female</em> and <em>manager</em> positively correlated, negatively correlated, or indpendent?</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{120}{200}\)</li>
+<li>\(\frac{50}{200}\)</li>
+<li>\(\frac{30}{120}\)</li>
+<li>\(\frac{30}{50}\)</li>
+<li>independent</li>
+</ol>
+</details>
+</div>
+<h4>Dice and Coins</h4>
+<div class="unit" id="die1">
+<p class="math">Consider the experiment that consists of rolling 2 standard, fair dice and recording the sequence of scores \(\bs{X} = (X_1, X_2)\). Let \(Y\) denote the sum of the scores. For each of the following pairs of events, find the probability of each event and the conditional probability of each event given the other. Determine whether the events are positively correlated, negatively correlated, or independent. </p>
+<ol class="sub">
+<li>\(\{X_1 = 3\}\), \(\{Y = 5\}\)</li>
+<li>\(\{X_1 = 3\}\), \(\{Y = 7\}\)</li>
+<li>\(\{X_1 = 2\}\), \(\{Y = 5\}\)</li>
+<li>\(\{X_1 = 3\}\), \(\{X_1 = 2\}\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>In each case below, the answers are for \( \P(A) \), \( \P(B) \), \( \P(A \mid B) \), and \( \P(B \mid A) \)</p>
+<ol class="sub">
+<li>\(\frac{1}{6}\), \(\frac{1}{9}\), \(\frac{1}{4}\), \(\frac{1}{6}\). Positively correlated.</li>
+<li>\(\frac{1}{6}\), \(\frac{1}{6}\), \(\frac{1}{6}\), \(\frac{1}{6}\). Independent.</li>
+<li>\(\frac{1}{6}\), \(\frac{1}{9}\), \(\frac{1}{4}\), \(\frac{1}{6}\). Positively correlated.</li>
+<li>\(\frac{1}{6}\), \(\frac{1}{6}\), \(0\), \(0\). Negatively correlated.</li>
+</ol>
+</details>
+</div>
+<p>Note that positive correlation is not a <a>transitive relation</a>. From <a class="ref" href="#die1">linked result</a>, for example, note that \(\{X_1 = 3\}\) and \(\{Y = 5\}\) are positively correlated, \(\{Y = 5\}\) and \(\{X_1 = 2\}\) are positively correlated, but \(\{X_1 = 3\}\) and \(\{X_1 = 2\}\) are negatively correlated (in fact, disjoint).</p>
+<div class="unit">
+<p class="app">In <a class="ancillary">dice experiment</a>, set \(n = 2\). Run the experiment 1000 times. Compute the empirical conditional probabilities corresponding to the conditional probabilities in exercise <a class="ref" href="#die1">linked result</a>.</p>
+</div>
+<div class="unit" id="die2">
+<p class="math">Consider again the experiment that consists of rolling 2 standard, fair dice and recording the sequence of scores \(\bs{X} = (X_1, X_2)\). Let \(Y\) denote the sum of the scores, \(U\) the minimum score, and \(V\) the maximum score.</p>
+<ol class="sub">
+<li>Find \(\P(U = u \mid V = 4)\) for the appropriate values of \(u\).</li>
+<li>Find \(\P(Y = y \mid V = 4)\) for the appropriate values of \(y\).</li>
+<li>Find \(\P(V = v \mid Y = 8)\) for appropriate values of \(v\).</li>
+<li>Find \(\P(U = u \mid Y = 8)\) for the appropriate values of \(u\).</li>
+<li>Find \(\P[(X_ 1, X_2) = (x_1, x_2) \mid Y = 8]\) for the appropriate values of \((x_1, x_2)\).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{2}{7}\) for \(u \in \{1, 2, 3\}\), \(\frac{1}{7}\) for \( u = 4 \)</li>
+<li>\(\frac{2}{7}\) for \(y \in \{5, 6, 7\}\), \(\frac{1}{7}\) for \( y = 8 \)</li>
+<li>\(\frac{1}{5}\) for \( v = 4 \), \(\frac{2}{5}\) for \(v \in \{5, 6\}\)</li>
+<li>\(\frac{2}{5}\) for \(u \in \{2, 3\}\), \(\frac{1}{5}\) for \( u = 4 \)</li>
+<li>\(\frac{1}{5}\) for \((x_1, x_2) \in \{(2,6), (6,2), (3,5), (5,3), (4,4)\}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="die3">
+<p class="math">In the die-coin experiment, a standard, fair die is rolled and then a fair coin is tossed the number of times showing on the die. Let \(N\) denote the die score and \(H\) the event that all coin tosses result in heads.</p>
+<ol class="sub">
+<li>Find \(\P(H)\).</li>
+<li>Find \(\P(N = n \mid H)\) for \(n \in \{1, 2, 3, 4, 5, 6\}\).</li>
+<li>Compare the results in (b) with \(\P(N = n)\) for \(n \in \{1, 2, 3, 4, 5, 6\}\). In each case, note whether the events \(H\) and \(\{N = n\}\) are positively correlated, negatively correlated, or independent.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{21}{128}\)</li>
+<li>\(\frac{64}{63} \frac{1}{2^n}\) for \(n \in \{1, 2, 3, 4, 5, 6\}\)</li>
+<li>positively correlated for \(n \in \{1, 2\}\) and negatively correlated for \(n \in \{3, 4, 5, 6\}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">Run the <a class="ancillary"> die-coin experiment</a> 1000 times. Let \(H\) and \(N\) be as defined in exercise <a class="ref" href="#die3">linked result</a>.</p>
+<ol class="sub">
+<li>Compute the empirical probability of \(H\). Compare with the true probability in the previous exercise.</li>
+<li>Compute the empirical probability of \(\{N = n\}\) given \(H\), for \(n \in \{1, 2, 3, 4, 5, 6\}\). Compare with the true probabilities in exercise <a class="ref" href="#die3">linked result</a>.
+		</li>
+</ol>
+</div>
+<div class="unit" id="bag">
+<p class="math">Suppose that a bag contains 12 coins: 5 are fair, 4 are biased with probability of heads \(\frac{1}{3}\); and 3 are two-headed. A coin is chosen at random from the bag and tossed. </p>
+<ol class="sub">
+<li>Find the probability that the coin is heads.</li>
+<li>Given that the coin is heads, find the conditional probability of each coin type.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{41}{72}\)</li>
+<li>\( \frac{15}{41} \) that the coin is fair, \( \frac{8}{41} \) that the coin is biased, \( \frac{18}{41} \) that the coin is two-headed</li>
+</ol>
+</details>
+</div>
+<p>Compare die-coin experiment in <a class="ref" href="#die3">linked result</a> and the bag of coins experiment in <a class="ref" href="#bag">linked result</a>. In the die-coin experiment, we toss a coin with a <em>fixed</em> probability of heads a <em>random</em> number of times. In the bag of coins experiment, we effectively toss a coin with a <em>random</em> probability of heads a <em>fixed</em> number of times. The random experiment of tossing a coin with a fixed probability of heads \(p\) a fixed number of times \(n\) is known as the <a href="book61.html">binomial experiment</a> with parameters \(n\) and \(p\). So the die-coin and bag of coins experiments can be thought of as modifications of the binomial experiment in which a parameter has been <dfn>randomized</dfn>. In general, interesting new random experiments can often be constructed by randomizing one or more parameters in another random experiment.</p>
+<div class="unit" id="coindie">
+<p class="math">In the coin-die experiment, a fair coin is tossed. If the coin lands tails, a fair die is rolled. If the coin lands heads, an ace-six flat die is tossed (faces 1 and 6 have probability \(\frac{1}{4}\) each, while faces 2, 3, 4, and 5 have probability \(\frac{1}{8}\) each). Let \(H\) denote the event that the coin lands heads, and let \(Y\) denote the score when the chosen die is tossed.</p>
+<ol class="sub">
+<li>Find \(\P(Y = y)\) for \(y \in \{1, 2, 3, 4, 5, 6\}\).</li>
+<li>Find \(\P(H \mid Y = y)\) for \(y \in \{1, 2, 3, 4, 5, 6,\}\).</li>
+<li>Compare each probability in part (b) with \(\P(H)\). In each case, note whether the events \(H\) and \(\{Y = y\}\) are positively correlated, negatively correlated, or independent.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{5}{24}\) for \(y \in \{1, 6\}\), \(\frac{7}{48}\) for \(y \in \{2, 3, 4, 5\}\)</li>
+<li>\(\frac{3}{5}\) for \(y \in \{1, 6\}\), \(\frac{3}{7}\) for \(y \in \{2, 3, 4, 5\}\)</li>
+<li>Positively correlated for \( y \in \{1, 6\} \), negatively correlated for \( y \in \{2, 3, 4, 5\} \)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">Run the <a class="ancillary">coin-die experiment</a> 1000 times. Let \(H\) and \(Y\) be as defined in <a class="ref" href="#coindie">linked result</a>.</p>
+<ol class="sub">
+<li>Compute the empirical probability of \(\{Y = y\}\), for each \(y\), and compare with the true probability in exercise <a class="ref" href="#coindie">linked result</a></li>
+<li>Compute the empirical probability of \(H\) given \(\{Y = y\}\) for each \(y\), and compare with the true probability in exercise <a class="ref" href="#coindie">linked result</a>.</li>
+</ol>
+</div>
+<h4 id="crd">Cards</h4>
+<div class="unit" id="crd1">
+<p class="math">Consider the card experiment that consists of dealing 2 cards from a standard deck and recording the sequence of cards dealt. For \(i \in \{1, 2\}\), let \(Q_i\) be the event that card \(i\) is a queen and \(H_i\) the event that card \(i\) is a heart. For each of the following pairs of events, compute the probability of each event, and the conditional probability of each event given the other. Determine whether the events are positively correlated, negatively correlated, or independent. </p>
+<ol class="sub">
+<li>\(Q_1\), \(H_1\)</li>
+<li>\(Q_1\), \(Q_2\)	</li>
+<li>\(Q_2\), \(H_2\)</li>
+<li>\(Q_1\), \(H_2\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The answers below are for \( \P(A) \), \( \P(B) \), \( \P(A \mid B) \), and \( \P(B \mid A) \) where \( A \) and \( B \) are the given events</p>
+<ol class="sub">
+<li>\(\frac{1}{13}\), \(\frac{1}{4}\), \(\frac{1}{13}\), \(\frac{1}{4}\), independent.</li>
+<li>\(\frac{1}{13}\), \(\frac{1}{13}\), \(\frac{3}{51}\), \(\frac{3}{51}\), negatively correlated.</li>
+<li>\(\frac{1}{13}\), \(\frac{1}{4}\), \(\frac{1}{13}\), \(\frac{1}{4}\), independent.</li>
+<li>\(\frac{1}{13}\), \(\frac{1}{4}\), \(\frac{1}{13}\), \(\frac{1}{4}\), independent.</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">card experiment</a>, set \(n = 2\). Run the experiment 500 times. Compute the conditional relative frequencies corresponding to the conditional probabilities in exercise <a class="ref" href="#crd1">linked result</a>.</p>
+</div>
+<div class="unit" id="crd2">
+<p class="math">Consider the card experiment that consists of dealing 3 cards from a standard deck and recording the sequence of cards dealt. Find the probability of the following events: </p>
+<ol class="sub">
+<li>All three cards are all hearts.</li>
+<li>The first two cards are hearts and the third is a spade.</li>
+<li>The first and third cards are hearts and the second is a spade.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{11}{850}\)</li>
+<li>\(\frac{13}{850}\)</li>
+<li>\(\frac{13}{850}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">card experiment</a>, set \(n = 3\) and run the simulation 1000 times. Compute the empirical probability of each event in exercise <a class="ref" href="#crd2">linked result</a> and compare with the true probability.</p>
+</div>
+<h4>Bivariate Uniform Distributions</h4>
+<p>Recall that <a>Buffon's coin experiment</a> consists of tossing a coin with radius \(r \le \frac{1}{2}\) randomly on a floor covered with square tiles of side length 1. The coordinates \((X, Y)\) of the center of the coin are recorded relative to axes through the center of the square, parallel to the sides. Since the needle is dropped randomly, the basic modeling assumption is that \( (X, Y) \) is uniformly distributed on the square \( [-1/2, 1/2]^2 \).</p>
+<figure>
+<figcaption>Buffon's coin experiment</figcaption>
+<img alt="Buffon's coin experiment" src="fig/97d8db055192c263.png"/>
+</figure>
+<div class="unit" id="biv1">
+<p class="math">In Buffon's coin experiment,</p>
+<ol class="sub">
+<li>Find \(\P(Y \gt 0 \mid X \lt Y)\)</li>
+<li>Find the conditional distribution of \((X, Y)\) given that the coin does not touch the sides of the square.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{3}{4}\)</li>
+<li>Given \((X, Y) \in [r - \frac{1}{2}, \frac{1}{2} - r]^2\), \((X, Y)\) is uniformly distributed on this set.</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="app">Run <a class="ancillary">Buffon's coin experiment</a> 500 times. Compute the empirical probability that \(Y \gt 0\) given that \(X \lt Y\) and compare with the probability in exercise <a class="ref" href="#biv1">linked result</a>.</p>
+</div>
+<div class="unit">
+<p class="app">In the <a class="ancillary">conditional probability experiment</a>, the random points are uniformly distributed on the rectangle \( S \). Move and resize events \( A \) and \( B \) and note how the probabilities change. For each of the following configurations, run the experiment 1000 times and compare the relative frequencies with the true probabilities.</p>
+<ol class="sub">
+<li>\( A \) and \( B \) in general position</li>
+<li>\( A \) and \( B \) disjoint</li>
+<li>\( A \subseteq B \)</li>
+<li>\( B \subseteq A \)</li>
+</ol>
+</div>
+<h4>Reliability</h4>
+<div class="unit">
+<p class="math">A plant has 3 assembly lines that produces memory chips. Line 1 produces 50% of the chips and has a defective rate of 4%; line 2 has produces 30% of the chips and has a defective rate of 5%; line 3 produces 20% of the chips and has a defective rate of 1%. A chip is chosen at random from the plant.</p>
+<ol class="sub">
+<li>Find the probability that the chip is defective.</li>
+<li>Given that the chip is defective, find the conditional probability for each line.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>0.037</li>
+<li>0.541 for line 1, 0.405 for line 2, 0.054 for line 3</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that a bit (0 or 1) is sent through a noisy communications channel.  Because of the noise, the bit sent may be received incorrectly as the complementary bit. Specifically, suppose that if 0 is sent, then the probability that 0 is received is 0.9 and the probability that 1 is received is 0.1.  If 1 is sent, then the probability that 1 is received is 0.8 and the probability that 0 is received is 0.2. Finally, suppose that 1 is sent with probability 0.6 and 0 is sent with probability 0.4. Find the probability that</p>
+<ol class="sub">
+<li>1 was sent given that 1 was received</li>
+<li>0 was sent given that 0 was received</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(12/13\)</li>
+<li>\(3/4\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that \(T\) denotes the lifetime of a light bulb (in 1000 hour units), and that \(T\) has the following <a href="book73.html">exponential distribution</a>, defined for measurable \(A \subseteq [0, \infty)\): 
+	\[\P(T \in A) = \int_A e^{-t} dt\]</p>
+<ol class="sub">
+<li>Find \(\P(T \gt 3)\)</li>
+<li>Find \(\P(T \gt 5 \mid T \gt 2)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(e^{-3}\)</li>
+<li>\(e^{-3}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose again that \(T\) denotes the lifetime of a light bulb (in 1000 hour units), but that \(T\) is uniformly distributed on the interal \([0, 10]\).</p>
+<ol class="sub">
+<li>Find \(\P(T \gt 3)\)</li>
+<li>Find \(\P(T \gt 5 \mid T \gt 2)\)</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{7}{10}\)</li>
+<li>\(\frac{5}{9}\)</li>
+</ol>
+</details>
+</div>
+<h4 id="gen">Genetics</h4>
+<p>Refer to the previus discussion of <a>genetics</a> if you need to review some of the definitions in this section. Recall first that the <dfn>ABO blood type</dfn> in humans is determined by three alleles: \(a\), \(b\), and \(o\). Furthermore, \(a\) and \(b\) are co-dominant and \(o\) is recessive. Suppose that the probability distribution for the set of blood genotypes in a certain population is given in the following table:</p>
+<table>
+<tbody>
+<tr>
+<th>Genotype</th>
+<td>\(aa\)</td>
+<td>\(ab\)</td>
+<td>\(ao\)</td>
+<td>\(bb\)</td>
+<td>\(bo\)</td>
+<td>\(oo\)</td>
+</tr>
+<tr>
+<th>Probability</th>
+<td>0.050</td>
+<td>0.038</td>
+<td>0.310</td>
+<td>0.007</td>
+<td>0.116</td>
+<td>0.479</td>
+</tr>
+</tbody>
+</table>
+<div class="unit" id="gen1">
+<p class="math">Suppose that a person is chosen at random from the population. Let \(A\), \(B\), \(AB\), and \(O\) be the events that the person is type \(A\), type \(B\), type \(AB\), and type \(O\) respectively. Let \(H\) be the event that the person is homozygous, and let \(D\) denote the event that the person has an \(o\) allele. Find each of the following:</p>
+<ol class="sub">
+<li>\(\P(A)\), \(\P(B)\), \(\P(AB)\), \(\P(O)\), \(\P(H)\), \(\P(D)\)</li>
+<li>\(P(A \cap H)\), \(P(A \mid H)\), \(P(H \mid A)\). Are the events \(A\) and \(H\) positively correlated, negatively correlated, or independent?</li>
+<li>\(P(B \cap H)\), \(P(B \mid H)\), \(P(H \mid B)\). Are the events \(B\) and \(H\) positively correlated, negatively correlated, or independent?</li>
+<li>\(P(A \cap D)\), \(P(A \mid D)\), \(P(D \mid A)\). Are the events \(A\) and \(D\) positively correlated, negatively correlated, or independent?</li>
+<li>\(P(B \cap D)\), \(P(B \mid D)\), \(P(D \mid B)\). Are the events \(B\) and \(D\) positively correlated, negatively correlated, or independent?</li>
+<li>\(P(H \cap D)\), \(P(H \mid D)\), \(P(D \mid H)\). Are the events \(H\) and \(D\) positively correlated, negatively correlated, or independent?</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>0.360, 0.123, 0.038, 0.479, 0.536, 0.905</li>
+<li>0.050, 0.093, 0.139. \(A\) and \(H\) are negatively correlated.</li>
+<li>0.007, 0.013, 0.057. \(B\) and \(H\) are negatively correlated.</li>
+<li>0.310, 0.343, 0.861. \(A\) and \(D\) are negatively correlated.</li>
+<li>0.116, 0.128, 0.943. \(B\) and \(D\) are positivley correlated.</li>
+<li>0.479, 0.529, 0.894. \(H\) and \(D\) are negatively correlated.</li>
+</ol>
+</details>
+</div>
+<p>Suppose next that pod color in certain type of pea plant is determined by a gene with two alleles: \(g\) for green and \(y\) for yellow, and that \(g\) is dominant and \(y\) recessive.</p>
+<div class="unit" id="gen2">
+<p class="math">Suppose that a green-pod plant and a yellow-pod plant are bred together. Suppose further that the green-pod plant has a \(\frac{1}{4}\) chance of carrying the recessive yellow-pod allele.</p>
+<ol class="sub">
+<li>Find the probability that a child plant will have green pods.</li>
+<li>Given that a child plant has green pods, find the updated probability that the green-pod parent has the recessive allele.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{7}{8}\)</li>
+<li>\(\frac{1}{7}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="gen3">
+<p class="math">Suppose that two green-pod plants are bred together.  Suppose further that with probability \(\frac{1}{3}\) neither plant has the recessive allele,  with probability \(\frac{1}{2}\) one plant has the recessive allele, and with probability \(\frac{1}{6}\) both plants have the recessive allele.</p>
+<ol class="sub">
+<li>Find the probability that a child plant has green pods.</li>
+<li>Given that a child plant has green pods, find the updated probability that both parents have the recessive gene.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{23}{24}\)</li>
+<li>\(\frac{3}{23}\)</li>
+</ol>
+</details>
+</div>
+<p>Next consider a sex-linked hereditary disorder in humans (such as colorblindness or hemophilia). Let \(h\) denote the healthy allele and \(d\) the defective allele for the gene linked to the disorder. Recall that \(h\) is dominant and \(d\) recessive for women.</p>
+<div class="unit" id="gen4">
+<p class="math">Suppose that in a certain population, 50% are male and 50% are female.  Moreover, suppose that 10% of males are color blind but only 1% of females are color blind. </p>
+<ol class="sub">
+<li>Find the percentage of color blind persons in the population.</li>
+<li>Find the percentage of color blind persons that are male.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>5.5%</li>
+<li>90.9%</li>
+</ol>
+</details>
+</div>
+<p>Since color blindness is a sex-linked hereditary disorder, note that it's reasonable in exercise <a class="ref" href="#gen4">linked result</a> that the probability that a female is color blind is the square of the probability that a male is color blind. If \(p\) is the probability of the defective allele on the \(X\) chromosome, then \(p\) is also the probability that a male will be color blind. But since the defective allele is recessive, a woman would need two copies of the defective allele to be color blind, and assuming independence, the probability of this event is \(p^2\).</p>
+<div class="unit" id="gen5">
+<p class="math">A man and a woman do not have a certain sex-linked hereditary disorder, but the woman has a \(\frac{1}{3}\) chance of being a carrier.</p>
+<ol class="sub">
+<li>Find the probability that a son born to the couple will be normal.</li>
+<li>Find the probability that a daughter born to the couple will be a carrier.</li>
+<li>Given that a son born to the couple is normal, find the updated probability that the mother is a carrier.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{5}{6}\)</li>
+<li>\(\frac{1}{6}\)</li>
+<li>\(\frac{1}{5}\)</li>
+</ol>
+</details>
+</div>
+<h4 id="urn">Urn Models</h4>
+<div class="unit" id="urn1">
+<p class="math">Urn 1 contains 4 red and 6 green balls while urn 2 contains 7 red and 3 green balls. An urn is chosen at random and then a ball is chosen at random from the selected urn. </p>
+<ol class="sub">
+<li>Find the probability that the ball is green.</li>
+<li>Given that the ball is green, find the conditional probability that urn 1 was selected.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{9}{20}\)</li>
+<li>\(\frac{2}{3}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="urn2">
+<p class="math">Urn 1 contains 4 red and 6 green balls while urn 2 contains 6 red and 3 green balls. A ball is selected at random from urn 1 and transferred to urn 2. Then a ball is selected at random from urn 2. </p>
+<ol class="sub">
+<li>Find the probability that the ball from urn 2 is green.</li>
+<li>Given that the ball from urn 2 is green, find the conditional probability that the ball from urn 1 was green.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{9}{25}\)</li>
+<li>\(\frac{2}{3}\)</li>
+</ol>
+</details>
+</div>
+<div class="unit" id="urn3">
+<p class="math">An urn initially contains 6 red and 4 green balls. A ball is chosen at random from the urn and its color is recorded.  It is then replaced in the urn and 2 new balls of the same color are added to the urn. The process is repeated. Find the probability of each of the following events:</p>
+<ol class="sub">
+<li>Balls 1 and 2 are red and ball 3 is green.</li>
+<li>Balls 1 and 3 are red and ball 2 is green.</li>
+<li>Ball 1 is green and balls 2 and 3 are red.</li>
+<li>Ball 2 is red.</li>
+<li>Ball 1 is red given that ball 2 is red.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{4}{35}\)</li>
+<li>\(\frac{4}{35}\)</li>
+<li>\(\frac{4}{35}\)</li>
+<li>\(\frac{3}{5}\)</li>
+<li>\(\frac{2}{3}\)</li>
+</ol>
+</details>
+</div>
+<p>Think about the results in exercise <a class="ref" href="#urn3">linked result</a>. Note in particular that the answers to parts (a), (b), and (c) are the same, and that the probability that the second ball is red in part (d) is the same as the probability that the first ball is red.  More generally, the probabilities of events do not depend on the order of the draws. For example, the probability of an event involving the first, second, and third draws is the same as the probability of the corresponding event involving the seventh, tenth and fifth draws.  Technically, the sequence of events \((R_1, R_2, \ldots)\) is <dfn>exchangeable</dfn>. The random process described in this exercise is a special case of <a>Pólya's urn scheme</a>, named after <a class="ancillary">George Pólya</a>.</p>
+<div class="unit" id="urn4">
+<p class="math">An urn initially contains 6 red and 4 green balls. A ball is chosen at random from the urn and its color is recorded. It is then replaced in the urn and two new balls of the <em>other</em> color are added to the urn. The process is repeated. Find the probability of each of the following events:</p>
+<ol class="sub">
+<li>Balls 1 and 2 are red and ball 3 is green.</li>
+<li>Balls 1 and 3 are red and ball 2 is green.</li>
+<li>Ball 1 is green and balls 2 and 3 are red.</li>
+<li>Ball 2 is red.</li>
+<li>Ball 1 is red given that ball 2 is red.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{6}{35}\)</li>
+<li>\(\frac{6}{35}\)</li>
+<li>\(\frac{16}{105}\)</li>
+<li>\(\frac{17}{30}\)</li>
+<li>\(\frac{9}{17}\)</li>
+</ol>
+</details>
+</div>
+<p>Think about the results in <a class="ref" href="#urn4">linked result</a>, and compare with Pólya's urn <a class="ref" href="#urn3">linked result</a>. Note that the answers to parts (a), (b), and (c) are not all the same, and that the probability that the second ball is red in part (d) is not the same as the probability that the first ball is red.  In short, the sequence of events \((R_1, R_2, \ldots)\) is <em>not</em> exchangeable.</p>
+<h4 id="dia">Diagnostic Testing</h4>
+<p>Suppose that we have a random experiment with an event \(A\) of interest. When we run the experiment, of course, event \(A\) will either occur or not occur. However, suppose that we are not able to observe the occurrence or non-occurrence of \(A\) directly. Instead we have a <dfn>diagnostic test</dfn> designed to indicate the occurrence of event \(A\); thus the test that can be either <dfn>positive</dfn> for \(A\) or <dfn>negative</dfn> for \(A\). The test also has an element of randomness, and in particular can be in error.</p>
+<div class="unit" id="dia1">
+<p class="dfn">Typical examples of events of interest and corresponding diagnostic tests:</p>
+<ol class="sub">
+<li>The event is that a person has a certain disease and the test is a blood test for the disease.</li>
+<li>The event is that a woman is pregnant and the test is a home pregnancy test.</li>
+<li>The event is that a person is lying and the test is a lie-detector test.</li>
+<li>The event is that a device is defective and the test consists of a sensor reading.</li>
+<li>The event is that a missile is in a certain region of airspace and the test consists of radar signals.</li>
+<li>The event is that a person has committed a crime, and the test is a jury trial with evidence presented for and against the event.</li>
+</ol>
+</div>
+<p>Here are the critical defnitions:</p>
+<div class="unit" id="dia2">
+<p class="dfn">Let \(T\) be the event that the test is positive for the occurrence of \(A\).</p>
+<ol class="sub">
+<li>The conditional probability \(\P(T \mid A)\) is the <dfn>sensitivity</dfn> of the test. The complementary probability \(\P(T^c \mid A) = 1 - \P(T \mid A)\) is the <dfn>false negative</dfn> probability.</li>
+<li>The conditional probability \(\P(T^c \mid A^c)\) is the <dfn>specificity</dfn> of the test. The complementary probability \(\P(T \mid A^c) = 1 - \P(T^c \mid A^c)\) is the <dfn>false positive</dfn> probability.</li>
+</ol>
+</div>
+<p>In many cases, the sensitivity and specificity of the test are known, as a result of the development of the test. However, the <em>user</em> of the test is interested in the opposite conditional probabilities, namely \(\P(A \mid T)\), the probability of the event of interest, given a positive test, and \(\P(A^c \mid T^c)\), the probability of the complementary event, given a negative test. Of course, if we know \( \P(A \mid T) \) then we also have \( \P(A^c \mid T) = 1 - \P(A \mid T) \), the probability of the complementary event given a positive test.  Similarly, if we know \( \P(A^c \mid T^c) \) then we also have \( \P(A \mid T^c) \), the probability of the event given a negative test. Computing the probabilities of interest is simply a special case of Bayes' theorem <a class="ref" href="#bay">linked result</a>.</p>
+<div class="unit" id="dia3">
+<p class="math">The probability that the event occurs, given a positive test is 
+	\[\P(A \mid T) = \frac{\P(A) \P(T \mid A)}{\P(A) \P(T \mid A) + \P(A^c) \P(T \mid A^c)}\]
+	The probability that the event does not occur, given a negative test is
+	\[\P(A^c \mid T^c) = \frac{\P(A^c) \P(T^c \mid A^c)}{\P(A) \P(T^c \mid A) + \P(A^c) \P(T^c \mid A^c)}\]</p>
+</div>
+<p>There is often a tradeoff between sensitivity and specificity. An attempt to make a test more sensitive may result in the test being less specific, and an attempt to make a test more specific may result in the test being less sensitive.  As an extreme example, consider the worthless test that always returns positive, no matter what the evidence. Then \( T = S \), the set of all outcomes, so the test has sensitivity 1, but specificity 0. At the opposite extreme is the worthless test that always returns negative, no matter what the evidence.  Then \( T = \emptyset \) so the test has specificity 1 but sensitivity 0.  In between these extremes are helpful tests that are actually based on evidence of some sort.</p>
+<p>Suppose that the sensitivity \( a = \P(T \mid A) \in (0, 1)\) and the specificity \( b = \P(T^c \mid A^c) \in (0, 1) \) are fixed. Let \( p = \P(A) \) denote the <em>prior</em> probability of the event \( A \) and \( P = \P(A \mid T) \) the <em>posterior</em> probability of \( A \) given a positive test.</p>
+<div class="unit" id="dia4">
+<p class="math">\( P \) as a function of \( p \) is given by
+	\[ P = \frac{a p}{(a + b - 1) p + (1 - b)}, \quad p \in [0, 1] \]
+	</p>
+<ol class="sub">
+<li>\( P \) increases continuously from 0 to 1 as \( p \) increases from 0 to 1.</li>
+<li>\( P \) is concave downward if \( a + b \gt 1 \). In this case \( A \) and \( T \) are positively correlated.</li>
+<li>\( P \) is concave upward if \( a + b \lt 1 \). In this case \( A \) and \( T \) are negatively correlated.</li>
+<li>\( P = p \) if \( a + b = 1 \). In this case, \( A \) and \( T \) are uncorrelated (independent).</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<p>The formula for \( P \) in terms of \( p \) follows from the conditional probabilities in <a class="ref" href="#dia3">linked result</a> above and algebra. For part (a), note that
+		\[ \frac{dP}{dp} = \frac{a (1 - b)}{[(a + b - 1) p + (1 - b)]^2}  \gt 0\]
+		For parts (b)–(d), note that
+		\[ \frac{d^2 P}{dp^2} = \frac{-2 a (1 - b)(a + b - 1)}{[(1 + b - 1)p + (1 - b)]^3} \]
+		If \( a + b \gt 1 \), \( d^2P/dp^2 \lt 0 \) so \( P \) is concave downward on \( [0, 1] \) and hence \( P \gt p \) for \( 0 \lt p \lt 1 \). If \( a + b \lt 1 \), \( d^2P/dp^2 \gt 0 \) so \( P \) is concave upward on \( [0, 1] \) and hence \( P \lt p \) for \( 0 \lt p \lt 1 \). Trivially if \( a + b = 1 \), \( P = p \) for \( 0 \le p \le 1 \).</p>
+</details>
+</div>
+<p>Of course, part (b) of <a class="ref" href="#dia4">linked result</a> is the typical case, where the test is useful. In fact, we would hope that the sensitivity and specificity are close to 1. In case (c), the test is worse than useless since it gives the wrong information about \( A \). But this case could be turned into a useful test by simply reversing the roles of <em>positive</em> and <em>negative</em>. In case (d), the test is worthless and gives no information about \( A \). It's interesting that the broad classification above depends only on the <em>sum</em> of the sensitivity and specificity.</p>
+<figure>
+<figcaption>\( P = \P(A \mid T) \) as a function of \( p = \P(A) \) in the three cases</figcaption>
+<img alt="Diagnostic.png" src="fig/64bf1421554efc54.png"/>
+</figure>
+<div class="unit" id="dia5">
+<p class="math">Suppose that a diagnostic test has sensitivity  0.99 and specificity 0.95. Find \( \P(A \mid T) \) for each of the following values of \( \P(A) \):</p>
+<ol class="sub">
+<li>0.001</li>
+<li>0.01</li>
+<li>0.2</li>
+<li>0.5</li>
+<li>0.7</li>
+<li>0.9</li> </ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>0.0194</li>
+<li>0.1667</li>
+<li>0.8319</li>
+<li>0.9519</li>
+<li>0.9788</li>
+<li>0.9944</li>
+</ol>
+</details>
+</div>
+<p>With sensitivity 0.99 and specificity 0.95, the test in the last exercise superficially looks good. However the small value of \(\P(A \mid T)\) for small values of \(\P(A)\) is striking (but inevitable given the properties in <a class="ref" href="#pst">linked result</a>). The moral, of course, is that \(\P(A \mid T)\) depends critically on \(\P(A)\) not just on the sensitivity and specificity of the test. Moreover, the correct comparison is \(\P(A \mid T)\) with \(\P(A)\), as in the exercise, not \(\P(A \mid T)\) with \(\P(T \mid A)\)—Beware of the fallacy of the transposed conditional! In terms of the correct comparison, the test does indeed work well; \(\P(A \mid T)\) is significantly larger than \(\P(A)\) in all cases.</p>
+<div class="unit">
+<p class="math">A woman initially believes that there is an even chance that she is or is not pregnant.  She takes a home pregnancy test with sensitivity 0.95 and specificity 0.90 (which are reasonable values for a home pregnancy test). Find the updated probability that the woman is pregnant in each of the following cases.</p>
+<ol class="sub">
+<li>The test is positive.</li>
+<li>The test is negative.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>0.905</li>
+<li>0.053</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">Suppose that 70% of defendants brought to trial for a certain type of crime are guilty.  Moreover, historical data show that juries convict guilty persons 80% of the time and convict innocent persons 10% of the time. Suppose that a person is tried for a crime of this type. Find the updated probability that the person is guilty in each of the following cases: </p>
+<ol class="sub">
+<li>The person is convicted.</li>
+<li>The person is acquitted.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>0.949</li>
+<li>0.341</li>
+</ol>
+</details>
+</div>
+<div class="unit">
+<p class="math">The <q>Check Engine</q> light on your car has turned on. Without the information from the light, you believe that there is a 10% chance that your car has a serious engine problem.  You learn that if the car has such a problem, the light will come on with probability 0.99, but if the car does not have a serious problem, the light will still come on, under circumstances similar to yours, with probability 0.3.  Find the updated probability that you have an engine problem.</p>
+<details>
+<summary>Details:</summary>
+<p>0.268</p>
+</details>
+</div>
+<div class="unit">
+<p class="math">The standard test for HIV is the <dfn>ELISA (Enzyme-Linked Immunosorbent Assay)</dfn> test. It has sensitivity and specificity of 0.999.  Suppose that a person is selected at random from a population in which 1% are infected with HIV, and given the ELISA test. Find the probability that the person has HIV in each of the following cases:</p>
+<ol class="sub">
+<li>The test is positive.</li>
+<li>The test is negative.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>0.9098</li>
+<li>0.00001</li>
+</ol>
+</details>
+</div>
+<p>The ELISA test for HIV is a very good one. Let's look another test, this one for prostate cancer, that's rather bad.</p>
+<div class="unit">
+<p class="math">The <dfn>PSA</dfn> test for prostate cancer is based on a blood marker known as the <dfn>Prostate Specific Antigen</dfn>. An elevated level of PSA is evidence for prostate cancer. To have a diagnostic test, in the sense that we are discussing here, we must decide on a definite level of PSA, above which we declare the test to be positive.  A positive test would typically lead to other more invasive tests (such as biopsy) which, of course, carry risks and cost.  The PSA test with cutoff 2.6 ng/ml has sensitivity 0.40 and specificity 0.81.  The overall incidence of prostate cancer among males is 156 per 100000.  Suppose that a man, with no particular risk factors, has the PSA test. Find the probability that the man has prostate cancer in each of the following cases:</p>
+<ol class="sub">
+<li>The test is positive.</li>
+<li>The test is negative.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>0.00328</li>
+<li>0.00116</li>
+</ol>
+</details>
+</div>
+<p>In fairness, the PSA test is medically useful if taken regularly. A sudden increase in PSA is a good predictor of prostate cancer.</p>
+<div class="unit">
+<p class="math">The rapid molecular test for COVID-19 has sensitivity 0.952 and specificity of 0.0.980. Suppose that a person is selected at random from a population in which 10% are infected with COVID-19, and given the rapid test. Find the probability that the person is infected with COVID-19 in each of the following cases:</p>
+<ol class="sub">
+<li>The test is positive.</li>
+<li>The test is negative.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>0.906</li>
+<li>0.00536</li>
+</ol>
+</details>
+</div>
+<p>Diagnostic testing is closely related to a general statistical procedure known as <a>hypothesis testing</a>.</p>
+<h4>Data Analysis Exercises</h4>
+<div class="unit">
+<p class="stat">For the <a class="ancillary">M&amp;M data set</a>, find the empirical probability that a bag has at least 10 reds, given that the weight of the bag is at least 48 grams. </p>
+<details>
+<summary>Details:</summary>
+<p>\(\frac{10}{23}\).</p>
+</details>
+</div>
+<div class="unit">
+<p class="stat">Consider the <a class="ancillary">Cicada data</a>. </p>
+<ol class="sub">
+<li>Find the empirical probability that a cicada weighs at least 0.25 grams given that the cicada is male.</li>
+<li>Find the empirical probability that a cicada weighs at least 0.25 grams given that the cicada is the tredecula species.</li>
+</ol>
+<details>
+<summary>Details:</summary>
+<ol class="sub">
+<li>\(\frac{2}{45}\)</li>
+<li>\(\frac{7}{44}\)</li>
+</ol>
+</details>
+</div>
+
+
+</div><hr><small>Personal study copy from www.randomservices.org. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

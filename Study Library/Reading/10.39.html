@@ -1,0 +1,171 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>3.2.1 Cumulative Distribution Function</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter3/3_2_1_cdf.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>3.2.1 Cumulative Distribution Function</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+ <div class="left"><br/><h2>3.2.1 Cumulative Distribution Function</h2></div>
+<div class="clear"></div>
+<p>The PMF is one way to describe the distribution of a discrete random variable. As we will see later on, 
+			PMF cannot be defined for continuous random variables. The cumulative distribution function (CDF) 
+			of a random variable is another method to describe the distribution of random variables. The advantage 
+			of the CDF is that it can be defined for any kind of random variable (discrete, continuous, and mixed).</p>
+<div>
+<span class="definition">Definition </span><br/>
+			The cumulative distribution function (CDF) of random variable $X$ is defined as
+			$$F_X(x) = P(X \leq x),  \textrm{ for all }x \in \mathbb{R}.$$
+			</div><br/>
+<p>Note that the subscript $X$ indicates that this is the CDF of the random variable $X$. Also, note that the CDF 
+			is defined for all $x \in \mathbb{R}$. Let us look at an example.</p>
+<hr/><br/>
+<span class="example">Example </span><br/>
+<p>I toss a coin twice. Let $X$ be the number of observed heads. Find the CDF of $X$.</p>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+						 Note that here $X \sim Binomial (2, \frac{1}{2})$. The range of $X$ is $R_X=\{0,1,2\}$ and 
+						 its PMF is given by
+						 $$P_X(0)=P(X=0)=\frac{1}{4},$$
+						 $$P_X(1) =P(X=1)=\frac{1}{2},$$
+						 $$P_X(2)=P(X=2)=\frac{1}{4}.$$
+						 To find the CDF, we argue as follows. First, note that if $x &lt; 0$, then
+						 $$F_X(x)=P(X \leq x)=0, \textrm{ for } x &lt; 0.$$
+						 Next, if $x\geq 2$,
+						 $$F_X(x)=P(X \leq x)=1, \textrm{ for } x\geq 2.$$
+						 Next, if $0 \leq x &lt; 1$,
+						 $$F_X(x)=P(X \leq x)=P(X=0)=\frac{1}{4}, \textrm{ for } 0 \leq x &lt; 1.$$
+						 Finally, if $1 \leq x &lt; 2$,
+						 $$F_X(x)=P(X \leq x)=P(X=0)+P(X=1)=\frac{1}{4}+\frac{1}{2}=\frac{3}{4}, \textrm{ for } 1 \leq x &lt; 2.$$
+						 Thus, to summarize, we have
+						 \begin{equation}
+                           \nonumber F_X(x) = \left\{
+                          \begin{array}{l l}
+                             0 &amp; \quad \text{for  } x &lt; 0\\
+                             \frac{1}{4} &amp; \quad \text{for  } 0 \leq x &lt; 1\\
+                             \frac{3}{4} &amp; \quad \text{for  } 1 \leq x &lt; 2 \\
+                             1 &amp; \quad \text{for  } x \geq 2\\
+                          \end{array} \right.
+                        \end{equation}
+						<p>Note that when you are asked to find the CDF of a random variable, you need to find the function for the 
+            			entire real line. Also, for discrete random variables, we must be careful when to use "$ &lt; $" or "$\leq$".  
+            			Figure 3.3 shows the graph of $F_X(x)$. Note that the CDF is flat between the points 
+            			in $R_X$ and jumps at each value in the range. The size of the jump at each point is equal to the probability 
+            			at that point. For, example, at point $x=1$, the CDF jumps from $\frac{1}{4}$ to $\frac{3}{4}$. The size 
+            			of the jump here is $\frac{3}{4}-\frac{1}{4}=\frac{1}{2}$ which is equal to $P_X(1)$. Also, note that 
+            			the open and closed circles at point $x=1$ indicate that $F_X(1)=\frac{3}{4}$ and not $\frac{1}{4}$.</p>
+<figure>
+<img alt="Figure" id="chapter_image" src="fig/d577010074a281ea.png" title="Figure"/>
+<figcaption>Fig.3.3 - CDF for Example 3.9.</figcaption>
+</figure>
+</li>
+</ul></details></div>
+<hr/><br/>
+<p>In general, let $X$ be a discrete random variable with range $R_X=\{x_1,x_2,x_3,...\}$, such that 
+			$x_1 &lt; x_2 &lt; x_3 &lt; ...$ Here, for simplicity, we assume that the range $R_X$ is bounded from below, i.e., 
+			$x_1$ is the smallest value in $R_X$. If this is not the case then $F_X(x)$ approaches zero as 
+			$x \rightarrow -\infty$ rather than hitting zero. Figure 3.4 shows the general form of the CDF, 
+			$F_X(x)$, for such a random variable. We see that the CDF is in the form of a staircase. In particular, 
+			note that the CDF starts at $0$; i.e.,$F_X(-\infty)=0$. Then, it jumps at each point in the range. 
+			In particular, the CDF stays flat between $x_k$ and $x_{k+1}$, so we can write
+			$$F_X(x)=F_X(x_k), \textrm{ for }x_k \leq x &lt; x_{k+1}.$$</p>
+<p>The CDF jumps at each $x_k$. In particular, we can write
+			$$F_X(x_k)-F_X(x_k-\epsilon)=P_X(x_k), \textrm{ For $\epsilon&gt;0$ small enough.}$$
+			Thus, the CDF is always a non-decreasing function, i.e., if $y \geq x$ then $F_X(y)\geq F_X(x)$. 
+			Finally, the CDF approaches $1$ as $x$ becomes large. We can write
+			$$\lim_{x \rightarrow \infty} F_X(x)=1.$$</p>
+<figure>
+<img alt="Figure" id="chapter_image" src="fig/b0c1f79d8df9a5fd.png" title="Figure"/>
+<figcaption>Fig.3.4 - CDF of a discrete random variable.</figcaption>
+</figure>
+<p>Note that the CDF completely describes the distribution of a discrete random variable. In particular, 
+			we can find the PMF values by looking at the values of the jumps in the CDF function. Also, if we have 
+			the PMF, we can find the CDF from it. In particular, if $R_X=\{x_1,x_2,x_3,...\}$, we can write
+			$$F_X(x)=\sum_{x_k \leq x} P_X(x_k).$$
+			Now, let us prove a useful formula.</p>
+<div>
+			For all $a \leq b$, we have
+			$$\hspace{50pt} P(a &lt; X \leq b)=F_X(b)-F_X(a) \hspace{80pt} (3.1)$$
+			</div><br/>
+<p>To see this, note that for $a \leq b$ we have
+			$$P(X \leq b)=P(X \leq a) + P(a &lt; X \leq b).$$
+			Thus,
+			$$F_X(b)=F_X(a) + P(a &lt; X \leq b).$$
+			Again, pay attention to the use of "$ &lt; $" and "$\leq$" as they could make a difference in the case of discrete random variables. 
+			We will see later that Equation 3.1 is true for all types of random variables 
+			(discrete, continuous, and mixed). Note that the CDF gives us $P(X \leq x)$. To find $P(X &lt; x)$, for a 
+			discrete random variable, we can simply write
+			$$P(X &lt; x)=P(X \leq x)-P(X=x)=F_X(x)-P_X(x).$$</p>
+<hr/><br/>
+<span class="example">Example </span><br/>
+			Let $X$ be a discrete random variable with range $R_X=\{1,2,3,...\}$. Suppose the PMF of $X$ is given by
+			$$P_X(k)=\frac{1}{2^k}   \textrm{  for } k=1,2,3,...$$
+			<ol type="a">
+<li>Find and plot the CDF of $X$, $F_X(x)$.</li>
+<li>Find $P(2 &lt; X \leq 5)$.</li>
+<li>Find $P(X &gt; 4)$.</li>
+</ol>
+<div class="solvedprob"><details><summary>Check solution</summary><ul>
+<li>
+						 First, note that this is a valid PMF. In particular,
+						 $$\sum_{k=1}^{\infty} P_X(k)=\sum_{k=1}^{\infty} \frac{1}{2^k}=1   \textrm{  (geometric sum)}$$
+						 <ol type="a">
+<li>To find the CDF, note that
+							 <table>
+<tr>
+<td>$\textrm{For } x &lt; 1,$</td>
+<td>$F_X(x)=0$.</td>
+</tr>
+<tr>
+<td>$\textrm{For } 1\leq x &lt; 2,$</td>
+<td>$F_X(x)=P_X(1)=\frac{1}{2}$.</td>
+</tr>
+<tr>
+<td>$\textrm{For } 2\leq x &lt; 3,$</td>
+<td>$F_X(x)=P_X(1)+P_X(2)=\frac{1}{2}+ \frac{1}{4}=\frac{3}{4}$.</td>
+</tr>
+</table><br/>
+							  In general we have
+							  $$\textrm{For }  0 &lt; k \leq x &lt; k+1,$$
+							  $$F_X(x) =P_X(1)+P_X(2)+...+P_X(k)$$
+							  $$=\frac{1}{2}+ \frac{1}{4}+...+\frac{1}{2^k}=\frac{2^k-1}{2^k}.$$
+							  <p>Figure 3.5 shows the CDF of $X$.</p>
+<figure>
+<img alt="Figure" id="chapter_image" src="fig/3bfd5c660d07e6e8.png" title="Figure"/>
+<figcaption>Fig.3.5 - CDF of random variable given in Example 3.10.</figcaption>
+</figure>
+</li><br/>
+<li>To find $P(2 &lt; X \leq 5)$, we can write
+							 $$P(2 &lt; X \leq 5)=F_X(5)-F_X(2)=\frac{31}{32}-\frac{3}{4}=\frac{7}{32}.$$
+							 Or equivalently, we can write
+							 $$P(2 &lt; X \leq 5)=P_X(3)+P_X(4)+P_X(5)=\frac{1}{8}+\frac{1}{16}+\frac{1}{32}=\frac{7}{32},$$
+							 which gives the same answer.
+							 </li><br/>
+<li>To find $P(X &gt; 4)$, we can write
+							 $$P(X &gt; 4)=1-P(X \leq 4)=1-F_X(4)=1-\frac{15}{16}=\frac{1}{16}.$$
+							 </li>
+</ol>
+</li>
+</ul></details></div>
+<hr/>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.38.html" id="previous">previous</a></div>
+<div class="right"><a href="10.40.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>

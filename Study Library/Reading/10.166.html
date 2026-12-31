@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file:; font-src data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:">
+<title>11.2.3 Probability Distributions</title><style>body{max-width:830px;margin:auto;padding:4vw 5%;background:#fffefa;color:#182f39;font:18px/1.68 Georgia,serif;overflow-wrap:anywhere}h1,h2,h3,h4,summary,small,.problem{font-family:system-ui;color:#105c53;line-height:1.3}h1,h2,h3{margin-top:1.6em}a[href],summary{cursor:pointer;color:#04645a;text-decoration:underline}img{max-width:100%;height:auto}details,.example,.proof,.theorem,.solvedprob{padding:14px;background:#eff6f2;border-left:3px solid #478072;margin-bottom:16px} .solvedprob details{border:0;padding:0;margin:0}table{max-width:100%;display:block;overflow:auto}td,th{padding:6px}mjx-container[display=true]{overflow:auto;padding:6px 0}pre{white-space:pre-wrap}small{display:block;padding:12px 0;border-bottom:1px solid #d3dbd8}p{margin:1em 0}.problem{display:block;font-weight:bold;padding-top:1em}.latex{position:absolute;visibility:hidden}summary{padding:6px}</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],processEscapes:true,tags:'ams'},svg:{fontCache:'local'},options:{enableMenu:false}}</script><script defer src="tex-mml-svg.js"></script></head>
+<body><small>JAM MS &nbsp; / &nbsp; Offline reading &nbsp; · &nbsp; <a href="https://www.probabilitycourse.com/chapter11/11_2_3_probability_distributions.php" target="_blank" rel="noopener">www.probabilitycourse.com · original online ↗</a><br>11.2.3 Probability Distributions</small><div>
+<div class="thinblock">
+
+<div class="clear"></div>
+</div>
+<hr/>
+<div class="left"><br/><h2>11.2.3 Probability Distributions</h2></div>
+<div class="clear"></div>
+<!-- Section Content -->
+<h3>State Probability Distributions:</h3>
+Consider a Markov chain $\{X_n, n=0,1,2,...\}$, where $X_n \in S=\{1,2,\cdots, r\}$. Suppose that we know the probability distribution of $X_0$. More specifically, define the row vector $\pi^{(0)}$ as
+\begin{equation}
+    \pi^{(0)} = \begin{bmatrix}
+       P(X_0=1) &amp;   P(X_0=2) &amp; \cdots &amp; P(X_0=r)
+\end{bmatrix}.
+\end{equation}
+How can we obtain the probability distribution of $X_1$, $X_2$, $\cdots$? We can use the law of total probability. More specifically, for any $j \in S$, we can write
+\begin{align*}
+  P(X_1=j)&amp;=\sum_{k=1}^{r} P(X_1=j | X_0=k) P(X_0=k)\\
+   &amp;=\sum_{k=1}^{r} p_{kj} P(X_0=k).
+\end{align*}
+If we generally define
+\begin{equation}
+    \pi^{(n)} = \begin{bmatrix}
+       P(X_n=1) &amp;   P(X_n=2) &amp; \cdots &amp; P(X_n=r)
+\end{bmatrix},
+\end{equation}
+we can rewrite the above result in the form of matrix multiplication
+\begin{align*}
+  \pi^{(1)}= \pi^{(0)} P,
+\end{align*}
+where $P$ is the state transition matrix. Similarly, we can write
+\begin{align*}
+  \pi^{(2)}= \pi^{(1)} P=\pi^{(0)} P^2.
+\end{align*}
+More generally, we can write
+<div class="cbox">
+\begin{align*}
+  &amp;\pi^{(n+1)}= \pi^{(n)} P, \; \textrm{ for }n=0,1,2, \cdots;\\
+  &amp;\pi^{(n)}= \pi^{(0)} P^n, \; \textrm{ for }n=0,1,2, \cdots.
+\end{align*}
+</div>
+<hr/><br/>
+<span class="example">Example </span><br/>
+Consider a system that can be in one of two possible states, $S=\{0,1\}$. In particular, suppose that the transition matrix is given by
+\begin{equation}
+  P = \begin{bmatrix}
+      \frac{1}{2} &amp; \frac{1}{2} \\[5pt]
+      \frac{1}{3} &amp; \frac{2}{3}
+\end{bmatrix}.
+\end{equation}
+Suppose that the system is in state $0$ at time $n=0$, i.e., $X_0=0$.
+<ol type="a">
+<li> Draw the state transition diagram.</li>
+<li> Find the probability that the system is in state $1$ at time $n=3$.</li>
+</ol>
+<div class="solvedprob"><details><summary>Check solution</summary><ul><li>
+<ol type="a">
+<li> The state transition diagram is shown in Figure 11.8.</li>
+<center>
+<figure>
+<img alt="MC-diagram-2" src="fig/d8d2333788029485.png" title="MC-diagram-2"/>
+<figcaption>Figure 11.8 - A state transition diagram.</figcaption>
+</figure>
+</center>
+<li> Here, we know
+  \begin{align*}
+    \pi^{(0)} &amp;= \begin{bmatrix}
+        P(X_0=0) &amp;   P(X_0=1)
+  \end{bmatrix}\\
+       &amp;=\begin{bmatrix}
+        1 &amp;   0
+  \end{bmatrix}.
+  \end{align*}
+  Thus,
+  \begin{align*}
+  \pi^{(3)}&amp;= \pi^{(0)} P^3\\
+  &amp;= \begin{bmatrix}
+        1 &amp;   0
+  \end{bmatrix}
+  \begin{bmatrix}
+      \frac{1}{2} &amp; \frac{1}{2} \\[5pt]
+      \frac{1}{3} &amp; \frac{2}{3}
+  \end{bmatrix}^3\\
+  &amp;= \begin{bmatrix}
+       \frac{29}{72} &amp;
+       \frac{43}{72}
+  \end{bmatrix}.
+  \end{align*}
+  Thus, the probability that the system is in state $1$ at time $n=3$ is $\frac{43}{72}$.</li>
+</ol>
+</li></ul></details></div><hr/><br/>
+<h3>$n$-Step Transition Probabilities:</h3>
+Consider a Markov chain $\{X_n, n=0,1,2,...\}$, where $X_n \in S$. If $X_0=i$, then $X_1=j$ with probability $p_{ij}$. That is, $p_{ij}$ gives us the probability of going from state $i$ to state $j$ in one step.  Now suppose that we are interested in finding the probability of going from state $i$ to state $j$ in two steps, i.e.,
+\begin{align*}
+  p^{(2)}_{ij}=P(X_2=j |X_0=i).
+\end{align*}
+We can find this probability by applying the law of total probability. In particular, we argue that $X_1$ can take one of the possible values in $S$. Thus, we can write
+\begin{align*}
+  p^{(2)}_{ij}=P(X_2=j |X_0=i)&amp;=\sum_{k \in S} P(X_2=j |X_1=k, X_0=i) P(X_1=k|X_0=i)\\
+  &amp;=\sum_{k \in S} P(X_2=j |X_1=k) P(X_1=k|X_0=i)  \quad (\textrm{by Markov property}) \\
+  &amp;=\sum_{k \in S} p_{kj} p_{ik}.
+\end{align*}
+<a></a>
+We conclude
+\begin{align}
+  p^{(2)}_{ij}=P(X_2=j |X_0=i)=\sum_{k \in S} p_{ik}p_{kj}
+  \hspace{30pt} (11.4)
+\end{align}
+We can explain the above formula as follows. In order to get to state $j$, we need to pass through some intermediate state $k$. The probability of this event is $p_{ik}p_{kj}$. To obtain $p^{(2)}_{ij}$, we sum over all possible intermediate states. Accordingly, we can define the two-step transition matrix as follows:
+\begin{equation}
+  P^{(2)} = \begin{bmatrix}
+       p^{(2)} _{11} &amp; p^{(2)} _{12} &amp; ... &amp; p^{(2)} _{1r}  \\%[5pt]
+       p^{(2)} _{21} &amp; p^{(2)}_{22} &amp; ... &amp; p^{(2)} _{2r} \\%[5pt]
+       .      &amp;   .    &amp;  .  &amp;  .\\[-10pt]
+       .      &amp;   .    &amp;  .  &amp;  .   \\[-10pt]
+       .      &amp;   .    &amp;  .  &amp;  .   \\[5pt]
+       p^{(2)}_{r1} &amp; p^{(2)} _{r2} &amp; ... &amp; p^{(2)} _{rr}
+\end{bmatrix}.
+\end{equation}
+Looking at <a href="10.166.html#equation11_4">Equation 11.4</a>, we notice that $p^{(2)}_{ij}$ is in fact the element in the $i$th row and $j$th column of the matix
+\begin{equation}
+  P^2 = \begin{bmatrix}
+       p_{11} &amp; p_{12} &amp; ... &amp; p_{1r}  \\%[5pt]
+       p_{21} &amp; p_{22} &amp; ... &amp; p_{2r} \\%[5pt]
+       .      &amp;   .    &amp;  .  &amp;  .\\[-10pt]
+       .      &amp;   .    &amp;  .  &amp;  .   \\[-10pt]
+       .      &amp;   .    &amp;  .  &amp;  .   \\[5pt]
+       p_{r1} &amp; p_{r2} &amp; ... &amp; p_{rr}
+\end{bmatrix} \cdot
+\begin{bmatrix}
+       p_{11} &amp; p_{12} &amp; ... &amp; p_{1r}  \\%[5pt]
+       p_{21} &amp; p_{22} &amp; ... &amp; p_{2r} \\%[5pt]
+       .      &amp;   .    &amp;  .  &amp;  .\\[-10pt]
+       .      &amp;   .    &amp;  .  &amp;  .   \\[-10pt]
+       .      &amp;   .    &amp;  .  &amp;  .   \\[5pt]
+       p_{r1} &amp; p_{r2} &amp; ... &amp; p_{rr}
+\end{bmatrix}.
+\end{equation}
+
+Thus, we conclude that the two-step transition matrix can be obtained by squaring the state transition matrix, i.e.,
+\begin{align*}
+  P^{(2)}=P^2.
+\end{align*}
+More generally, we can define the $n$-step transition probabilities $p^{(n)}_{ij}$ as
+<a></a>
+\begin{align}
+  p^{(n)}_{ij}=P(X_n=j |X_0=i), \hspace{20pt} \textrm{for }n=0,1,2,\cdots,
+  \hspace{40pt} (11.5)
+\end{align}
+and the $n$-step transition matrix, $P^{(n)}$, as
+\begin{equation}
+  P^{(n)} = \begin{bmatrix}
+       p^{(n)} _{11} &amp; p^{(n)} _{12} &amp; ... &amp; p^{(n)} _{1r}  \\%[5pt]
+       p^{(n)} _{21} &amp; p^{(n)}_{22} &amp; ... &amp; p^{(n)} _{2r} \\%[5pt]
+       .      &amp;   .    &amp;  .  &amp;  .\\[-10pt]
+       .      &amp;   .    &amp;  .  &amp;  .   \\[-10pt]
+       .      &amp;   .    &amp;  .  &amp;  .   \\[5pt]
+       p^{(n)}_{r1} &amp; p^{(n)} _{r2} &amp; ... &amp; p^{(n)} _{rr}
+\end{bmatrix}.
+\end{equation}
+We can now generalize <a href="10.166.html#equation11_5">Equation 11.5</a>. Let $m$ and $n$ be two positive integers and assume $X_0=i$.  In order to get to state $j$ in $(m+n)$ steps, the chain will be at some intermediate state $k$ after $m$ steps. To obtain $p^{(m+n)}_{ij}$, we sum over all possible intermediate states:
+\begin{align*}
+  p^{(m+n)}_{ij}&amp;=P(X_{m+n}=j |X_0=i)\\
+  &amp;=\sum_{k \in S} p^{(m)}_{ik}p^{(n)}_{kj}.
+\end{align*}
+The above equation is called the <b>Chapman-Kolmogorov equation</b>. Similar to the case of two-step transition probabilities, we can show that  $P^{(n)}=P^n$,  for  $n=1,2,3,\cdots$.
+
+<div class="cbox">
+The Chapman-Kolmogorov equation can be written as
+\begin{align*}
+  p^{(m+n)}_{ij}&amp;=P(X_{m+n}=j |X_0=i)\\
+  &amp;=\sum_{k \in S} p^{(m)}_{ik}p^{(n)}_{kj}.
+\end{align*}
+The $n$-step transition matrix is given by
+\begin{align*}
+  P^{(n)}=P^n, \; \textrm{ for }n=1,2,3,\cdots.
+\end{align*}
+</div>
+<div class="thinblock">
+<div class="left"><a>← </a><a href="10.165.html" id="previous">previous</a></div>
+<div class="right"><a href="10.167.html" id="next">next</a><a> →</a></div>
+<div class="clear"></div>
+<div><br/>
+<hr/>
+<table>
+<tr>
+<td><p>The print version of the book is available on <a>Amazon</a>.</p>
+<div><a></a></div> </td>
+</tr>
+<tr>
+<td><p><br/><b>Practical uncertainty:</b> <i>Useful Ideas in Decision-Making, Risk, Randomness, &amp; AI</i></p>
+<div><a></a></div></td>
+</tr>
+</table>
+</div>
+</div>
+</div><hr><small>Personal study copy from www.probabilitycourse.com. Original authors retain their rights. Layout adapted for offline reading. External demonstrations and navigation require the original site.</small></body></html>
