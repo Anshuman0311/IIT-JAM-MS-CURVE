@@ -1,0 +1,14 @@
+# Personal backups, credentials, databases and local downloads
+JAM-MS-progress-*.json
+Original-desk-*.json
+**/.env*
+**/.dev.vars*
+**/.sites-runtime/
+**/.wrangler/
+**/node_modules/
+**/*.sqlite*
+/web/dist/
+*.zip
+/Study Library/Lectures/[0-9]*.mp4
+Thumbs.db
+.DS_Store
